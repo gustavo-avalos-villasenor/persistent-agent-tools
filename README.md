@@ -4,6 +4,7 @@ Code, logs, and data for:
 
 > Gustavo Eduardo Avalos Villaseñor. *From Reasoning to Verifiable Execution:
 > Persistent Agent Tools Under Software Evolution.* Preprint, 2027.
+> [doi:10.5281/zenodo.25877164](https://doi.org/10.5281/zenodo.25877164)
 
 The manuscript is in [`paper/main.pdf`](paper/main.pdf).
 
