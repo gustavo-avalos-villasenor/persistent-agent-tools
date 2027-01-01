@@ -52,3 +52,12 @@ git -C src19 checkout 25ba74f42bfdb636f01a84fb87d7e825a0e2440b
   and `A_count_nonstocked_goods_3_production` (`transportability_20261125/`).
 - Internal working notes and development logs are omitted, so a few documents
   mention files that are not in this repository.
+
+## License
+
+- Code: [MIT](LICENSE).
+- Paper, documentation, logs, and data:
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- Third-party material keeps its own license. This includes the Odoo and ERPNext
+  content inside the database dumps and the bibliography style
+  `paper/adaptnat.bst`.
