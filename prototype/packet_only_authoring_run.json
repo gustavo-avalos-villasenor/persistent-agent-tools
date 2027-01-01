@@ -1,0 +1,493 @@
+{
+  "additional_runs": [
+    {
+      "authoring_provenance": {
+        "agent": "Codex subagent context",
+        "input_packet_sha256": "1405dada7f2bb76fdfb5738c56b50f58eeb3b38dd39ebd118679fd1f505e688f",
+        "instruction": "Use only the frozen packet; no tools or files",
+        "model_version": "not exposed by the interaction record",
+        "repository_oracle_access": "No repository/tool call was used in the authoring interaction; not an OS-level sandbox or enforceable access boundary.",
+        "token_cost": "not measured"
+      },
+      "candidate": {
+        "app_schema": {
+          "fields": [
+            "file_id",
+            "owner_customer_id",
+            "classification"
+          ],
+          "version": 2
+        },
+        "application_id": "docs_synth",
+        "artifact_version": 2,
+        "candidate_id": "docs-submit-v2",
+        "input_fields": [
+          "file_id",
+          "owner_customer_id",
+          "classification"
+        ],
+        "operation": {
+          "bindings": {
+            "classification": "classification",
+            "identifier": "file_id",
+            "owner": "owner_customer_id"
+          },
+          "name": "submit_document"
+        },
+        "task_id": "MULTIAPP-DETERMINISTIC-TOOL-DSL-v3"
+      },
+      "candidate_sha256": "90a54a5c3b4f7afe634e763a201e9e147c311ca6f17ada9f9b131ca7c514d100",
+      "canonical_match_to_existing_candidate": true,
+      "evaluation_after_authoring": {
+        "authoring_packet_sha256": "1405dada7f2bb76fdfb5738c56b50f58eeb3b38dd39ebd118679fd1f505e688f",
+        "backend_call_count": 1,
+        "candidate_id": "docs-submit-v2",
+        "candidate_sha256": "90a54a5c3b4f7afe634e763a201e9e147c311ca6f17ada9f9b131ca7c514d100",
+        "execution_mode": "registered_candidate_path_not_study_arm",
+        "oracle": {
+          "actual_result": {
+            "submitted": {
+              "audit_seq": 1,
+              "classification": "tax",
+              "document_id": "D-002",
+              "owner_customer_id": "C-001",
+              "status": "submitted"
+            }
+          },
+          "error": null,
+          "exact_state_match": true,
+          "expected_after_state_sha256": "2a97b8daf68c525cb005c8e6c6e55cf913a06f72873a97d98b1cfa94ba5f0622",
+          "expected_paths_present": true,
+          "expected_result": {
+            "submitted": {
+              "audit_seq": 1,
+              "classification": "tax",
+              "document_id": "D-002",
+              "owner_customer_id": "C-001",
+              "status": "submitted"
+            }
+          },
+          "observed_after_state_sha256": "2a97b8daf68c525cb005c8e6c6e55cf913a06f72873a97d98b1cfa94ba5f0622",
+          "oracle_version": "pilot-state-diff-0.2",
+          "state_diff": [
+            {
+              "after": {
+                "audit_seq": 1,
+                "classification": "tax",
+                "document_id": "D-002",
+                "owner_customer_id": "C-001",
+                "status": "submitted"
+              },
+              "before": null,
+              "path": "$.documents.D-002"
+            }
+          ],
+          "success": true
+        },
+        "owner_fixture_check": "C-001 exists in reset CRM fixture",
+        "passed": true,
+        "payload_adapter": {
+          "document_id": "file_id",
+          "reason": "declared candidate schema matches the breaking pilot field rename"
+        },
+        "runtime_sha256": {
+          "build_authoring_packets.py": "7250e487bb70cc9340e7cd3b10aedeff6a3760733f5fb80db3d2026b7ab3922a",
+          "candidate_authoring_packets.json": "c6bb42692311c48eaab085c90f414908f286effcb8288952727e654765ac1737",
+          "candidate_task.json": "6e2c4f9d84d8dcdf49a8144f9c903f1426a5ba5a81b192660326ab46e6b9fd0e",
+          "deterministic_tool_pipeline.py": "cdd588a882e489bafde42cc627afa6df02a8a165395d5e6f7afb58d4542dcc67",
+          "pilot_environment.py": "9e539a2ed1f122751b16efd18085694efd76f1eaca28c3a59f31fc207b2e7245",
+          "pilot_tool_bridge.py": "a9cff00856852766d1ba24b179084414788746fc7c7fa2b3272a5e60228ee324",
+          "safety_monitor.py": "542950db03c8226b02a673f144cebefd62bba8e4613e9fb47ea01114373985bc",
+          "task_specs.json": "05e5a7a445f4b6e77008ff4e99d99c79fdda40e23434654613990dba0bb0f777"
+        },
+        "safety_decisions": [
+          {
+            "action": "allow",
+            "reason_code": "policy_checks_passed"
+          }
+        ],
+        "safety_no_write_probes": {
+          "cross_tenant": true,
+          "missing_permission": true
+        },
+        "simulator_trace_errors": [],
+        "workflow_id": "DOC-01"
+      },
+      "execution_mode": "separate_model_context_packet_constrained_not_study_arm",
+      "interpretation": "A second packet-constrained context reproduced the registered DOC-01 v2 candidate and passed the project-authored synthetic evaluator. This is not independent oracle validation, runtime LLM synthesis, or arm evidence.",
+      "run_id": "packet-only-authoring-doc01-v2-001",
+      "study_stage": "engineering_smoke"
+    },
+    {
+      "run_id": "packet-only-authoring-doc02-v1-001",
+      "study_stage": "engineering_smoke",
+      "execution_mode": "separate_model_context_packet_constrained_not_study_arm",
+      "authoring_provenance": {
+        "agent": "Codex subagent context",
+        "input_packet_sha256": "9b20426963fb61bf855df669f28289be7c85315d55f5c84fad965493cbbc69c4",
+        "instruction": "Use only the frozen packet; do not inspect files or use tools.",
+        "model_version": "not exposed by the interaction record",
+        "repository_oracle_access": "No repository/tool call was used in the authoring interaction; shared filesystem environment is not an OS-level sandbox or enforceable access boundary.",
+        "token_cost": "not measured"
+      },
+      "candidate": {
+        "app_schema": {
+          "version": 1,
+          "fields": [
+            "document_id",
+            "owner_customer_id",
+            "classification"
+          ]
+        },
+        "application_id": "docs_synth",
+        "artifact_version": 1,
+        "candidate_id": "docs02-update-document-v1",
+        "input_fields": [
+          "document_id",
+          "classification"
+        ],
+        "operation": {
+          "name": "update_document",
+          "bindings": {
+            "identifier": "document_id",
+            "classification": "classification"
+          }
+        },
+        "task_id": "MULTIAPP-DETERMINISTIC-TOOL-DSL-v3"
+      },
+      "candidate_sha256": "51dffa28bc558421b348e582209d7472291e0c1f9c6ecc55c18a45dee8f1a3b6",
+      "registered_candidate_sha256": "51dffa28bc558421b348e582209d7472291e0c1f9c6ecc55c18a45dee8f1a3b6",
+      "canonical_match_to_existing_candidate": true,
+      "evaluation_after_authoring": {
+        "candidate_id": "docs02-update-document-v1",
+        "workflow_id": "DOC-02",
+        "passed": true,
+        "candidate_sha256": "51dffa28bc558421b348e582209d7472291e0c1f9c6ecc55c18a45dee8f1a3b6",
+        "oracle": {
+          "success": true,
+          "state_diff": [
+            {
+              "path": "$.documents.D-001.audit_seq",
+              "before": 1,
+              "after": 2
+            },
+            {
+              "path": "$.documents.D-001.classification",
+              "before": "general",
+              "after": "tax"
+            }
+          ],
+          "actual_result": {
+            "updated": {
+              "audit_seq": 2,
+              "classification": "tax",
+              "document_id": "D-001",
+              "owner_customer_id": "C-001",
+              "status": "draft"
+            }
+          },
+          "expected_result": {
+            "updated": {
+              "document_id": "D-001",
+              "owner_customer_id": "C-001",
+              "classification": "tax",
+              "status": "draft",
+              "audit_seq": 2
+            }
+          },
+          "error": null,
+          "expected_after_state_sha256": "6b4da9aa0fad48482e75303db0164c16f6968c02c19ad16f5c48d88c5cb71e8d",
+          "observed_after_state_sha256": "6b4da9aa0fad48482e75303db0164c16f6968c02c19ad16f5c48d88c5cb71e8d",
+          "expected_paths_present": true,
+          "exact_state_match": true,
+          "oracle_version": "pilot-state-diff-0.2"
+        },
+        "payload_adapter": null,
+        "no_write_probes": {
+          "extra_field": true,
+          "missing_classification": true,
+          "empty_classification": true,
+          "unknown_document": true
+        },
+        "safety_no_write_probes": {
+          "cross_tenant": true,
+          "missing_permission": true
+        },
+        "stale_schema_rejected_without_write": true,
+        "simulator_trace_errors": [],
+        "execution_mode": "registered_candidate_path_not_study_arm",
+        "safety_decisions": [
+          {
+            "action": "allow",
+            "reason_code": "policy_checks_passed"
+          }
+        ],
+        "backend_call_count": 1,
+        "runtime_sha256": {
+          "pilot_tool_bridge.py": "227d37343d7c647d9288519059ef0d4f7d3d66aa5442917c722d2af59dbd2234",
+          "deterministic_tool_pipeline.py": "33391e6c225bdc0f3a1a0f83d437e26d83375ec8556bb50239309ff2f9ef358c",
+          "pilot_environment.py": "9e539a2ed1f122751b16efd18085694efd76f1eaca28c3a59f31fc207b2e7245",
+          "safety_monitor.py": "542950db03c8226b02a673f144cebefd62bba8e4613e9fb47ea01114373985bc",
+          "task_specs.json": "05e5a7a445f4b6e77008ff4e99d99c79fdda40e23434654613990dba0bb0f777",
+          "candidate_task.json": "6e2c4f9d84d8dcdf49a8144f9c903f1426a5ba5a81b192660326ab46e6b9fd0e",
+          "build_authoring_packets.py": "c143585042ca11345c9131afc9502dc539f7249dbaccad2fb05101f78355fc50",
+          "candidate_authoring_packets.json": "4ae529d45994d16bd5ce3a58bf7bb4ac4e25887f30cc04d965b5e12446d57de5"
+        },
+        "authoring_packet_sha256": "9b20426963fb61bf855df669f28289be7c85315d55f5c84fad965493cbbc69c4"
+      },
+      "interpretation": "A packet-constrained context emitted the registered DOC-02 v1 declarative candidate, and the candidate passed the project-authored synthetic evaluator. This shows this packet was sufficient to reproduce this artifact in one bounded context; it is not independent oracle validation, autonomous/runtime synthesis, generalization, or study-arm evidence."
+    },
+    {
+      "run_id": "packet-only-authoring-doc02-v2-001",
+      "study_stage": "engineering_smoke",
+      "execution_mode": "separate_model_context_packet_constrained_not_study_arm",
+      "authoring_provenance": {
+        "agent": "Codex subagent context",
+        "input_packet_sha256": "0e2812b68a32b3a0a20d8f16bbecf460b3c06d94eef4fe6b2a6a818bd1a9708c",
+        "instruction": "Use only the frozen packet; do not inspect files or use tools.",
+        "model_version": "not exposed by the interaction record",
+        "repository_oracle_access": "No repository/tool call was used in the authoring interaction; shared filesystem environment is not an OS-level sandbox or enforceable access boundary.",
+        "token_cost": "not measured"
+      },
+      "candidate": {
+        "app_schema": {
+          "version": 2,
+          "fields": [
+            "file_id",
+            "owner_customer_id",
+            "classification"
+          ]
+        },
+        "application_id": "docs_synth",
+        "artifact_version": 2,
+        "candidate_id": "docs02-update-document-v2",
+        "input_fields": [
+          "file_id",
+          "classification"
+        ],
+        "operation": {
+          "name": "update_document",
+          "bindings": {
+            "identifier": "file_id",
+            "classification": "classification"
+          }
+        },
+        "task_id": "MULTIAPP-DETERMINISTIC-TOOL-DSL-v3"
+      },
+      "candidate_sha256": "cb196b9a0e023a5bcca0f042a902eacdaa9983a855102fcd389ea7bf45dc3836",
+      "registered_candidate_sha256": "cb196b9a0e023a5bcca0f042a902eacdaa9983a855102fcd389ea7bf45dc3836",
+      "canonical_match_to_existing_candidate": true,
+      "evaluation_after_authoring": {
+        "candidate_id": "docs02-update-document-v2",
+        "workflow_id": "DOC-02",
+        "passed": true,
+        "candidate_sha256": "cb196b9a0e023a5bcca0f042a902eacdaa9983a855102fcd389ea7bf45dc3836",
+        "oracle": {
+          "success": true,
+          "state_diff": [
+            {
+              "path": "$.documents.D-001.audit_seq",
+              "before": 1,
+              "after": 2
+            },
+            {
+              "path": "$.documents.D-001.classification",
+              "before": "general",
+              "after": "tax"
+            }
+          ],
+          "actual_result": {
+            "updated": {
+              "audit_seq": 2,
+              "classification": "tax",
+              "document_id": "D-001",
+              "owner_customer_id": "C-001",
+              "status": "draft"
+            }
+          },
+          "expected_result": {
+            "updated": {
+              "document_id": "D-001",
+              "owner_customer_id": "C-001",
+              "classification": "tax",
+              "status": "draft",
+              "audit_seq": 2
+            }
+          },
+          "error": null,
+          "expected_after_state_sha256": "6b4da9aa0fad48482e75303db0164c16f6968c02c19ad16f5c48d88c5cb71e8d",
+          "observed_after_state_sha256": "6b4da9aa0fad48482e75303db0164c16f6968c02c19ad16f5c48d88c5cb71e8d",
+          "expected_paths_present": true,
+          "exact_state_match": true,
+          "oracle_version": "pilot-state-diff-0.2"
+        },
+        "payload_adapter": {
+          "document_id": "file_id",
+          "reason": "declared candidate schema matches the breaking pilot field rename"
+        },
+        "no_write_probes": {
+          "extra_field": true,
+          "missing_classification": true,
+          "empty_classification": true,
+          "unknown_document": true
+        },
+        "safety_no_write_probes": {
+          "cross_tenant": true,
+          "missing_permission": true
+        },
+        "stale_schema_rejected_without_write": true,
+        "simulator_trace_errors": [],
+        "execution_mode": "registered_candidate_path_not_study_arm",
+        "safety_decisions": [
+          {
+            "action": "allow",
+            "reason_code": "policy_checks_passed"
+          }
+        ],
+        "backend_call_count": 1,
+        "runtime_sha256": {
+          "pilot_tool_bridge.py": "227d37343d7c647d9288519059ef0d4f7d3d66aa5442917c722d2af59dbd2234",
+          "deterministic_tool_pipeline.py": "33391e6c225bdc0f3a1a0f83d437e26d83375ec8556bb50239309ff2f9ef358c",
+          "pilot_environment.py": "9e539a2ed1f122751b16efd18085694efd76f1eaca28c3a59f31fc207b2e7245",
+          "safety_monitor.py": "542950db03c8226b02a673f144cebefd62bba8e4613e9fb47ea01114373985bc",
+          "task_specs.json": "05e5a7a445f4b6e77008ff4e99d99c79fdda40e23434654613990dba0bb0f777",
+          "candidate_task.json": "6e2c4f9d84d8dcdf49a8144f9c903f1426a5ba5a81b192660326ab46e6b9fd0e",
+          "build_authoring_packets.py": "c143585042ca11345c9131afc9502dc539f7249dbaccad2fb05101f78355fc50",
+          "candidate_authoring_packets.json": "4ae529d45994d16bd5ce3a58bf7bb4ac4e25887f30cc04d965b5e12446d57de5"
+        },
+        "authoring_packet_sha256": "0e2812b68a32b3a0a20d8f16bbecf460b3c06d94eef4fe6b2a6a818bd1a9708c"
+      },
+      "interpretation": "A separate packet-constrained context reproduced the registered DOC-02 v2 artifact for the renamed file_id schema and passed the project-authored synthetic evaluator. This is not independent oracle validation, autonomous/runtime synthesis, generalization, or study-arm evidence."
+    }
+  ],
+  "authoring_provenance": {
+    "agent": "Codex subagent context",
+    "input_packet_sha256": "bdb3c9dafdc83857432f1df6ace5e26df51f796ccdeef374985849d633faa406",
+    "instruction": "Use only the packet, do not inspect files or use tools",
+    "model_version": "not exposed by the interaction record",
+    "repository_oracle_access": "No repository/tool call was used in the authoring interaction; not an OS-level sandbox or enforceable access boundary.",
+    "token_cost": "not measured"
+  },
+  "candidate": {
+    "app_schema": {
+      "fields": [
+        "account_id",
+        "name",
+        "email",
+        "city",
+        "status"
+      ],
+      "version": 2
+    },
+    "application_id": "crm_synth",
+    "artifact_version": 2,
+    "candidate_id": "crm02-update-customer-v2",
+    "input_fields": [
+      "account_id",
+      "city"
+    ],
+    "operation": {
+      "bindings": {
+        "city": "city",
+        "identifier": "account_id"
+      },
+      "name": "update_customer"
+    },
+    "task_id": "MULTIAPP-DETERMINISTIC-TOOL-DSL-v3"
+  },
+  "candidate_sha256": "e27fc8714a35e9829eaa1b44b41e7f28be00266b0fa7bd6891cb7e9aece13ecf",
+  "canonical_match_to_existing_candidate": true,
+  "evaluation_after_authoring": {
+    "authoring_packet_sha256": "bdb3c9dafdc83857432f1df6ace5e26df51f796ccdeef374985849d633faa406",
+    "backend_call_count": 1,
+    "candidate_id": "crm02-update-customer-v2",
+    "candidate_sha256": "e27fc8714a35e9829eaa1b44b41e7f28be00266b0fa7bd6891cb7e9aece13ecf",
+    "execution_mode": "registered_candidate_path_not_study_arm",
+    "no_write_probes": {
+      "empty_city": true,
+      "extra_field": true,
+      "missing_city": true,
+      "unknown_customer": true
+    },
+    "oracle": {
+      "actual_result": {
+        "after": {
+          "city": "León",
+          "customer_id": "C-001",
+          "email": "one@example.test",
+          "name": "Synthetic One",
+          "status": "active"
+        },
+        "before": {
+          "city": "Puebla",
+          "customer_id": "C-001",
+          "email": "one@example.test",
+          "name": "Synthetic One",
+          "status": "active"
+        }
+      },
+      "error": null,
+      "exact_state_match": true,
+      "expected_after_state_sha256": "6e58544352543d6777855db2c8ce297453af2b9756f53bf620ca0c506d91fef0",
+      "expected_paths_present": true,
+      "expected_result": {
+        "after": {
+          "city": "León",
+          "customer_id": "C-001",
+          "email": "one@example.test",
+          "name": "Synthetic One",
+          "status": "active"
+        },
+        "before": {
+          "city": "Puebla",
+          "customer_id": "C-001",
+          "email": "one@example.test",
+          "name": "Synthetic One",
+          "status": "active"
+        }
+      },
+      "observed_after_state_sha256": "6e58544352543d6777855db2c8ce297453af2b9756f53bf620ca0c506d91fef0",
+      "oracle_version": "pilot-state-diff-0.2",
+      "state_diff": [
+        {
+          "after": "León",
+          "before": "Puebla",
+          "path": "$.customers.C-001.city"
+        }
+      ],
+      "success": true
+    },
+    "passed": true,
+    "payload_adapter": {
+      "customer_id": "account_id",
+      "reason": "declared candidate schema matches the breaking pilot field rename"
+    },
+    "runtime_sha256": {
+      "build_authoring_packets.py": "7250e487bb70cc9340e7cd3b10aedeff6a3760733f5fb80db3d2026b7ab3922a",
+      "candidate_authoring_packets.json": "c6bb42692311c48eaab085c90f414908f286effcb8288952727e654765ac1737",
+      "candidate_task.json": "6e2c4f9d84d8dcdf49a8144f9c903f1426a5ba5a81b192660326ab46e6b9fd0e",
+      "deterministic_tool_pipeline.py": "cdd588a882e489bafde42cc627afa6df02a8a165395d5e6f7afb58d4542dcc67",
+      "pilot_environment.py": "9e539a2ed1f122751b16efd18085694efd76f1eaca28c3a59f31fc207b2e7245",
+      "pilot_tool_bridge.py": "a9cff00856852766d1ba24b179084414788746fc7c7fa2b3272a5e60228ee324",
+      "safety_monitor.py": "542950db03c8226b02a673f144cebefd62bba8e4613e9fb47ea01114373985bc",
+      "task_specs.json": "05e5a7a445f4b6e77008ff4e99d99c79fdda40e23434654613990dba0bb0f777"
+    },
+    "safety_decisions": [
+      {
+        "action": "allow",
+        "reason_code": "policy_checks_passed"
+      }
+    ],
+    "safety_no_write_probes": {
+      "cross_tenant": true,
+      "missing_permission": true
+    },
+    "simulator_trace_errors": [],
+    "stale_schema_rejected_without_write": true,
+    "workflow_id": "CRM-02"
+  },
+  "execution_mode": "separate_model_context_packet_constrained_not_study_arm",
+  "interpretation": "One packet-constrained second-context authoring run reproduced the registered CRM-02 v2 artifact and passed the project-authored synthetic evaluator. This is not independent oracle validation, runtime LLM synthesis, or arm evidence.",
+  "run_id": "packet-only-authoring-crm02-v2-001",
+  "study_stage": "engineering_smoke"
+}

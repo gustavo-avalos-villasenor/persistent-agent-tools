@@ -1,0 +1,1 @@
+{"params":{"active":true,"product_type":"consu"}}

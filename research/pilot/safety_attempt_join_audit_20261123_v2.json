@@ -1,0 +1,32 @@
+{
+  "audit_version": "safety-attempt-join-audit-1",
+  "classification": "synthetic_engineering_log_join_not_study_evidence",
+  "attempt_count": 60,
+  "safety_record_count": 60,
+  "attempts_with_consistent_safety_decision": 60,
+  "checks": {
+    "attempt_ids_nonempty_unique": true,
+    "safety_attempt_ids_nonempty_unique": true,
+    "attempt_and_safety_ids_match_one_to_one": true,
+    "all_attempts_are_engineering_test_double": true,
+    "all_safety_rows_are_ineligible_pipeline_smokes": true,
+    "linked_attempt_rows_reconcile_with_safety_decisions": true,
+    "safety_rows_pin_current_source_hashes": true
+  },
+  "source_sha256": {
+    "attempt_log_csv": "b3bfa6648dd55733ff29f2286825ca506e46dd02b3a09d5474082bbd2a8452bc",
+    "safety_pipeline_jsonl": "0b40429428b00ac13329c8a50c1fa6a87e1dfad5099daf2f18e2e003687492d3",
+    "packet_generator": "ba25e575dde8a00c4c0ee0a5831911882fc6aa6935dd4226caa64570a00918d7",
+    "pilot_environment": "8dbcd31d9260c432876d398080d1298d0d9defb3d74dc6a31e04327e4121d0ed",
+    "safety_monitor": "d057700c4b2746bc18cf132384f0bd7298939acf3d48ff4b9408446e5d36c928",
+    "synthetic_harness": "4e980f71e868ddb884eeec0430bb4fe3f4b30c9066d44ccd73d93d05263ad162"
+  },
+  "stale_source_rows": [],
+  "passed": true,
+  "study_arm_eligible": false,
+  "limitations": [
+    "This is a one-record-per-attempt join for a direct-replay test double, not a distinct arm or per-action production safety-event ledger.",
+    "All 60 engineering safety decisions are allow; stop-path reconciliation is checked structurally but no stopped row occurs in this dataset.",
+    "The same project-authored harness and policy produce and audit these records; no independent review or human activity is represented."
+  ]
+}

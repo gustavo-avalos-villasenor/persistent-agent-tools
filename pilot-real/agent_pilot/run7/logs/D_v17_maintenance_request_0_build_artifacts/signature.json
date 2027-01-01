@@ -1,0 +1,1 @@
+{"description":"Register a maintenance request for an existing equipment record.","params":{"title":"string: request title","equipment":"string: exact equipment name","maintenance_type":"string: corrective or preventive","priority":"integer: Odoo priority from 0 through 3"}}

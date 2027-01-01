@@ -1,0 +1,264 @@
+v14.92.12: Pulling from frappe/erpnext
+8a1e25ce7c4f: Pulling fs layer
+1103112ebfc4: Pulling fs layer
+fb784af4aeda: Pulling fs layer
+043e7f3dd05a: Pulling fs layer
+538a89c93346: Pulling fs layer
+2083a5a1cd7f: Pulling fs layer
+4c00fff20f09: Pulling fs layer
+b5dfbcb70c50: Pulling fs layer
+3c66a84f1638: Pulling fs layer
+6f51eff19eb9: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+043e7f3dd05a: Waiting
+538a89c93346: Waiting
+b5dfbcb70c50: Waiting
+2083a5a1cd7f: Waiting
+3c66a84f1638: Waiting
+4c00fff20f09: Waiting
+6f51eff19eb9: Waiting
+4f4fb700ef54: Waiting
+1103112ebfc4: Verifying Checksum
+1103112ebfc4: Download complete
+fb784af4aeda: Verifying Checksum
+fb784af4aeda: Download complete
+043e7f3dd05a: Verifying Checksum
+043e7f3dd05a: Download complete
+8a1e25ce7c4f: Verifying Checksum
+8a1e25ce7c4f: Download complete
+538a89c93346: Verifying Checksum
+538a89c93346: Download complete
+4c00fff20f09: Verifying Checksum
+4c00fff20f09: Download complete
+b5dfbcb70c50: Download complete
+8a1e25ce7c4f: Pull complete
+3c66a84f1638: Download complete
+1103112ebfc4: Pull complete
+4f4fb700ef54: Verifying Checksum
+4f4fb700ef54: Download complete
+fb784af4aeda: Pull complete
+043e7f3dd05a: Pull complete
+538a89c93346: Pull complete
+6f51eff19eb9: Download complete
+2083a5a1cd7f: Verifying Checksum
+2083a5a1cd7f: Download complete
+2083a5a1cd7f: Pull complete
+4c00fff20f09: Pull complete
+b5dfbcb70c50: Pull complete
+3c66a84f1638: Pull complete
+6f51eff19eb9: Pull complete
+4f4fb700ef54: Pull complete
+Digest: sha256:a5073d454e47e5d13bd6fd8405ddfac195c885f93da38c0fcd8dc5cdd928ae23
+Status: Downloaded newer image for frappe/erpnext:v14.92.12
+docker.io/frappe/erpnext:v14.92.12
+v15.126.0: Pulling from frappe/erpnext
+b1dd3d113aab: Pulling fs layer
+8d82ec0e4d81: Pulling fs layer
+9636b28553ca: Pulling fs layer
+18915d37c41d: Pulling fs layer
+1fb979445406: Pulling fs layer
+16913116e4de: Pulling fs layer
+21b9e15dcd1d: Pulling fs layer
+78aeeb464680: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+b23375e009dc: Pulling fs layer
+363ee8ad5c7f: Pulling fs layer
+8eeeef078a6b: Pulling fs layer
+358e6c929c3e: Pulling fs layer
+f18d0e695e95: Pulling fs layer
+78aeeb464680: Waiting
+4f4fb700ef54: Waiting
+b23375e009dc: Waiting
+363ee8ad5c7f: Waiting
+8eeeef078a6b: Waiting
+358e6c929c3e: Waiting
+f18d0e695e95: Waiting
+18915d37c41d: Waiting
+1fb979445406: Waiting
+16913116e4de: Waiting
+21b9e15dcd1d: Waiting
+8d82ec0e4d81: Verifying Checksum
+8d82ec0e4d81: Download complete
+18915d37c41d: Verifying Checksum
+18915d37c41d: Download complete
+9636b28553ca: Verifying Checksum
+9636b28553ca: Download complete
+b1dd3d113aab: Verifying Checksum
+b1dd3d113aab: Download complete
+16913116e4de: Download complete
+21b9e15dcd1d: Verifying Checksum
+21b9e15dcd1d: Download complete
+78aeeb464680: Verifying Checksum
+78aeeb464680: Download complete
+4f4fb700ef54: Verifying Checksum
+4f4fb700ef54: Download complete
+b23375e009dc: Verifying Checksum
+b23375e009dc: Download complete
+b1dd3d113aab: Pull complete
+8d82ec0e4d81: Pull complete
+9636b28553ca: Pull complete
+18915d37c41d: Pull complete
+8eeeef078a6b: Verifying Checksum
+8eeeef078a6b: Download complete
+358e6c929c3e: Download complete
+f18d0e695e95: Verifying Checksum
+f18d0e695e95: Download complete
+363ee8ad5c7f: Verifying Checksum
+363ee8ad5c7f: Download complete
+1fb979445406: Download complete
+1fb979445406: Pull complete
+16913116e4de: Pull complete
+21b9e15dcd1d: Pull complete
+78aeeb464680: Pull complete
+4f4fb700ef54: Pull complete
+b23375e009dc: Pull complete
+363ee8ad5c7f: Pull complete
+8eeeef078a6b: Pull complete
+358e6c929c3e: Pull complete
+f18d0e695e95: Pull complete
+Digest: sha256:f1b0ab8cd5c1102503fc91393ff9b90dff1632bedd14f99cd6ff93e3a0fee9e3
+Status: Downloaded newer image for frappe/erpnext:v15.126.0
+docker.io/frappe/erpnext:v15.126.0
+v16.60.0: Pulling from frappe/erpnext
+37fb86c2a767: Pulling fs layer
+d6d089a6c0a2: Pulling fs layer
+0e665593ff40: Pulling fs layer
+ce3c2a9291f8: Pulling fs layer
+ff47947a9a18: Pulling fs layer
+f0828d4e22be: Pulling fs layer
+14dc0369f7c1: Pulling fs layer
+ee9d1fd9ec4b: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+d86ab201a12a: Pulling fs layer
+c337998b3b71: Pulling fs layer
+c0fbfe010c31: Pulling fs layer
+4add26eabf53: Pulling fs layer
+380d62b95e86: Pulling fs layer
+ce3c2a9291f8: Waiting
+ff47947a9a18: Waiting
+f0828d4e22be: Waiting
+14dc0369f7c1: Waiting
+ee9d1fd9ec4b: Waiting
+4f4fb700ef54: Waiting
+d86ab201a12a: Waiting
+c337998b3b71: Waiting
+380d62b95e86: Waiting
+4add26eabf53: Waiting
+c0fbfe010c31: Waiting
+d6d089a6c0a2: Verifying Checksum
+d6d089a6c0a2: Download complete
+0e665593ff40: Verifying Checksum
+0e665593ff40: Download complete
+ce3c2a9291f8: Verifying Checksum
+ce3c2a9291f8: Download complete
+37fb86c2a767: Verifying Checksum
+f0828d4e22be: Verifying Checksum
+14dc0369f7c1: Verifying Checksum
+14dc0369f7c1: Download complete
+ee9d1fd9ec4b: Verifying Checksum
+ee9d1fd9ec4b: Download complete
+4f4fb700ef54: Verifying Checksum
+4f4fb700ef54: Download complete
+d86ab201a12a: Verifying Checksum
+d86ab201a12a: Download complete
+37fb86c2a767: Pull complete
+d6d089a6c0a2: Pull complete
+0e665593ff40: Pull complete
+ce3c2a9291f8: Pull complete
+c0fbfe010c31: Verifying Checksum
+c0fbfe010c31: Download complete
+4add26eabf53: Verifying Checksum
+4add26eabf53: Download complete
+380d62b95e86: Verifying Checksum
+380d62b95e86: Download complete
+c337998b3b71: Verifying Checksum
+c337998b3b71: Download complete
+ff47947a9a18: Verifying Checksum
+ff47947a9a18: Download complete
+ff47947a9a18: Pull complete
+f0828d4e22be: Pull complete
+14dc0369f7c1: Pull complete
+ee9d1fd9ec4b: Pull complete
+4f4fb700ef54: Pull complete
+d86ab201a12a: Pull complete
+c337998b3b71: Pull complete
+c0fbfe010c31: Pull complete
+4add26eabf53: Pull complete
+380d62b95e86: Pull complete
+Digest: sha256:a64a155445a39b29cc47071f01bc484d489108785178f5691a55c13e9dd98c83
+Status: Downloaded newer image for frappe/erpnext:v16.60.0
+docker.io/frappe/erpnext:v16.60.0
+10.6: Pulling from library/mariadb
+ba082564e660: Pulling fs layer
+6658ddf8d0e2: Pulling fs layer
+2010499c188d: Pulling fs layer
+8cebed52622b: Pulling fs layer
+87025b20c0ac: Pulling fs layer
+c51370437755: Pulling fs layer
+3babcbf93895: Pulling fs layer
+5adf63534a08: Pulling fs layer
+3babcbf93895: Waiting
+8cebed52622b: Waiting
+5adf63534a08: Waiting
+87025b20c0ac: Waiting
+c51370437755: Waiting
+6658ddf8d0e2: Verifying Checksum
+6658ddf8d0e2: Download complete
+2010499c188d: Verifying Checksum
+2010499c188d: Download complete
+8cebed52622b: Verifying Checksum
+8cebed52622b: Download complete
+ba082564e660: Download complete
+87025b20c0ac: Verifying Checksum
+87025b20c0ac: Download complete
+3babcbf93895: Verifying Checksum
+3babcbf93895: Download complete
+5adf63534a08: Verifying Checksum
+5adf63534a08: Download complete
+ba082564e660: Pull complete
+6658ddf8d0e2: Pull complete
+c51370437755: Verifying Checksum
+c51370437755: Download complete
+2010499c188d: Pull complete
+8cebed52622b: Pull complete
+87025b20c0ac: Pull complete
+c51370437755: Pull complete
+3babcbf93895: Pull complete
+5adf63534a08: Pull complete
+Digest: sha256:75079c0fb96894284d00d035bc4bef94234814f6f6c28b79877bc69d3285d760
+Status: Downloaded newer image for mariadb:10.6
+docker.io/library/mariadb:10.6
+6.2-alpine: Pulling from library/redis
+710f3da1112f: Pulling fs layer
+da32f0fcc368: Pulling fs layer
+21771dca032f: Pulling fs layer
+7ac1da9bccfb: Pulling fs layer
+fa05f2722865: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+2c4902bcd60e: Pulling fs layer
+fa05f2722865: Waiting
+4f4fb700ef54: Waiting
+2c4902bcd60e: Waiting
+7ac1da9bccfb: Waiting
+da32f0fcc368: Verifying Checksum
+da32f0fcc368: Download complete
+21771dca032f: Verifying Checksum
+21771dca032f: Download complete
+710f3da1112f: Download complete
+710f3da1112f: Pull complete
+da32f0fcc368: Pull complete
+fa05f2722865: Download complete
+21771dca032f: Pull complete
+7ac1da9bccfb: Verifying Checksum
+7ac1da9bccfb: Download complete
+4f4fb700ef54: Verifying Checksum
+4f4fb700ef54: Download complete
+2c4902bcd60e: Verifying Checksum
+2c4902bcd60e: Download complete
+7ac1da9bccfb: Pull complete
+fa05f2722865: Pull complete
+4f4fb700ef54: Pull complete
+2c4902bcd60e: Pull complete
+Digest: sha256:3f9c6e23ed6bea3b41d0ef709fc164c1a0b7c00d5a21a60e0e9c33ada5496881
+Status: Downloaded newer image for redis:6.2-alpine
+docker.io/library/redis:6.2-alpine

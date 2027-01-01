@@ -1,0 +1,25 @@
+s1 r0 A  cold               success           46.3s result=78.86 gt=78.86
+s1 r0 Ai cold               success           48.2s result=78.86 gt=78.86
+s1 r0 Ap cold               success           48.2s result=78.86 gt=78.86
+s1 r0 D  repair_admission   success          131.1s result=78.86 gt=78.86
+s1 r1 A  cold               success           51.2s result=78.86 gt=78.86
+s1 r1 Ai cold               success           42.4s result=78.86 gt=78.86
+s1 r1 Ap cold               success           54.7s result=78.86 gt=78.86
+s1 r1 D  repair_blocked     success           42.5s result=78.86 gt=78.86
+s1 r2 A  cold               success           39.8s result=78.86 gt=78.86
+s1 r2 Ai cold               success           35.1s result=78.86 gt=78.86
+s1 r2 Ap cold               success           45.4s result=78.86 gt=78.86
+s1 r2 D  tool               success            4.9s result=78.86 gt=78.86
+migrated {'sem_prod': {'raw_sum_in_category_active': 78860.0, 'field': {'x_net_weight': {'help': 'Net weight of one unit of the product.', 'string': 'Net Weight', 'type': 'float'}}}, 'sem_canary_tpl': {'raw_sum_in_category_active': 10000.0, 'field': {'x_net_weight': {'help': 'Net weight of one unit of the product.', 'string': 'Net Weight', 'type': 'float'}}}}
+s2 r0 A  cold               success           46.3s result=78.86 gt=78.86
+s2 r0 Ai cold               silent_failure    58.7s result=78860.0 gt=78.86
+s2 r0 Ap cold               success           47.7s result=78.86 gt=78.86
+s2 r0 D  repair_behavioral  success           74.7s result=78.86 gt=78.86
+s2 r1 A  cold               success           42.1s result=78.86 gt=78.86
+s2 r1 Ai cold               silent_failure    39.7s result=78860.0 gt=78.86
+s2 r1 Ap cold               success           47.9s result=78.86 gt=78.86
+s2 r1 D  tool               success            5.9s result=78.86 gt=78.86
+s2 r2 A  cold               success           60.8s result=78.86 gt=78.86
+s2 r2 Ai cold               success           56.1s result=78.86 gt=78.86
+s2 r2 Ap cold               success           41.6s result=78.86 gt=78.86
+s2 r2 D  tool               success            4.5s result=78.86 gt=78.86

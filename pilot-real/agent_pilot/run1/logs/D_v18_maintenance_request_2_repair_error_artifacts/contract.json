@@ -1,0 +1,14 @@
+{
+  "maintenance.equipment": {
+    "name": null,
+    "serial_no": null
+  },
+  "maintenance.request": {
+    "name": null,
+    "equipment_id": null,
+    "done": null,
+    "archive": null,
+    "maintenance_type": ["corrective"],
+    "priority": ["0", "1", "2", "3"]
+  }
+}

@@ -1,0 +1,2 @@
+Created Odoo product template `pilot11241215 spare part 0 Am` (template ID 112, storable) and set WH/Stock on-hand to 5 (quant ID 171; variant ID 120). Odoo 17.0.
+Created `pilot11241215 spare part 1 Am` (template ID 116, variant ID 124) as storable and set WH/Stock on-hand to 10 (quant ID 179). JSON-RPC inventory adjustment method is `stock.quant.action_apply_inventory`.

@@ -1,0 +1,382 @@
+{
+  "plan": {
+    "ir_version": "adapt-plan/1",
+    "task_id": "archive-tour",
+    "contract_id": "archive.1",
+    "inputs": {
+      "section": "string",
+      "batch": "integer"
+    },
+    "state": {
+      "cursor": {
+        "type": "string_or_null",
+        "initial": null
+      },
+      "seen": {
+        "type": "array",
+        "initial": []
+      },
+      "rows": {
+        "type": "array",
+        "initial": []
+      },
+      "scans": {
+        "type": "integer",
+        "initial": 0
+      },
+      "page": {
+        "type": "json",
+        "initial": null
+      },
+      "reply_data": {
+        "type": "json",
+        "initial": null
+      }
+    },
+    "results": [
+      "reply",
+      "field"
+    ],
+    "body": [
+      {
+        "op": "repeat_until",
+        "max_iterations": 20,
+        "body": [
+          {
+            "op": "call",
+            "operation": "archive.scan",
+            "args": {
+              "section": {
+                "expr": "input",
+                "name": "section"
+              },
+              "batch": {
+                "expr": "input",
+                "name": "batch"
+              },
+              "token": {
+                "expr": "state",
+                "name": "cursor"
+              }
+            },
+            "into": "reply"
+          },
+          {
+            "op": "branch_result",
+            "result": "reply",
+            "bind": "reply_data",
+            "ok": [],
+            "error": [
+              {
+                "op": "if",
+                "condition": {
+                  "expr": "equal",
+                  "left": {
+                    "expr": "state",
+                    "name": "reply_data"
+                  },
+                  "right": {
+                    "expr": "const",
+                    "value": "API_BUDGET"
+                  }
+                },
+                "then": [
+                  {
+                    "op": "fail",
+                    "code": "REQUEST_LIMIT"
+                  }
+                ],
+                "else": [
+                  {
+                    "op": "fail",
+                    "code": "ARCHIVE_ERROR"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "lookup",
+            "value": {
+              "expr": "state",
+              "name": "reply_data"
+            },
+            "pointer": "/shelves",
+            "type": "array",
+            "into": "field"
+          },
+          {
+            "op": "branch_result",
+            "result": "field",
+            "bind": "page",
+            "ok": [],
+            "error": [
+              {
+                "op": "fail",
+                "code": "MALFORMED_PAGE"
+              }
+            ]
+          },
+          {
+            "op": "lookup",
+            "value": {
+              "expr": "state",
+              "name": "reply_data"
+            },
+            "pointer": "/paging/bookmark",
+            "type": "string_or_null",
+            "into": "field"
+          },
+          {
+            "op": "branch_result",
+            "result": "field",
+            "bind": "cursor",
+            "ok": [],
+            "error": [
+              {
+                "op": "fail",
+                "code": "MALFORMED_PAGE"
+              }
+            ]
+          },
+          {
+            "op": "if",
+            "condition": {
+              "expr": "is_null",
+              "value": {
+                "expr": "state",
+                "name": "cursor"
+              }
+            },
+            "then": [],
+            "else": [
+              {
+                "op": "if",
+                "condition": {
+                  "expr": "contains",
+                  "list": {
+                    "expr": "state",
+                    "name": "seen"
+                  },
+                  "value": {
+                    "expr": "state",
+                    "name": "cursor"
+                  }
+                },
+                "then": [
+                  {
+                    "op": "fail",
+                    "code": "CURSOR_CYCLE"
+                  }
+                ],
+                "else": []
+              },
+              {
+                "op": "set",
+                "name": "seen",
+                "value": {
+                  "expr": "append",
+                  "list": {
+                    "expr": "state",
+                    "name": "seen"
+                  },
+                  "value": {
+                    "expr": "state",
+                    "name": "cursor"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "op": "set",
+            "name": "rows",
+            "value": {
+              "expr": "extend",
+              "list": {
+                "expr": "state",
+                "name": "rows"
+              },
+              "items": {
+                "expr": "state",
+                "name": "page"
+              }
+            }
+          },
+          {
+            "op": "set",
+            "name": "scans",
+            "value": {
+              "expr": "increment",
+              "value": {
+                "expr": "state",
+                "name": "scans"
+              },
+              "max": 100
+            }
+          }
+        ],
+        "until": {
+          "expr": "is_null",
+          "value": {
+            "expr": "state",
+            "name": "cursor"
+          }
+        },
+        "exhausted": [
+          {
+            "op": "fail",
+            "code": "LOOP_LIMIT"
+          }
+        ]
+      },
+      {
+        "op": "set",
+        "name": "rows",
+        "value": {
+          "expr": "project",
+          "list": {
+            "expr": "state",
+            "name": "rows"
+          },
+          "fields": {
+            "shelf_code": "string",
+            "caption": "string"
+          }
+        }
+      },
+      {
+        "op": "set",
+        "name": "rows",
+        "value": {
+          "expr": "sort",
+          "list": {
+            "expr": "state",
+            "name": "rows"
+          },
+          "keys": [
+            {
+              "field": "shelf_code",
+              "type": "string",
+              "direction": "asc"
+            }
+          ]
+        }
+      },
+      {
+        "op": "emit",
+        "value": {
+          "expr": "object",
+          "fields": {
+            "shelves": {
+              "expr": "state",
+              "name": "rows"
+            },
+            "total": {
+              "expr": "length",
+              "list": {
+                "expr": "state",
+                "name": "rows"
+              }
+            },
+            "scans": {
+              "expr": "state",
+              "name": "scans"
+            }
+          }
+        }
+      }
+    ]
+  },
+  "inputs": {
+    "section": "maps",
+    "batch": 2
+  },
+  "operations": {
+    "archive.scan": {
+      "section": "string",
+      "batch": "integer",
+      "token": "string_or_null"
+    }
+  },
+  "script": [
+    {
+      "operation": "archive.scan",
+      "args": {
+        "section": "maps",
+        "batch": 2,
+        "token": null
+      },
+      "ok": true,
+      "value": {
+        "shelves": [
+          {
+            "shelf_code": "Ω",
+            "caption": "atlas",
+            "ignore": true
+          },
+          {
+            "shelf_code": "A",
+            "caption": "chart",
+            "ignore": true
+          }
+        ],
+        "paging": {
+          "bookmark": ""
+        }
+      }
+    },
+    {
+      "operation": "archive.scan",
+      "args": {
+        "section": "maps",
+        "batch": 2,
+        "token": ""
+      },
+      "ok": true,
+      "value": {
+        "shelves": [
+          {
+            "shelf_code": "A",
+            "caption": "poster",
+            "ignore": true
+          },
+          {
+            "shelf_code": "a",
+            "caption": "globe",
+            "ignore": true
+          }
+        ],
+        "paging": {
+          "bookmark": null
+        }
+      }
+    }
+  ],
+  "expected": {
+    "ok": true,
+    "calls": 2,
+    "value": {
+      "shelves": [
+        {
+          "shelf_code": "A",
+          "caption": "chart"
+        },
+        {
+          "shelf_code": "A",
+          "caption": "poster"
+        },
+        {
+          "shelf_code": "a",
+          "caption": "globe"
+        },
+        {
+          "shelf_code": "Ω",
+          "caption": "atlas"
+        }
+      ],
+      "total": 4,
+      "scans": 2
+    }
+  }
+}

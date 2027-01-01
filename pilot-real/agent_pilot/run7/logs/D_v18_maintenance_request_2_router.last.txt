@@ -1,0 +1,1 @@
+{"params":{"title":"pilot11241215 inspection 5 D","equipment":"CNC Mill M-610","maintenance_type":"corrective","priority":1}}

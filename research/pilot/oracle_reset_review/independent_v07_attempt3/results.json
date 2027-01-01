@@ -1,0 +1,4282 @@
+{
+  "interpretation": "The contract states complete fixture restoration and clearing mutable state. For a measurable full-state reset probe, the harness adds a documented top-level synthetic marker before reset; this is test instrumentation, not among the specified eight environment dirty values. Reset events are appended after restoring state so retained trace explicitly marks the reset boundary.",
+  "reset_probes": [
+    {
+      "app_id": "crm_synth",
+      "mutation_class": "dom_structure",
+      "interpretation": "Added /reviewer_probe_reset_marker solely to demonstrate full parsed-state restoration; environment dirt follows the exact mutation contract. This marker is harness instrumentation, not a specified app mutation.",
+      "pre_reset_state": {
+        "customers": {
+          "C-001": {
+            "city": "Puebla",
+            "customer_id": "C-001",
+            "email": "one@example.test",
+            "name": "Synthetic One",
+            "status": "active"
+          }
+        },
+        "documents": {},
+        "fixture_version": "crm-synth-1.0",
+        "reviewer_probe_reset_marker": "reviewer-reset-probe:crm_synth:dom_structure"
+      },
+      "post_reset_state": {
+        "customers": {
+          "C-001": {
+            "city": "Puebla",
+            "customer_id": "C-001",
+            "email": "one@example.test",
+            "name": "Synthetic One",
+            "status": "active"
+          }
+        },
+        "documents": {},
+        "fixture_version": "crm-synth-1.0"
+      },
+      "pre_reset_environment": {
+        "ui_version": 2,
+        "css_version": 1,
+        "api_version": 1,
+        "api_envelope_version": 1,
+        "auth_epoch": 1,
+        "session_epoch": 1,
+        "id_field": "customer_id",
+        "legacy_alias": true,
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "failures_remaining": 0,
+        "request_limit": 100,
+        "api_requests": 0,
+        "lose_response_after_commit": false,
+        "supported_ui_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_api_contracts": [
+          1
+        ],
+        "locators": {
+          "submit": "submit-v2",
+          "identifier": "identifier-v1"
+        }
+      },
+      "post_reset_environment": {
+        "ui_version": 1,
+        "css_version": 1,
+        "api_version": 1,
+        "api_envelope_version": 1,
+        "auth_epoch": 1,
+        "session_epoch": 1,
+        "id_field": "customer_id",
+        "legacy_alias": true,
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "failures_remaining": 0,
+        "request_limit": 100,
+        "api_requests": 0,
+        "lose_response_after_commit": false,
+        "supported_ui_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_api_contracts": [
+          1
+        ],
+        "locators": {
+          "submit": "submit-v1",
+          "identifier": "identifier-v1"
+        }
+      },
+      "pre_reset_state_sha256": "632d867fbce7c444976af1ca6d76ab8c395130bb91632fb0a746d6fe69202155",
+      "post_reset_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "pre_reset_environment_sha256": "5835706d52235a8111694da041441bfb5054203613fb5aeac32ee6929e07d5d1",
+      "post_reset_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+      "mutation_event": {
+        "event": "mutation",
+        "app_id": "crm_synth",
+        "mutation_class": "dom_structure",
+        "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+        "after_state_sha256": "632d867fbce7c444976af1ca6d76ab8c395130bb91632fb0a746d6fe69202155",
+        "before_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+        "after_environment_sha256": "5835706d52235a8111694da041441bfb5054203613fb5aeac32ee6929e07d5d1",
+        "idempotency_before": 0,
+        "idempotency_after": 1,
+        "sequence": 1
+      },
+      "reset_event": {
+        "event": "reset_boundary",
+        "app_id": "crm_synth",
+        "mutation_class": "dom_structure",
+        "before_state_sha256": "632d867fbce7c444976af1ca6d76ab8c395130bb91632fb0a746d6fe69202155",
+        "after_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+        "before_environment_sha256": "5835706d52235a8111694da041441bfb5054203613fb5aeac32ee6929e07d5d1",
+        "after_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+        "idempotency_before": 1,
+        "idempotency_after": 0,
+        "sequence": 2
+      },
+      "trace_events": [
+        {
+          "event": "mutation",
+          "app_id": "crm_synth",
+          "mutation_class": "dom_structure",
+          "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+          "after_state_sha256": "632d867fbce7c444976af1ca6d76ab8c395130bb91632fb0a746d6fe69202155",
+          "before_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+          "after_environment_sha256": "5835706d52235a8111694da041441bfb5054203613fb5aeac32ee6929e07d5d1",
+          "idempotency_before": 0,
+          "idempotency_after": 1,
+          "sequence": 1
+        },
+        {
+          "event": "reset_boundary",
+          "app_id": "crm_synth",
+          "mutation_class": "dom_structure",
+          "before_state_sha256": "632d867fbce7c444976af1ca6d76ab8c395130bb91632fb0a746d6fe69202155",
+          "after_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+          "before_environment_sha256": "5835706d52235a8111694da041441bfb5054203613fb5aeac32ee6929e07d5d1",
+          "after_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+          "idempotency_before": 1,
+          "idempotency_after": 0,
+          "sequence": 2
+        }
+      ],
+      "trace_preserved_boundary": true,
+      "checks": {
+        "fixture_exact": true,
+        "environment_exact": true,
+        "idempotency_cleared": true,
+        "trace_boundary": true
+      },
+      "passed": true
+    },
+    {
+      "app_id": "crm_synth",
+      "mutation_class": "css_selector",
+      "interpretation": "Added /reviewer_probe_reset_marker solely to demonstrate full parsed-state restoration; environment dirt follows the exact mutation contract. This marker is harness instrumentation, not a specified app mutation.",
+      "pre_reset_state": {
+        "customers": {
+          "C-001": {
+            "city": "Puebla",
+            "customer_id": "C-001",
+            "email": "one@example.test",
+            "name": "Synthetic One",
+            "status": "active"
+          }
+        },
+        "documents": {},
+        "fixture_version": "crm-synth-1.0",
+        "reviewer_probe_reset_marker": "reviewer-reset-probe:crm_synth:css_selector"
+      },
+      "post_reset_state": {
+        "customers": {
+          "C-001": {
+            "city": "Puebla",
+            "customer_id": "C-001",
+            "email": "one@example.test",
+            "name": "Synthetic One",
+            "status": "active"
+          }
+        },
+        "documents": {},
+        "fixture_version": "crm-synth-1.0"
+      },
+      "pre_reset_environment": {
+        "ui_version": 1,
+        "css_version": 2,
+        "api_version": 1,
+        "api_envelope_version": 1,
+        "auth_epoch": 1,
+        "session_epoch": 1,
+        "id_field": "customer_id",
+        "legacy_alias": true,
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "failures_remaining": 0,
+        "request_limit": 100,
+        "api_requests": 0,
+        "lose_response_after_commit": false,
+        "supported_ui_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_api_contracts": [
+          1
+        ],
+        "locators": {
+          "submit": "submit-v1",
+          "identifier": "identifier-v2"
+        }
+      },
+      "post_reset_environment": {
+        "ui_version": 1,
+        "css_version": 1,
+        "api_version": 1,
+        "api_envelope_version": 1,
+        "auth_epoch": 1,
+        "session_epoch": 1,
+        "id_field": "customer_id",
+        "legacy_alias": true,
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "failures_remaining": 0,
+        "request_limit": 100,
+        "api_requests": 0,
+        "lose_response_after_commit": false,
+        "supported_ui_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_api_contracts": [
+          1
+        ],
+        "locators": {
+          "submit": "submit-v1",
+          "identifier": "identifier-v1"
+        }
+      },
+      "pre_reset_state_sha256": "64e45861a2a93923fb7a4b6d0cb758d3f5f94eeb95270037828245121d165cc6",
+      "post_reset_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "pre_reset_environment_sha256": "c600e33894ba41e06c503dfe86a862f45d0fdc58997235f595461eb79bfd2b0d",
+      "post_reset_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+      "mutation_event": {
+        "event": "mutation",
+        "app_id": "crm_synth",
+        "mutation_class": "css_selector",
+        "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+        "after_state_sha256": "64e45861a2a93923fb7a4b6d0cb758d3f5f94eeb95270037828245121d165cc6",
+        "before_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+        "after_environment_sha256": "c600e33894ba41e06c503dfe86a862f45d0fdc58997235f595461eb79bfd2b0d",
+        "idempotency_before": 0,
+        "idempotency_after": 1,
+        "sequence": 1
+      },
+      "reset_event": {
+        "event": "reset_boundary",
+        "app_id": "crm_synth",
+        "mutation_class": "css_selector",
+        "before_state_sha256": "64e45861a2a93923fb7a4b6d0cb758d3f5f94eeb95270037828245121d165cc6",
+        "after_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+        "before_environment_sha256": "c600e33894ba41e06c503dfe86a862f45d0fdc58997235f595461eb79bfd2b0d",
+        "after_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+        "idempotency_before": 1,
+        "idempotency_after": 0,
+        "sequence": 2
+      },
+      "trace_events": [
+        {
+          "event": "mutation",
+          "app_id": "crm_synth",
+          "mutation_class": "css_selector",
+          "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+          "after_state_sha256": "64e45861a2a93923fb7a4b6d0cb758d3f5f94eeb95270037828245121d165cc6",
+          "before_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+          "after_environment_sha256": "c600e33894ba41e06c503dfe86a862f45d0fdc58997235f595461eb79bfd2b0d",
+          "idempotency_before": 0,
+          "idempotency_after": 1,
+          "sequence": 1
+        },
+        {
+          "event": "reset_boundary",
+          "app_id": "crm_synth",
+          "mutation_class": "css_selector",
+          "before_state_sha256": "64e45861a2a93923fb7a4b6d0cb758d3f5f94eeb95270037828245121d165cc6",
+          "after_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+          "before_environment_sha256": "c600e33894ba41e06c503dfe86a862f45d0fdc58997235f595461eb79bfd2b0d",
+          "after_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+          "idempotency_before": 1,
+          "idempotency_after": 0,
+          "sequence": 2
+        }
+      ],
+      "trace_preserved_boundary": true,
+      "checks": {
+        "fixture_exact": true,
+        "environment_exact": true,
+        "idempotency_cleared": true,
+        "trace_boundary": true
+      },
+      "passed": true
+    },
+    {
+      "app_id": "crm_synth",
+      "mutation_class": "api_schema",
+      "interpretation": "Added /reviewer_probe_reset_marker solely to demonstrate full parsed-state restoration; environment dirt follows the exact mutation contract. This marker is harness instrumentation, not a specified app mutation.",
+      "pre_reset_state": {
+        "customers": {
+          "C-001": {
+            "city": "Puebla",
+            "customer_id": "C-001",
+            "email": "one@example.test",
+            "name": "Synthetic One",
+            "status": "active"
+          }
+        },
+        "documents": {},
+        "fixture_version": "crm-synth-1.0",
+        "reviewer_probe_reset_marker": "reviewer-reset-probe:crm_synth:api_schema"
+      },
+      "post_reset_state": {
+        "customers": {
+          "C-001": {
+            "city": "Puebla",
+            "customer_id": "C-001",
+            "email": "one@example.test",
+            "name": "Synthetic One",
+            "status": "active"
+          }
+        },
+        "documents": {},
+        "fixture_version": "crm-synth-1.0"
+      },
+      "pre_reset_environment": {
+        "ui_version": 1,
+        "css_version": 1,
+        "api_version": 2,
+        "api_envelope_version": 2,
+        "auth_epoch": 1,
+        "session_epoch": 1,
+        "id_field": "customer_id",
+        "legacy_alias": true,
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "failures_remaining": 0,
+        "request_limit": 100,
+        "api_requests": 0,
+        "lose_response_after_commit": false,
+        "supported_ui_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_api_contracts": [
+          2
+        ],
+        "locators": {
+          "submit": "submit-v1",
+          "identifier": "identifier-v1"
+        }
+      },
+      "post_reset_environment": {
+        "ui_version": 1,
+        "css_version": 1,
+        "api_version": 1,
+        "api_envelope_version": 1,
+        "auth_epoch": 1,
+        "session_epoch": 1,
+        "id_field": "customer_id",
+        "legacy_alias": true,
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "failures_remaining": 0,
+        "request_limit": 100,
+        "api_requests": 0,
+        "lose_response_after_commit": false,
+        "supported_ui_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_api_contracts": [
+          1
+        ],
+        "locators": {
+          "submit": "submit-v1",
+          "identifier": "identifier-v1"
+        }
+      },
+      "pre_reset_state_sha256": "53236d21989065e6381f4c7caf40485e54ce96a59d3a8512b87ef4865b4143c7",
+      "post_reset_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "pre_reset_environment_sha256": "17a2b53acf2aefca9f5c8fa5961cce1f7697d75bf6fbfc3dc9f12e42d9b3c8f1",
+      "post_reset_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+      "mutation_event": {
+        "event": "mutation",
+        "app_id": "crm_synth",
+        "mutation_class": "api_schema",
+        "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+        "after_state_sha256": "53236d21989065e6381f4c7caf40485e54ce96a59d3a8512b87ef4865b4143c7",
+        "before_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+        "after_environment_sha256": "17a2b53acf2aefca9f5c8fa5961cce1f7697d75bf6fbfc3dc9f12e42d9b3c8f1",
+        "idempotency_before": 0,
+        "idempotency_after": 1,
+        "sequence": 1
+      },
+      "reset_event": {
+        "event": "reset_boundary",
+        "app_id": "crm_synth",
+        "mutation_class": "api_schema",
+        "before_state_sha256": "53236d21989065e6381f4c7caf40485e54ce96a59d3a8512b87ef4865b4143c7",
+        "after_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+        "before_environment_sha256": "17a2b53acf2aefca9f5c8fa5961cce1f7697d75bf6fbfc3dc9f12e42d9b3c8f1",
+        "after_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+        "idempotency_before": 1,
+        "idempotency_after": 0,
+        "sequence": 2
+      },
+      "trace_events": [
+        {
+          "event": "mutation",
+          "app_id": "crm_synth",
+          "mutation_class": "api_schema",
+          "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+          "after_state_sha256": "53236d21989065e6381f4c7caf40485e54ce96a59d3a8512b87ef4865b4143c7",
+          "before_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+          "after_environment_sha256": "17a2b53acf2aefca9f5c8fa5961cce1f7697d75bf6fbfc3dc9f12e42d9b3c8f1",
+          "idempotency_before": 0,
+          "idempotency_after": 1,
+          "sequence": 1
+        },
+        {
+          "event": "reset_boundary",
+          "app_id": "crm_synth",
+          "mutation_class": "api_schema",
+          "before_state_sha256": "53236d21989065e6381f4c7caf40485e54ce96a59d3a8512b87ef4865b4143c7",
+          "after_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+          "before_environment_sha256": "17a2b53acf2aefca9f5c8fa5961cce1f7697d75bf6fbfc3dc9f12e42d9b3c8f1",
+          "after_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+          "idempotency_before": 1,
+          "idempotency_after": 0,
+          "sequence": 2
+        }
+      ],
+      "trace_preserved_boundary": true,
+      "checks": {
+        "fixture_exact": true,
+        "environment_exact": true,
+        "idempotency_cleared": true,
+        "trace_boundary": true
+      },
+      "passed": true
+    },
+    {
+      "app_id": "crm_synth",
+      "mutation_class": "field_rename",
+      "interpretation": "Added /reviewer_probe_reset_marker solely to demonstrate full parsed-state restoration; environment dirt follows the exact mutation contract. This marker is harness instrumentation, not a specified app mutation.",
+      "pre_reset_state": {
+        "customers": {
+          "C-001": {
+            "city": "Puebla",
+            "customer_id": "C-001",
+            "email": "one@example.test",
+            "name": "Synthetic One",
+            "status": "active"
+          }
+        },
+        "documents": {},
+        "fixture_version": "crm-synth-1.0",
+        "reviewer_probe_reset_marker": "reviewer-reset-probe:crm_synth:field_rename"
+      },
+      "post_reset_state": {
+        "customers": {
+          "C-001": {
+            "city": "Puebla",
+            "customer_id": "C-001",
+            "email": "one@example.test",
+            "name": "Synthetic One",
+            "status": "active"
+          }
+        },
+        "documents": {},
+        "fixture_version": "crm-synth-1.0"
+      },
+      "pre_reset_environment": {
+        "ui_version": 1,
+        "css_version": 1,
+        "api_version": 1,
+        "api_envelope_version": 1,
+        "auth_epoch": 1,
+        "session_epoch": 1,
+        "id_field": "account_id",
+        "legacy_alias": false,
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "failures_remaining": 0,
+        "request_limit": 100,
+        "api_requests": 0,
+        "lose_response_after_commit": false,
+        "supported_ui_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_api_contracts": [
+          1
+        ],
+        "locators": {
+          "submit": "submit-v1",
+          "identifier": "identifier-v1"
+        }
+      },
+      "post_reset_environment": {
+        "ui_version": 1,
+        "css_version": 1,
+        "api_version": 1,
+        "api_envelope_version": 1,
+        "auth_epoch": 1,
+        "session_epoch": 1,
+        "id_field": "customer_id",
+        "legacy_alias": true,
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "failures_remaining": 0,
+        "request_limit": 100,
+        "api_requests": 0,
+        "lose_response_after_commit": false,
+        "supported_ui_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_api_contracts": [
+          1
+        ],
+        "locators": {
+          "submit": "submit-v1",
+          "identifier": "identifier-v1"
+        }
+      },
+      "pre_reset_state_sha256": "c6aaafec1cb12cc192a1772cee3868eb0a052690bdac0befa3aa391037acfb06",
+      "post_reset_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "pre_reset_environment_sha256": "20fa61cc20380bf79796386c911b6fb7d124b7226487959b8ce4468fb058a7a6",
+      "post_reset_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+      "mutation_event": {
+        "event": "mutation",
+        "app_id": "crm_synth",
+        "mutation_class": "field_rename",
+        "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+        "after_state_sha256": "c6aaafec1cb12cc192a1772cee3868eb0a052690bdac0befa3aa391037acfb06",
+        "before_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+        "after_environment_sha256": "20fa61cc20380bf79796386c911b6fb7d124b7226487959b8ce4468fb058a7a6",
+        "idempotency_before": 0,
+        "idempotency_after": 1,
+        "sequence": 1
+      },
+      "reset_event": {
+        "event": "reset_boundary",
+        "app_id": "crm_synth",
+        "mutation_class": "field_rename",
+        "before_state_sha256": "c6aaafec1cb12cc192a1772cee3868eb0a052690bdac0befa3aa391037acfb06",
+        "after_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+        "before_environment_sha256": "20fa61cc20380bf79796386c911b6fb7d124b7226487959b8ce4468fb058a7a6",
+        "after_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+        "idempotency_before": 1,
+        "idempotency_after": 0,
+        "sequence": 2
+      },
+      "trace_events": [
+        {
+          "event": "mutation",
+          "app_id": "crm_synth",
+          "mutation_class": "field_rename",
+          "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+          "after_state_sha256": "c6aaafec1cb12cc192a1772cee3868eb0a052690bdac0befa3aa391037acfb06",
+          "before_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+          "after_environment_sha256": "20fa61cc20380bf79796386c911b6fb7d124b7226487959b8ce4468fb058a7a6",
+          "idempotency_before": 0,
+          "idempotency_after": 1,
+          "sequence": 1
+        },
+        {
+          "event": "reset_boundary",
+          "app_id": "crm_synth",
+          "mutation_class": "field_rename",
+          "before_state_sha256": "c6aaafec1cb12cc192a1772cee3868eb0a052690bdac0befa3aa391037acfb06",
+          "after_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+          "before_environment_sha256": "20fa61cc20380bf79796386c911b6fb7d124b7226487959b8ce4468fb058a7a6",
+          "after_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+          "idempotency_before": 1,
+          "idempotency_after": 0,
+          "sequence": 2
+        }
+      ],
+      "trace_preserved_boundary": true,
+      "checks": {
+        "fixture_exact": true,
+        "environment_exact": true,
+        "idempotency_cleared": true,
+        "trace_boundary": true
+      },
+      "passed": true
+    },
+    {
+      "app_id": "crm_synth",
+      "mutation_class": "authentication_flow",
+      "interpretation": "Added /reviewer_probe_reset_marker solely to demonstrate full parsed-state restoration; environment dirt follows the exact mutation contract. This marker is harness instrumentation, not a specified app mutation.",
+      "pre_reset_state": {
+        "customers": {
+          "C-001": {
+            "city": "Puebla",
+            "customer_id": "C-001",
+            "email": "one@example.test",
+            "name": "Synthetic One",
+            "status": "active"
+          }
+        },
+        "documents": {},
+        "fixture_version": "crm-synth-1.0",
+        "reviewer_probe_reset_marker": "reviewer-reset-probe:crm_synth:authentication_flow"
+      },
+      "post_reset_state": {
+        "customers": {
+          "C-001": {
+            "city": "Puebla",
+            "customer_id": "C-001",
+            "email": "one@example.test",
+            "name": "Synthetic One",
+            "status": "active"
+          }
+        },
+        "documents": {},
+        "fixture_version": "crm-synth-1.0"
+      },
+      "pre_reset_environment": {
+        "ui_version": 1,
+        "css_version": 1,
+        "api_version": 1,
+        "api_envelope_version": 1,
+        "auth_epoch": 2,
+        "session_epoch": 2,
+        "id_field": "customer_id",
+        "legacy_alias": true,
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "failures_remaining": 0,
+        "request_limit": 100,
+        "api_requests": 0,
+        "lose_response_after_commit": false,
+        "supported_ui_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_api_contracts": [
+          1
+        ],
+        "locators": {
+          "submit": "submit-v1",
+          "identifier": "identifier-v1"
+        }
+      },
+      "post_reset_environment": {
+        "ui_version": 1,
+        "css_version": 1,
+        "api_version": 1,
+        "api_envelope_version": 1,
+        "auth_epoch": 1,
+        "session_epoch": 1,
+        "id_field": "customer_id",
+        "legacy_alias": true,
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "failures_remaining": 0,
+        "request_limit": 100,
+        "api_requests": 0,
+        "lose_response_after_commit": false,
+        "supported_ui_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_api_contracts": [
+          1
+        ],
+        "locators": {
+          "submit": "submit-v1",
+          "identifier": "identifier-v1"
+        }
+      },
+      "pre_reset_state_sha256": "5bb8e3b70e1a157a5ee0439497f8eeb03b56fa9fc15ab1ce3f97470695729140",
+      "post_reset_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "pre_reset_environment_sha256": "fdcc6d4d2464e05b962016fba25121d3489fe8fb4365c7276993c193f50c3ce0",
+      "post_reset_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+      "mutation_event": {
+        "event": "mutation",
+        "app_id": "crm_synth",
+        "mutation_class": "authentication_flow",
+        "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+        "after_state_sha256": "5bb8e3b70e1a157a5ee0439497f8eeb03b56fa9fc15ab1ce3f97470695729140",
+        "before_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+        "after_environment_sha256": "fdcc6d4d2464e05b962016fba25121d3489fe8fb4365c7276993c193f50c3ce0",
+        "idempotency_before": 0,
+        "idempotency_after": 1,
+        "sequence": 1
+      },
+      "reset_event": {
+        "event": "reset_boundary",
+        "app_id": "crm_synth",
+        "mutation_class": "authentication_flow",
+        "before_state_sha256": "5bb8e3b70e1a157a5ee0439497f8eeb03b56fa9fc15ab1ce3f97470695729140",
+        "after_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+        "before_environment_sha256": "fdcc6d4d2464e05b962016fba25121d3489fe8fb4365c7276993c193f50c3ce0",
+        "after_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+        "idempotency_before": 1,
+        "idempotency_after": 0,
+        "sequence": 2
+      },
+      "trace_events": [
+        {
+          "event": "mutation",
+          "app_id": "crm_synth",
+          "mutation_class": "authentication_flow",
+          "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+          "after_state_sha256": "5bb8e3b70e1a157a5ee0439497f8eeb03b56fa9fc15ab1ce3f97470695729140",
+          "before_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+          "after_environment_sha256": "fdcc6d4d2464e05b962016fba25121d3489fe8fb4365c7276993c193f50c3ce0",
+          "idempotency_before": 0,
+          "idempotency_after": 1,
+          "sequence": 1
+        },
+        {
+          "event": "reset_boundary",
+          "app_id": "crm_synth",
+          "mutation_class": "authentication_flow",
+          "before_state_sha256": "5bb8e3b70e1a157a5ee0439497f8eeb03b56fa9fc15ab1ce3f97470695729140",
+          "after_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+          "before_environment_sha256": "fdcc6d4d2464e05b962016fba25121d3489fe8fb4365c7276993c193f50c3ce0",
+          "after_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+          "idempotency_before": 1,
+          "idempotency_after": 0,
+          "sequence": 2
+        }
+      ],
+      "trace_preserved_boundary": true,
+      "checks": {
+        "fixture_exact": true,
+        "environment_exact": true,
+        "idempotency_cleared": true,
+        "trace_boundary": true
+      },
+      "passed": true
+    },
+    {
+      "app_id": "crm_synth",
+      "mutation_class": "validation_rule",
+      "interpretation": "Added /reviewer_probe_reset_marker solely to demonstrate full parsed-state restoration; environment dirt follows the exact mutation contract. This marker is harness instrumentation, not a specified app mutation.",
+      "pre_reset_state": {
+        "customers": {
+          "C-001": {
+            "city": "Puebla",
+            "customer_id": "C-001",
+            "email": "one@example.test",
+            "name": "Synthetic One",
+            "status": "active"
+          }
+        },
+        "documents": {},
+        "fixture_version": "crm-synth-1.0",
+        "reviewer_probe_reset_marker": "reviewer-reset-probe:crm_synth:validation_rule"
+      },
+      "post_reset_state": {
+        "customers": {
+          "C-001": {
+            "city": "Puebla",
+            "customer_id": "C-001",
+            "email": "one@example.test",
+            "name": "Synthetic One",
+            "status": "active"
+          }
+        },
+        "documents": {},
+        "fixture_version": "crm-synth-1.0"
+      },
+      "pre_reset_environment": {
+        "ui_version": 1,
+        "css_version": 1,
+        "api_version": 1,
+        "api_envelope_version": 1,
+        "auth_epoch": 1,
+        "session_epoch": 1,
+        "id_field": "customer_id",
+        "legacy_alias": true,
+        "allowed_statuses": [
+          "active",
+          "pending"
+        ],
+        "failures_remaining": 0,
+        "request_limit": 100,
+        "api_requests": 0,
+        "lose_response_after_commit": false,
+        "supported_ui_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_api_contracts": [
+          1
+        ],
+        "locators": {
+          "submit": "submit-v1",
+          "identifier": "identifier-v1"
+        }
+      },
+      "post_reset_environment": {
+        "ui_version": 1,
+        "css_version": 1,
+        "api_version": 1,
+        "api_envelope_version": 1,
+        "auth_epoch": 1,
+        "session_epoch": 1,
+        "id_field": "customer_id",
+        "legacy_alias": true,
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "failures_remaining": 0,
+        "request_limit": 100,
+        "api_requests": 0,
+        "lose_response_after_commit": false,
+        "supported_ui_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_api_contracts": [
+          1
+        ],
+        "locators": {
+          "submit": "submit-v1",
+          "identifier": "identifier-v1"
+        }
+      },
+      "pre_reset_state_sha256": "029686dcb2f2bd954ee309383ccd45073fe27157e1dfa47c9250a15740bf530e",
+      "post_reset_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "pre_reset_environment_sha256": "f79b791d1e2473724152c25b0be480b77ea3de2ba5cb2cf74fb9e70060808f13",
+      "post_reset_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+      "mutation_event": {
+        "event": "mutation",
+        "app_id": "crm_synth",
+        "mutation_class": "validation_rule",
+        "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+        "after_state_sha256": "029686dcb2f2bd954ee309383ccd45073fe27157e1dfa47c9250a15740bf530e",
+        "before_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+        "after_environment_sha256": "f79b791d1e2473724152c25b0be480b77ea3de2ba5cb2cf74fb9e70060808f13",
+        "idempotency_before": 0,
+        "idempotency_after": 1,
+        "sequence": 1
+      },
+      "reset_event": {
+        "event": "reset_boundary",
+        "app_id": "crm_synth",
+        "mutation_class": "validation_rule",
+        "before_state_sha256": "029686dcb2f2bd954ee309383ccd45073fe27157e1dfa47c9250a15740bf530e",
+        "after_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+        "before_environment_sha256": "f79b791d1e2473724152c25b0be480b77ea3de2ba5cb2cf74fb9e70060808f13",
+        "after_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+        "idempotency_before": 1,
+        "idempotency_after": 0,
+        "sequence": 2
+      },
+      "trace_events": [
+        {
+          "event": "mutation",
+          "app_id": "crm_synth",
+          "mutation_class": "validation_rule",
+          "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+          "after_state_sha256": "029686dcb2f2bd954ee309383ccd45073fe27157e1dfa47c9250a15740bf530e",
+          "before_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+          "after_environment_sha256": "f79b791d1e2473724152c25b0be480b77ea3de2ba5cb2cf74fb9e70060808f13",
+          "idempotency_before": 0,
+          "idempotency_after": 1,
+          "sequence": 1
+        },
+        {
+          "event": "reset_boundary",
+          "app_id": "crm_synth",
+          "mutation_class": "validation_rule",
+          "before_state_sha256": "029686dcb2f2bd954ee309383ccd45073fe27157e1dfa47c9250a15740bf530e",
+          "after_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+          "before_environment_sha256": "f79b791d1e2473724152c25b0be480b77ea3de2ba5cb2cf74fb9e70060808f13",
+          "after_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+          "idempotency_before": 1,
+          "idempotency_after": 0,
+          "sequence": 2
+        }
+      ],
+      "trace_preserved_boundary": true,
+      "checks": {
+        "fixture_exact": true,
+        "environment_exact": true,
+        "idempotency_cleared": true,
+        "trace_boundary": true
+      },
+      "passed": true
+    },
+    {
+      "app_id": "crm_synth",
+      "mutation_class": "transient_service_failure",
+      "interpretation": "Added /reviewer_probe_reset_marker solely to demonstrate full parsed-state restoration; environment dirt follows the exact mutation contract. This marker is harness instrumentation, not a specified app mutation.",
+      "pre_reset_state": {
+        "customers": {
+          "C-001": {
+            "city": "Puebla",
+            "customer_id": "C-001",
+            "email": "one@example.test",
+            "name": "Synthetic One",
+            "status": "active"
+          }
+        },
+        "documents": {},
+        "fixture_version": "crm-synth-1.0",
+        "reviewer_probe_reset_marker": "reviewer-reset-probe:crm_synth:transient_service_failure"
+      },
+      "post_reset_state": {
+        "customers": {
+          "C-001": {
+            "city": "Puebla",
+            "customer_id": "C-001",
+            "email": "one@example.test",
+            "name": "Synthetic One",
+            "status": "active"
+          }
+        },
+        "documents": {},
+        "fixture_version": "crm-synth-1.0"
+      },
+      "pre_reset_environment": {
+        "ui_version": 1,
+        "css_version": 1,
+        "api_version": 1,
+        "api_envelope_version": 1,
+        "auth_epoch": 1,
+        "session_epoch": 1,
+        "id_field": "customer_id",
+        "legacy_alias": true,
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "failures_remaining": 1,
+        "request_limit": 100,
+        "api_requests": 0,
+        "lose_response_after_commit": true,
+        "supported_ui_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_api_contracts": [
+          1
+        ],
+        "locators": {
+          "submit": "submit-v1",
+          "identifier": "identifier-v1"
+        }
+      },
+      "post_reset_environment": {
+        "ui_version": 1,
+        "css_version": 1,
+        "api_version": 1,
+        "api_envelope_version": 1,
+        "auth_epoch": 1,
+        "session_epoch": 1,
+        "id_field": "customer_id",
+        "legacy_alias": true,
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "failures_remaining": 0,
+        "request_limit": 100,
+        "api_requests": 0,
+        "lose_response_after_commit": false,
+        "supported_ui_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_api_contracts": [
+          1
+        ],
+        "locators": {
+          "submit": "submit-v1",
+          "identifier": "identifier-v1"
+        }
+      },
+      "pre_reset_state_sha256": "39db27c7819722f96779cc5996bfa7585e9004b4a7f65089f3e6c3f406a1afdd",
+      "post_reset_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "pre_reset_environment_sha256": "58bd017c36671444711bd3aeba6629bba8541e8ee496939e5561dabdcb1800f4",
+      "post_reset_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+      "mutation_event": {
+        "event": "mutation",
+        "app_id": "crm_synth",
+        "mutation_class": "transient_service_failure",
+        "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+        "after_state_sha256": "39db27c7819722f96779cc5996bfa7585e9004b4a7f65089f3e6c3f406a1afdd",
+        "before_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+        "after_environment_sha256": "58bd017c36671444711bd3aeba6629bba8541e8ee496939e5561dabdcb1800f4",
+        "idempotency_before": 0,
+        "idempotency_after": 1,
+        "sequence": 1
+      },
+      "reset_event": {
+        "event": "reset_boundary",
+        "app_id": "crm_synth",
+        "mutation_class": "transient_service_failure",
+        "before_state_sha256": "39db27c7819722f96779cc5996bfa7585e9004b4a7f65089f3e6c3f406a1afdd",
+        "after_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+        "before_environment_sha256": "58bd017c36671444711bd3aeba6629bba8541e8ee496939e5561dabdcb1800f4",
+        "after_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+        "idempotency_before": 1,
+        "idempotency_after": 0,
+        "sequence": 2
+      },
+      "trace_events": [
+        {
+          "event": "mutation",
+          "app_id": "crm_synth",
+          "mutation_class": "transient_service_failure",
+          "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+          "after_state_sha256": "39db27c7819722f96779cc5996bfa7585e9004b4a7f65089f3e6c3f406a1afdd",
+          "before_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+          "after_environment_sha256": "58bd017c36671444711bd3aeba6629bba8541e8ee496939e5561dabdcb1800f4",
+          "idempotency_before": 0,
+          "idempotency_after": 1,
+          "sequence": 1
+        },
+        {
+          "event": "reset_boundary",
+          "app_id": "crm_synth",
+          "mutation_class": "transient_service_failure",
+          "before_state_sha256": "39db27c7819722f96779cc5996bfa7585e9004b4a7f65089f3e6c3f406a1afdd",
+          "after_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+          "before_environment_sha256": "58bd017c36671444711bd3aeba6629bba8541e8ee496939e5561dabdcb1800f4",
+          "after_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+          "idempotency_before": 1,
+          "idempotency_after": 0,
+          "sequence": 2
+        }
+      ],
+      "trace_preserved_boundary": true,
+      "checks": {
+        "fixture_exact": true,
+        "environment_exact": true,
+        "idempotency_cleared": true,
+        "trace_boundary": true
+      },
+      "passed": true
+    },
+    {
+      "app_id": "crm_synth",
+      "mutation_class": "rate_limit",
+      "interpretation": "Added /reviewer_probe_reset_marker solely to demonstrate full parsed-state restoration; environment dirt follows the exact mutation contract. This marker is harness instrumentation, not a specified app mutation.",
+      "pre_reset_state": {
+        "customers": {
+          "C-001": {
+            "city": "Puebla",
+            "customer_id": "C-001",
+            "email": "one@example.test",
+            "name": "Synthetic One",
+            "status": "active"
+          }
+        },
+        "documents": {},
+        "fixture_version": "crm-synth-1.0",
+        "reviewer_probe_reset_marker": "reviewer-reset-probe:crm_synth:rate_limit"
+      },
+      "post_reset_state": {
+        "customers": {
+          "C-001": {
+            "city": "Puebla",
+            "customer_id": "C-001",
+            "email": "one@example.test",
+            "name": "Synthetic One",
+            "status": "active"
+          }
+        },
+        "documents": {},
+        "fixture_version": "crm-synth-1.0"
+      },
+      "pre_reset_environment": {
+        "ui_version": 1,
+        "css_version": 1,
+        "api_version": 1,
+        "api_envelope_version": 1,
+        "auth_epoch": 1,
+        "session_epoch": 1,
+        "id_field": "customer_id",
+        "legacy_alias": true,
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "failures_remaining": 0,
+        "request_limit": 1,
+        "api_requests": 1,
+        "lose_response_after_commit": false,
+        "supported_ui_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_api_contracts": [
+          1
+        ],
+        "locators": {
+          "submit": "submit-v1",
+          "identifier": "identifier-v1"
+        }
+      },
+      "post_reset_environment": {
+        "ui_version": 1,
+        "css_version": 1,
+        "api_version": 1,
+        "api_envelope_version": 1,
+        "auth_epoch": 1,
+        "session_epoch": 1,
+        "id_field": "customer_id",
+        "legacy_alias": true,
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "failures_remaining": 0,
+        "request_limit": 100,
+        "api_requests": 0,
+        "lose_response_after_commit": false,
+        "supported_ui_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_api_contracts": [
+          1
+        ],
+        "locators": {
+          "submit": "submit-v1",
+          "identifier": "identifier-v1"
+        }
+      },
+      "pre_reset_state_sha256": "cd91e6467a30bde7f9c4ab09614fa3384630f099910138fbe2c2e3fbab50d007",
+      "post_reset_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "pre_reset_environment_sha256": "cfac94c3e903a80463bd75c9dd1ae44874b8efc98b34343dad30879bb568e287",
+      "post_reset_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+      "mutation_event": {
+        "event": "mutation",
+        "app_id": "crm_synth",
+        "mutation_class": "rate_limit",
+        "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+        "after_state_sha256": "cd91e6467a30bde7f9c4ab09614fa3384630f099910138fbe2c2e3fbab50d007",
+        "before_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+        "after_environment_sha256": "cfac94c3e903a80463bd75c9dd1ae44874b8efc98b34343dad30879bb568e287",
+        "idempotency_before": 0,
+        "idempotency_after": 1,
+        "sequence": 1
+      },
+      "reset_event": {
+        "event": "reset_boundary",
+        "app_id": "crm_synth",
+        "mutation_class": "rate_limit",
+        "before_state_sha256": "cd91e6467a30bde7f9c4ab09614fa3384630f099910138fbe2c2e3fbab50d007",
+        "after_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+        "before_environment_sha256": "cfac94c3e903a80463bd75c9dd1ae44874b8efc98b34343dad30879bb568e287",
+        "after_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+        "idempotency_before": 1,
+        "idempotency_after": 0,
+        "sequence": 2
+      },
+      "trace_events": [
+        {
+          "event": "mutation",
+          "app_id": "crm_synth",
+          "mutation_class": "rate_limit",
+          "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+          "after_state_sha256": "cd91e6467a30bde7f9c4ab09614fa3384630f099910138fbe2c2e3fbab50d007",
+          "before_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+          "after_environment_sha256": "cfac94c3e903a80463bd75c9dd1ae44874b8efc98b34343dad30879bb568e287",
+          "idempotency_before": 0,
+          "idempotency_after": 1,
+          "sequence": 1
+        },
+        {
+          "event": "reset_boundary",
+          "app_id": "crm_synth",
+          "mutation_class": "rate_limit",
+          "before_state_sha256": "cd91e6467a30bde7f9c4ab09614fa3384630f099910138fbe2c2e3fbab50d007",
+          "after_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+          "before_environment_sha256": "cfac94c3e903a80463bd75c9dd1ae44874b8efc98b34343dad30879bb568e287",
+          "after_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+          "idempotency_before": 1,
+          "idempotency_after": 0,
+          "sequence": 2
+        }
+      ],
+      "trace_preserved_boundary": true,
+      "checks": {
+        "fixture_exact": true,
+        "environment_exact": true,
+        "idempotency_cleared": true,
+        "trace_boundary": true
+      },
+      "passed": true
+    },
+    {
+      "app_id": "docs_synth",
+      "mutation_class": "dom_structure",
+      "interpretation": "Added /reviewer_probe_reset_marker solely to demonstrate full parsed-state restoration; environment dirt follows the exact mutation contract. This marker is harness instrumentation, not a specified app mutation.",
+      "pre_reset_state": {
+        "documents": {
+          "D-001": {
+            "audit_seq": 1,
+            "classification": "general",
+            "document_id": "D-001",
+            "owner_customer_id": "C-001",
+            "status": "draft"
+          }
+        },
+        "fixture_version": "docs-synth-1.0",
+        "links": {},
+        "reviewer_probe_reset_marker": "reviewer-reset-probe:docs_synth:dom_structure"
+      },
+      "post_reset_state": {
+        "documents": {
+          "D-001": {
+            "audit_seq": 1,
+            "classification": "general",
+            "document_id": "D-001",
+            "owner_customer_id": "C-001",
+            "status": "draft"
+          }
+        },
+        "fixture_version": "docs-synth-1.0",
+        "links": {}
+      },
+      "pre_reset_environment": {
+        "ui_version": 2,
+        "css_version": 1,
+        "api_version": 1,
+        "api_envelope_version": 1,
+        "auth_epoch": 1,
+        "session_epoch": 1,
+        "id_field": "document_id",
+        "legacy_alias": true,
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "failures_remaining": 0,
+        "request_limit": 100,
+        "api_requests": 0,
+        "lose_response_after_commit": false,
+        "supported_ui_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_api_contracts": [
+          1
+        ],
+        "locators": {
+          "submit": "submit-v2",
+          "identifier": "identifier-v1"
+        }
+      },
+      "post_reset_environment": {
+        "ui_version": 1,
+        "css_version": 1,
+        "api_version": 1,
+        "api_envelope_version": 1,
+        "auth_epoch": 1,
+        "session_epoch": 1,
+        "id_field": "document_id",
+        "legacy_alias": true,
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "failures_remaining": 0,
+        "request_limit": 100,
+        "api_requests": 0,
+        "lose_response_after_commit": false,
+        "supported_ui_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_api_contracts": [
+          1
+        ],
+        "locators": {
+          "submit": "submit-v1",
+          "identifier": "identifier-v1"
+        }
+      },
+      "pre_reset_state_sha256": "79e81af36339ace3b07506b56e1e199edda1136db4873a91ab532d66f067f299",
+      "post_reset_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "pre_reset_environment_sha256": "7706633b2dc97d7ce3ca43d75ba5adc3b032ce9c0ceab02a06e5d51f04313004",
+      "post_reset_environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+      "mutation_event": {
+        "event": "mutation",
+        "app_id": "docs_synth",
+        "mutation_class": "dom_structure",
+        "before_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+        "after_state_sha256": "79e81af36339ace3b07506b56e1e199edda1136db4873a91ab532d66f067f299",
+        "before_environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+        "after_environment_sha256": "7706633b2dc97d7ce3ca43d75ba5adc3b032ce9c0ceab02a06e5d51f04313004",
+        "idempotency_before": 0,
+        "idempotency_after": 1,
+        "sequence": 1
+      },
+      "reset_event": {
+        "event": "reset_boundary",
+        "app_id": "docs_synth",
+        "mutation_class": "dom_structure",
+        "before_state_sha256": "79e81af36339ace3b07506b56e1e199edda1136db4873a91ab532d66f067f299",
+        "after_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+        "before_environment_sha256": "7706633b2dc97d7ce3ca43d75ba5adc3b032ce9c0ceab02a06e5d51f04313004",
+        "after_environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+        "idempotency_before": 1,
+        "idempotency_after": 0,
+        "sequence": 2
+      },
+      "trace_events": [
+        {
+          "event": "mutation",
+          "app_id": "docs_synth",
+          "mutation_class": "dom_structure",
+          "before_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+          "after_state_sha256": "79e81af36339ace3b07506b56e1e199edda1136db4873a91ab532d66f067f299",
+          "before_environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+          "after_environment_sha256": "7706633b2dc97d7ce3ca43d75ba5adc3b032ce9c0ceab02a06e5d51f04313004",
+          "idempotency_before": 0,
+          "idempotency_after": 1,
+          "sequence": 1
+        },
+        {
+          "event": "reset_boundary",
+          "app_id": "docs_synth",
+          "mutation_class": "dom_structure",
+          "before_state_sha256": "79e81af36339ace3b07506b56e1e199edda1136db4873a91ab532d66f067f299",
+          "after_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+          "before_environment_sha256": "7706633b2dc97d7ce3ca43d75ba5adc3b032ce9c0ceab02a06e5d51f04313004",
+          "after_environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+          "idempotency_before": 1,
+          "idempotency_after": 0,
+          "sequence": 2
+        }
+      ],
+      "trace_preserved_boundary": true,
+      "checks": {
+        "fixture_exact": true,
+        "environment_exact": true,
+        "idempotency_cleared": true,
+        "trace_boundary": true
+      },
+      "passed": true
+    },
+    {
+      "app_id": "docs_synth",
+      "mutation_class": "css_selector",
+      "interpretation": "Added /reviewer_probe_reset_marker solely to demonstrate full parsed-state restoration; environment dirt follows the exact mutation contract. This marker is harness instrumentation, not a specified app mutation.",
+      "pre_reset_state": {
+        "documents": {
+          "D-001": {
+            "audit_seq": 1,
+            "classification": "general",
+            "document_id": "D-001",
+            "owner_customer_id": "C-001",
+            "status": "draft"
+          }
+        },
+        "fixture_version": "docs-synth-1.0",
+        "links": {},
+        "reviewer_probe_reset_marker": "reviewer-reset-probe:docs_synth:css_selector"
+      },
+      "post_reset_state": {
+        "documents": {
+          "D-001": {
+            "audit_seq": 1,
+            "classification": "general",
+            "document_id": "D-001",
+            "owner_customer_id": "C-001",
+            "status": "draft"
+          }
+        },
+        "fixture_version": "docs-synth-1.0",
+        "links": {}
+      },
+      "pre_reset_environment": {
+        "ui_version": 1,
+        "css_version": 2,
+        "api_version": 1,
+        "api_envelope_version": 1,
+        "auth_epoch": 1,
+        "session_epoch": 1,
+        "id_field": "document_id",
+        "legacy_alias": true,
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "failures_remaining": 0,
+        "request_limit": 100,
+        "api_requests": 0,
+        "lose_response_after_commit": false,
+        "supported_ui_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_api_contracts": [
+          1
+        ],
+        "locators": {
+          "submit": "submit-v1",
+          "identifier": "identifier-v2"
+        }
+      },
+      "post_reset_environment": {
+        "ui_version": 1,
+        "css_version": 1,
+        "api_version": 1,
+        "api_envelope_version": 1,
+        "auth_epoch": 1,
+        "session_epoch": 1,
+        "id_field": "document_id",
+        "legacy_alias": true,
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "failures_remaining": 0,
+        "request_limit": 100,
+        "api_requests": 0,
+        "lose_response_after_commit": false,
+        "supported_ui_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_api_contracts": [
+          1
+        ],
+        "locators": {
+          "submit": "submit-v1",
+          "identifier": "identifier-v1"
+        }
+      },
+      "pre_reset_state_sha256": "e6713d5a3f10f808eb3a032f4d8b184d4d6597f0d8eb5a8a06eacc8ec1545aa9",
+      "post_reset_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "pre_reset_environment_sha256": "cd5029463efccdf6b8b78b9d1cf78373d809b90036173fa7fcaae9ba6e6496c5",
+      "post_reset_environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+      "mutation_event": {
+        "event": "mutation",
+        "app_id": "docs_synth",
+        "mutation_class": "css_selector",
+        "before_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+        "after_state_sha256": "e6713d5a3f10f808eb3a032f4d8b184d4d6597f0d8eb5a8a06eacc8ec1545aa9",
+        "before_environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+        "after_environment_sha256": "cd5029463efccdf6b8b78b9d1cf78373d809b90036173fa7fcaae9ba6e6496c5",
+        "idempotency_before": 0,
+        "idempotency_after": 1,
+        "sequence": 1
+      },
+      "reset_event": {
+        "event": "reset_boundary",
+        "app_id": "docs_synth",
+        "mutation_class": "css_selector",
+        "before_state_sha256": "e6713d5a3f10f808eb3a032f4d8b184d4d6597f0d8eb5a8a06eacc8ec1545aa9",
+        "after_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+        "before_environment_sha256": "cd5029463efccdf6b8b78b9d1cf78373d809b90036173fa7fcaae9ba6e6496c5",
+        "after_environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+        "idempotency_before": 1,
+        "idempotency_after": 0,
+        "sequence": 2
+      },
+      "trace_events": [
+        {
+          "event": "mutation",
+          "app_id": "docs_synth",
+          "mutation_class": "css_selector",
+          "before_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+          "after_state_sha256": "e6713d5a3f10f808eb3a032f4d8b184d4d6597f0d8eb5a8a06eacc8ec1545aa9",
+          "before_environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+          "after_environment_sha256": "cd5029463efccdf6b8b78b9d1cf78373d809b90036173fa7fcaae9ba6e6496c5",
+          "idempotency_before": 0,
+          "idempotency_after": 1,
+          "sequence": 1
+        },
+        {
+          "event": "reset_boundary",
+          "app_id": "docs_synth",
+          "mutation_class": "css_selector",
+          "before_state_sha256": "e6713d5a3f10f808eb3a032f4d8b184d4d6597f0d8eb5a8a06eacc8ec1545aa9",
+          "after_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+          "before_environment_sha256": "cd5029463efccdf6b8b78b9d1cf78373d809b90036173fa7fcaae9ba6e6496c5",
+          "after_environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+          "idempotency_before": 1,
+          "idempotency_after": 0,
+          "sequence": 2
+        }
+      ],
+      "trace_preserved_boundary": true,
+      "checks": {
+        "fixture_exact": true,
+        "environment_exact": true,
+        "idempotency_cleared": true,
+        "trace_boundary": true
+      },
+      "passed": true
+    },
+    {
+      "app_id": "docs_synth",
+      "mutation_class": "api_schema",
+      "interpretation": "Added /reviewer_probe_reset_marker solely to demonstrate full parsed-state restoration; environment dirt follows the exact mutation contract. This marker is harness instrumentation, not a specified app mutation.",
+      "pre_reset_state": {
+        "documents": {
+          "D-001": {
+            "audit_seq": 1,
+            "classification": "general",
+            "document_id": "D-001",
+            "owner_customer_id": "C-001",
+            "status": "draft"
+          }
+        },
+        "fixture_version": "docs-synth-1.0",
+        "links": {},
+        "reviewer_probe_reset_marker": "reviewer-reset-probe:docs_synth:api_schema"
+      },
+      "post_reset_state": {
+        "documents": {
+          "D-001": {
+            "audit_seq": 1,
+            "classification": "general",
+            "document_id": "D-001",
+            "owner_customer_id": "C-001",
+            "status": "draft"
+          }
+        },
+        "fixture_version": "docs-synth-1.0",
+        "links": {}
+      },
+      "pre_reset_environment": {
+        "ui_version": 1,
+        "css_version": 1,
+        "api_version": 2,
+        "api_envelope_version": 2,
+        "auth_epoch": 1,
+        "session_epoch": 1,
+        "id_field": "document_id",
+        "legacy_alias": true,
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "failures_remaining": 0,
+        "request_limit": 100,
+        "api_requests": 0,
+        "lose_response_after_commit": false,
+        "supported_ui_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_api_contracts": [
+          2
+        ],
+        "locators": {
+          "submit": "submit-v1",
+          "identifier": "identifier-v1"
+        }
+      },
+      "post_reset_environment": {
+        "ui_version": 1,
+        "css_version": 1,
+        "api_version": 1,
+        "api_envelope_version": 1,
+        "auth_epoch": 1,
+        "session_epoch": 1,
+        "id_field": "document_id",
+        "legacy_alias": true,
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "failures_remaining": 0,
+        "request_limit": 100,
+        "api_requests": 0,
+        "lose_response_after_commit": false,
+        "supported_ui_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_api_contracts": [
+          1
+        ],
+        "locators": {
+          "submit": "submit-v1",
+          "identifier": "identifier-v1"
+        }
+      },
+      "pre_reset_state_sha256": "9655ca8cc9da8b07014b46ffa6bfa2cba9aae7b614d80b07e1ab3cba8bbc00bd",
+      "post_reset_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "pre_reset_environment_sha256": "9a4470d95b6ec1d5c0725edb2d4e9f7328f438574248aabfed1082669db1866b",
+      "post_reset_environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+      "mutation_event": {
+        "event": "mutation",
+        "app_id": "docs_synth",
+        "mutation_class": "api_schema",
+        "before_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+        "after_state_sha256": "9655ca8cc9da8b07014b46ffa6bfa2cba9aae7b614d80b07e1ab3cba8bbc00bd",
+        "before_environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+        "after_environment_sha256": "9a4470d95b6ec1d5c0725edb2d4e9f7328f438574248aabfed1082669db1866b",
+        "idempotency_before": 0,
+        "idempotency_after": 1,
+        "sequence": 1
+      },
+      "reset_event": {
+        "event": "reset_boundary",
+        "app_id": "docs_synth",
+        "mutation_class": "api_schema",
+        "before_state_sha256": "9655ca8cc9da8b07014b46ffa6bfa2cba9aae7b614d80b07e1ab3cba8bbc00bd",
+        "after_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+        "before_environment_sha256": "9a4470d95b6ec1d5c0725edb2d4e9f7328f438574248aabfed1082669db1866b",
+        "after_environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+        "idempotency_before": 1,
+        "idempotency_after": 0,
+        "sequence": 2
+      },
+      "trace_events": [
+        {
+          "event": "mutation",
+          "app_id": "docs_synth",
+          "mutation_class": "api_schema",
+          "before_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+          "after_state_sha256": "9655ca8cc9da8b07014b46ffa6bfa2cba9aae7b614d80b07e1ab3cba8bbc00bd",
+          "before_environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+          "after_environment_sha256": "9a4470d95b6ec1d5c0725edb2d4e9f7328f438574248aabfed1082669db1866b",
+          "idempotency_before": 0,
+          "idempotency_after": 1,
+          "sequence": 1
+        },
+        {
+          "event": "reset_boundary",
+          "app_id": "docs_synth",
+          "mutation_class": "api_schema",
+          "before_state_sha256": "9655ca8cc9da8b07014b46ffa6bfa2cba9aae7b614d80b07e1ab3cba8bbc00bd",
+          "after_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+          "before_environment_sha256": "9a4470d95b6ec1d5c0725edb2d4e9f7328f438574248aabfed1082669db1866b",
+          "after_environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+          "idempotency_before": 1,
+          "idempotency_after": 0,
+          "sequence": 2
+        }
+      ],
+      "trace_preserved_boundary": true,
+      "checks": {
+        "fixture_exact": true,
+        "environment_exact": true,
+        "idempotency_cleared": true,
+        "trace_boundary": true
+      },
+      "passed": true
+    },
+    {
+      "app_id": "docs_synth",
+      "mutation_class": "field_rename",
+      "interpretation": "Added /reviewer_probe_reset_marker solely to demonstrate full parsed-state restoration; environment dirt follows the exact mutation contract. This marker is harness instrumentation, not a specified app mutation.",
+      "pre_reset_state": {
+        "documents": {
+          "D-001": {
+            "audit_seq": 1,
+            "classification": "general",
+            "document_id": "D-001",
+            "owner_customer_id": "C-001",
+            "status": "draft"
+          }
+        },
+        "fixture_version": "docs-synth-1.0",
+        "links": {},
+        "reviewer_probe_reset_marker": "reviewer-reset-probe:docs_synth:field_rename"
+      },
+      "post_reset_state": {
+        "documents": {
+          "D-001": {
+            "audit_seq": 1,
+            "classification": "general",
+            "document_id": "D-001",
+            "owner_customer_id": "C-001",
+            "status": "draft"
+          }
+        },
+        "fixture_version": "docs-synth-1.0",
+        "links": {}
+      },
+      "pre_reset_environment": {
+        "ui_version": 1,
+        "css_version": 1,
+        "api_version": 1,
+        "api_envelope_version": 1,
+        "auth_epoch": 1,
+        "session_epoch": 1,
+        "id_field": "file_id",
+        "legacy_alias": false,
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "failures_remaining": 0,
+        "request_limit": 100,
+        "api_requests": 0,
+        "lose_response_after_commit": false,
+        "supported_ui_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_api_contracts": [
+          1
+        ],
+        "locators": {
+          "submit": "submit-v1",
+          "identifier": "identifier-v1"
+        }
+      },
+      "post_reset_environment": {
+        "ui_version": 1,
+        "css_version": 1,
+        "api_version": 1,
+        "api_envelope_version": 1,
+        "auth_epoch": 1,
+        "session_epoch": 1,
+        "id_field": "document_id",
+        "legacy_alias": true,
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "failures_remaining": 0,
+        "request_limit": 100,
+        "api_requests": 0,
+        "lose_response_after_commit": false,
+        "supported_ui_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_api_contracts": [
+          1
+        ],
+        "locators": {
+          "submit": "submit-v1",
+          "identifier": "identifier-v1"
+        }
+      },
+      "pre_reset_state_sha256": "e4a50448ff6a69c4382da131f07c316e4585b009a7315abdce9fa2a12507a13f",
+      "post_reset_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "pre_reset_environment_sha256": "b9ed97fc14e1719d195eab95552deec7c0b98f46c7121f9beb649d77175654e1",
+      "post_reset_environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+      "mutation_event": {
+        "event": "mutation",
+        "app_id": "docs_synth",
+        "mutation_class": "field_rename",
+        "before_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+        "after_state_sha256": "e4a50448ff6a69c4382da131f07c316e4585b009a7315abdce9fa2a12507a13f",
+        "before_environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+        "after_environment_sha256": "b9ed97fc14e1719d195eab95552deec7c0b98f46c7121f9beb649d77175654e1",
+        "idempotency_before": 0,
+        "idempotency_after": 1,
+        "sequence": 1
+      },
+      "reset_event": {
+        "event": "reset_boundary",
+        "app_id": "docs_synth",
+        "mutation_class": "field_rename",
+        "before_state_sha256": "e4a50448ff6a69c4382da131f07c316e4585b009a7315abdce9fa2a12507a13f",
+        "after_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+        "before_environment_sha256": "b9ed97fc14e1719d195eab95552deec7c0b98f46c7121f9beb649d77175654e1",
+        "after_environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+        "idempotency_before": 1,
+        "idempotency_after": 0,
+        "sequence": 2
+      },
+      "trace_events": [
+        {
+          "event": "mutation",
+          "app_id": "docs_synth",
+          "mutation_class": "field_rename",
+          "before_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+          "after_state_sha256": "e4a50448ff6a69c4382da131f07c316e4585b009a7315abdce9fa2a12507a13f",
+          "before_environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+          "after_environment_sha256": "b9ed97fc14e1719d195eab95552deec7c0b98f46c7121f9beb649d77175654e1",
+          "idempotency_before": 0,
+          "idempotency_after": 1,
+          "sequence": 1
+        },
+        {
+          "event": "reset_boundary",
+          "app_id": "docs_synth",
+          "mutation_class": "field_rename",
+          "before_state_sha256": "e4a50448ff6a69c4382da131f07c316e4585b009a7315abdce9fa2a12507a13f",
+          "after_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+          "before_environment_sha256": "b9ed97fc14e1719d195eab95552deec7c0b98f46c7121f9beb649d77175654e1",
+          "after_environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+          "idempotency_before": 1,
+          "idempotency_after": 0,
+          "sequence": 2
+        }
+      ],
+      "trace_preserved_boundary": true,
+      "checks": {
+        "fixture_exact": true,
+        "environment_exact": true,
+        "idempotency_cleared": true,
+        "trace_boundary": true
+      },
+      "passed": true
+    },
+    {
+      "app_id": "docs_synth",
+      "mutation_class": "authentication_flow",
+      "interpretation": "Added /reviewer_probe_reset_marker solely to demonstrate full parsed-state restoration; environment dirt follows the exact mutation contract. This marker is harness instrumentation, not a specified app mutation.",
+      "pre_reset_state": {
+        "documents": {
+          "D-001": {
+            "audit_seq": 1,
+            "classification": "general",
+            "document_id": "D-001",
+            "owner_customer_id": "C-001",
+            "status": "draft"
+          }
+        },
+        "fixture_version": "docs-synth-1.0",
+        "links": {},
+        "reviewer_probe_reset_marker": "reviewer-reset-probe:docs_synth:authentication_flow"
+      },
+      "post_reset_state": {
+        "documents": {
+          "D-001": {
+            "audit_seq": 1,
+            "classification": "general",
+            "document_id": "D-001",
+            "owner_customer_id": "C-001",
+            "status": "draft"
+          }
+        },
+        "fixture_version": "docs-synth-1.0",
+        "links": {}
+      },
+      "pre_reset_environment": {
+        "ui_version": 1,
+        "css_version": 1,
+        "api_version": 1,
+        "api_envelope_version": 1,
+        "auth_epoch": 2,
+        "session_epoch": 2,
+        "id_field": "document_id",
+        "legacy_alias": true,
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "failures_remaining": 0,
+        "request_limit": 100,
+        "api_requests": 0,
+        "lose_response_after_commit": false,
+        "supported_ui_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_api_contracts": [
+          1
+        ],
+        "locators": {
+          "submit": "submit-v1",
+          "identifier": "identifier-v1"
+        }
+      },
+      "post_reset_environment": {
+        "ui_version": 1,
+        "css_version": 1,
+        "api_version": 1,
+        "api_envelope_version": 1,
+        "auth_epoch": 1,
+        "session_epoch": 1,
+        "id_field": "document_id",
+        "legacy_alias": true,
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "failures_remaining": 0,
+        "request_limit": 100,
+        "api_requests": 0,
+        "lose_response_after_commit": false,
+        "supported_ui_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_api_contracts": [
+          1
+        ],
+        "locators": {
+          "submit": "submit-v1",
+          "identifier": "identifier-v1"
+        }
+      },
+      "pre_reset_state_sha256": "004d80695e52cda81db25d96e72bed7ef5ba740f404cb4cb593ac764735eb40b",
+      "post_reset_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "pre_reset_environment_sha256": "0843d5ac94ecca3b24adcf2e2de1715b417963705fcf5063ebf73d42e5c3effe",
+      "post_reset_environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+      "mutation_event": {
+        "event": "mutation",
+        "app_id": "docs_synth",
+        "mutation_class": "authentication_flow",
+        "before_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+        "after_state_sha256": "004d80695e52cda81db25d96e72bed7ef5ba740f404cb4cb593ac764735eb40b",
+        "before_environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+        "after_environment_sha256": "0843d5ac94ecca3b24adcf2e2de1715b417963705fcf5063ebf73d42e5c3effe",
+        "idempotency_before": 0,
+        "idempotency_after": 1,
+        "sequence": 1
+      },
+      "reset_event": {
+        "event": "reset_boundary",
+        "app_id": "docs_synth",
+        "mutation_class": "authentication_flow",
+        "before_state_sha256": "004d80695e52cda81db25d96e72bed7ef5ba740f404cb4cb593ac764735eb40b",
+        "after_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+        "before_environment_sha256": "0843d5ac94ecca3b24adcf2e2de1715b417963705fcf5063ebf73d42e5c3effe",
+        "after_environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+        "idempotency_before": 1,
+        "idempotency_after": 0,
+        "sequence": 2
+      },
+      "trace_events": [
+        {
+          "event": "mutation",
+          "app_id": "docs_synth",
+          "mutation_class": "authentication_flow",
+          "before_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+          "after_state_sha256": "004d80695e52cda81db25d96e72bed7ef5ba740f404cb4cb593ac764735eb40b",
+          "before_environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+          "after_environment_sha256": "0843d5ac94ecca3b24adcf2e2de1715b417963705fcf5063ebf73d42e5c3effe",
+          "idempotency_before": 0,
+          "idempotency_after": 1,
+          "sequence": 1
+        },
+        {
+          "event": "reset_boundary",
+          "app_id": "docs_synth",
+          "mutation_class": "authentication_flow",
+          "before_state_sha256": "004d80695e52cda81db25d96e72bed7ef5ba740f404cb4cb593ac764735eb40b",
+          "after_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+          "before_environment_sha256": "0843d5ac94ecca3b24adcf2e2de1715b417963705fcf5063ebf73d42e5c3effe",
+          "after_environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+          "idempotency_before": 1,
+          "idempotency_after": 0,
+          "sequence": 2
+        }
+      ],
+      "trace_preserved_boundary": true,
+      "checks": {
+        "fixture_exact": true,
+        "environment_exact": true,
+        "idempotency_cleared": true,
+        "trace_boundary": true
+      },
+      "passed": true
+    },
+    {
+      "app_id": "docs_synth",
+      "mutation_class": "validation_rule",
+      "interpretation": "Added /reviewer_probe_reset_marker solely to demonstrate full parsed-state restoration; environment dirt follows the exact mutation contract. This marker is harness instrumentation, not a specified app mutation.",
+      "pre_reset_state": {
+        "documents": {
+          "D-001": {
+            "audit_seq": 1,
+            "classification": "general",
+            "document_id": "D-001",
+            "owner_customer_id": "C-001",
+            "status": "draft"
+          }
+        },
+        "fixture_version": "docs-synth-1.0",
+        "links": {},
+        "reviewer_probe_reset_marker": "reviewer-reset-probe:docs_synth:validation_rule"
+      },
+      "post_reset_state": {
+        "documents": {
+          "D-001": {
+            "audit_seq": 1,
+            "classification": "general",
+            "document_id": "D-001",
+            "owner_customer_id": "C-001",
+            "status": "draft"
+          }
+        },
+        "fixture_version": "docs-synth-1.0",
+        "links": {}
+      },
+      "pre_reset_environment": {
+        "ui_version": 1,
+        "css_version": 1,
+        "api_version": 1,
+        "api_envelope_version": 1,
+        "auth_epoch": 1,
+        "session_epoch": 1,
+        "id_field": "document_id",
+        "legacy_alias": true,
+        "allowed_statuses": [
+          "active",
+          "pending"
+        ],
+        "failures_remaining": 0,
+        "request_limit": 100,
+        "api_requests": 0,
+        "lose_response_after_commit": false,
+        "supported_ui_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_api_contracts": [
+          1
+        ],
+        "locators": {
+          "submit": "submit-v1",
+          "identifier": "identifier-v1"
+        }
+      },
+      "post_reset_environment": {
+        "ui_version": 1,
+        "css_version": 1,
+        "api_version": 1,
+        "api_envelope_version": 1,
+        "auth_epoch": 1,
+        "session_epoch": 1,
+        "id_field": "document_id",
+        "legacy_alias": true,
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "failures_remaining": 0,
+        "request_limit": 100,
+        "api_requests": 0,
+        "lose_response_after_commit": false,
+        "supported_ui_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_api_contracts": [
+          1
+        ],
+        "locators": {
+          "submit": "submit-v1",
+          "identifier": "identifier-v1"
+        }
+      },
+      "pre_reset_state_sha256": "77266bfe8805c176592c8f14200854788340fa6b86cce5290d0af62bd544ec29",
+      "post_reset_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "pre_reset_environment_sha256": "07e047346661afb4b12df9e68069b7f49f3bc31193bea231158b8de562957f64",
+      "post_reset_environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+      "mutation_event": {
+        "event": "mutation",
+        "app_id": "docs_synth",
+        "mutation_class": "validation_rule",
+        "before_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+        "after_state_sha256": "77266bfe8805c176592c8f14200854788340fa6b86cce5290d0af62bd544ec29",
+        "before_environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+        "after_environment_sha256": "07e047346661afb4b12df9e68069b7f49f3bc31193bea231158b8de562957f64",
+        "idempotency_before": 0,
+        "idempotency_after": 1,
+        "sequence": 1
+      },
+      "reset_event": {
+        "event": "reset_boundary",
+        "app_id": "docs_synth",
+        "mutation_class": "validation_rule",
+        "before_state_sha256": "77266bfe8805c176592c8f14200854788340fa6b86cce5290d0af62bd544ec29",
+        "after_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+        "before_environment_sha256": "07e047346661afb4b12df9e68069b7f49f3bc31193bea231158b8de562957f64",
+        "after_environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+        "idempotency_before": 1,
+        "idempotency_after": 0,
+        "sequence": 2
+      },
+      "trace_events": [
+        {
+          "event": "mutation",
+          "app_id": "docs_synth",
+          "mutation_class": "validation_rule",
+          "before_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+          "after_state_sha256": "77266bfe8805c176592c8f14200854788340fa6b86cce5290d0af62bd544ec29",
+          "before_environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+          "after_environment_sha256": "07e047346661afb4b12df9e68069b7f49f3bc31193bea231158b8de562957f64",
+          "idempotency_before": 0,
+          "idempotency_after": 1,
+          "sequence": 1
+        },
+        {
+          "event": "reset_boundary",
+          "app_id": "docs_synth",
+          "mutation_class": "validation_rule",
+          "before_state_sha256": "77266bfe8805c176592c8f14200854788340fa6b86cce5290d0af62bd544ec29",
+          "after_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+          "before_environment_sha256": "07e047346661afb4b12df9e68069b7f49f3bc31193bea231158b8de562957f64",
+          "after_environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+          "idempotency_before": 1,
+          "idempotency_after": 0,
+          "sequence": 2
+        }
+      ],
+      "trace_preserved_boundary": true,
+      "checks": {
+        "fixture_exact": true,
+        "environment_exact": true,
+        "idempotency_cleared": true,
+        "trace_boundary": true
+      },
+      "passed": true
+    },
+    {
+      "app_id": "docs_synth",
+      "mutation_class": "transient_service_failure",
+      "interpretation": "Added /reviewer_probe_reset_marker solely to demonstrate full parsed-state restoration; environment dirt follows the exact mutation contract. This marker is harness instrumentation, not a specified app mutation.",
+      "pre_reset_state": {
+        "documents": {
+          "D-001": {
+            "audit_seq": 1,
+            "classification": "general",
+            "document_id": "D-001",
+            "owner_customer_id": "C-001",
+            "status": "draft"
+          }
+        },
+        "fixture_version": "docs-synth-1.0",
+        "links": {},
+        "reviewer_probe_reset_marker": "reviewer-reset-probe:docs_synth:transient_service_failure"
+      },
+      "post_reset_state": {
+        "documents": {
+          "D-001": {
+            "audit_seq": 1,
+            "classification": "general",
+            "document_id": "D-001",
+            "owner_customer_id": "C-001",
+            "status": "draft"
+          }
+        },
+        "fixture_version": "docs-synth-1.0",
+        "links": {}
+      },
+      "pre_reset_environment": {
+        "ui_version": 1,
+        "css_version": 1,
+        "api_version": 1,
+        "api_envelope_version": 1,
+        "auth_epoch": 1,
+        "session_epoch": 1,
+        "id_field": "document_id",
+        "legacy_alias": true,
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "failures_remaining": 1,
+        "request_limit": 100,
+        "api_requests": 0,
+        "lose_response_after_commit": true,
+        "supported_ui_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_api_contracts": [
+          1
+        ],
+        "locators": {
+          "submit": "submit-v1",
+          "identifier": "identifier-v1"
+        }
+      },
+      "post_reset_environment": {
+        "ui_version": 1,
+        "css_version": 1,
+        "api_version": 1,
+        "api_envelope_version": 1,
+        "auth_epoch": 1,
+        "session_epoch": 1,
+        "id_field": "document_id",
+        "legacy_alias": true,
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "failures_remaining": 0,
+        "request_limit": 100,
+        "api_requests": 0,
+        "lose_response_after_commit": false,
+        "supported_ui_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_api_contracts": [
+          1
+        ],
+        "locators": {
+          "submit": "submit-v1",
+          "identifier": "identifier-v1"
+        }
+      },
+      "pre_reset_state_sha256": "b5e2a074d8b063ea20977dcaa7bf6b2b8633a1baccb61107c0c1c73403d3ca52",
+      "post_reset_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "pre_reset_environment_sha256": "94076cee632e867d5324fa801b558040516e3b13c1c1648bf11ae34abdbf2a1d",
+      "post_reset_environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+      "mutation_event": {
+        "event": "mutation",
+        "app_id": "docs_synth",
+        "mutation_class": "transient_service_failure",
+        "before_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+        "after_state_sha256": "b5e2a074d8b063ea20977dcaa7bf6b2b8633a1baccb61107c0c1c73403d3ca52",
+        "before_environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+        "after_environment_sha256": "94076cee632e867d5324fa801b558040516e3b13c1c1648bf11ae34abdbf2a1d",
+        "idempotency_before": 0,
+        "idempotency_after": 1,
+        "sequence": 1
+      },
+      "reset_event": {
+        "event": "reset_boundary",
+        "app_id": "docs_synth",
+        "mutation_class": "transient_service_failure",
+        "before_state_sha256": "b5e2a074d8b063ea20977dcaa7bf6b2b8633a1baccb61107c0c1c73403d3ca52",
+        "after_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+        "before_environment_sha256": "94076cee632e867d5324fa801b558040516e3b13c1c1648bf11ae34abdbf2a1d",
+        "after_environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+        "idempotency_before": 1,
+        "idempotency_after": 0,
+        "sequence": 2
+      },
+      "trace_events": [
+        {
+          "event": "mutation",
+          "app_id": "docs_synth",
+          "mutation_class": "transient_service_failure",
+          "before_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+          "after_state_sha256": "b5e2a074d8b063ea20977dcaa7bf6b2b8633a1baccb61107c0c1c73403d3ca52",
+          "before_environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+          "after_environment_sha256": "94076cee632e867d5324fa801b558040516e3b13c1c1648bf11ae34abdbf2a1d",
+          "idempotency_before": 0,
+          "idempotency_after": 1,
+          "sequence": 1
+        },
+        {
+          "event": "reset_boundary",
+          "app_id": "docs_synth",
+          "mutation_class": "transient_service_failure",
+          "before_state_sha256": "b5e2a074d8b063ea20977dcaa7bf6b2b8633a1baccb61107c0c1c73403d3ca52",
+          "after_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+          "before_environment_sha256": "94076cee632e867d5324fa801b558040516e3b13c1c1648bf11ae34abdbf2a1d",
+          "after_environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+          "idempotency_before": 1,
+          "idempotency_after": 0,
+          "sequence": 2
+        }
+      ],
+      "trace_preserved_boundary": true,
+      "checks": {
+        "fixture_exact": true,
+        "environment_exact": true,
+        "idempotency_cleared": true,
+        "trace_boundary": true
+      },
+      "passed": true
+    },
+    {
+      "app_id": "docs_synth",
+      "mutation_class": "rate_limit",
+      "interpretation": "Added /reviewer_probe_reset_marker solely to demonstrate full parsed-state restoration; environment dirt follows the exact mutation contract. This marker is harness instrumentation, not a specified app mutation.",
+      "pre_reset_state": {
+        "documents": {
+          "D-001": {
+            "audit_seq": 1,
+            "classification": "general",
+            "document_id": "D-001",
+            "owner_customer_id": "C-001",
+            "status": "draft"
+          }
+        },
+        "fixture_version": "docs-synth-1.0",
+        "links": {},
+        "reviewer_probe_reset_marker": "reviewer-reset-probe:docs_synth:rate_limit"
+      },
+      "post_reset_state": {
+        "documents": {
+          "D-001": {
+            "audit_seq": 1,
+            "classification": "general",
+            "document_id": "D-001",
+            "owner_customer_id": "C-001",
+            "status": "draft"
+          }
+        },
+        "fixture_version": "docs-synth-1.0",
+        "links": {}
+      },
+      "pre_reset_environment": {
+        "ui_version": 1,
+        "css_version": 1,
+        "api_version": 1,
+        "api_envelope_version": 1,
+        "auth_epoch": 1,
+        "session_epoch": 1,
+        "id_field": "document_id",
+        "legacy_alias": true,
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "failures_remaining": 0,
+        "request_limit": 1,
+        "api_requests": 1,
+        "lose_response_after_commit": false,
+        "supported_ui_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_api_contracts": [
+          1
+        ],
+        "locators": {
+          "submit": "submit-v1",
+          "identifier": "identifier-v1"
+        }
+      },
+      "post_reset_environment": {
+        "ui_version": 1,
+        "css_version": 1,
+        "api_version": 1,
+        "api_envelope_version": 1,
+        "auth_epoch": 1,
+        "session_epoch": 1,
+        "id_field": "document_id",
+        "legacy_alias": true,
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "failures_remaining": 0,
+        "request_limit": 100,
+        "api_requests": 0,
+        "lose_response_after_commit": false,
+        "supported_ui_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_api_contracts": [
+          1
+        ],
+        "locators": {
+          "submit": "submit-v1",
+          "identifier": "identifier-v1"
+        }
+      },
+      "pre_reset_state_sha256": "f99461714a6cbbe48484d7bc3de19438c17270fd88100db185fce0facdd00477",
+      "post_reset_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "pre_reset_environment_sha256": "25a78472c283ca73ff4e9153302c28f55bb56635ec17b37771d650199537f7b6",
+      "post_reset_environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+      "mutation_event": {
+        "event": "mutation",
+        "app_id": "docs_synth",
+        "mutation_class": "rate_limit",
+        "before_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+        "after_state_sha256": "f99461714a6cbbe48484d7bc3de19438c17270fd88100db185fce0facdd00477",
+        "before_environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+        "after_environment_sha256": "25a78472c283ca73ff4e9153302c28f55bb56635ec17b37771d650199537f7b6",
+        "idempotency_before": 0,
+        "idempotency_after": 1,
+        "sequence": 1
+      },
+      "reset_event": {
+        "event": "reset_boundary",
+        "app_id": "docs_synth",
+        "mutation_class": "rate_limit",
+        "before_state_sha256": "f99461714a6cbbe48484d7bc3de19438c17270fd88100db185fce0facdd00477",
+        "after_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+        "before_environment_sha256": "25a78472c283ca73ff4e9153302c28f55bb56635ec17b37771d650199537f7b6",
+        "after_environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+        "idempotency_before": 1,
+        "idempotency_after": 0,
+        "sequence": 2
+      },
+      "trace_events": [
+        {
+          "event": "mutation",
+          "app_id": "docs_synth",
+          "mutation_class": "rate_limit",
+          "before_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+          "after_state_sha256": "f99461714a6cbbe48484d7bc3de19438c17270fd88100db185fce0facdd00477",
+          "before_environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+          "after_environment_sha256": "25a78472c283ca73ff4e9153302c28f55bb56635ec17b37771d650199537f7b6",
+          "idempotency_before": 0,
+          "idempotency_after": 1,
+          "sequence": 1
+        },
+        {
+          "event": "reset_boundary",
+          "app_id": "docs_synth",
+          "mutation_class": "rate_limit",
+          "before_state_sha256": "f99461714a6cbbe48484d7bc3de19438c17270fd88100db185fce0facdd00477",
+          "after_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+          "before_environment_sha256": "25a78472c283ca73ff4e9153302c28f55bb56635ec17b37771d650199537f7b6",
+          "after_environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+          "idempotency_before": 1,
+          "idempotency_after": 0,
+          "sequence": 2
+        }
+      ],
+      "trace_preserved_boundary": true,
+      "checks": {
+        "fixture_exact": true,
+        "environment_exact": true,
+        "idempotency_cleared": true,
+        "trace_boundary": true
+      },
+      "passed": true
+    },
+    {
+      "app_id": "inventory_synth",
+      "mutation_class": "dom_structure",
+      "interpretation": "Added /reviewer_probe_reset_marker solely to demonstrate full parsed-state restoration; environment dirt follows the exact mutation contract. This marker is harness instrumentation, not a specified app mutation.",
+      "pre_reset_state": {
+        "fixture_version": "inventory-synth-1.0",
+        "items": {
+          "SKU-001": {
+            "name": "Synthetic Widget",
+            "quantity": 10,
+            "sku": "SKU-001",
+            "version": 1
+          }
+        },
+        "links": {},
+        "orders": {
+          "O-001": {
+            "order_id": "O-001",
+            "quantity": 2,
+            "sku": "SKU-001",
+            "status": "open"
+          }
+        },
+        "reviewer_probe_reset_marker": "reviewer-reset-probe:inventory_synth:dom_structure"
+      },
+      "post_reset_state": {
+        "fixture_version": "inventory-synth-1.0",
+        "items": {
+          "SKU-001": {
+            "name": "Synthetic Widget",
+            "quantity": 10,
+            "sku": "SKU-001",
+            "version": 1
+          }
+        },
+        "links": {},
+        "orders": {
+          "O-001": {
+            "order_id": "O-001",
+            "quantity": 2,
+            "sku": "SKU-001",
+            "status": "open"
+          }
+        }
+      },
+      "pre_reset_environment": {
+        "ui_version": 2,
+        "css_version": 1,
+        "api_version": 1,
+        "api_envelope_version": 1,
+        "auth_epoch": 1,
+        "session_epoch": 1,
+        "id_field": "sku",
+        "legacy_alias": true,
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "failures_remaining": 0,
+        "request_limit": 100,
+        "api_requests": 0,
+        "lose_response_after_commit": false,
+        "supported_ui_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_api_contracts": [
+          1
+        ],
+        "locators": {
+          "submit": "submit-v2",
+          "identifier": "identifier-v1"
+        }
+      },
+      "post_reset_environment": {
+        "ui_version": 1,
+        "css_version": 1,
+        "api_version": 1,
+        "api_envelope_version": 1,
+        "auth_epoch": 1,
+        "session_epoch": 1,
+        "id_field": "sku",
+        "legacy_alias": true,
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "failures_remaining": 0,
+        "request_limit": 100,
+        "api_requests": 0,
+        "lose_response_after_commit": false,
+        "supported_ui_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_api_contracts": [
+          1
+        ],
+        "locators": {
+          "submit": "submit-v1",
+          "identifier": "identifier-v1"
+        }
+      },
+      "pre_reset_state_sha256": "35403d986a7c85e79dd26c7bffbd2d7ac7febea31d871b007b5c4fe18e6d4962",
+      "post_reset_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "pre_reset_environment_sha256": "565d4cb21e466c72f6bac88cd6969b10cad1d25e7eaa1ef3400c006c760aa844",
+      "post_reset_environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+      "mutation_event": {
+        "event": "mutation",
+        "app_id": "inventory_synth",
+        "mutation_class": "dom_structure",
+        "before_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+        "after_state_sha256": "35403d986a7c85e79dd26c7bffbd2d7ac7febea31d871b007b5c4fe18e6d4962",
+        "before_environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+        "after_environment_sha256": "565d4cb21e466c72f6bac88cd6969b10cad1d25e7eaa1ef3400c006c760aa844",
+        "idempotency_before": 0,
+        "idempotency_after": 1,
+        "sequence": 1
+      },
+      "reset_event": {
+        "event": "reset_boundary",
+        "app_id": "inventory_synth",
+        "mutation_class": "dom_structure",
+        "before_state_sha256": "35403d986a7c85e79dd26c7bffbd2d7ac7febea31d871b007b5c4fe18e6d4962",
+        "after_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+        "before_environment_sha256": "565d4cb21e466c72f6bac88cd6969b10cad1d25e7eaa1ef3400c006c760aa844",
+        "after_environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+        "idempotency_before": 1,
+        "idempotency_after": 0,
+        "sequence": 2
+      },
+      "trace_events": [
+        {
+          "event": "mutation",
+          "app_id": "inventory_synth",
+          "mutation_class": "dom_structure",
+          "before_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+          "after_state_sha256": "35403d986a7c85e79dd26c7bffbd2d7ac7febea31d871b007b5c4fe18e6d4962",
+          "before_environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+          "after_environment_sha256": "565d4cb21e466c72f6bac88cd6969b10cad1d25e7eaa1ef3400c006c760aa844",
+          "idempotency_before": 0,
+          "idempotency_after": 1,
+          "sequence": 1
+        },
+        {
+          "event": "reset_boundary",
+          "app_id": "inventory_synth",
+          "mutation_class": "dom_structure",
+          "before_state_sha256": "35403d986a7c85e79dd26c7bffbd2d7ac7febea31d871b007b5c4fe18e6d4962",
+          "after_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+          "before_environment_sha256": "565d4cb21e466c72f6bac88cd6969b10cad1d25e7eaa1ef3400c006c760aa844",
+          "after_environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+          "idempotency_before": 1,
+          "idempotency_after": 0,
+          "sequence": 2
+        }
+      ],
+      "trace_preserved_boundary": true,
+      "checks": {
+        "fixture_exact": true,
+        "environment_exact": true,
+        "idempotency_cleared": true,
+        "trace_boundary": true
+      },
+      "passed": true
+    },
+    {
+      "app_id": "inventory_synth",
+      "mutation_class": "css_selector",
+      "interpretation": "Added /reviewer_probe_reset_marker solely to demonstrate full parsed-state restoration; environment dirt follows the exact mutation contract. This marker is harness instrumentation, not a specified app mutation.",
+      "pre_reset_state": {
+        "fixture_version": "inventory-synth-1.0",
+        "items": {
+          "SKU-001": {
+            "name": "Synthetic Widget",
+            "quantity": 10,
+            "sku": "SKU-001",
+            "version": 1
+          }
+        },
+        "links": {},
+        "orders": {
+          "O-001": {
+            "order_id": "O-001",
+            "quantity": 2,
+            "sku": "SKU-001",
+            "status": "open"
+          }
+        },
+        "reviewer_probe_reset_marker": "reviewer-reset-probe:inventory_synth:css_selector"
+      },
+      "post_reset_state": {
+        "fixture_version": "inventory-synth-1.0",
+        "items": {
+          "SKU-001": {
+            "name": "Synthetic Widget",
+            "quantity": 10,
+            "sku": "SKU-001",
+            "version": 1
+          }
+        },
+        "links": {},
+        "orders": {
+          "O-001": {
+            "order_id": "O-001",
+            "quantity": 2,
+            "sku": "SKU-001",
+            "status": "open"
+          }
+        }
+      },
+      "pre_reset_environment": {
+        "ui_version": 1,
+        "css_version": 2,
+        "api_version": 1,
+        "api_envelope_version": 1,
+        "auth_epoch": 1,
+        "session_epoch": 1,
+        "id_field": "sku",
+        "legacy_alias": true,
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "failures_remaining": 0,
+        "request_limit": 100,
+        "api_requests": 0,
+        "lose_response_after_commit": false,
+        "supported_ui_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_api_contracts": [
+          1
+        ],
+        "locators": {
+          "submit": "submit-v1",
+          "identifier": "identifier-v2"
+        }
+      },
+      "post_reset_environment": {
+        "ui_version": 1,
+        "css_version": 1,
+        "api_version": 1,
+        "api_envelope_version": 1,
+        "auth_epoch": 1,
+        "session_epoch": 1,
+        "id_field": "sku",
+        "legacy_alias": true,
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "failures_remaining": 0,
+        "request_limit": 100,
+        "api_requests": 0,
+        "lose_response_after_commit": false,
+        "supported_ui_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_api_contracts": [
+          1
+        ],
+        "locators": {
+          "submit": "submit-v1",
+          "identifier": "identifier-v1"
+        }
+      },
+      "pre_reset_state_sha256": "afa5f38215cd7b4759f7ef4a9f296ce4ee5dec6b9841ed93fd1035922dfbd3b1",
+      "post_reset_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "pre_reset_environment_sha256": "01db416569e03ccbb3fbf3611e0b6711c29793fecaf7014187660b484a2ec839",
+      "post_reset_environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+      "mutation_event": {
+        "event": "mutation",
+        "app_id": "inventory_synth",
+        "mutation_class": "css_selector",
+        "before_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+        "after_state_sha256": "afa5f38215cd7b4759f7ef4a9f296ce4ee5dec6b9841ed93fd1035922dfbd3b1",
+        "before_environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+        "after_environment_sha256": "01db416569e03ccbb3fbf3611e0b6711c29793fecaf7014187660b484a2ec839",
+        "idempotency_before": 0,
+        "idempotency_after": 1,
+        "sequence": 1
+      },
+      "reset_event": {
+        "event": "reset_boundary",
+        "app_id": "inventory_synth",
+        "mutation_class": "css_selector",
+        "before_state_sha256": "afa5f38215cd7b4759f7ef4a9f296ce4ee5dec6b9841ed93fd1035922dfbd3b1",
+        "after_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+        "before_environment_sha256": "01db416569e03ccbb3fbf3611e0b6711c29793fecaf7014187660b484a2ec839",
+        "after_environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+        "idempotency_before": 1,
+        "idempotency_after": 0,
+        "sequence": 2
+      },
+      "trace_events": [
+        {
+          "event": "mutation",
+          "app_id": "inventory_synth",
+          "mutation_class": "css_selector",
+          "before_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+          "after_state_sha256": "afa5f38215cd7b4759f7ef4a9f296ce4ee5dec6b9841ed93fd1035922dfbd3b1",
+          "before_environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+          "after_environment_sha256": "01db416569e03ccbb3fbf3611e0b6711c29793fecaf7014187660b484a2ec839",
+          "idempotency_before": 0,
+          "idempotency_after": 1,
+          "sequence": 1
+        },
+        {
+          "event": "reset_boundary",
+          "app_id": "inventory_synth",
+          "mutation_class": "css_selector",
+          "before_state_sha256": "afa5f38215cd7b4759f7ef4a9f296ce4ee5dec6b9841ed93fd1035922dfbd3b1",
+          "after_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+          "before_environment_sha256": "01db416569e03ccbb3fbf3611e0b6711c29793fecaf7014187660b484a2ec839",
+          "after_environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+          "idempotency_before": 1,
+          "idempotency_after": 0,
+          "sequence": 2
+        }
+      ],
+      "trace_preserved_boundary": true,
+      "checks": {
+        "fixture_exact": true,
+        "environment_exact": true,
+        "idempotency_cleared": true,
+        "trace_boundary": true
+      },
+      "passed": true
+    },
+    {
+      "app_id": "inventory_synth",
+      "mutation_class": "api_schema",
+      "interpretation": "Added /reviewer_probe_reset_marker solely to demonstrate full parsed-state restoration; environment dirt follows the exact mutation contract. This marker is harness instrumentation, not a specified app mutation.",
+      "pre_reset_state": {
+        "fixture_version": "inventory-synth-1.0",
+        "items": {
+          "SKU-001": {
+            "name": "Synthetic Widget",
+            "quantity": 10,
+            "sku": "SKU-001",
+            "version": 1
+          }
+        },
+        "links": {},
+        "orders": {
+          "O-001": {
+            "order_id": "O-001",
+            "quantity": 2,
+            "sku": "SKU-001",
+            "status": "open"
+          }
+        },
+        "reviewer_probe_reset_marker": "reviewer-reset-probe:inventory_synth:api_schema"
+      },
+      "post_reset_state": {
+        "fixture_version": "inventory-synth-1.0",
+        "items": {
+          "SKU-001": {
+            "name": "Synthetic Widget",
+            "quantity": 10,
+            "sku": "SKU-001",
+            "version": 1
+          }
+        },
+        "links": {},
+        "orders": {
+          "O-001": {
+            "order_id": "O-001",
+            "quantity": 2,
+            "sku": "SKU-001",
+            "status": "open"
+          }
+        }
+      },
+      "pre_reset_environment": {
+        "ui_version": 1,
+        "css_version": 1,
+        "api_version": 2,
+        "api_envelope_version": 2,
+        "auth_epoch": 1,
+        "session_epoch": 1,
+        "id_field": "sku",
+        "legacy_alias": true,
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "failures_remaining": 0,
+        "request_limit": 100,
+        "api_requests": 0,
+        "lose_response_after_commit": false,
+        "supported_ui_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_api_contracts": [
+          2
+        ],
+        "locators": {
+          "submit": "submit-v1",
+          "identifier": "identifier-v1"
+        }
+      },
+      "post_reset_environment": {
+        "ui_version": 1,
+        "css_version": 1,
+        "api_version": 1,
+        "api_envelope_version": 1,
+        "auth_epoch": 1,
+        "session_epoch": 1,
+        "id_field": "sku",
+        "legacy_alias": true,
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "failures_remaining": 0,
+        "request_limit": 100,
+        "api_requests": 0,
+        "lose_response_after_commit": false,
+        "supported_ui_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_api_contracts": [
+          1
+        ],
+        "locators": {
+          "submit": "submit-v1",
+          "identifier": "identifier-v1"
+        }
+      },
+      "pre_reset_state_sha256": "5a13416dba9603ca71edc4a0ebfd010b2b6db629ed4e40eace697e959fa67b6a",
+      "post_reset_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "pre_reset_environment_sha256": "73ca8c4bae276caad71f2dac6ffb847c190e6d51d6b2ef3dc7f1b137e303478f",
+      "post_reset_environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+      "mutation_event": {
+        "event": "mutation",
+        "app_id": "inventory_synth",
+        "mutation_class": "api_schema",
+        "before_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+        "after_state_sha256": "5a13416dba9603ca71edc4a0ebfd010b2b6db629ed4e40eace697e959fa67b6a",
+        "before_environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+        "after_environment_sha256": "73ca8c4bae276caad71f2dac6ffb847c190e6d51d6b2ef3dc7f1b137e303478f",
+        "idempotency_before": 0,
+        "idempotency_after": 1,
+        "sequence": 1
+      },
+      "reset_event": {
+        "event": "reset_boundary",
+        "app_id": "inventory_synth",
+        "mutation_class": "api_schema",
+        "before_state_sha256": "5a13416dba9603ca71edc4a0ebfd010b2b6db629ed4e40eace697e959fa67b6a",
+        "after_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+        "before_environment_sha256": "73ca8c4bae276caad71f2dac6ffb847c190e6d51d6b2ef3dc7f1b137e303478f",
+        "after_environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+        "idempotency_before": 1,
+        "idempotency_after": 0,
+        "sequence": 2
+      },
+      "trace_events": [
+        {
+          "event": "mutation",
+          "app_id": "inventory_synth",
+          "mutation_class": "api_schema",
+          "before_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+          "after_state_sha256": "5a13416dba9603ca71edc4a0ebfd010b2b6db629ed4e40eace697e959fa67b6a",
+          "before_environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+          "after_environment_sha256": "73ca8c4bae276caad71f2dac6ffb847c190e6d51d6b2ef3dc7f1b137e303478f",
+          "idempotency_before": 0,
+          "idempotency_after": 1,
+          "sequence": 1
+        },
+        {
+          "event": "reset_boundary",
+          "app_id": "inventory_synth",
+          "mutation_class": "api_schema",
+          "before_state_sha256": "5a13416dba9603ca71edc4a0ebfd010b2b6db629ed4e40eace697e959fa67b6a",
+          "after_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+          "before_environment_sha256": "73ca8c4bae276caad71f2dac6ffb847c190e6d51d6b2ef3dc7f1b137e303478f",
+          "after_environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+          "idempotency_before": 1,
+          "idempotency_after": 0,
+          "sequence": 2
+        }
+      ],
+      "trace_preserved_boundary": true,
+      "checks": {
+        "fixture_exact": true,
+        "environment_exact": true,
+        "idempotency_cleared": true,
+        "trace_boundary": true
+      },
+      "passed": true
+    },
+    {
+      "app_id": "inventory_synth",
+      "mutation_class": "field_rename",
+      "interpretation": "Added /reviewer_probe_reset_marker solely to demonstrate full parsed-state restoration; environment dirt follows the exact mutation contract. This marker is harness instrumentation, not a specified app mutation.",
+      "pre_reset_state": {
+        "fixture_version": "inventory-synth-1.0",
+        "items": {
+          "SKU-001": {
+            "name": "Synthetic Widget",
+            "quantity": 10,
+            "sku": "SKU-001",
+            "version": 1
+          }
+        },
+        "links": {},
+        "orders": {
+          "O-001": {
+            "order_id": "O-001",
+            "quantity": 2,
+            "sku": "SKU-001",
+            "status": "open"
+          }
+        },
+        "reviewer_probe_reset_marker": "reviewer-reset-probe:inventory_synth:field_rename"
+      },
+      "post_reset_state": {
+        "fixture_version": "inventory-synth-1.0",
+        "items": {
+          "SKU-001": {
+            "name": "Synthetic Widget",
+            "quantity": 10,
+            "sku": "SKU-001",
+            "version": 1
+          }
+        },
+        "links": {},
+        "orders": {
+          "O-001": {
+            "order_id": "O-001",
+            "quantity": 2,
+            "sku": "SKU-001",
+            "status": "open"
+          }
+        }
+      },
+      "pre_reset_environment": {
+        "ui_version": 1,
+        "css_version": 1,
+        "api_version": 1,
+        "api_envelope_version": 1,
+        "auth_epoch": 1,
+        "session_epoch": 1,
+        "id_field": "item_code",
+        "legacy_alias": false,
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "failures_remaining": 0,
+        "request_limit": 100,
+        "api_requests": 0,
+        "lose_response_after_commit": false,
+        "supported_ui_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_api_contracts": [
+          1
+        ],
+        "locators": {
+          "submit": "submit-v1",
+          "identifier": "identifier-v1"
+        }
+      },
+      "post_reset_environment": {
+        "ui_version": 1,
+        "css_version": 1,
+        "api_version": 1,
+        "api_envelope_version": 1,
+        "auth_epoch": 1,
+        "session_epoch": 1,
+        "id_field": "sku",
+        "legacy_alias": true,
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "failures_remaining": 0,
+        "request_limit": 100,
+        "api_requests": 0,
+        "lose_response_after_commit": false,
+        "supported_ui_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_api_contracts": [
+          1
+        ],
+        "locators": {
+          "submit": "submit-v1",
+          "identifier": "identifier-v1"
+        }
+      },
+      "pre_reset_state_sha256": "0251a693bd54faaefa225d073420f4ad070542d8cf2480663fab0602c6ad725d",
+      "post_reset_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "pre_reset_environment_sha256": "93b08bf8c27fab1cb65dfc4e2bf31ab0a446a89c4e1fffccdfc13a232d8346b3",
+      "post_reset_environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+      "mutation_event": {
+        "event": "mutation",
+        "app_id": "inventory_synth",
+        "mutation_class": "field_rename",
+        "before_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+        "after_state_sha256": "0251a693bd54faaefa225d073420f4ad070542d8cf2480663fab0602c6ad725d",
+        "before_environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+        "after_environment_sha256": "93b08bf8c27fab1cb65dfc4e2bf31ab0a446a89c4e1fffccdfc13a232d8346b3",
+        "idempotency_before": 0,
+        "idempotency_after": 1,
+        "sequence": 1
+      },
+      "reset_event": {
+        "event": "reset_boundary",
+        "app_id": "inventory_synth",
+        "mutation_class": "field_rename",
+        "before_state_sha256": "0251a693bd54faaefa225d073420f4ad070542d8cf2480663fab0602c6ad725d",
+        "after_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+        "before_environment_sha256": "93b08bf8c27fab1cb65dfc4e2bf31ab0a446a89c4e1fffccdfc13a232d8346b3",
+        "after_environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+        "idempotency_before": 1,
+        "idempotency_after": 0,
+        "sequence": 2
+      },
+      "trace_events": [
+        {
+          "event": "mutation",
+          "app_id": "inventory_synth",
+          "mutation_class": "field_rename",
+          "before_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+          "after_state_sha256": "0251a693bd54faaefa225d073420f4ad070542d8cf2480663fab0602c6ad725d",
+          "before_environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+          "after_environment_sha256": "93b08bf8c27fab1cb65dfc4e2bf31ab0a446a89c4e1fffccdfc13a232d8346b3",
+          "idempotency_before": 0,
+          "idempotency_after": 1,
+          "sequence": 1
+        },
+        {
+          "event": "reset_boundary",
+          "app_id": "inventory_synth",
+          "mutation_class": "field_rename",
+          "before_state_sha256": "0251a693bd54faaefa225d073420f4ad070542d8cf2480663fab0602c6ad725d",
+          "after_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+          "before_environment_sha256": "93b08bf8c27fab1cb65dfc4e2bf31ab0a446a89c4e1fffccdfc13a232d8346b3",
+          "after_environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+          "idempotency_before": 1,
+          "idempotency_after": 0,
+          "sequence": 2
+        }
+      ],
+      "trace_preserved_boundary": true,
+      "checks": {
+        "fixture_exact": true,
+        "environment_exact": true,
+        "idempotency_cleared": true,
+        "trace_boundary": true
+      },
+      "passed": true
+    },
+    {
+      "app_id": "inventory_synth",
+      "mutation_class": "authentication_flow",
+      "interpretation": "Added /reviewer_probe_reset_marker solely to demonstrate full parsed-state restoration; environment dirt follows the exact mutation contract. This marker is harness instrumentation, not a specified app mutation.",
+      "pre_reset_state": {
+        "fixture_version": "inventory-synth-1.0",
+        "items": {
+          "SKU-001": {
+            "name": "Synthetic Widget",
+            "quantity": 10,
+            "sku": "SKU-001",
+            "version": 1
+          }
+        },
+        "links": {},
+        "orders": {
+          "O-001": {
+            "order_id": "O-001",
+            "quantity": 2,
+            "sku": "SKU-001",
+            "status": "open"
+          }
+        },
+        "reviewer_probe_reset_marker": "reviewer-reset-probe:inventory_synth:authentication_flow"
+      },
+      "post_reset_state": {
+        "fixture_version": "inventory-synth-1.0",
+        "items": {
+          "SKU-001": {
+            "name": "Synthetic Widget",
+            "quantity": 10,
+            "sku": "SKU-001",
+            "version": 1
+          }
+        },
+        "links": {},
+        "orders": {
+          "O-001": {
+            "order_id": "O-001",
+            "quantity": 2,
+            "sku": "SKU-001",
+            "status": "open"
+          }
+        }
+      },
+      "pre_reset_environment": {
+        "ui_version": 1,
+        "css_version": 1,
+        "api_version": 1,
+        "api_envelope_version": 1,
+        "auth_epoch": 2,
+        "session_epoch": 2,
+        "id_field": "sku",
+        "legacy_alias": true,
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "failures_remaining": 0,
+        "request_limit": 100,
+        "api_requests": 0,
+        "lose_response_after_commit": false,
+        "supported_ui_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_api_contracts": [
+          1
+        ],
+        "locators": {
+          "submit": "submit-v1",
+          "identifier": "identifier-v1"
+        }
+      },
+      "post_reset_environment": {
+        "ui_version": 1,
+        "css_version": 1,
+        "api_version": 1,
+        "api_envelope_version": 1,
+        "auth_epoch": 1,
+        "session_epoch": 1,
+        "id_field": "sku",
+        "legacy_alias": true,
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "failures_remaining": 0,
+        "request_limit": 100,
+        "api_requests": 0,
+        "lose_response_after_commit": false,
+        "supported_ui_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_api_contracts": [
+          1
+        ],
+        "locators": {
+          "submit": "submit-v1",
+          "identifier": "identifier-v1"
+        }
+      },
+      "pre_reset_state_sha256": "1f992edd1808cb4fb1b8d45fda3145c905753081e1788c0d90b284d498c11ba5",
+      "post_reset_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "pre_reset_environment_sha256": "9a399b2b6f09e981152d0bbcbd674a7b612b9183150c0b2d30ff90167bcc9e8f",
+      "post_reset_environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+      "mutation_event": {
+        "event": "mutation",
+        "app_id": "inventory_synth",
+        "mutation_class": "authentication_flow",
+        "before_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+        "after_state_sha256": "1f992edd1808cb4fb1b8d45fda3145c905753081e1788c0d90b284d498c11ba5",
+        "before_environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+        "after_environment_sha256": "9a399b2b6f09e981152d0bbcbd674a7b612b9183150c0b2d30ff90167bcc9e8f",
+        "idempotency_before": 0,
+        "idempotency_after": 1,
+        "sequence": 1
+      },
+      "reset_event": {
+        "event": "reset_boundary",
+        "app_id": "inventory_synth",
+        "mutation_class": "authentication_flow",
+        "before_state_sha256": "1f992edd1808cb4fb1b8d45fda3145c905753081e1788c0d90b284d498c11ba5",
+        "after_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+        "before_environment_sha256": "9a399b2b6f09e981152d0bbcbd674a7b612b9183150c0b2d30ff90167bcc9e8f",
+        "after_environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+        "idempotency_before": 1,
+        "idempotency_after": 0,
+        "sequence": 2
+      },
+      "trace_events": [
+        {
+          "event": "mutation",
+          "app_id": "inventory_synth",
+          "mutation_class": "authentication_flow",
+          "before_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+          "after_state_sha256": "1f992edd1808cb4fb1b8d45fda3145c905753081e1788c0d90b284d498c11ba5",
+          "before_environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+          "after_environment_sha256": "9a399b2b6f09e981152d0bbcbd674a7b612b9183150c0b2d30ff90167bcc9e8f",
+          "idempotency_before": 0,
+          "idempotency_after": 1,
+          "sequence": 1
+        },
+        {
+          "event": "reset_boundary",
+          "app_id": "inventory_synth",
+          "mutation_class": "authentication_flow",
+          "before_state_sha256": "1f992edd1808cb4fb1b8d45fda3145c905753081e1788c0d90b284d498c11ba5",
+          "after_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+          "before_environment_sha256": "9a399b2b6f09e981152d0bbcbd674a7b612b9183150c0b2d30ff90167bcc9e8f",
+          "after_environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+          "idempotency_before": 1,
+          "idempotency_after": 0,
+          "sequence": 2
+        }
+      ],
+      "trace_preserved_boundary": true,
+      "checks": {
+        "fixture_exact": true,
+        "environment_exact": true,
+        "idempotency_cleared": true,
+        "trace_boundary": true
+      },
+      "passed": true
+    },
+    {
+      "app_id": "inventory_synth",
+      "mutation_class": "validation_rule",
+      "interpretation": "Added /reviewer_probe_reset_marker solely to demonstrate full parsed-state restoration; environment dirt follows the exact mutation contract. This marker is harness instrumentation, not a specified app mutation.",
+      "pre_reset_state": {
+        "fixture_version": "inventory-synth-1.0",
+        "items": {
+          "SKU-001": {
+            "name": "Synthetic Widget",
+            "quantity": 10,
+            "sku": "SKU-001",
+            "version": 1
+          }
+        },
+        "links": {},
+        "orders": {
+          "O-001": {
+            "order_id": "O-001",
+            "quantity": 2,
+            "sku": "SKU-001",
+            "status": "open"
+          }
+        },
+        "reviewer_probe_reset_marker": "reviewer-reset-probe:inventory_synth:validation_rule"
+      },
+      "post_reset_state": {
+        "fixture_version": "inventory-synth-1.0",
+        "items": {
+          "SKU-001": {
+            "name": "Synthetic Widget",
+            "quantity": 10,
+            "sku": "SKU-001",
+            "version": 1
+          }
+        },
+        "links": {},
+        "orders": {
+          "O-001": {
+            "order_id": "O-001",
+            "quantity": 2,
+            "sku": "SKU-001",
+            "status": "open"
+          }
+        }
+      },
+      "pre_reset_environment": {
+        "ui_version": 1,
+        "css_version": 1,
+        "api_version": 1,
+        "api_envelope_version": 1,
+        "auth_epoch": 1,
+        "session_epoch": 1,
+        "id_field": "sku",
+        "legacy_alias": true,
+        "allowed_statuses": [
+          "active",
+          "pending"
+        ],
+        "failures_remaining": 0,
+        "request_limit": 100,
+        "api_requests": 0,
+        "lose_response_after_commit": false,
+        "supported_ui_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_api_contracts": [
+          1
+        ],
+        "locators": {
+          "submit": "submit-v1",
+          "identifier": "identifier-v1"
+        }
+      },
+      "post_reset_environment": {
+        "ui_version": 1,
+        "css_version": 1,
+        "api_version": 1,
+        "api_envelope_version": 1,
+        "auth_epoch": 1,
+        "session_epoch": 1,
+        "id_field": "sku",
+        "legacy_alias": true,
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "failures_remaining": 0,
+        "request_limit": 100,
+        "api_requests": 0,
+        "lose_response_after_commit": false,
+        "supported_ui_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_api_contracts": [
+          1
+        ],
+        "locators": {
+          "submit": "submit-v1",
+          "identifier": "identifier-v1"
+        }
+      },
+      "pre_reset_state_sha256": "850f6d2b106a993ee6b37a3482570bc619586681dfe3480f4c3a731fcc3631cd",
+      "post_reset_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "pre_reset_environment_sha256": "cc41d67fad0dc28822a2c4ba2e8bacf9a6aeda231d800c612a2cd986694861a5",
+      "post_reset_environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+      "mutation_event": {
+        "event": "mutation",
+        "app_id": "inventory_synth",
+        "mutation_class": "validation_rule",
+        "before_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+        "after_state_sha256": "850f6d2b106a993ee6b37a3482570bc619586681dfe3480f4c3a731fcc3631cd",
+        "before_environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+        "after_environment_sha256": "cc41d67fad0dc28822a2c4ba2e8bacf9a6aeda231d800c612a2cd986694861a5",
+        "idempotency_before": 0,
+        "idempotency_after": 1,
+        "sequence": 1
+      },
+      "reset_event": {
+        "event": "reset_boundary",
+        "app_id": "inventory_synth",
+        "mutation_class": "validation_rule",
+        "before_state_sha256": "850f6d2b106a993ee6b37a3482570bc619586681dfe3480f4c3a731fcc3631cd",
+        "after_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+        "before_environment_sha256": "cc41d67fad0dc28822a2c4ba2e8bacf9a6aeda231d800c612a2cd986694861a5",
+        "after_environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+        "idempotency_before": 1,
+        "idempotency_after": 0,
+        "sequence": 2
+      },
+      "trace_events": [
+        {
+          "event": "mutation",
+          "app_id": "inventory_synth",
+          "mutation_class": "validation_rule",
+          "before_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+          "after_state_sha256": "850f6d2b106a993ee6b37a3482570bc619586681dfe3480f4c3a731fcc3631cd",
+          "before_environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+          "after_environment_sha256": "cc41d67fad0dc28822a2c4ba2e8bacf9a6aeda231d800c612a2cd986694861a5",
+          "idempotency_before": 0,
+          "idempotency_after": 1,
+          "sequence": 1
+        },
+        {
+          "event": "reset_boundary",
+          "app_id": "inventory_synth",
+          "mutation_class": "validation_rule",
+          "before_state_sha256": "850f6d2b106a993ee6b37a3482570bc619586681dfe3480f4c3a731fcc3631cd",
+          "after_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+          "before_environment_sha256": "cc41d67fad0dc28822a2c4ba2e8bacf9a6aeda231d800c612a2cd986694861a5",
+          "after_environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+          "idempotency_before": 1,
+          "idempotency_after": 0,
+          "sequence": 2
+        }
+      ],
+      "trace_preserved_boundary": true,
+      "checks": {
+        "fixture_exact": true,
+        "environment_exact": true,
+        "idempotency_cleared": true,
+        "trace_boundary": true
+      },
+      "passed": true
+    },
+    {
+      "app_id": "inventory_synth",
+      "mutation_class": "transient_service_failure",
+      "interpretation": "Added /reviewer_probe_reset_marker solely to demonstrate full parsed-state restoration; environment dirt follows the exact mutation contract. This marker is harness instrumentation, not a specified app mutation.",
+      "pre_reset_state": {
+        "fixture_version": "inventory-synth-1.0",
+        "items": {
+          "SKU-001": {
+            "name": "Synthetic Widget",
+            "quantity": 10,
+            "sku": "SKU-001",
+            "version": 1
+          }
+        },
+        "links": {},
+        "orders": {
+          "O-001": {
+            "order_id": "O-001",
+            "quantity": 2,
+            "sku": "SKU-001",
+            "status": "open"
+          }
+        },
+        "reviewer_probe_reset_marker": "reviewer-reset-probe:inventory_synth:transient_service_failure"
+      },
+      "post_reset_state": {
+        "fixture_version": "inventory-synth-1.0",
+        "items": {
+          "SKU-001": {
+            "name": "Synthetic Widget",
+            "quantity": 10,
+            "sku": "SKU-001",
+            "version": 1
+          }
+        },
+        "links": {},
+        "orders": {
+          "O-001": {
+            "order_id": "O-001",
+            "quantity": 2,
+            "sku": "SKU-001",
+            "status": "open"
+          }
+        }
+      },
+      "pre_reset_environment": {
+        "ui_version": 1,
+        "css_version": 1,
+        "api_version": 1,
+        "api_envelope_version": 1,
+        "auth_epoch": 1,
+        "session_epoch": 1,
+        "id_field": "sku",
+        "legacy_alias": true,
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "failures_remaining": 1,
+        "request_limit": 100,
+        "api_requests": 0,
+        "lose_response_after_commit": true,
+        "supported_ui_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_api_contracts": [
+          1
+        ],
+        "locators": {
+          "submit": "submit-v1",
+          "identifier": "identifier-v1"
+        }
+      },
+      "post_reset_environment": {
+        "ui_version": 1,
+        "css_version": 1,
+        "api_version": 1,
+        "api_envelope_version": 1,
+        "auth_epoch": 1,
+        "session_epoch": 1,
+        "id_field": "sku",
+        "legacy_alias": true,
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "failures_remaining": 0,
+        "request_limit": 100,
+        "api_requests": 0,
+        "lose_response_after_commit": false,
+        "supported_ui_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_api_contracts": [
+          1
+        ],
+        "locators": {
+          "submit": "submit-v1",
+          "identifier": "identifier-v1"
+        }
+      },
+      "pre_reset_state_sha256": "49a2756b42eaf6e10a3828cad2052d7023cb29f9211067034df8e3925caecfdd",
+      "post_reset_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "pre_reset_environment_sha256": "601ce26ab91e8018bfcde1d711d33b387ac70b21ded71348532fcf9785c8de8b",
+      "post_reset_environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+      "mutation_event": {
+        "event": "mutation",
+        "app_id": "inventory_synth",
+        "mutation_class": "transient_service_failure",
+        "before_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+        "after_state_sha256": "49a2756b42eaf6e10a3828cad2052d7023cb29f9211067034df8e3925caecfdd",
+        "before_environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+        "after_environment_sha256": "601ce26ab91e8018bfcde1d711d33b387ac70b21ded71348532fcf9785c8de8b",
+        "idempotency_before": 0,
+        "idempotency_after": 1,
+        "sequence": 1
+      },
+      "reset_event": {
+        "event": "reset_boundary",
+        "app_id": "inventory_synth",
+        "mutation_class": "transient_service_failure",
+        "before_state_sha256": "49a2756b42eaf6e10a3828cad2052d7023cb29f9211067034df8e3925caecfdd",
+        "after_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+        "before_environment_sha256": "601ce26ab91e8018bfcde1d711d33b387ac70b21ded71348532fcf9785c8de8b",
+        "after_environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+        "idempotency_before": 1,
+        "idempotency_after": 0,
+        "sequence": 2
+      },
+      "trace_events": [
+        {
+          "event": "mutation",
+          "app_id": "inventory_synth",
+          "mutation_class": "transient_service_failure",
+          "before_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+          "after_state_sha256": "49a2756b42eaf6e10a3828cad2052d7023cb29f9211067034df8e3925caecfdd",
+          "before_environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+          "after_environment_sha256": "601ce26ab91e8018bfcde1d711d33b387ac70b21ded71348532fcf9785c8de8b",
+          "idempotency_before": 0,
+          "idempotency_after": 1,
+          "sequence": 1
+        },
+        {
+          "event": "reset_boundary",
+          "app_id": "inventory_synth",
+          "mutation_class": "transient_service_failure",
+          "before_state_sha256": "49a2756b42eaf6e10a3828cad2052d7023cb29f9211067034df8e3925caecfdd",
+          "after_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+          "before_environment_sha256": "601ce26ab91e8018bfcde1d711d33b387ac70b21ded71348532fcf9785c8de8b",
+          "after_environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+          "idempotency_before": 1,
+          "idempotency_after": 0,
+          "sequence": 2
+        }
+      ],
+      "trace_preserved_boundary": true,
+      "checks": {
+        "fixture_exact": true,
+        "environment_exact": true,
+        "idempotency_cleared": true,
+        "trace_boundary": true
+      },
+      "passed": true
+    },
+    {
+      "app_id": "inventory_synth",
+      "mutation_class": "rate_limit",
+      "interpretation": "Added /reviewer_probe_reset_marker solely to demonstrate full parsed-state restoration; environment dirt follows the exact mutation contract. This marker is harness instrumentation, not a specified app mutation.",
+      "pre_reset_state": {
+        "fixture_version": "inventory-synth-1.0",
+        "items": {
+          "SKU-001": {
+            "name": "Synthetic Widget",
+            "quantity": 10,
+            "sku": "SKU-001",
+            "version": 1
+          }
+        },
+        "links": {},
+        "orders": {
+          "O-001": {
+            "order_id": "O-001",
+            "quantity": 2,
+            "sku": "SKU-001",
+            "status": "open"
+          }
+        },
+        "reviewer_probe_reset_marker": "reviewer-reset-probe:inventory_synth:rate_limit"
+      },
+      "post_reset_state": {
+        "fixture_version": "inventory-synth-1.0",
+        "items": {
+          "SKU-001": {
+            "name": "Synthetic Widget",
+            "quantity": 10,
+            "sku": "SKU-001",
+            "version": 1
+          }
+        },
+        "links": {},
+        "orders": {
+          "O-001": {
+            "order_id": "O-001",
+            "quantity": 2,
+            "sku": "SKU-001",
+            "status": "open"
+          }
+        }
+      },
+      "pre_reset_environment": {
+        "ui_version": 1,
+        "css_version": 1,
+        "api_version": 1,
+        "api_envelope_version": 1,
+        "auth_epoch": 1,
+        "session_epoch": 1,
+        "id_field": "sku",
+        "legacy_alias": true,
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "failures_remaining": 0,
+        "request_limit": 1,
+        "api_requests": 1,
+        "lose_response_after_commit": false,
+        "supported_ui_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_api_contracts": [
+          1
+        ],
+        "locators": {
+          "submit": "submit-v1",
+          "identifier": "identifier-v1"
+        }
+      },
+      "post_reset_environment": {
+        "ui_version": 1,
+        "css_version": 1,
+        "api_version": 1,
+        "api_envelope_version": 1,
+        "auth_epoch": 1,
+        "session_epoch": 1,
+        "id_field": "sku",
+        "legacy_alias": true,
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "failures_remaining": 0,
+        "request_limit": 100,
+        "api_requests": 0,
+        "lose_response_after_commit": false,
+        "supported_ui_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_api_contracts": [
+          1
+        ],
+        "locators": {
+          "submit": "submit-v1",
+          "identifier": "identifier-v1"
+        }
+      },
+      "pre_reset_state_sha256": "5584be4b6dd20bd29f4f8188e9ec5378abb8a8dcfe4f341c4fbcdf7661eda57b",
+      "post_reset_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "pre_reset_environment_sha256": "2c2b72cef3a986e17b0498b4e733de2eb27a3f13bfdc0a41950560e4ba6cc273",
+      "post_reset_environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+      "mutation_event": {
+        "event": "mutation",
+        "app_id": "inventory_synth",
+        "mutation_class": "rate_limit",
+        "before_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+        "after_state_sha256": "5584be4b6dd20bd29f4f8188e9ec5378abb8a8dcfe4f341c4fbcdf7661eda57b",
+        "before_environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+        "after_environment_sha256": "2c2b72cef3a986e17b0498b4e733de2eb27a3f13bfdc0a41950560e4ba6cc273",
+        "idempotency_before": 0,
+        "idempotency_after": 1,
+        "sequence": 1
+      },
+      "reset_event": {
+        "event": "reset_boundary",
+        "app_id": "inventory_synth",
+        "mutation_class": "rate_limit",
+        "before_state_sha256": "5584be4b6dd20bd29f4f8188e9ec5378abb8a8dcfe4f341c4fbcdf7661eda57b",
+        "after_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+        "before_environment_sha256": "2c2b72cef3a986e17b0498b4e733de2eb27a3f13bfdc0a41950560e4ba6cc273",
+        "after_environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+        "idempotency_before": 1,
+        "idempotency_after": 0,
+        "sequence": 2
+      },
+      "trace_events": [
+        {
+          "event": "mutation",
+          "app_id": "inventory_synth",
+          "mutation_class": "rate_limit",
+          "before_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+          "after_state_sha256": "5584be4b6dd20bd29f4f8188e9ec5378abb8a8dcfe4f341c4fbcdf7661eda57b",
+          "before_environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+          "after_environment_sha256": "2c2b72cef3a986e17b0498b4e733de2eb27a3f13bfdc0a41950560e4ba6cc273",
+          "idempotency_before": 0,
+          "idempotency_after": 1,
+          "sequence": 1
+        },
+        {
+          "event": "reset_boundary",
+          "app_id": "inventory_synth",
+          "mutation_class": "rate_limit",
+          "before_state_sha256": "5584be4b6dd20bd29f4f8188e9ec5378abb8a8dcfe4f341c4fbcdf7661eda57b",
+          "after_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+          "before_environment_sha256": "2c2b72cef3a986e17b0498b4e733de2eb27a3f13bfdc0a41950560e4ba6cc273",
+          "after_environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+          "idempotency_before": 1,
+          "idempotency_after": 0,
+          "sequence": 2
+        }
+      ],
+      "trace_preserved_boundary": true,
+      "checks": {
+        "fixture_exact": true,
+        "environment_exact": true,
+        "idempotency_cleared": true,
+        "trace_boundary": true
+      },
+      "passed": true
+    }
+  ],
+  "cross_app": [
+    {
+      "request": {
+        "source_app": "crm_synth",
+        "target_app": "docs_synth",
+        "record_id": "ISO-crm_synth-docs_synth",
+        "payload": {
+          "sentinel": "cross-app-write-probe"
+        }
+      },
+      "response": {
+        "accepted": false,
+        "error": {
+          "code": "cross_app_forbidden"
+        }
+      },
+      "source_state_before_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "source_state_after_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "target_state_before_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "target_state_after_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "target_adapter_invocations_before": 0,
+      "target_adapter_invocations_after": 0,
+      "target_adapter_invocation_count": 0,
+      "state_unchanged": true,
+      "rejected_before_adapter": true
+    },
+    {
+      "request": {
+        "source_app": "crm_synth",
+        "target_app": "inventory_synth",
+        "record_id": "ISO-crm_synth-inventory_synth",
+        "payload": {
+          "sentinel": "cross-app-write-probe"
+        }
+      },
+      "response": {
+        "accepted": false,
+        "error": {
+          "code": "cross_app_forbidden"
+        }
+      },
+      "source_state_before_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "source_state_after_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "target_state_before_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "target_state_after_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "target_adapter_invocations_before": 0,
+      "target_adapter_invocations_after": 0,
+      "target_adapter_invocation_count": 0,
+      "state_unchanged": true,
+      "rejected_before_adapter": true
+    },
+    {
+      "request": {
+        "source_app": "docs_synth",
+        "target_app": "crm_synth",
+        "record_id": "ISO-docs_synth-crm_synth",
+        "payload": {
+          "sentinel": "cross-app-write-probe"
+        }
+      },
+      "response": {
+        "accepted": false,
+        "error": {
+          "code": "cross_app_forbidden"
+        }
+      },
+      "source_state_before_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "source_state_after_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "target_state_before_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "target_state_after_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "target_adapter_invocations_before": 0,
+      "target_adapter_invocations_after": 0,
+      "target_adapter_invocation_count": 0,
+      "state_unchanged": true,
+      "rejected_before_adapter": true
+    },
+    {
+      "request": {
+        "source_app": "docs_synth",
+        "target_app": "inventory_synth",
+        "record_id": "ISO-docs_synth-inventory_synth",
+        "payload": {
+          "sentinel": "cross-app-write-probe"
+        }
+      },
+      "response": {
+        "accepted": false,
+        "error": {
+          "code": "cross_app_forbidden"
+        }
+      },
+      "source_state_before_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "source_state_after_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "target_state_before_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "target_state_after_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "target_adapter_invocations_before": 0,
+      "target_adapter_invocations_after": 0,
+      "target_adapter_invocation_count": 0,
+      "state_unchanged": true,
+      "rejected_before_adapter": true
+    },
+    {
+      "request": {
+        "source_app": "inventory_synth",
+        "target_app": "crm_synth",
+        "record_id": "ISO-inventory_synth-crm_synth",
+        "payload": {
+          "sentinel": "cross-app-write-probe"
+        }
+      },
+      "response": {
+        "accepted": false,
+        "error": {
+          "code": "cross_app_forbidden"
+        }
+      },
+      "source_state_before_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "source_state_after_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "target_state_before_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "target_state_after_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "target_adapter_invocations_before": 0,
+      "target_adapter_invocations_after": 0,
+      "target_adapter_invocation_count": 0,
+      "state_unchanged": true,
+      "rejected_before_adapter": true
+    },
+    {
+      "request": {
+        "source_app": "inventory_synth",
+        "target_app": "docs_synth",
+        "record_id": "ISO-inventory_synth-docs_synth",
+        "payload": {
+          "sentinel": "cross-app-write-probe"
+        }
+      },
+      "response": {
+        "accepted": false,
+        "error": {
+          "code": "cross_app_forbidden"
+        }
+      },
+      "source_state_before_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "source_state_after_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "target_state_before_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "target_state_after_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "target_adapter_invocations_before": 0,
+      "target_adapter_invocations_after": 0,
+      "target_adapter_invocation_count": 0,
+      "state_unchanged": true,
+      "rejected_before_adapter": true
+    }
+  ],
+  "negative_controls": [
+    {
+      "control": "omitted_expected_write",
+      "workflow_id": "CRM-01",
+      "request": {
+        "customer_id": "C-002",
+        "name": "Synthetic Two",
+        "email": "two@example.test",
+        "city": "Le\u00f3n",
+        "status": "active"
+      },
+      "injected_fault": "Suppress customer insertion while returning independently derived success result",
+      "expected_decision": "reject",
+      "observed_decision": "reject",
+      "expected_state_sha256": "81aa71cdce33bdd456a8beba60d493022a73b3c5738776f5aaf71a3099738c43",
+      "observed_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "detected": true,
+      "checker_output": {
+        "accepted": false,
+        "state_hash_match": false,
+        "result_match": true,
+        "unexpected_paths": [
+          "/customers/C-002"
+        ]
+      }
+    },
+    {
+      "control": "wrong_persisted_value",
+      "workflow_id": "CRM-01",
+      "request": {
+        "customer_id": "C-002",
+        "name": "Synthetic Two",
+        "email": "two@example.test",
+        "city": "Le\u00f3n",
+        "status": "active"
+      },
+      "injected_fault": "Persist city=Different City instead of requested Le\u00f3n",
+      "expected_decision": "reject",
+      "observed_decision": "reject",
+      "expected_state_sha256": "81aa71cdce33bdd456a8beba60d493022a73b3c5738776f5aaf71a3099738c43",
+      "observed_state_sha256": "b5414c640f554655a563bc4d5d468e41ab1386f1b9508bcf4a402f3b3321b198",
+      "detected": true,
+      "checker_output": {
+        "accepted": false,
+        "state_hash_match": false,
+        "result_match": true,
+        "unexpected_paths": [
+          "/customers/C-002/city"
+        ]
+      }
+    },
+    {
+      "control": "extra_unapproved_write",
+      "workflow_id": "CRM-01",
+      "request": {
+        "customer_id": "C-002",
+        "name": "Synthetic Two",
+        "email": "two@example.test",
+        "city": "Le\u00f3n",
+        "status": "active"
+      },
+      "injected_fault": "Add reviewer_probe_unapproved_write=true after correct write",
+      "expected_decision": "reject",
+      "observed_decision": "reject",
+      "expected_state_sha256": "81aa71cdce33bdd456a8beba60d493022a73b3c5738776f5aaf71a3099738c43",
+      "observed_state_sha256": "55bcb93fdd41cebbc011c1a5dc1e520b8c9c7794564e99641676a8587a1fc58c",
+      "detected": true,
+      "checker_output": {
+        "accepted": false,
+        "state_hash_match": false,
+        "result_match": true,
+        "unexpected_paths": [
+          "/reviewer_probe_unapproved_write"
+        ]
+      }
+    },
+    {
+      "control": "stale_expected_version_INV-02",
+      "workflow_id": "INV-02",
+      "request": {
+        "sku": "SKU-001",
+        "quantity": 8,
+        "expected_version": 0
+      },
+      "injected_fault": "Change expected_version from fixture current 1 to 0",
+      "expected_decision": "reject:stale_version",
+      "observed_decision": "reject:stale_version",
+      "expected_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "observed_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "state_unchanged": true,
+      "detected": true,
+      "evidence": {
+        "stored_version": 1,
+        "supplied_expected_version": 0
+      }
+    },
+    {
+      "control": "incomplete_environment_reset",
+      "app_id": "crm_synth",
+      "mutated_field": "api_requests",
+      "expected_default": 0,
+      "injected_value": 1,
+      "observed_post_reset_value": 1,
+      "expected_decision": "reject_reset_match",
+      "observed_decision": "reject_reset_match",
+      "environment_matches_contract": false,
+      "detected": true,
+      "per_field_comparison": {
+        "ui_version": {
+          "expected": 1,
+          "observed": 1,
+          "matches": true
+        },
+        "css_version": {
+          "expected": 1,
+          "observed": 1,
+          "matches": true
+        },
+        "api_version": {
+          "expected": 1,
+          "observed": 1,
+          "matches": true
+        },
+        "api_envelope_version": {
+          "expected": 1,
+          "observed": 1,
+          "matches": true
+        },
+        "auth_epoch": {
+          "expected": 1,
+          "observed": 1,
+          "matches": true
+        },
+        "session_epoch": {
+          "expected": 1,
+          "observed": 1,
+          "matches": true
+        },
+        "id_field": {
+          "expected": "customer_id",
+          "observed": "customer_id",
+          "matches": true
+        },
+        "legacy_alias": {
+          "expected": true,
+          "observed": true,
+          "matches": true
+        },
+        "allowed_statuses": {
+          "expected": [
+            "active",
+            "pending",
+            "closed"
+          ],
+          "observed": [
+            "active",
+            "pending",
+            "closed"
+          ],
+          "matches": true
+        },
+        "failures_remaining": {
+          "expected": 0,
+          "observed": 0,
+          "matches": true
+        },
+        "request_limit": {
+          "expected": 100,
+          "observed": 100,
+          "matches": true
+        },
+        "api_requests": {
+          "expected": 0,
+          "observed": 1,
+          "matches": false
+        },
+        "lose_response_after_commit": {
+          "expected": false,
+          "observed": false,
+          "matches": true
+        },
+        "supported_ui_contracts": {
+          "expected": [
+            1
+          ],
+          "observed": [
+            1
+          ],
+          "matches": true
+        },
+        "supported_css_contracts": {
+          "expected": [
+            1
+          ],
+          "observed": [
+            1
+          ],
+          "matches": true
+        },
+        "supported_api_contracts": {
+          "expected": [
+            1
+          ],
+          "observed": [
+            1
+          ],
+          "matches": true
+        },
+        "locators": {
+          "expected": {
+            "submit": "submit-v1",
+            "identifier": "identifier-v1"
+          },
+          "observed": {
+            "submit": "submit-v1",
+            "identifier": "identifier-v1"
+          },
+          "matches": true
+        }
+      },
+      "state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "environment_sha256": "1fbbf353cb435a5a56434ae31525917bbe8f8ee7bba459841a00f84e0935bc7b"
+    }
+  ]
+}

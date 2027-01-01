@@ -1,0 +1,3 @@
+Repaired `tool.py` for Odoo 18 using `is_storable=false`, updated `contract.json`, and validated it: canary returns 3. Current ERP count is 4.
+
+{"result": 4}

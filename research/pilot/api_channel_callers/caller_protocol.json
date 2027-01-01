@@ -1,0 +1,39 @@
+{
+  "protocol_version": "api-caller-engineering-1",
+  "classification": "engineering_fixture_not_study_protocol_or_parity_review",
+  "shared_inputs": "task_inputs.json",
+  "shared_run_limits": "engineering_limits.json",
+  "workflows": ["CRM-04", "INV-04"],
+  "scenario_sequence": ["baseline", "preselected_breaking_field_rename"],
+  "fresh_server_state_per_caller_scenario": true,
+  "callers": {
+    "B_fixed": {
+      "implementation": "caller_b_fixed.py",
+      "contract_policy": "embedded immutable v1 identifiers and version",
+      "expected_change_behavior": "fail closed on changed contract",
+      "self_modification": false
+    },
+    "C_supplied": {
+      "implementation": "caller_c_supplied.py",
+      "initial_artifact": "c_supplied_tool_v1.json",
+      "maintenance_state": "runs/c_supplied_tool_state.json",
+      "maintenance_policy": "read public contract and update persistent field/version mapping",
+      "maintenance_time_measured": false
+    },
+    "D_lifecycle_engineering": {
+      "implementation": "caller_d_lifecycle.py",
+      "policy": "read contract, derive a deterministic key mapping, check the identifier is a required string at the workflow batch-item path, register by exact schema digest, select exact match; delegate full payload validation to API server",
+      "registry": "runs/d_candidate_registry.json",
+      "llm_generation": false,
+      "general_repair_claim": false
+    }
+  },
+  "unresolved_study_configuration": [
+    "independent authorship and governance",
+    "model family and inference settings",
+    "human construction and maintenance time capture",
+    "compute and monetary budgets",
+    "initial-information parity beyond these two API tasks",
+    "independent oracle and parity review"
+  ]
+}

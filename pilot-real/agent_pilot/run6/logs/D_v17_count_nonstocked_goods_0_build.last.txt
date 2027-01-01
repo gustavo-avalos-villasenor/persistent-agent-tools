@@ -1,0 +1,9 @@
+Built and validated:
+
+- `tool.py`
+- `signature.json`
+- `contract.json`
+
+The tool queried Odoo successfully and found 3 matching active consumable product templates.
+
+{"result":3}

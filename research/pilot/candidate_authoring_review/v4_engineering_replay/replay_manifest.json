@@ -1,0 +1,34 @@
+{
+  "artifact_set": "multiflow D-path local engineering replay",
+  "status": "engineering evidence only; not study-arm parity",
+  "sha256": {
+    "runtime/multiflow_runtime.py": "7281cb8f3a03487f618e9ec3de29676cfc009fc5da904551370ad0d80f862d6c",
+    "runtime/README.md": "2ba4ca005af219d481438f665b11d0a09f1ad633ff44362fb34ed67db92342da",
+    "static_schema_validation.json": "8e85662929abfade59e93cdf1b3de91032074bd2258a27029b3ddb1736963607",
+    "engineering_replay.json": "3edf743bce0396366a865573bb0383b82f75174d1670d3f5845ed7c2757ae0b2",
+    "candidate/CRM-01.json": "ef22443b3046ac73bdf147dcae1f745bfa5354bd9f1bb3ed1ceef13861e3e5cd",
+    "candidate/CRM-02.json": "e2b39522a3222a227fd3eeaf99fd0d90ca8903b76d81d182ada95534178730e0",
+    "candidate/CRM-03.json": "334535ded93780001786162cf12dde7ff87620853cc868644ac30cf764b92544",
+    "candidate/CRM-04.json": "a46ac36ab913c0be4ebd5543d98fefec905a0ba4977afb3ee2e69d8e81fc5f11",
+    "candidate/DOC-01.json": "88c3a87eac51342b79d5e293ab7d1ebe8bb1bda4fc9ee9e271ec427e349bfce7",
+    "candidate/DOC-02.json": "69e22213571d0cbcddfe9a4d4adcfa8e8246415a2d3795a59227fdc1269b6063",
+    "candidate/DOC-03.json": "f3737dc1248ae9476f303ecf36b51a3ad51689d35c423abed5a0c68aba3cfee8",
+    "candidate/DOC-04.json": "481d4237037d59ea165ae1c2f2bf385ebae035e1dd763dbb1bf3bdd06d18a2f2",
+    "candidate/INV-01.json": "128fd90a7a8bba8b0e914e6d29705299c2ba6e80a7ba66252080a6b0fa0ba9a7",
+    "candidate/INV-02.json": "607f367b1e66772997106868bc8bf495fbb74b2ad5e799519f09953da94f1f9c",
+    "candidate/INV-03.json": "52c55c9532e944ca013d6ecca32c8769470efe8a98226965fa1fc60354fcfc60",
+    "candidate/INV-04.json": "19d303441ccaed53d526b5a73314af4b1cb36c1d2d887e39aef4c0e500fe81e3",
+    "superseded_author_draft_report.json": "a344a994f8025509f17b7502fcd6017cf7a9d7b076dbd5c9ff6ee4ef250ecaa0",
+    "paper/main.tex": "f48c0a0bebe85dc2626fc515e3a23e1913454e63c6c7e733c2e4f41ac1c56580",
+    "paper/main.pdf": "1a8ed1f94cbffd3b5a2500b83eb80bff51824b29f4560c44bd3352c8624dc93a",
+    "manifest.json": "5c48e00f3b1cfbf2866ca35da7cfb6548e4a4faafe3b916d9651d48a87d45ed6",
+    "run_engineering_replay.py": "f830108926467374ca943bc8142718491f79beabdc1686fd8494dcb2eb50205a"
+  },
+  "claims": {
+    "workflow_oracle_matches": "12/12",
+    "negative_no_write_probes": "5/5",
+    "parity_claimed": false,
+    "oracle_validity_claimed": false,
+    "participant_data": false
+  }
+}

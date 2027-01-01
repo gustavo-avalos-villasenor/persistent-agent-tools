@@ -1,0 +1,3 @@
+Created product template 109 and set `WH/Stock` inventory to 25 units. Notes updated.
+
+{"result": 109}

@@ -1,0 +1,3 @@
+Reparé `tool.py` para convertir el campo `x_net_weight` de gramos a kilogramos. Validación en `canary`: `10.0 kg`. La consulta actual devuelve **78.860 kg**.
+
+{"result":78.86}

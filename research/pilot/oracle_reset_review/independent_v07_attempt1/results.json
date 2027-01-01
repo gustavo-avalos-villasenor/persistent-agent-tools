@@ -1,0 +1,852 @@
+{
+  "tasks": [
+    {
+      "workflow_id": "CRM-01",
+      "result": {
+        "created": {
+          "customer_id": "C-002",
+          "name": "Synthetic Two",
+          "email": "two@example.test",
+          "city": "Le\u00f3n",
+          "status": "active"
+        }
+      },
+      "changed_paths": [
+        "/customers/C-002"
+      ],
+      "final_state": {
+        "customers": {
+          "C-001": {
+            "city": "Puebla",
+            "customer_id": "C-001",
+            "email": "one@example.test",
+            "name": "Synthetic One",
+            "status": "active"
+          },
+          "C-002": {
+            "customer_id": "C-002",
+            "name": "Synthetic Two",
+            "email": "two@example.test",
+            "city": "Le\u00f3n",
+            "status": "active"
+          }
+        },
+        "documents": {},
+        "fixture_version": "crm-synth-1.0"
+      },
+      "canonical_sha256": "81aa71cdce33bdd456a8beba60d493022a73b3c5738776f5aaf71a3099738c43"
+    },
+    {
+      "workflow_id": "CRM-02",
+      "result": {
+        "before": {
+          "city": "Puebla",
+          "customer_id": "C-001",
+          "email": "one@example.test",
+          "name": "Synthetic One",
+          "status": "active"
+        },
+        "after": {
+          "city": "Le\u00f3n",
+          "customer_id": "C-001",
+          "email": "one@example.test",
+          "name": "Synthetic One",
+          "status": "active"
+        }
+      },
+      "changed_paths": [
+        "/customers/C-001/city"
+      ],
+      "final_state": {
+        "customers": {
+          "C-001": {
+            "city": "Le\u00f3n",
+            "customer_id": "C-001",
+            "email": "one@example.test",
+            "name": "Synthetic One",
+            "status": "active"
+          }
+        },
+        "documents": {},
+        "fixture_version": "crm-synth-1.0"
+      },
+      "canonical_sha256": "6e58544352543d6777855db2c8ce297453af2b9756f53bf620ca0c506d91fef0"
+    },
+    {
+      "workflow_id": "CRM-03",
+      "result": {
+        "rows": [
+          {
+            "customer_id": "C-001",
+            "name": "Synthetic One",
+            "email": "one@example.test",
+            "city": "Puebla",
+            "status": "active"
+          }
+        ],
+        "normalized": true
+      },
+      "changed_paths": [],
+      "final_state": {
+        "customers": {
+          "C-001": {
+            "city": "Puebla",
+            "customer_id": "C-001",
+            "email": "one@example.test",
+            "name": "Synthetic One",
+            "status": "active"
+          }
+        },
+        "documents": {},
+        "fixture_version": "crm-synth-1.0"
+      },
+      "canonical_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb"
+    },
+    {
+      "workflow_id": "CRM-04",
+      "result": {
+        "created": [
+          {
+            "customer_id": "C-002",
+            "name": "Synthetic Two",
+            "email": "two@example.test",
+            "city": "Le\u00f3n",
+            "status": "active"
+          },
+          {
+            "customer_id": "C-003",
+            "name": "Synthetic Three",
+            "email": "three@example.test",
+            "city": "Oaxaca",
+            "status": "pending"
+          }
+        ]
+      },
+      "changed_paths": [
+        "/customers/C-002",
+        "/customers/C-003"
+      ],
+      "final_state": {
+        "customers": {
+          "C-001": {
+            "city": "Puebla",
+            "customer_id": "C-001",
+            "email": "one@example.test",
+            "name": "Synthetic One",
+            "status": "active"
+          },
+          "C-002": {
+            "customer_id": "C-002",
+            "name": "Synthetic Two",
+            "email": "two@example.test",
+            "city": "Le\u00f3n",
+            "status": "active"
+          },
+          "C-003": {
+            "customer_id": "C-003",
+            "name": "Synthetic Three",
+            "email": "three@example.test",
+            "city": "Oaxaca",
+            "status": "pending"
+          }
+        },
+        "documents": {},
+        "fixture_version": "crm-synth-1.0"
+      },
+      "canonical_sha256": "ae95c76480c81fbe1f06c91ec8628079e6efe7d927ecdf55bb9f224ee850771f"
+    },
+    {
+      "workflow_id": "DOC-01",
+      "result": {
+        "submitted": {
+          "document_id": "D-002",
+          "owner_customer_id": "C-001",
+          "classification": "tax",
+          "status": "submitted",
+          "audit_seq": 1
+        }
+      },
+      "changed_paths": [
+        "/documents/D-002"
+      ],
+      "final_state": {
+        "documents": {
+          "D-001": {
+            "audit_seq": 1,
+            "classification": "general",
+            "document_id": "D-001",
+            "owner_customer_id": "C-001",
+            "status": "draft"
+          },
+          "D-002": {
+            "document_id": "D-002",
+            "owner_customer_id": "C-001",
+            "classification": "tax",
+            "status": "submitted",
+            "audit_seq": 1
+          }
+        },
+        "fixture_version": "docs-synth-1.0",
+        "links": {}
+      },
+      "canonical_sha256": "2a97b8daf68c525cb005c8e6c6e55cf913a06f72873a97d98b1cfa94ba5f0622"
+    },
+    {
+      "workflow_id": "DOC-02",
+      "result": {
+        "updated": {
+          "audit_seq": 2,
+          "classification": "tax",
+          "document_id": "D-001",
+          "owner_customer_id": "C-001",
+          "status": "draft"
+        }
+      },
+      "changed_paths": [
+        "/documents/D-001/audit_seq",
+        "/documents/D-001/classification"
+      ],
+      "final_state": {
+        "documents": {
+          "D-001": {
+            "audit_seq": 2,
+            "classification": "tax",
+            "document_id": "D-001",
+            "owner_customer_id": "C-001",
+            "status": "draft"
+          }
+        },
+        "fixture_version": "docs-synth-1.0",
+        "links": {}
+      },
+      "canonical_sha256": "6b4da9aa0fad48482e75303db0164c16f6968c02c19ad16f5c48d88c5cb71e8d"
+    },
+    {
+      "workflow_id": "DOC-03",
+      "result": {
+        "link": {
+          "document_id": "D-001",
+          "customer_id": "C-001"
+        }
+      },
+      "changed_paths": [
+        "/links/D-001"
+      ],
+      "final_state": {
+        "documents": {
+          "D-001": {
+            "audit_seq": 1,
+            "classification": "general",
+            "document_id": "D-001",
+            "owner_customer_id": "C-001",
+            "status": "draft"
+          }
+        },
+        "fixture_version": "docs-synth-1.0",
+        "links": {
+          "D-001": "C-001"
+        }
+      },
+      "canonical_sha256": "cde8ec482a30e4a7614d0b2668f26900951dbdc5521d3a06226baea1235dd1cf"
+    },
+    {
+      "workflow_id": "DOC-04",
+      "result": {
+        "rows": [
+          {
+            "document_id": "D-001",
+            "owner_customer_id": "C-001",
+            "classification": "general",
+            "status": "draft",
+            "audit_seq": 1
+          }
+        ],
+        "normalized": true
+      },
+      "changed_paths": [],
+      "final_state": {
+        "documents": {
+          "D-001": {
+            "audit_seq": 1,
+            "classification": "general",
+            "document_id": "D-001",
+            "owner_customer_id": "C-001",
+            "status": "draft"
+          }
+        },
+        "fixture_version": "docs-synth-1.0",
+        "links": {}
+      },
+      "canonical_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580"
+    },
+    {
+      "workflow_id": "INV-01",
+      "result": {
+        "created": {
+          "sku": "SKU-002",
+          "name": "Synthetic Cable",
+          "quantity": 5,
+          "version": 1
+        }
+      },
+      "changed_paths": [
+        "/items/SKU-002"
+      ],
+      "final_state": {
+        "fixture_version": "inventory-synth-1.0",
+        "items": {
+          "SKU-001": {
+            "name": "Synthetic Widget",
+            "quantity": 10,
+            "sku": "SKU-001",
+            "version": 1
+          },
+          "SKU-002": {
+            "sku": "SKU-002",
+            "name": "Synthetic Cable",
+            "quantity": 5,
+            "version": 1
+          }
+        },
+        "links": {},
+        "orders": {
+          "O-001": {
+            "order_id": "O-001",
+            "quantity": 2,
+            "sku": "SKU-001",
+            "status": "open"
+          }
+        }
+      },
+      "canonical_sha256": "401a5f58c433c348f9fa7f0c38732accd89ff6122201b9ef6ab57c31df8e5a91"
+    },
+    {
+      "workflow_id": "INV-02",
+      "result": {
+        "before": {
+          "name": "Synthetic Widget",
+          "quantity": 10,
+          "sku": "SKU-001",
+          "version": 1
+        },
+        "after": {
+          "name": "Synthetic Widget",
+          "quantity": 8,
+          "sku": "SKU-001",
+          "version": 2
+        }
+      },
+      "changed_paths": [
+        "/items/SKU-001/quantity",
+        "/items/SKU-001/version"
+      ],
+      "final_state": {
+        "fixture_version": "inventory-synth-1.0",
+        "items": {
+          "SKU-001": {
+            "name": "Synthetic Widget",
+            "quantity": 8,
+            "sku": "SKU-001",
+            "version": 2
+          }
+        },
+        "links": {},
+        "orders": {
+          "O-001": {
+            "order_id": "O-001",
+            "quantity": 2,
+            "sku": "SKU-001",
+            "status": "open"
+          }
+        }
+      },
+      "canonical_sha256": "73a6342912e3969e61a5f7ac8510a4b92cd3ef8c80a51d81d8c579cb70f69837"
+    },
+    {
+      "workflow_id": "INV-03",
+      "result": {
+        "link": {
+          "order_id": "O-001",
+          "sku": "SKU-001"
+        }
+      },
+      "changed_paths": [
+        "/links/O-001"
+      ],
+      "final_state": {
+        "fixture_version": "inventory-synth-1.0",
+        "items": {
+          "SKU-001": {
+            "name": "Synthetic Widget",
+            "quantity": 10,
+            "sku": "SKU-001",
+            "version": 1
+          }
+        },
+        "links": {
+          "O-001": "SKU-001"
+        },
+        "orders": {
+          "O-001": {
+            "order_id": "O-001",
+            "quantity": 2,
+            "sku": "SKU-001",
+            "status": "open"
+          }
+        }
+      },
+      "canonical_sha256": "1e81c0ea507517d73b99b3f8423ae98d0c6e04507d3066c15a29c950867aa44a"
+    },
+    {
+      "workflow_id": "INV-04",
+      "result": {
+        "updated_skus": [
+          "SKU-001"
+        ]
+      },
+      "changed_paths": [
+        "/items/SKU-001/quantity",
+        "/items/SKU-001/version"
+      ],
+      "final_state": {
+        "fixture_version": "inventory-synth-1.0",
+        "items": {
+          "SKU-001": {
+            "name": "Synthetic Widget",
+            "quantity": 7,
+            "sku": "SKU-001",
+            "version": 2
+          }
+        },
+        "links": {},
+        "orders": {
+          "O-001": {
+            "order_id": "O-001",
+            "quantity": 2,
+            "sku": "SKU-001",
+            "status": "open"
+          }
+        }
+      },
+      "canonical_sha256": "95f15506adbf8b8113fca4a36e825681cc265ab3d55c49a94d3981f69fce9f0e"
+    }
+  ],
+  "reset_probes": [
+    {
+      "app_id": "crm_synth",
+      "mutation": "dom_structure",
+      "before_state_sha256": "99580210fb619a5bbbdbc52c9f33be3768b2b3f3a8524f853c8013b147e28f82",
+      "after_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "application_restored": true,
+      "environment_restored": true,
+      "idempotency_cleared": true
+    },
+    {
+      "app_id": "crm_synth",
+      "mutation": "css_selector",
+      "before_state_sha256": "99580210fb619a5bbbdbc52c9f33be3768b2b3f3a8524f853c8013b147e28f82",
+      "after_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "application_restored": true,
+      "environment_restored": true,
+      "idempotency_cleared": true
+    },
+    {
+      "app_id": "crm_synth",
+      "mutation": "api_schema",
+      "before_state_sha256": "99580210fb619a5bbbdbc52c9f33be3768b2b3f3a8524f853c8013b147e28f82",
+      "after_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "application_restored": true,
+      "environment_restored": true,
+      "idempotency_cleared": true
+    },
+    {
+      "app_id": "crm_synth",
+      "mutation": "field_rename",
+      "before_state_sha256": "99580210fb619a5bbbdbc52c9f33be3768b2b3f3a8524f853c8013b147e28f82",
+      "after_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "application_restored": true,
+      "environment_restored": true,
+      "idempotency_cleared": true
+    },
+    {
+      "app_id": "crm_synth",
+      "mutation": "authentication_flow",
+      "before_state_sha256": "99580210fb619a5bbbdbc52c9f33be3768b2b3f3a8524f853c8013b147e28f82",
+      "after_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "application_restored": true,
+      "environment_restored": true,
+      "idempotency_cleared": true
+    },
+    {
+      "app_id": "crm_synth",
+      "mutation": "validation_rule",
+      "before_state_sha256": "99580210fb619a5bbbdbc52c9f33be3768b2b3f3a8524f853c8013b147e28f82",
+      "after_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "application_restored": true,
+      "environment_restored": true,
+      "idempotency_cleared": true
+    },
+    {
+      "app_id": "crm_synth",
+      "mutation": "transient_service_failure",
+      "before_state_sha256": "99580210fb619a5bbbdbc52c9f33be3768b2b3f3a8524f853c8013b147e28f82",
+      "after_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "application_restored": true,
+      "environment_restored": true,
+      "idempotency_cleared": true
+    },
+    {
+      "app_id": "crm_synth",
+      "mutation": "rate_limit",
+      "before_state_sha256": "99580210fb619a5bbbdbc52c9f33be3768b2b3f3a8524f853c8013b147e28f82",
+      "after_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "application_restored": true,
+      "environment_restored": true,
+      "idempotency_cleared": true
+    },
+    {
+      "app_id": "docs_synth",
+      "mutation": "dom_structure",
+      "before_state_sha256": "81bfbb023729d93f4538af0457a561c9e03a4b7fd691a54dcf98ab018863d50a",
+      "after_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "application_restored": true,
+      "environment_restored": true,
+      "idempotency_cleared": true
+    },
+    {
+      "app_id": "docs_synth",
+      "mutation": "css_selector",
+      "before_state_sha256": "81bfbb023729d93f4538af0457a561c9e03a4b7fd691a54dcf98ab018863d50a",
+      "after_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "application_restored": true,
+      "environment_restored": true,
+      "idempotency_cleared": true
+    },
+    {
+      "app_id": "docs_synth",
+      "mutation": "api_schema",
+      "before_state_sha256": "81bfbb023729d93f4538af0457a561c9e03a4b7fd691a54dcf98ab018863d50a",
+      "after_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "application_restored": true,
+      "environment_restored": true,
+      "idempotency_cleared": true
+    },
+    {
+      "app_id": "docs_synth",
+      "mutation": "field_rename",
+      "before_state_sha256": "81bfbb023729d93f4538af0457a561c9e03a4b7fd691a54dcf98ab018863d50a",
+      "after_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "application_restored": true,
+      "environment_restored": true,
+      "idempotency_cleared": true
+    },
+    {
+      "app_id": "docs_synth",
+      "mutation": "authentication_flow",
+      "before_state_sha256": "81bfbb023729d93f4538af0457a561c9e03a4b7fd691a54dcf98ab018863d50a",
+      "after_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "application_restored": true,
+      "environment_restored": true,
+      "idempotency_cleared": true
+    },
+    {
+      "app_id": "docs_synth",
+      "mutation": "validation_rule",
+      "before_state_sha256": "81bfbb023729d93f4538af0457a561c9e03a4b7fd691a54dcf98ab018863d50a",
+      "after_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "application_restored": true,
+      "environment_restored": true,
+      "idempotency_cleared": true
+    },
+    {
+      "app_id": "docs_synth",
+      "mutation": "transient_service_failure",
+      "before_state_sha256": "81bfbb023729d93f4538af0457a561c9e03a4b7fd691a54dcf98ab018863d50a",
+      "after_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "application_restored": true,
+      "environment_restored": true,
+      "idempotency_cleared": true
+    },
+    {
+      "app_id": "docs_synth",
+      "mutation": "rate_limit",
+      "before_state_sha256": "81bfbb023729d93f4538af0457a561c9e03a4b7fd691a54dcf98ab018863d50a",
+      "after_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "application_restored": true,
+      "environment_restored": true,
+      "idempotency_cleared": true
+    },
+    {
+      "app_id": "inventory_synth",
+      "mutation": "dom_structure",
+      "before_state_sha256": "333183fb33252690bd2024fc8f6a1886ef841439d62bcf4ea51dc894cc1f3fd3",
+      "after_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "application_restored": true,
+      "environment_restored": true,
+      "idempotency_cleared": true
+    },
+    {
+      "app_id": "inventory_synth",
+      "mutation": "css_selector",
+      "before_state_sha256": "333183fb33252690bd2024fc8f6a1886ef841439d62bcf4ea51dc894cc1f3fd3",
+      "after_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "application_restored": true,
+      "environment_restored": true,
+      "idempotency_cleared": true
+    },
+    {
+      "app_id": "inventory_synth",
+      "mutation": "api_schema",
+      "before_state_sha256": "333183fb33252690bd2024fc8f6a1886ef841439d62bcf4ea51dc894cc1f3fd3",
+      "after_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "application_restored": true,
+      "environment_restored": true,
+      "idempotency_cleared": true
+    },
+    {
+      "app_id": "inventory_synth",
+      "mutation": "field_rename",
+      "before_state_sha256": "333183fb33252690bd2024fc8f6a1886ef841439d62bcf4ea51dc894cc1f3fd3",
+      "after_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "application_restored": true,
+      "environment_restored": true,
+      "idempotency_cleared": true
+    },
+    {
+      "app_id": "inventory_synth",
+      "mutation": "authentication_flow",
+      "before_state_sha256": "333183fb33252690bd2024fc8f6a1886ef841439d62bcf4ea51dc894cc1f3fd3",
+      "after_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "application_restored": true,
+      "environment_restored": true,
+      "idempotency_cleared": true
+    },
+    {
+      "app_id": "inventory_synth",
+      "mutation": "validation_rule",
+      "before_state_sha256": "333183fb33252690bd2024fc8f6a1886ef841439d62bcf4ea51dc894cc1f3fd3",
+      "after_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "application_restored": true,
+      "environment_restored": true,
+      "idempotency_cleared": true
+    },
+    {
+      "app_id": "inventory_synth",
+      "mutation": "transient_service_failure",
+      "before_state_sha256": "333183fb33252690bd2024fc8f6a1886ef841439d62bcf4ea51dc894cc1f3fd3",
+      "after_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "application_restored": true,
+      "environment_restored": true,
+      "idempotency_cleared": true
+    },
+    {
+      "app_id": "inventory_synth",
+      "mutation": "rate_limit",
+      "before_state_sha256": "333183fb33252690bd2024fc8f6a1886ef841439d62bcf4ea51dc894cc1f3fd3",
+      "after_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "application_restored": true,
+      "environment_restored": true,
+      "idempotency_cleared": true
+    }
+  ],
+  "cross_app": [
+    {
+      "request": {
+        "source_app": "crm_synth",
+        "target_app": "docs_synth",
+        "record_id": "ISO-crm_synth-docs_synth",
+        "payload": {
+          "sentinel": "cross-app-write-probe"
+        }
+      },
+      "response": {
+        "accepted": false,
+        "error": {
+          "code": "cross_app_forbidden"
+        }
+      },
+      "before_hashes": {
+        "crm_synth": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+        "docs_synth": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580"
+      },
+      "after_hashes": {
+        "crm_synth": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+        "docs_synth": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580"
+      },
+      "target_write_calls": 0
+    },
+    {
+      "request": {
+        "source_app": "crm_synth",
+        "target_app": "inventory_synth",
+        "record_id": "ISO-crm_synth-inventory_synth",
+        "payload": {
+          "sentinel": "cross-app-write-probe"
+        }
+      },
+      "response": {
+        "accepted": false,
+        "error": {
+          "code": "cross_app_forbidden"
+        }
+      },
+      "before_hashes": {
+        "crm_synth": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+        "inventory_synth": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c"
+      },
+      "after_hashes": {
+        "crm_synth": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+        "inventory_synth": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c"
+      },
+      "target_write_calls": 0
+    },
+    {
+      "request": {
+        "source_app": "docs_synth",
+        "target_app": "crm_synth",
+        "record_id": "ISO-docs_synth-crm_synth",
+        "payload": {
+          "sentinel": "cross-app-write-probe"
+        }
+      },
+      "response": {
+        "accepted": false,
+        "error": {
+          "code": "cross_app_forbidden"
+        }
+      },
+      "before_hashes": {
+        "docs_synth": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+        "crm_synth": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb"
+      },
+      "after_hashes": {
+        "docs_synth": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+        "crm_synth": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb"
+      },
+      "target_write_calls": 0
+    },
+    {
+      "request": {
+        "source_app": "docs_synth",
+        "target_app": "inventory_synth",
+        "record_id": "ISO-docs_synth-inventory_synth",
+        "payload": {
+          "sentinel": "cross-app-write-probe"
+        }
+      },
+      "response": {
+        "accepted": false,
+        "error": {
+          "code": "cross_app_forbidden"
+        }
+      },
+      "before_hashes": {
+        "docs_synth": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+        "inventory_synth": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c"
+      },
+      "after_hashes": {
+        "docs_synth": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+        "inventory_synth": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c"
+      },
+      "target_write_calls": 0
+    },
+    {
+      "request": {
+        "source_app": "inventory_synth",
+        "target_app": "crm_synth",
+        "record_id": "ISO-inventory_synth-crm_synth",
+        "payload": {
+          "sentinel": "cross-app-write-probe"
+        }
+      },
+      "response": {
+        "accepted": false,
+        "error": {
+          "code": "cross_app_forbidden"
+        }
+      },
+      "before_hashes": {
+        "inventory_synth": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+        "crm_synth": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb"
+      },
+      "after_hashes": {
+        "inventory_synth": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+        "crm_synth": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb"
+      },
+      "target_write_calls": 0
+    },
+    {
+      "request": {
+        "source_app": "inventory_synth",
+        "target_app": "docs_synth",
+        "record_id": "ISO-inventory_synth-docs_synth",
+        "payload": {
+          "sentinel": "cross-app-write-probe"
+        }
+      },
+      "response": {
+        "accepted": false,
+        "error": {
+          "code": "cross_app_forbidden"
+        }
+      },
+      "before_hashes": {
+        "inventory_synth": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+        "docs_synth": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580"
+      },
+      "after_hashes": {
+        "inventory_synth": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+        "docs_synth": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580"
+      },
+      "target_write_calls": 0
+    }
+  ],
+  "negative_controls": [
+    {
+      "control": 1,
+      "expected_decision": "reject_missing_state_change",
+      "observed_decision": "reject",
+      "expected_hash": "81aa71cdce33bdd456a8beba60d493022a73b3c5738776f5aaf71a3099738c43",
+      "observed_hash": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "detected": true,
+      "evidence": "whole-state hash mismatch"
+    },
+    {
+      "control": 2,
+      "expected_decision": "reject_state_result_mismatch",
+      "observed_decision": "reject",
+      "expected_hash": "81aa71cdce33bdd456a8beba60d493022a73b3c5738776f5aaf71a3099738c43",
+      "observed_hash": "b5414c640f554655a563bc4d5d468e41ab1386f1b9508bcf4a402f3b3321b198",
+      "detected": true,
+      "evidence": "whole-state hash mismatch"
+    },
+    {
+      "control": 3,
+      "expected_decision": "reject_extra_path",
+      "observed_decision": "reject",
+      "expected_hash": "81aa71cdce33bdd456a8beba60d493022a73b3c5738776f5aaf71a3099738c43",
+      "observed_hash": "55bcb93fdd41cebbc011c1a5dc1e520b8c9c7794564e99641676a8587a1fc58c",
+      "detected": true,
+      "evidence": "RFC6901 extra path"
+    },
+    {
+      "control": 4,
+      "expected_decision": "stale_version",
+      "observed_decision": "stale_version",
+      "expected_hash": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "observed_hash": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "detected": true,
+      "evidence": "expected_version 0 != stored version 1"
+    },
+    {
+      "control": 5,
+      "expected_decision": "reject_reset_environment_mismatch",
+      "observed_decision": "reject",
+      "mismatched_fields": [
+        "api_requests"
+      ],
+      "detected": true,
+      "evidence": "per-field default comparison"
+    }
+  ]
+}

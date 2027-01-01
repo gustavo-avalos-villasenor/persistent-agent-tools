@@ -1,0 +1,3 @@
+Created and validated [tool.py](/home/Papers/Determ/pilot-ws/run3/D/stock_on_hand_report/tool.py) and [contract.json](/home/Papers/Determ/pilot-ws/run3/D/stock_on_hand_report/contract.json). The ERP query succeeded.
+
+{"result":1719.0}

@@ -1,0 +1,3 @@
+Created the stocked product and set its `WH/Stock` quantity to 25 units. Verified the product is tracked in inventory.
+
+{"result": 51}

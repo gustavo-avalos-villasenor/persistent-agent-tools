@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a20d83-cba9-7891-a578-d5e9fb1b683b"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\"params\":{\"name\":\"pilot11240616 spare part 1 D\",\"quantity\":10,\"location\":\"WH/Stock\",\"tracking\":\"none\"}}"}}
+{"type":"turn.completed","usage":{"input_tokens":16304,"cached_input_tokens":10112,"cache_write_input_tokens":0,"output_tokens":33,"reasoning_output_tokens":0}}

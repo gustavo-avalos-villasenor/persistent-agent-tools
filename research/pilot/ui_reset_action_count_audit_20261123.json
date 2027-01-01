@@ -1,0 +1,40 @@
+{
+  "report_version": "ui-reset-action-count-audit-1",
+  "classification": "read-only count reconciliation of frozen local synthetic smoke artifacts",
+  "workflow_count_per_instance": 12,
+  "pre_rename_resets": {
+    "A": 12,
+    "B": 12
+  },
+  "final_restoration_resets": {
+    "A": 12,
+    "B": 12
+  },
+  "total_reset_http_actions": 48,
+  "persisted_reset_trace_events": {
+    "A": 24,
+    "B": 24
+  },
+  "checks": {
+    "both_client_smokes_reset_each_workflow_before_rename": true,
+    "both_instances_received_one_final_reset_per_workflow": true,
+    "all_final_reset_states_match_their_initial_hashes": true,
+    "each_instance_persisted_two_reset_events_per_workflow": true,
+    "reported_reset_trace_totals_reconcile_with_two_actions_per_workflow": true,
+    "all_source_smoke_checks_passed": true
+  },
+  "passed": true,
+  "source_sha256": {
+    "audit_script": "0248f2d0eaf679203ab81fed77eb8966e10f58e5f7deff5d95e717b6d6d07a4b",
+    "smoke_report": "3b7db662e366c83c343c9eaf25b123753d0d8a0b7dd69a7ff5dd1de7b629ccda",
+    "client_reports": {
+      "A": "76b2c92055ff7accde16cd9f4cbbd3326915ce9d07dc2c65866fc6e30565c398",
+      "B": "76b2c92055ff7accde16cd9f4cbbd3326915ce9d07dc2c65866fc6e30565c398"
+    }
+  },
+  "limitations": [
+    "Counts replayed HTTP reset controls from project-authored local artifacts; not independent reset validity.",
+    "The 24 final restoration resets are separate from 24 preparatory resets before renamed-schema submissions.",
+    "Does not establish deployed tenant/session isolation, concurrent reset contention, participant evidence, or arm parity."
+  ]
+}

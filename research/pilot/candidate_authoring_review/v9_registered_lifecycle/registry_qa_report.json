@@ -1,0 +1,32 @@
+{
+  "audit_version": "v9.2-registry-integrity-audit-1",
+  "scope": "read-only consistency checks over frozen v9.2 outputs",
+  "report_sha256": "e7dddde3f66916233aa0e171a24a7ff8dbe056f648df7ffb3d180c10f11003ca",
+  "registry_sha256": "c5a69fd24c9d0ac01a725c138e8dc7522236201b61c06da3af71fe45d6860600",
+  "candidate_versions": 24,
+  "workflow_count": 12,
+  "versions_per_workflow": {
+    "CRM-01": 2,
+    "CRM-02": 2,
+    "CRM-03": 2,
+    "CRM-04": 2,
+    "DOC-01": 2,
+    "DOC-02": 2,
+    "DOC-03": 2,
+    "DOC-04": 2,
+    "INV-01": 2,
+    "INV-02": 2,
+    "INV-03": 2,
+    "INV-04": 2
+  },
+  "checked_run_groups": {
+    "baseline_validation": 12,
+    "baseline_registry_replay": 12,
+    "repair_validation": 12,
+    "repair_registry_replay": 12
+  },
+  "independent_oracle_or_author_review": false,
+  "errors": [],
+  "passed": true,
+  "interpretation": "Integrity and internal consistency only; this is not independent semantic validation or a study-arm result."
+}

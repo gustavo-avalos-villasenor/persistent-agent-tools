@@ -1,0 +1,15 @@
+{
+  "candidate_id": "crm02-update-customer-v1",
+  "task_id": "MULTIAPP-DETERMINISTIC-TOOL-DSL-v3",
+  "artifact_version": 1,
+  "application_id": "crm_synth",
+  "app_schema": {
+    "version": 1,
+    "fields": ["customer_id", "name", "email", "city", "status"]
+  },
+  "input_fields": ["customer_id", "city"],
+  "operation": {
+    "name": "update_customer",
+    "bindings": {"identifier": "customer_id", "city": "city"}
+  }
+}

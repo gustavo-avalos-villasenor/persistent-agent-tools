@@ -1,0 +1,6 @@
+resource_event_id,study_stage,assigned_arm,scope_type,scope_id,workflow_id,change_case_id,artifact_version,resource_type,activity_or_cost_component,person_or_resource_code,role_code,quantity,unit,direct_cost,currency,observed_or_scenario,evidence_ref,allocation_rule_id,related_attempt_id,start_utc,stop_utc,interruption_reason_code,observer_or_logger,participant_confirmed_boolean,ethics_determination_id,notes_redacted
+api1,feasibility_pilot,A,task_attempt,a1,CRM-01,,,model_api,model_api,,,1000,tokens,1.00,USD,observed,evidence://api1,direct_attempt,a1,,,,observer-1,,,
+api2,feasibility_pilot,A,task_attempt,a2,CRM-01,,,model_api,model_api,,,2000,tokens,2.00,EUR,observed,evidence://api2,direct_attempt,a2,,,,observer-1,,,
+shared,feasibility_pilot,A,workflow_artifact,artifact-v1,CRM-01,,,compute,compute,,,2,hours,10.00,USD,observed,evidence://shared,eligible_split,,,,,observer-1,,,
+zero,feasibility_pilot,A,task_attempt,a1,CRM-01,,,infrastructure,infrastructure,,,1,request,0.00,USD,observed,evidence://zero,direct_attempt,a1,,,,observer-1,,,
+human,feasibility_pilot,A,workflow_artifact,artifact-v1,CRM-01,,,human_time,validation,p1,reviewer,10,person_minutes,,,observed,evidence://human,eligible_split,,2026-01-01T10:00:00Z,2026-01-01T10:10:00Z,none,observer-1,true,ethics-1,

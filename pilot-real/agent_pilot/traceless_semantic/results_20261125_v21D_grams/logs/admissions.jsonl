@@ -1,0 +1,2 @@
+{"rid": "s1_total_net_weight_kg_0", "op": "total_net_weight_kg", "version": "s1", "mode": "build", "admitted": true, "artifacts": "results_20261125_v21D_grams/logs/D_s1_total_net_weight_kg_0_build_artifacts"}
+{"rid": "s2_total_net_weight_kg_0", "op": "total_net_weight_kg", "version": "s2", "mode": "repair_behavioral", "admitted": true, "artifacts": "results_20261125_v21D_grams/logs/D_s2_total_net_weight_kg_0_repair_behavioral_artifacts"}

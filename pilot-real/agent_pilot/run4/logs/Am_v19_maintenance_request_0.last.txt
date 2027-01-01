@@ -1,0 +1,3 @@
+Registered the corrective maintenance request for “Air Compressor K-310” with priority 2. Request ID: 4.
+
+{"result":4}

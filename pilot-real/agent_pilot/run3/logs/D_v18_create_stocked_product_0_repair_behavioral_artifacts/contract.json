@@ -1,0 +1,18 @@
+{
+  "product.template": {
+    "name": null,
+    "type": ["consu"],
+    "is_storable": null
+  },
+  "product.product": {
+    "product_tmpl_id": null
+  },
+  "stock.location": {
+    "complete_name": null
+  },
+  "stock.quant": {
+    "product_id": null,
+    "location_id": null,
+    "inventory_quantity": null
+  }
+}

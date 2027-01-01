@@ -1,0 +1,3 @@
+El total neto es **0.000 kg** para las 8 unidades activas.
+
+{"result": 0}

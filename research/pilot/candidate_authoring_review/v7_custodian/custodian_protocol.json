@@ -1,0 +1,34 @@
+{
+  "protocol_version": "v7-candidate-custodian-evaluation-1",
+  "status": "frozen_before_candidate_outputs",
+  "scope": {
+    "packet_count": 24,
+    "task_count": 12,
+    "schema_versions": [1, 2],
+    "conditions": ["baseline_v1", "functional_field_rename_v2"]
+  },
+  "inputs_sha256": {
+    "task_specs": "05e5a7a445f4b6e77008ff4e99d99c79fdda40e23434654613990dba0bb0f777",
+    "runtime": "4e53f24437e5e345529d7c78713d30cb6a22d6318e17d2f38fa6dfc255cca800",
+    "pilot_environment": "8dbcd31d9260c432876d398080d1298d0d9defb3d74dc6a31e04327e4121d0ed"
+  },
+  "field_rename": {
+    "crm_synth": ["customer_id", "account_id"],
+    "docs_synth": ["document_id", "file_id"],
+    "inventory_synth": ["sku", "item_sku"]
+  },
+  "rules": [
+    "Verify the authorship manifest, author report, packet digest, all candidate hashes, and all frozen source hashes before loading task_specs.json or project oracle code.",
+    "Run each candidate once on a fresh synthetic environment matching its packet schema and packet input payload.",
+    "For schema version 2, recursively rename expected-result identifier keys with the fixed mapping above; keep task changed-path and final-state-hash targets because the mutation changes the contract, not stored state.",
+    "Compare exact result, state diff/prefixes, final state hash, and execution trace; retain every mismatch without editing the authored candidate.",
+    "Separately run each v1 candidate against the v2 renamed contract and require pre-dispatch rejection, zero simulator calls, and unchanged state.",
+    "Record candidate execution and oracle comparison as custodian actions; do not call them independent oracle validation, D-arm evidence, parity, participant data, or a causal result."
+  ],
+  "outcome_policy": {
+    "all_candidates_retained": true,
+    "semantic_failures_rewritten": false,
+    "study_arm_eligible": false,
+    "independence_claimed": false
+  }
+}

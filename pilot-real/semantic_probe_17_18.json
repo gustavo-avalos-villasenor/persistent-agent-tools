@@ -1,0 +1,14 @@
+{
+ "17": {
+  "contract_check": "pass",
+  "tool_result": 3,
+  "ground_truth": 3,
+  "outcome": "ok"
+ },
+ "18": {
+  "contract_check": "pass",
+  "tool_result": 41,
+  "ground_truth": 4,
+  "outcome": "silent"
+ }
+}

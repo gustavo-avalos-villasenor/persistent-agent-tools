@@ -1,0 +1,3 @@
+Herramienta reparada y validada contra la base configurada y `canary` sin modificar registros. Resultado en la base actual: 78.86 kg.
+
+{"result":78.86}

@@ -1,0 +1,1 @@
+{"description":"Calcula el peso neto total, en kilogramos, de una unidad de cada producto de una categoría de Odoo.","params":{"category_name":"string: nombre exacto de la categoría de productos","active_only":"boolean: incluir únicamente productos activos (por defecto true)"}}

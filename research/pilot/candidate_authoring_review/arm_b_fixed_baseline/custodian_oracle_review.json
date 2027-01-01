@@ -1,0 +1,197 @@
+{
+  "baseline_rows": [
+    {
+      "after_state_sha256": "81aa71cdce33bdd456a8beba60d493022a73b3c5738776f5aaf71a3099738c43",
+      "attempt_id": "8f920bf4a91a4a61",
+      "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "exact_state_match": true,
+      "expected_paths_present": true,
+      "operation_event_count": 1,
+      "oracle_version": "pilot-state-diff-0.2",
+      "passed": true,
+      "task_success": true,
+      "workflow_id": "CRM-01"
+    },
+    {
+      "after_state_sha256": "6e58544352543d6777855db2c8ce297453af2b9756f53bf620ca0c506d91fef0",
+      "attempt_id": "b2503b65297439b2",
+      "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "exact_state_match": true,
+      "expected_paths_present": true,
+      "operation_event_count": 1,
+      "oracle_version": "pilot-state-diff-0.2",
+      "passed": true,
+      "task_success": true,
+      "workflow_id": "CRM-02"
+    },
+    {
+      "after_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "attempt_id": "3223462938480848",
+      "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "exact_state_match": true,
+      "expected_paths_present": true,
+      "operation_event_count": 1,
+      "oracle_version": "pilot-state-diff-0.2",
+      "passed": true,
+      "task_success": true,
+      "workflow_id": "CRM-03"
+    },
+    {
+      "after_state_sha256": "ae95c76480c81fbe1f06c91ec8628079e6efe7d927ecdf55bb9f224ee850771f",
+      "attempt_id": "16b17e7714a6864d",
+      "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "exact_state_match": true,
+      "expected_paths_present": true,
+      "operation_event_count": 1,
+      "oracle_version": "pilot-state-diff-0.2",
+      "passed": true,
+      "task_success": true,
+      "workflow_id": "CRM-04"
+    },
+    {
+      "after_state_sha256": "2a97b8daf68c525cb005c8e6c6e55cf913a06f72873a97d98b1cfa94ba5f0622",
+      "attempt_id": "deda197fb368ca3f",
+      "before_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "exact_state_match": true,
+      "expected_paths_present": true,
+      "operation_event_count": 1,
+      "oracle_version": "pilot-state-diff-0.2",
+      "passed": true,
+      "task_success": true,
+      "workflow_id": "DOC-01"
+    },
+    {
+      "after_state_sha256": "6b4da9aa0fad48482e75303db0164c16f6968c02c19ad16f5c48d88c5cb71e8d",
+      "attempt_id": "0f67b46a1fd3514a",
+      "before_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "exact_state_match": true,
+      "expected_paths_present": true,
+      "operation_event_count": 1,
+      "oracle_version": "pilot-state-diff-0.2",
+      "passed": true,
+      "task_success": true,
+      "workflow_id": "DOC-02"
+    },
+    {
+      "after_state_sha256": "cde8ec482a30e4a7614d0b2668f26900951dbdc5521d3a06226baea1235dd1cf",
+      "attempt_id": "c8ab276f0c7d21c9",
+      "before_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "exact_state_match": true,
+      "expected_paths_present": true,
+      "operation_event_count": 1,
+      "oracle_version": "pilot-state-diff-0.2",
+      "passed": true,
+      "task_success": true,
+      "workflow_id": "DOC-03"
+    },
+    {
+      "after_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "attempt_id": "6b9176075a93ae34",
+      "before_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "exact_state_match": true,
+      "expected_paths_present": true,
+      "operation_event_count": 1,
+      "oracle_version": "pilot-state-diff-0.2",
+      "passed": true,
+      "task_success": true,
+      "workflow_id": "DOC-04"
+    },
+    {
+      "after_state_sha256": "401a5f58c433c348f9fa7f0c38732accd89ff6122201b9ef6ab57c31df8e5a91",
+      "attempt_id": "0208017aa4fd8e67",
+      "before_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "exact_state_match": true,
+      "expected_paths_present": true,
+      "operation_event_count": 1,
+      "oracle_version": "pilot-state-diff-0.2",
+      "passed": true,
+      "task_success": true,
+      "workflow_id": "INV-01"
+    },
+    {
+      "after_state_sha256": "73a6342912e3969e61a5f7ac8510a4b92cd3ef8c80a51d81d8c579cb70f69837",
+      "attempt_id": "7e1e031d2e5492c6",
+      "before_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "exact_state_match": true,
+      "expected_paths_present": true,
+      "operation_event_count": 1,
+      "oracle_version": "pilot-state-diff-0.2",
+      "passed": true,
+      "task_success": true,
+      "workflow_id": "INV-02"
+    },
+    {
+      "after_state_sha256": "1e81c0ea507517d73b99b3f8423ae98d0c6e04507d3066c15a29c950867aa44a",
+      "attempt_id": "a14f36444a78673d",
+      "before_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "exact_state_match": true,
+      "expected_paths_present": true,
+      "operation_event_count": 1,
+      "oracle_version": "pilot-state-diff-0.2",
+      "passed": true,
+      "task_success": true,
+      "workflow_id": "INV-03"
+    },
+    {
+      "after_state_sha256": "95f15506adbf8b8113fca4a36e825681cc265ab3d55c49a94d3981f69fce9f0e",
+      "attempt_id": "582d2a649ce7cc44",
+      "before_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "exact_state_match": true,
+      "expected_paths_present": true,
+      "operation_event_count": 1,
+      "oracle_version": "pilot-state-diff-0.2",
+      "passed": true,
+      "task_success": true,
+      "workflow_id": "INV-04"
+    }
+  ],
+  "baseline_workflows_passed": 12,
+  "baseline_workflows_total": 12,
+  "claim_eligible_as_arm_result": false,
+  "custodian_nested_forbidden_key_probe": {
+    "after_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+    "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+    "context_digest_recomputed": true,
+    "error": {
+      "message": "task_context fields do not match exact preparation schema",
+      "type": "ValueError"
+    },
+    "execution_trace": [],
+    "location": "task_context.public_documents[0].metadata.oracle",
+    "operation_event_count": 0,
+    "passed": true,
+    "state_unchanged": true
+  },
+  "functional_field_rename_failure": {
+    "after_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+    "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+    "error": {
+      "message": "API contract drift",
+      "type": "SafeFailure"
+    },
+    "mutation": "field_rename/breaking via PilotEnvironment.mutate",
+    "operation_event_count": 1,
+    "passed": true,
+    "state_unchanged": true,
+    "workflow_id": "CRM-04"
+  },
+  "interpretation": [
+    "The authoring context received only B packets, synthetic fixtures, and the simulator source; it did not receive expected outputs or task-oracle files.",
+    "This report compares the fixed adapter's outputs with the project-authored oracle after authoring was complete.",
+    "The adapter delegates task behavior to the shared Python simulator. UI-labelled workflows invoke that simulator API, not a browser.",
+    "This is a test-double engineering comparison, not an implemented independent B study arm, parity review, participant result, or causal contrast.",
+    "Budgets remain null; no cost, latency, human effort, or real-world reliability inference is supported."
+  ],
+  "pinned_inputs": {
+    "adapter_source_sha256": "3bc7f95ec49673badf682acb717dd21357abb22d7099644c85dfba96b0a5402b",
+    "arm_b_packet_file_sha256": "d924b08fa7e9b60b7f5f40e6b07856370afd8e0a19f2057fa8dc6007a7219b7a",
+    "author_run_jsonl_sha256": "1c5b8b9739a4215d342fdb732b0178c0d6107921af86b288f3644a3709cac691",
+    "author_simulator_snapshot_sha256": "8dbcd31d9260c432876d398080d1298d0d9defb3d74dc6a31e04327e4121d0ed",
+    "negative_report_sha256": "2dfd5db4f1e2a8a6d0c587b4d753cf0caa8d809789932a9e79ce5cad81f79bc6",
+    "project_simulator_sha256": "8dbcd31d9260c432876d398080d1298d0d9defb3d74dc6a31e04327e4121d0ed",
+    "task_specs_sha256": "05e5a7a445f4b6e77008ff4e99d99c79fdda40e23434654613990dba0bb0f777",
+    "verification_script_sha256": "41f7a3ef77d2fdf1ee76095ff6259a4cd01ae94031aa35af731b0f8c714026fe"
+  },
+  "result": "pass",
+  "review": "custodian oracle comparison of an isolated AI-authored fixed-baseline test-double adapter"
+}

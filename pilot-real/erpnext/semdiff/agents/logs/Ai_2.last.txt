@@ -1,0 +1,3 @@
+Hay 15 unidades en stock.
+
+{"result": 15}

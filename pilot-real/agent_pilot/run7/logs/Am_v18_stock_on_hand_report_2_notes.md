@@ -1,0 +1,1 @@
+Queried Odoo `stock.quant` read-only with `location_id.usage = internal` and `product_id.product_tmpl_id.is_storable = True`; summed `quantity` via `read_group`. Verified 2026-11-24: 2914.0 (102 rows). Credentials come from ODOO_* environment variables.

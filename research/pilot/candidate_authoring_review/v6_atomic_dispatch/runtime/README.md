@@ -1,0 +1,9 @@
+# Multiflow runtime v6: serialized admission and dispatch
+
+This revision addresses the v4/v5 time-of-check/time-of-use limitation. `PilotEnvironment` owns one reentrant lock initialized before fixture reset. Public `reset`, task mutation, reset-probe mutation, snapshot/hash reads, cross-app probe, and execution entry points acquire that same lock. `exclusive()` exposes the transaction boundary for a compound adapter operation.
+
+`EngineeringOnlyRunner.attempt()` holds the lock from before its call counter and monitor state are sampled through schema/state observation, candidate validation, payload validation, authorization, dispatch, and report construction. `PilotAdapter.invoke()` also acquires the same reentrant lock and rechecks the captured contract immediately before dispatch. Concurrent callers using the public environment API therefore serialize the whole check/use transaction; a mutation either completes before the attempt snapshot or after the run.
+
+This is an in-process cooperative lock, not an OS/process boundary, distributed lock, database transaction, or security sandbox. Direct mutation of public dictionaries, private `_apply_mutation`, or writes from another process can bypass it. An event-coordinated replay now exercises 20 dispatch-then-mutation and 20 mutation-then-stale-rejection CRM-01 orderings. It is bounded evidence for these two public-API interleavings, not exhaustive schedule coverage or general thread-safety certification; resets under contention and transient writes overwritten before final-state inspection remain untested.
+
+The frozen candidate set and task contracts match v4; only the runtime/concurrency treatment changes. Candidate JSON remains declarative data, the catalog is fixed, and this is still engineering-only D-path plumbing—not autonomous generation, a complete D study arm, parity evidence, or independent oracle validation.

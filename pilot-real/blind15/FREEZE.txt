@@ -1,0 +1,12 @@
+frozen_at: 2026-11-24T08:32:40-06:00
+statement: tools and canary written and validated against Odoo 15 only. The Odoo 15 -> 16 schema has not been compared for these models before this freeze. Disclosure: Odoo 16 field lists for 9 models appeared earlier in schema_diff_16_17.json (16 vs 17), not compared with 15.
+9bc906a7ee0bec5ed6e4c985fd003fffaf98bcfb76b7b7fde4cf713b9247a3a1  canary15.py
+4afb2f8db963c050f8fa64338f5b5492c65df1bb3778c3f10ca9943529c26e59  tools/common.py
+e3cc34b0dd6a875e39caaabe03c2ee2b69646c0decf373ffdf0a5d6213f93068  tools/count_nonstocked_goods/tool.py
+0eadd6cf26c2ee7b053ca7752de6cbf0d1ebb833a3cf407194352395203aa322  tools/count_open_maintenance/tool.py
+2c85ae312a8421426ddf8d7d928505ff689b43769868e1ee71a157c0db354687  tools/count_purchase_uom_differs/tool.py
+2a2709d47f91c6fc2c4c97d77a4357208293b339698956f826e3cbe9b3fb3205  tools/create_stocked_product/tool.py
+24ae2fe5d8275417bd3a2c1b46eb0dd29e23839eb5b555181a1d24cb7fdfa813  tools/create_vendor/tool.py
+17f5e92d66e1a4327e03291bf903c8582bd696e97c4d015d6c7063fdc93f0790  tools/internal_transfer/tool.py
+548c69d64d57a958a1a01dfabc635b1f29189d87be53134d1e493bd51e7c7919  tools/maintenance_request/tool.py
+500afe83487b0db6d718f836df438c1ea9c512c67dcf4a64fe303de21f2b9d31  tools/stock_on_hand_report/tool.py

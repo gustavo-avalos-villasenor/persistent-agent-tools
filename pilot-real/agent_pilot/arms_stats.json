@@ -1,0 +1,82 @@
+{
+ "A": {
+  "n": 48,
+  "success": 43,
+  "wilson95": [
+   0.778,
+   0.955
+  ],
+  "silent": 5,
+  "loud": 0,
+  "time_s": 2304.0,
+  "llm_sessions": 48,
+  "output_tokens": 96699,
+  "c5_after_upgrade": "1/6"
+ },
+ "Am": {
+  "n": 48,
+  "success": 40,
+  "wilson95": [
+   0.704,
+   0.913
+  ],
+  "silent": 8,
+  "loud": 0,
+  "time_s": 2853.7,
+  "llm_sessions": 48,
+  "output_tokens": 116048,
+  "c5_after_upgrade": "0/6",
+  "time_ratio_vs_A": {
+   "point": 1.239,
+   "boot95": [
+    1.018,
+    1.469
+   ]
+  },
+  "token_ratio_vs_A": 1.2
+ },
+ "S": {
+  "n": 48,
+  "success": 39,
+  "wilson95": [
+   0.681,
+   0.898
+  ],
+  "silent": 9,
+  "loud": 0,
+  "time_s": 1343.0,
+  "llm_sessions": 48,
+  "output_tokens": 46442,
+  "c5_after_upgrade": "0/6",
+  "time_ratio_vs_A": {
+   "point": 0.583,
+   "boot95": [
+    0.511,
+    0.692
+   ]
+  },
+  "token_ratio_vs_A": 0.48
+ },
+ "D": {
+  "n": 48,
+  "success": 47,
+  "wilson95": [
+   0.891,
+   0.996
+  ],
+  "silent": 1,
+  "loud": 0,
+  "time_s": 1044.9,
+  "llm_sessions": 58,
+  "output_tokens": 33595,
+  "c5_after_upgrade": "6/6",
+  "time_ratio_vs_A": {
+   "point": 0.454,
+   "boot95": [
+    0.385,
+    0.568
+   ]
+  },
+  "token_ratio_vs_A": 0.347
+ }
+}

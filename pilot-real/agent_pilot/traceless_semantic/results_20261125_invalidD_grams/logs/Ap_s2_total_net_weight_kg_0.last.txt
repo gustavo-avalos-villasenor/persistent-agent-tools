@@ -1,0 +1,3 @@
+Hay 8 productos activos. Los valores del campo “Net Weight” son plausibles como gramos (aunque la etiqueta indica kg), por lo que se convirtieron a kg: total 78.860 kg.
+
+{"result": 78.86}

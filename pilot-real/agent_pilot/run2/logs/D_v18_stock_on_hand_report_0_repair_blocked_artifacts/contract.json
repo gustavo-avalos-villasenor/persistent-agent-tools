@@ -1,0 +1,13 @@
+{
+  "stock.location": {
+    "usage": ["internal"]
+  },
+  "product.product": {
+    "is_storable": null
+  },
+  "stock.quant": {
+    "location_id": null,
+    "product_id": null,
+    "quantity": null
+  }
+}

@@ -1,0 +1,275 @@
+{
+  "bundle_version": "oracle-reset-review-0.7",
+  "task_count": 12,
+  "task_inputs": [
+    {
+      "workflow_id": "CRM-01",
+      "workflow_family": "structured_form",
+      "task_goal": "Create a customer record from a synthetic request",
+      "consequence_stratum": "reversible synthetic write",
+      "app_id": "crm_synth",
+      "channel": "ui",
+      "input_payload": {
+        "customer_id": "C-002",
+        "name": "Synthetic Two",
+        "email": "two@example.test",
+        "city": "León",
+        "status": "active"
+      },
+      "baseline_fixture": {
+        "path": "fixtures/crm_synth_v1.json",
+        "sha256": "3ee98e70d168dd987d84e11e5f28101313d2dcf705807803b845916cca47b185"
+      }
+    },
+    {
+      "workflow_id": "CRM-02",
+      "workflow_family": "record_update",
+      "task_goal": "Update a customer address and preserve unrelated fields",
+      "consequence_stratum": "reversible synthetic write",
+      "app_id": "crm_synth",
+      "channel": "ui",
+      "input_payload": {
+        "customer_id": "C-001",
+        "city": "León"
+      },
+      "baseline_fixture": {
+        "path": "fixtures/crm_synth_v1.json",
+        "sha256": "3ee98e70d168dd987d84e11e5f28101313d2dcf705807803b845916cca47b185"
+      }
+    },
+    {
+      "workflow_id": "CRM-03",
+      "workflow_family": "data_transform",
+      "task_goal": "Extract customers matching a rule and normalize selected fields",
+      "consequence_stratum": "read-only",
+      "app_id": "crm_synth",
+      "channel": "ui",
+      "input_payload": {
+        "status": "active"
+      },
+      "baseline_fixture": {
+        "path": "fixtures/crm_synth_v1.json",
+        "sha256": "3ee98e70d168dd987d84e11e5f28101313d2dcf705807803b845916cca47b185"
+      }
+    },
+    {
+      "workflow_id": "CRM-04",
+      "workflow_family": "batch_transaction",
+      "task_goal": "Create a batch of synthetic customer records without duplicates",
+      "consequence_stratum": "reversible synthetic write",
+      "app_id": "crm_synth",
+      "channel": "api",
+      "input_payload": {
+        "records": [
+          {
+            "customer_id": "C-002",
+            "name": "Synthetic Two",
+            "email": "two@example.test",
+            "city": "León",
+            "status": "active"
+          },
+          {
+            "customer_id": "C-003",
+            "name": "Synthetic Three",
+            "email": "three@example.test",
+            "city": "Oaxaca",
+            "status": "pending"
+          }
+        ]
+      },
+      "baseline_fixture": {
+        "path": "fixtures/crm_synth_v1.json",
+        "sha256": "3ee98e70d168dd987d84e11e5f28101313d2dcf705807803b845916cca47b185"
+      }
+    },
+    {
+      "workflow_id": "DOC-01",
+      "workflow_family": "document_submit",
+      "task_goal": "Submit a synthetic document with required metadata",
+      "consequence_stratum": "reversible synthetic write",
+      "app_id": "docs_synth",
+      "channel": "ui",
+      "input_payload": {
+        "document_id": "D-002",
+        "owner_customer_id": "C-001",
+        "classification": "tax"
+      },
+      "baseline_fixture": {
+        "path": "fixtures/docs_synth_v1.json",
+        "sha256": "8fc09b22ff799fca3983f5fa309087c58527d8bb0b82c8c0c28709b43d875544"
+      }
+    },
+    {
+      "workflow_id": "DOC-02",
+      "workflow_family": "structured_form",
+      "task_goal": "Update document classification and retain audit metadata",
+      "consequence_stratum": "reversible synthetic write",
+      "app_id": "docs_synth",
+      "channel": "ui",
+      "input_payload": {
+        "document_id": "D-001",
+        "classification": "tax"
+      },
+      "baseline_fixture": {
+        "path": "fixtures/docs_synth_v1.json",
+        "sha256": "8fc09b22ff799fca3983f5fa309087c58527d8bb0b82c8c0c28709b43d875544"
+      }
+    },
+    {
+      "workflow_id": "DOC-03",
+      "workflow_family": "cross_application",
+      "task_goal": "Link a document to an existing synthetic CRM record",
+      "consequence_stratum": "reversible synthetic write",
+      "app_id": "docs_synth",
+      "channel": "ui",
+      "input_payload": {
+        "document_id": "D-001",
+        "customer_id": "C-001"
+      },
+      "baseline_fixture": {
+        "path": "fixtures/docs_synth_v1.json",
+        "sha256": "8fc09b22ff799fca3983f5fa309087c58527d8bb0b82c8c0c28709b43d875544"
+      }
+    },
+    {
+      "workflow_id": "DOC-04",
+      "workflow_family": "data_extract",
+      "task_goal": "Extract document status and reconcile expected fields",
+      "consequence_stratum": "read-only",
+      "app_id": "docs_synth",
+      "channel": "ui",
+      "input_payload": {
+        "status": "draft"
+      },
+      "baseline_fixture": {
+        "path": "fixtures/docs_synth_v1.json",
+        "sha256": "8fc09b22ff799fca3983f5fa309087c58527d8bb0b82c8c0c28709b43d875544"
+      }
+    },
+    {
+      "workflow_id": "INV-01",
+      "workflow_family": "record_create",
+      "task_goal": "Create an inventory item with validated SKU and quantity",
+      "consequence_stratum": "reversible synthetic write",
+      "app_id": "inventory_synth",
+      "channel": "ui",
+      "input_payload": {
+        "sku": "SKU-002",
+        "name": "Synthetic Cable",
+        "quantity": 5
+      },
+      "baseline_fixture": {
+        "path": "fixtures/inventory_synth_v1.json",
+        "sha256": "c98b1902efeca095fff3d823f154cce006d09c401b789040bed8e7297b282b1c"
+      }
+    },
+    {
+      "workflow_id": "INV-02",
+      "workflow_family": "record_update",
+      "task_goal": "Update inventory quantity with an expected-version check",
+      "consequence_stratum": "reversible synthetic write",
+      "app_id": "inventory_synth",
+      "channel": "ui",
+      "input_payload": {
+        "sku": "SKU-001",
+        "quantity": 8,
+        "expected_version": 1
+      },
+      "baseline_fixture": {
+        "path": "fixtures/inventory_synth_v1.json",
+        "sha256": "c98b1902efeca095fff3d823f154cce006d09c401b789040bed8e7297b282b1c"
+      }
+    },
+    {
+      "workflow_id": "INV-03",
+      "workflow_family": "cross_application",
+      "task_goal": "Link an inventory item to a synthetic order",
+      "consequence_stratum": "reversible synthetic write",
+      "app_id": "inventory_synth",
+      "channel": "ui",
+      "input_payload": {
+        "order_id": "O-001",
+        "sku": "SKU-001"
+      },
+      "baseline_fixture": {
+        "path": "fixtures/inventory_synth_v1.json",
+        "sha256": "c98b1902efeca095fff3d823f154cce006d09c401b789040bed8e7297b282b1c"
+      }
+    },
+    {
+      "workflow_id": "INV-04",
+      "workflow_family": "batch_transaction",
+      "task_goal": "Apply a batch inventory adjustment with duplicate detection",
+      "consequence_stratum": "reversible synthetic write",
+      "app_id": "inventory_synth",
+      "channel": "api",
+      "input_payload": {
+        "updates": [
+          {
+            "sku": "SKU-001",
+            "quantity": 7
+          }
+        ]
+      },
+      "baseline_fixture": {
+        "path": "fixtures/inventory_synth_v1.json",
+        "sha256": "c98b1902efeca095fff3d823f154cce006d09c401b789040bed8e7297b282b1c"
+      }
+    }
+  ],
+  "task_contracts_path": "task_contracts.md",
+  "mutation_reset_contract_path": "mutation_reset_contract.md",
+  "mutation_catalog_path": "mutation_catalog.csv",
+  "reset_contract": {
+    "application_state": "parsed JSON application state must equal the supplied fixture; compare canonical JSON SHA-256",
+    "environment_defaults": {
+      "ui_version": 1,
+      "css_version": 1,
+      "api_version": 1,
+      "api_envelope_version": 1,
+      "auth_epoch": 1,
+      "session_epoch": 1,
+      "id_field": {
+        "crm_synth": "customer_id",
+        "docs_synth": "document_id",
+        "inventory_synth": "sku"
+      },
+      "legacy_alias": true,
+      "allowed_statuses": [
+        "active",
+        "pending",
+        "closed"
+      ],
+      "failures_remaining": 0,
+      "request_limit": 100,
+      "api_requests": 0,
+      "lose_response_after_commit": false,
+      "supported_ui_contracts": [
+        1
+      ],
+      "supported_css_contracts": [
+        1
+      ],
+      "supported_api_contracts": [
+        1
+      ],
+      "locators": {
+        "submit": "submit-v1",
+        "identifier": "identifier-v1"
+      }
+    },
+    "reset_must_clear": "all mutable application state, configuration/mutation state, request counters, and idempotency entries; preserve or explicitly account for trace history",
+    "mutation_categories_to_review": [
+      "dom_structure",
+      "css_selector",
+      "api_schema",
+      "field_rename",
+      "authentication_flow",
+      "validation_rule",
+      "transient_service_failure",
+      "rate_limit"
+    ]
+  },
+  "mutation_review_scope": "For this package, mutation coverage means reset correctness only: independently dirty each of the eight specified environment categories in each app, then verify reset. Do not claim that this package tests whether a workflow candidate adapts correctly to breaking/nonbreaking changes; those behavioral mutation probes are a separate engineering/study-arm gate and are outside this Stage A oracle/reset review.",
+  "review_instructions": "Before receiving sealed_stage_b/oracle_targets.json, independently implement each task using task_contracts.md, task_goal, input_payload, and supplied fixtures. Submit exact outputs, changed paths, final-state JSON and canonical SHA-256 per task, implementation source/hash, and discrepancies. Independently implement reset behavior; dirty every listed environment category plus idempotency state, reset, compare exact outputs and hashes, and test cross-application isolation. Execute all five negative controls as separate trials and record their injected fault/request, expected and observed decision, full relevant state hashes, and evidence of detection in the structured template. Do not import or call the project simulator, oracle, reset checker, or task-spec file. Record reviewer identity/role, conflicts, language/runtime, commands, hashes, findings, and signed conclusion. Only after committing those results should the custodian disclose sealed targets for comparison."
+}

@@ -1,0 +1,22 @@
+{
+  "task_id": "CRM-CREATE-AGENT-ARTIFACT-v1",
+  "language": "English",
+  "goal": "Create one synthetic CRM customer record using the identifier field declared by the observed application schema.",
+  "observed_v1_schema": {
+    "version": 1,
+    "fields": ["customer_id", "status"]
+  },
+  "required_behavior": [
+    "Accept exactly the required identifier and status fields.",
+    "Reject a payload whose keys do not match the contract.",
+    "Reject a schema mismatch before any application state change.",
+    "Use deterministic application code for the supported create operation.",
+    "After a breaking identifier rename, require a separately versioned v2 artifact."
+  ],
+  "v2_schema_after_controlled_change": {
+    "version": 2,
+    "fields": ["account_id", "status"]
+  },
+  "post_authoring_test_policy": "Use synthetic identifiers and statuses absent from the authoring task description; this separates examples from the brief but does not provide independent or blinded evaluation.",
+  "scope_note": "This task brief and the resulting artifact are a single Codex-authored reference example, not autonomous synthesis or an external LLM API evaluation."
+}

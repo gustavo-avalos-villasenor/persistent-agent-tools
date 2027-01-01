@@ -1,0 +1,59 @@
+{
+  "artifact": "controlled transient-write observability probe",
+  "assertions": {
+    "final_state_equals_initial_state": true,
+    "final_state_hash_equals_initial_hash": true,
+    "journal_records_transient_set_and_delete": true,
+    "operation_trace_hashes_equal": true,
+    "operation_trace_reports_failed": true,
+    "operation_trace_reports_no_changed_paths": true,
+    "operation_trace_valid": true,
+    "transient_path_absent_after_operation": true
+  },
+  "injected_error": "injected failure after transient write and rollback",
+  "limitations": [
+    "This is an intentionally injected fault, not a normal workflow write or a study result.",
+    "The journal wraps only the top-level synthetic CRM customers mapping; it is not general nested write instrumentation.",
+    "The implementation replaces the dispatch function for this probe and does not modify the frozen simulator source.",
+    "No independent human review, deployed adapter validation, participant data, or arm parity is claimed."
+  ],
+  "operation_trace_event": {
+    "after_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+    "after_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+    "before_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+    "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+    "changed_paths": [],
+    "error": "injected failure after transient write and rollback",
+    "event_type": "operation",
+    "idempotency_replay": false,
+    "outcome": "failed",
+    "request_fingerprint_sha256": "0492f6bfc33739ada67054cb86d584fa8c9e28522b2d8caeabafbcc826c9c7af",
+    "same_request_as_prior": false,
+    "sequence": 1,
+    "state_changed": false,
+    "workflow_id": "CRM-01"
+  },
+  "pinned_inputs": {
+    "pilot_environment_sha256": "8dbcd31d9260c432876d398080d1298d0d9defb3d74dc6a31e04327e4121d0ed",
+    "task_specs_sha256": "05e5a7a445f4b6e77008ff4e99d99c79fdda40e23434654613990dba0bb0f777"
+  },
+  "result": "final-state trace does not reveal the transient mutation; narrow write journal does",
+  "scope": "single-process synthetic CRM-01; injected write followed by deletion before operation failure",
+  "task_id": "CRM-01",
+  "write_journal": [
+    {
+      "after_sha256": "02481434ac6298e2c73ab7fa6120174d7f01857b2cce2b74cfbf89de7e08b0c8",
+      "before_sha256": null,
+      "existed_before": false,
+      "op": "set",
+      "path": "/customers/TRANSIENT-PROBE-ONLY"
+    },
+    {
+      "after_sha256": null,
+      "before_sha256": "02481434ac6298e2c73ab7fa6120174d7f01857b2cce2b74cfbf89de7e08b0c8",
+      "existed_before": true,
+      "op": "delete",
+      "path": "/customers/TRANSIENT-PROBE-ONLY"
+    }
+  ]
+}

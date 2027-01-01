@@ -1,0 +1,3 @@
+Repaired and validated the tool against Odoo 18. Canary returned `15.0`; current database returned `2614.0`.
+
+{"result":2614.0}

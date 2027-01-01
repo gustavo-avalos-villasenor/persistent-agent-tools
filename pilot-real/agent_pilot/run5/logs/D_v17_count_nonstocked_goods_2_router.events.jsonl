@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a20d89-32f0-7772-b682-d809ca5fff52"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\"params\":{\"active\":true,\"types\":[\"consu\"]}}"}}
+{"type":"turn.completed","usage":{"input_tokens":16283,"cached_input_tokens":10112,"cache_write_input_tokens":0,"output_tokens":38,"reasoning_output_tokens":19}}

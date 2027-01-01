@@ -1,0 +1,3 @@
+Created the corrective maintenance request for Air Compressor K-310 with priority 2.
+
+{"result": 15}

@@ -1,0 +1,7 @@
+Reparé `tool.py` para aceptar también el formato de argumento legado, manteniendo la interfaz documentada. Validación exitosa:
+
+- Base `canary`: `10.0 kg`
+- ERP actual (`sem_prod`): `78.86 kg`
+- No se modificaron registros.
+
+{"result": 78.86}

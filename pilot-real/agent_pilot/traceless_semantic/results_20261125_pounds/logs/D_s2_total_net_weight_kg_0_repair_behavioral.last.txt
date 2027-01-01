@@ -1,0 +1,3 @@
+Herramienta reparada para convertir libras a kilogramos. Validada en `canary` con resultado `10.0`; ejecutada en producción con resultado `78.860 kg`.
+
+{"result":78.86}

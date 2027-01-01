@@ -1,0 +1,97 @@
+{
+  "plan": {
+    "ir_version": "adapt-plan/1",
+    "task_id": "wind-reading",
+    "contract_id": "weather.1",
+    "inputs": {
+      "station": "string"
+    },
+    "state": {
+      "reading": {
+        "type": "json",
+        "initial": null
+      }
+    },
+    "results": [
+      "weather"
+    ],
+    "body": [
+      {
+        "op": "call",
+        "operation": "weather.read",
+        "args": {
+          "station": {
+            "expr": "input",
+            "name": "station"
+          }
+        },
+        "into": "weather"
+      },
+      {
+        "op": "branch_result",
+        "result": "weather",
+        "bind": "reading",
+        "ok": [
+          {
+            "op": "emit",
+            "value": {
+              "expr": "state",
+              "name": "reading"
+            }
+          }
+        ],
+        "error": [
+          {
+            "op": "if",
+            "condition": {
+              "expr": "equal",
+              "left": {
+                "expr": "state",
+                "name": "reading"
+              },
+              "right": {
+                "expr": "const",
+                "value": "OFFLINE"
+              }
+            },
+            "then": [
+              {
+                "op": "fail",
+                "code": "STATION_OFFLINE"
+              }
+            ],
+            "else": [
+              {
+                "op": "fail",
+                "code": "STATION_ERROR"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "inputs": {
+    "station": "ridge"
+  },
+  "operations": {
+    "weather.read": {
+      "station": "string"
+    }
+  },
+  "script": [
+    {
+      "operation": "weather.read",
+      "args": {
+        "station": "ridge"
+      },
+      "ok": false,
+      "value": "OFFLINE"
+    }
+  ],
+  "expected": {
+    "ok": false,
+    "calls": 1,
+    "value": "STATION_OFFLINE"
+  }
+}

@@ -1,0 +1,3 @@
+Created and validated [tool.py](/home/Papers/Determ/pilot-ws/run1/D/count_nonstocked_goods/tool.py) and [contract.json](/home/Papers/Determ/pilot-ws/run1/D/count_nonstocked_goods/contract.json). The tool ran successfully and made no ERP changes.
+
+{"result":3}

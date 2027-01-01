@@ -1,0 +1,68 @@
+{
+  "author_context_id": "v8-stage1-3b7713f02e7948c7adebc90cfd295e56",
+  "model": "not exposed",
+  "prompt_sha256": "63e803e39f03cac357c5693cbe45ae04f650e5ec3c6c64fd51b92c36951e3183",
+  "authoring_duration_seconds": null,
+  "input_tokens": null,
+  "output_tokens": null,
+  "retries": 0,
+  "manual_interventions": [],
+  "incomplete_packets": [],
+  "parent_authorship_manifest_sha256": "8110ad15ed4b319b83beb142dec0ef5c9211efe4904408d37a5bc3b2422ae7f6",
+  "observed_change_description": "All three application schemas advanced from version 1 to version 2. CRM customer_id became account_id, Docs document_id became file_id, and Inventory sku became item_sku; remaining listed fields and workflow operation semantics were retained. This description is limited to the public before/after schema observations and does not infer a cause.",
+  "observed_schema_changes": {
+    "crm_synth": {
+      "from_version": 1,
+      "to_version": 2,
+      "old_fields": [
+        "customer_id",
+        "name",
+        "email",
+        "city",
+        "status"
+      ],
+      "new_fields": [
+        "account_id",
+        "name",
+        "email",
+        "city",
+        "status"
+      ]
+    },
+    "docs_synth": {
+      "from_version": 1,
+      "to_version": 2,
+      "old_fields": [
+        "document_id",
+        "owner_customer_id",
+        "classification",
+        "status",
+        "audit_seq"
+      ],
+      "new_fields": [
+        "file_id",
+        "owner_customer_id",
+        "classification",
+        "status",
+        "audit_seq"
+      ]
+    },
+    "inventory_synth": {
+      "from_version": 1,
+      "to_version": 2,
+      "old_fields": [
+        "sku",
+        "name",
+        "quantity",
+        "version"
+      ],
+      "new_fields": [
+        "item_sku",
+        "name",
+        "quantity",
+        "version"
+      ]
+    }
+  },
+  "limitations": "Candidates were not executed; runtime behavior and outcomes were not assessed."
+}

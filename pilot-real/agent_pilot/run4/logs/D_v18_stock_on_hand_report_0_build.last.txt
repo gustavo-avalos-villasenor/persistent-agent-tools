@@ -1,0 +1,9 @@
+Built and validated:
+
+- [tool.py](/home/Papers/Determ/pilot-ws/run4/D/stock_on_hand_report/tool.py)
+- [signature.json](/home/Papers/Determ/pilot-ws/run4/D/stock_on_hand_report/signature.json)
+- [contract.json](/home/Papers/Determ/pilot-ws/run4/D/stock_on_hand_report/contract.json)
+
+The ERP query completed successfully.
+
+{"result":0.0}

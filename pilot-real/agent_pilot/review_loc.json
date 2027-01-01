@@ -1,0 +1,226 @@
+[
+ {
+  "run": "run2",
+  "artifact": "D_v17_count_nonstocked_goods_0_build_artifacts",
+  "kind": "build",
+  "tool_loc": 44,
+  "contract_lines": 6
+ },
+ {
+  "run": "run2",
+  "artifact": "D_v17_create_stocked_product_0_build_artifacts",
+  "kind": "build",
+  "tool_loc": 69,
+  "contract_lines": 5
+ },
+ {
+  "run": "run2",
+  "artifact": "D_v17_maintenance_request_0_build_artifacts",
+  "kind": "build",
+  "tool_loc": 54,
+  "contract_lines": 11
+ },
+ {
+  "run": "run2",
+  "artifact": "D_v17_stock_on_hand_report_0_build_artifacts",
+  "kind": "build",
+  "tool_loc": 45,
+  "contract_lines": 13
+ },
+ {
+  "run": "run2",
+  "artifact": "D_v18_create_stocked_product_0_repair_blocked_artifacts",
+  "kind": "repair",
+  "tool_loc": 69,
+  "contract_lines": 5
+ },
+ {
+  "run": "run2",
+  "artifact": "D_v18_stock_on_hand_report_0_repair_blocked_artifacts",
+  "kind": "repair",
+  "tool_loc": 45,
+  "contract_lines": 13
+ },
+ {
+  "run": "run3",
+  "artifact": "D_v17_count_nonstocked_goods_0_build_artifacts",
+  "kind": "build",
+  "tool_loc": 46,
+  "contract_lines": 6
+ },
+ {
+  "run": "run3",
+  "artifact": "D_v17_count_nonstocked_goods_p2_0_build_artifacts",
+  "kind": "build",
+  "tool_loc": 33,
+  "contract_lines": 6
+ },
+ {
+  "run": "run3",
+  "artifact": "D_v17_count_nonstocked_goods_p3_0_build_artifacts",
+  "kind": "build",
+  "tool_loc": 28,
+  "contract_lines": 6
+ },
+ {
+  "run": "run3",
+  "artifact": "D_v17_create_stocked_product_0_build_artifacts",
+  "kind": "build",
+  "tool_loc": 64,
+  "contract_lines": 17
+ },
+ {
+  "run": "run3",
+  "artifact": "D_v17_maintenance_request_0_build_artifacts",
+  "kind": "build",
+  "tool_loc": 57,
+  "contract_lines": 11
+ },
+ {
+  "run": "run3",
+  "artifact": "D_v17_stock_on_hand_report_0_build_artifacts",
+  "kind": "build",
+  "tool_loc": 44,
+  "contract_lines": 16
+ },
+ {
+  "run": "run3",
+  "artifact": "D_v18_count_nonstocked_goods_0_repair_behavioral_artifacts",
+  "kind": "repair",
+  "tool_loc": 50,
+  "contract_lines": 7
+ },
+ {
+  "run": "run3",
+  "artifact": "D_v18_count_nonstocked_goods_p2_0_repair_behavioral_artifacts",
+  "kind": "repair",
+  "tool_loc": 34,
+  "contract_lines": 7
+ },
+ {
+  "run": "run3",
+  "artifact": "D_v18_count_nonstocked_goods_p3_0_repair_behavioral_artifacts",
+  "kind": "repair",
+  "tool_loc": 32,
+  "contract_lines": 7
+ },
+ {
+  "run": "run3",
+  "artifact": "D_v18_create_stocked_product_0_repair_behavioral_artifacts",
+  "kind": "repair",
+  "tool_loc": 68,
+  "contract_lines": 18
+ },
+ {
+  "run": "run3",
+  "artifact": "D_v18_stock_on_hand_report_0_repair_behavioral_artifacts",
+  "kind": "repair",
+  "tool_loc": 44,
+  "contract_lines": 16
+ },
+ {
+  "run": "run4",
+  "artifact": "D_v18_count_nonstocked_goods_0_build_artifacts",
+  "kind": "build",
+  "tool_loc": 52,
+  "contract_lines": 1
+ },
+ {
+  "run": "run4",
+  "artifact": "D_v18_count_nonstocked_goods_0_repair_admission_artifacts",
+  "kind": "repair",
+  "tool_loc": 56,
+  "contract_lines": 1
+ },
+ {
+  "run": "run4",
+  "artifact": "D_v18_create_stocked_product_0_build_artifacts",
+  "kind": "build",
+  "tool_loc": 94,
+  "contract_lines": 1
+ },
+ {
+  "run": "run4",
+  "artifact": "D_v18_maintenance_request_0_build_artifacts",
+  "kind": "build",
+  "tool_loc": 57,
+  "contract_lines": 1
+ },
+ {
+  "run": "run4",
+  "artifact": "D_v18_stock_on_hand_report_0_build_artifacts",
+  "kind": "build",
+  "tool_loc": 57,
+  "contract_lines": 1
+ },
+ {
+  "run": "run4",
+  "artifact": "D_v18_stock_on_hand_report_0_repair_admission_artifacts",
+  "kind": "repair",
+  "tool_loc": 61,
+  "contract_lines": 1
+ },
+ {
+  "run": "run5",
+  "artifact": "D_v17_count_nonstocked_goods_0_build_artifacts",
+  "kind": "build",
+  "tool_loc": 54,
+  "contract_lines": 1
+ },
+ {
+  "run": "run5",
+  "artifact": "D_v17_count_nonstocked_goods_p2_0_build_artifacts",
+  "kind": "build",
+  "tool_loc": 46,
+  "contract_lines": 1
+ },
+ {
+  "run": "run5",
+  "artifact": "D_v17_create_stocked_product_0_build_artifacts",
+  "kind": "build",
+  "tool_loc": 73,
+  "contract_lines": 1
+ },
+ {
+  "run": "run5",
+  "artifact": "D_v17_maintenance_request_0_build_artifacts",
+  "kind": "build",
+  "tool_loc": 60,
+  "contract_lines": 1
+ },
+ {
+  "run": "run5",
+  "artifact": "D_v17_stock_on_hand_report_0_build_artifacts",
+  "kind": "build",
+  "tool_loc": 55,
+  "contract_lines": 1
+ },
+ {
+  "run": "run5",
+  "artifact": "D_v18_count_nonstocked_goods_0_repair_behavioral_artifacts",
+  "kind": "repair",
+  "tool_loc": 58,
+  "contract_lines": 1
+ },
+ {
+  "run": "run5",
+  "artifact": "D_v18_count_nonstocked_goods_p2_0_repair_behavioral_artifacts",
+  "kind": "repair",
+  "tool_loc": 47,
+  "contract_lines": 1
+ },
+ {
+  "run": "run5",
+  "artifact": "D_v18_create_stocked_product_0_repair_behavioral_artifacts",
+  "kind": "repair",
+  "tool_loc": 73,
+  "contract_lines": 1
+ },
+ {
+  "run": "run5",
+  "artifact": "D_v18_stock_on_hand_report_0_repair_behavioral_artifacts",
+  "kind": "repair",
+  "tool_loc": 55,
+  "contract_lines": 1
+ }
+]

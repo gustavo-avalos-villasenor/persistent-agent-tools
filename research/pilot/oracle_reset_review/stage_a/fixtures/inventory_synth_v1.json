@@ -1,0 +1,20 @@
+{
+  "fixture_version": "inventory-synth-1.0",
+  "items": {
+    "SKU-001": {
+      "name": "Synthetic Widget",
+      "quantity": 10,
+      "sku": "SKU-001",
+      "version": 1
+    }
+  },
+  "links": {},
+  "orders": {
+    "O-001": {
+      "order_id": "O-001",
+      "quantity": 2,
+      "sku": "SKU-001",
+      "status": "open"
+    }
+  }
+}

@@ -1,0 +1,3 @@
+Tool reparado y validado contra `canary` (resultado esperado: 10.0). Ejecutado en la base configurada; no se modificaron registros.
+
+{"result":78.86}

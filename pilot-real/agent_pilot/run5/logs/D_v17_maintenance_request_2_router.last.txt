@@ -1,0 +1,1 @@
+{"params":{"title":"pilot11240616 inspection 2 D","equipment":"Air Compressor K-310","priority":2,"maintenance_type":"corrective"}}

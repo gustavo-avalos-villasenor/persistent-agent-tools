@@ -1,0 +1,27 @@
+{
+  "manifest_version": "v8-stage2-public-inputs-1",
+  "stage": "repair_v2",
+  "packet_set_sha256": "2c3332a43b234f2ff237aa1ccb39c3dd9f2096856b53073c8f58a901d3dca1c0",
+  "author_brief_sha256": "63e803e39f03cac357c5693cbe45ae04f650e5ec3c6c64fd51b92c36951e3183",
+  "change_notice_sha256": "19d196466efc64d7746636a4f3072356eb6a62a58e03bbcf78a7849bdf98ccf1",
+  "parent_authorship_manifest_sha256": "8110ad15ed4b319b83beb142dec0ef5c9211efe4904408d37a5bc3b2422ae7f6",
+  "parent_candidate_file_sha256": {
+    "crm-01-observed-contract-v1.json": "cf90d8a824375b2ec6b52c24cb8f7d2ca62e6798481fa15e2c4bdaea17af2885",
+    "crm-02-observed-contract-v1.json": "f48b9d5f3f72b50ed8d132751e3f37de4c50c050e057e90d2699851430f04722",
+    "crm-03-observed-contract-v1.json": "1a8b8080259d695a98d5c9829a8627ba92d0a6f3a641c7630ee08b8559a3a497",
+    "crm-04-observed-contract-v1.json": "7cf781d8107601bf25f380c7b7d2714af30d39f8a45975cc7225361c937d1587",
+    "doc-01-observed-contract-v1.json": "9f5b731b9d653689a7d6d442cb5febc684b45c59e91dc1830e48b80ff36bd23c",
+    "doc-02-observed-contract-v1.json": "62273b24eb0dc20a7c520410e543b27e83a2faa257be3dc3e8a275c27d9d85a7",
+    "doc-03-observed-contract-v1.json": "00a5cb5f4c53d5546d8b17d205f30e7aa3704abe9c6b9e1406b7a39722f7e168",
+    "doc-04-observed-contract-v1.json": "aeb1528fd35baa4fdba488297f2102a936c2e00baa58a3a6f0d1a708ef12b9ee",
+    "inv-01-observed-contract-v1.json": "32cae6d556be55e37262a0b64a83a164f1a77edee3f0ef2cf525660e686b9e21",
+    "inv-02-observed-contract-v1.json": "dfec14ca61c5c4f2791696969c320ddff8ae5b999dc420824ceaf76f0c85b4d6",
+    "inv-03-observed-contract-v1.json": "614a3f77cae995f64b7616a2c94fac867e4307252106431d4764a3933a44c335",
+    "inv-04-observed-contract-v1.json": "4fc2b14673e5591d18c192873f111146ba0e7416da49737716f8cd6f5c913d0f"
+  },
+  "source_v7_packet_set_sha256": "8de0253bfed8536dec9772e139064f92d2a68dd9ddb59b5cb3c6f96a254074bd",
+  "stage_builder_sha256": "1af645571748f19e7190e93da08d61ee9cfb8e34d97655b9c549f5b4a55fd9f0",
+  "packet_count": 12,
+  "stage2_created_after_stage1_freeze": true,
+  "no_oracle_data_in_stage2_packet_set": true
+}

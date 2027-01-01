@@ -1,0 +1,130 @@
+{
+  "artifact_version": "ui-baseline-html-snapshots-1",
+  "classification": "synthetic engineering source artifact; not arm, browser, or human observation evidence",
+  "capture_method": "direct render_page() response bytes; no browser engine was used",
+  "application_bind_scope": "not applicable; pages rendered in process without opening a socket",
+  "workflow_count": 12,
+  "engineering_controls_enabled": false,
+  "task_oracle_included": false,
+  "source_sha256": {
+    "local_pilot_web_app.py": "7226fd566d0837810eba934f654541e5fdacc20ce699f72516c50b5fb6cb60be",
+    "task_specs.json": "05e5a7a445f4b6e77008ff4e99d99c79fdda40e23434654613990dba0bb0f777",
+    "workflow_catalog.csv": "8c9fb3ea966c653faedcd883e4daecc977ed302658e9bdfb71cb61eb187f00ce"
+  },
+  "pages": [
+    {
+      "workflow_id": "CRM-01",
+      "file": "CRM-01.html",
+      "sha256": "86412a587d3dbe08f883834c49aa68cef59a648657d027018e30549d58c3d0b3",
+      "byte_length": 4543,
+      "engineering_controls_enabled": false,
+      "evaluation_data_marker_hits": [],
+      "capture_kind": "server_rendered_html_bytes_not_browser_capture"
+    },
+    {
+      "workflow_id": "CRM-02",
+      "file": "CRM-02.html",
+      "sha256": "74df8a6dd336b0e8b0743d2d8ede148c0fcfdb5d11c78d030c7e56080c37c166",
+      "byte_length": 4154,
+      "engineering_controls_enabled": false,
+      "evaluation_data_marker_hits": [],
+      "capture_kind": "server_rendered_html_bytes_not_browser_capture"
+    },
+    {
+      "workflow_id": "CRM-03",
+      "file": "CRM-03.html",
+      "sha256": "eddd844c00a3678de5fc9cd76b50c9a4f1b0f380cc462c113d818dfc4e00ad53",
+      "byte_length": 4018,
+      "engineering_controls_enabled": false,
+      "evaluation_data_marker_hits": [],
+      "capture_kind": "server_rendered_html_bytes_not_browser_capture"
+    },
+    {
+      "workflow_id": "CRM-04",
+      "file": "CRM-04.html",
+      "sha256": "4c5c72edc3202df8f14f92d4083b4efb7b1d04c249bb74dcd3f60ea2e1d32100",
+      "byte_length": 4907,
+      "engineering_controls_enabled": false,
+      "evaluation_data_marker_hits": [],
+      "capture_kind": "server_rendered_html_bytes_not_browser_capture"
+    },
+    {
+      "workflow_id": "DOC-01",
+      "file": "DOC-01.html",
+      "sha256": "6b085dc1e462b542e93bccc6dd51ab98e9ddf507a41065f81c8f4900deafb5a9",
+      "byte_length": 4372,
+      "engineering_controls_enabled": false,
+      "evaluation_data_marker_hits": [],
+      "capture_kind": "server_rendered_html_bytes_not_browser_capture"
+    },
+    {
+      "workflow_id": "DOC-02",
+      "file": "DOC-02.html",
+      "sha256": "450489eaf2762d175bf83f092694414a828b441f5eb155fd552fc7bfb1ed9983",
+      "byte_length": 4193,
+      "engineering_controls_enabled": false,
+      "evaluation_data_marker_hits": [],
+      "capture_kind": "server_rendered_html_bytes_not_browser_capture"
+    },
+    {
+      "workflow_id": "DOC-03",
+      "file": "DOC-03.html",
+      "sha256": "22aa0d416df7a8f18416ebbbdd735e5c022b2da7dd7300223a69b20cf4089e3a",
+      "byte_length": 4175,
+      "engineering_controls_enabled": false,
+      "evaluation_data_marker_hits": [],
+      "capture_kind": "server_rendered_html_bytes_not_browser_capture"
+    },
+    {
+      "workflow_id": "DOC-04",
+      "file": "DOC-04.html",
+      "sha256": "718c16756df3e00682cb7fdf6e80842cf87ac007f0f2bd2899296a335dfbd5c2",
+      "byte_length": 3997,
+      "engineering_controls_enabled": false,
+      "evaluation_data_marker_hits": [],
+      "capture_kind": "server_rendered_html_bytes_not_browser_capture"
+    },
+    {
+      "workflow_id": "INV-01",
+      "file": "INV-01.html",
+      "sha256": "5853f76c2b15517af21c67954c28be6f1553f65b6c711f861e01890b529b67fd",
+      "byte_length": 4402,
+      "engineering_controls_enabled": false,
+      "evaluation_data_marker_hits": [],
+      "capture_kind": "server_rendered_html_bytes_not_browser_capture"
+    },
+    {
+      "workflow_id": "INV-02",
+      "file": "INV-02.html",
+      "sha256": "4f1216cd59dec646cf78650ec5fdfa7fcb7f521428fe6513b17823c46ab89e99",
+      "byte_length": 4450,
+      "engineering_controls_enabled": false,
+      "evaluation_data_marker_hits": [],
+      "capture_kind": "server_rendered_html_bytes_not_browser_capture"
+    },
+    {
+      "workflow_id": "INV-03",
+      "file": "INV-03.html",
+      "sha256": "19be31fbb1d15a29d9110f81b6c51cf79fb49bad95859c95e2c639443f28e7ef",
+      "byte_length": 4261,
+      "engineering_controls_enabled": false,
+      "evaluation_data_marker_hits": [],
+      "capture_kind": "server_rendered_html_bytes_not_browser_capture"
+    },
+    {
+      "workflow_id": "INV-04",
+      "file": "INV-04.html",
+      "sha256": "fe6f4d53274b34d41b3b58681772a2af2fda0a346b7df97f45e1ed8c22bac636",
+      "byte_length": 4290,
+      "engineering_controls_enabled": false,
+      "evaluation_data_marker_hits": [],
+      "capture_kind": "server_rendered_html_bytes_not_browser_capture"
+    }
+  ],
+  "limitations": [
+    "This freezes server-generated HTML, not browser layout, accessibility tree, or screenshot.",
+    "It does not show API documentation or measure an agent's or person's observations.",
+    "The task and application fixtures are project-authored synthetic artifacts.",
+    "These files are not yet referenced by the 60 packets and do not complete initial-information parity."
+  ]
+}

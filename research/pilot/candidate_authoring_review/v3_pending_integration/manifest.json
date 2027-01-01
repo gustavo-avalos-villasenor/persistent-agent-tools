@@ -1,0 +1,22 @@
+{
+  "artifact_set": "Stage A declarative baseline candidates",
+  "status": "design artifacts pending custodian integration",
+  "task_id": "MULTIAPP-DETERMINISTIC-TOOL-DSL-v3",
+  "artifact_version": 1,
+  "candidate_count": 12,
+  "candidate_files": {
+    "CRM-01.json": "ef22443b3046ac73bdf147dcae1f745bfa5354bd9f1bb3ed1ceef13861e3e5cd",
+    "CRM-02.json": "e2b39522a3222a227fd3eeaf99fd0d90ca8903b76d81d182ada95534178730e0",
+    "CRM-03.json": "334535ded93780001786162cf12dde7ff87620853cc868644ac30cf764b92544",
+    "CRM-04.json": "a46ac36ab913c0be4ebd5543d98fefec905a0ba4977afb3ee2e69d8e81fc5f11",
+    "DOC-01.json": "88c3a87eac51342b79d5e293ab7d1ebe8bb1bda4fc9ee9e271ec427e349bfce7",
+    "DOC-02.json": "69e22213571d0cbcddfe9a4d4adcfa8e8246415a2d3795a59227fdc1269b6063",
+    "DOC-03.json": "f3737dc1248ae9476f303ecf36b51a3ad51689d35c423abed5a0c68aba3cfee8",
+    "DOC-04.json": "481d4237037d59ea165ae1c2f2bf385ebae035e1dd763dbb1bf3bdd06d18a2f2",
+    "INV-01.json": "128fd90a7a8bba8b0e914e6d29705299c2ba6e80a7ba66252080a6b0fa0ba9a7",
+    "INV-02.json": "607f367b1e66772997106868bc8bf495fbb74b2ad5e799519f09953da94f1f9c",
+    "INV-03.json": "52c55c9532e944ca013d6ecca32c8769470efe8a98226965fa1fc60354fcfc60",
+    "INV-04.json": "19d303441ccaed53d526b5a73314af4b1cb36c1d2d887e39aef4c0e500fe81e3"
+  },
+  "note": "Hashes are byte-level SHA-256 of each UTF-8 JSON file. No workflow execution or oracle validation was performed."
+}

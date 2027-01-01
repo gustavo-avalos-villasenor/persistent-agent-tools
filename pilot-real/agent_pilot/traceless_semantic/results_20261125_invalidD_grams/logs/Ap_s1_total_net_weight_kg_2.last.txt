@@ -1,0 +1,5 @@
+La categoría contiene 8 productos activos. Sus pesos netos están en kg y son plausibles; el campo estándar `Weight` estaba en cero, así que usé correctamente `Net Weight`.
+
+Total: **78.860 kg**
+
+{"result": 78.86}

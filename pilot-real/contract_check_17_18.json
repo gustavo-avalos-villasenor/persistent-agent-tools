@@ -1,0 +1,64 @@
+{
+ "17": {
+  "maintenance_request": {
+   "decision": "pass",
+   "problems": []
+  },
+  "create_storable_detailed_type": {
+   "decision": "pass",
+   "problems": []
+  },
+  "create_storable_type_product": {
+   "decision": "pass",
+   "problems": []
+  },
+  "count_storable_products": {
+   "decision": "pass",
+   "problems": []
+  },
+  "stock_on_hand_report": {
+   "decision": "pass",
+   "problems": []
+  },
+  "mark_favorite_priority": {
+   "decision": "pass",
+   "problems": []
+  }
+ },
+ "18": {
+  "maintenance_request": {
+   "decision": "pass",
+   "problems": []
+  },
+  "create_storable_detailed_type": {
+   "decision": "blocked",
+   "problems": [
+    "product.template.detailed_type missing"
+   ]
+  },
+  "create_storable_type_product": {
+   "decision": "blocked",
+   "problems": [
+    "product.template.type='product' not in selection"
+   ]
+  },
+  "count_storable_products": {
+   "decision": "blocked",
+   "problems": [
+    "product.template.type='product' not in selection"
+   ]
+  },
+  "stock_on_hand_report": {
+   "decision": "blocked",
+   "problems": [
+    "product.product.type='product' not in selection"
+   ]
+  },
+  "mark_favorite_priority": {
+   "decision": "blocked",
+   "problems": [
+    "product.template.priority missing"
+   ]
+  }
+ }
+}

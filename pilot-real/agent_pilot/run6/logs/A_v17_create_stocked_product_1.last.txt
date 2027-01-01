@@ -1,0 +1,3 @@
+Created storable product and set `WH/Stock` quantity to 10 units.
+
+{"result": 103}

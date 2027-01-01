@@ -1,0 +1,152 @@
+15: Pulling from library/postgres
+40748add9f4f: Pulling fs layer
+f43d753827ff: Pulling fs layer
+fd6ff8ded39e: Pulling fs layer
+d7cbed9500a4: Pulling fs layer
+bc7bd388e769: Pulling fs layer
+ee53131a7b7b: Pulling fs layer
+efd0c2d7f238: Pulling fs layer
+3cc614e126bf: Pulling fs layer
+3baf3de6174b: Pulling fs layer
+d7cbed9500a4: Waiting
+c09bd0e39069: Pulling fs layer
+db9d7b7e30a5: Pulling fs layer
+3fb1ffae8dc3: Pulling fs layer
+66ab2ccba489: Pulling fs layer
+bc7bd388e769: Waiting
+3baf3de6174b: Waiting
+ee53131a7b7b: Waiting
+c09bd0e39069: Waiting
+efd0c2d7f238: Waiting
+3cc614e126bf: Waiting
+db9d7b7e30a5: Waiting
+3fb1ffae8dc3: Waiting
+66ab2ccba489: Waiting
+fd6ff8ded39e: Verifying Checksum
+fd6ff8ded39e: Download complete
+40748add9f4f: Verifying Checksum
+40748add9f4f: Download complete
+d7cbed9500a4: Verifying Checksum
+d7cbed9500a4: Download complete
+bc7bd388e769: Verifying Checksum
+bc7bd388e769: Download complete
+efd0c2d7f238: Verifying Checksum
+efd0c2d7f238: Download complete
+ee53131a7b7b: Verifying Checksum
+ee53131a7b7b: Download complete
+3cc614e126bf: Verifying Checksum
+3cc614e126bf: Download complete
+c09bd0e39069: Verifying Checksum
+c09bd0e39069: Download complete
+db9d7b7e30a5: Verifying Checksum
+db9d7b7e30a5: Download complete
+40748add9f4f: Pull complete
+f43d753827ff: Pull complete
+3fb1ffae8dc3: Verifying Checksum
+3fb1ffae8dc3: Download complete
+66ab2ccba489: Download complete
+fd6ff8ded39e: Pull complete
+d7cbed9500a4: Pull complete
+bc7bd388e769: Pull complete
+ee53131a7b7b: Pull complete
+efd0c2d7f238: Pull complete
+3cc614e126bf: Pull complete
+3baf3de6174b: Verifying Checksum
+3baf3de6174b: Download complete
+3baf3de6174b: Pull complete
+c09bd0e39069: Pull complete
+db9d7b7e30a5: Pull complete
+3fb1ffae8dc3: Pull complete
+66ab2ccba489: Pull complete
+Digest: sha256:25f9a93733be1481356ed0548a3598efa9fba58c14b3f79ee872441c7ea1c258
+Status: Downloaded newer image for postgres:15
+docker.io/library/postgres:15
+17.0: Pulling from library/odoo
+20c3783cc497: Pulling fs layer
+431705808e9f: Pulling fs layer
+17d6b960afb9: Pulling fs layer
+276ebddbac0e: Pulling fs layer
+cec0a88383b6: Pulling fs layer
+791bf148b1f6: Pulling fs layer
+3d0b3f922e45: Pulling fs layer
+ba0a1e53b09b: Pulling fs layer
+6d9571c15edc: Pulling fs layer
+791bf148b1f6: Waiting
+3d0b3f922e45: Waiting
+ba0a1e53b09b: Waiting
+276ebddbac0e: Waiting
+6d9571c15edc: Waiting
+cec0a88383b6: Waiting
+17d6b960afb9: Verifying Checksum
+17d6b960afb9: Download complete
+276ebddbac0e: Download complete
+20c3783cc497: Verifying Checksum
+20c3783cc497: Download complete
+791bf148b1f6: Verifying Checksum
+791bf148b1f6: Download complete
+3d0b3f922e45: Verifying Checksum
+3d0b3f922e45: Download complete
+20c3783cc497: Pull complete
+ba0a1e53b09b: Verifying Checksum
+ba0a1e53b09b: Download complete
+6d9571c15edc: Download complete
+431705808e9f: Verifying Checksum
+431705808e9f: Download complete
+cec0a88383b6: Verifying Checksum
+cec0a88383b6: Download complete
+431705808e9f: Pull complete
+17d6b960afb9: Pull complete
+276ebddbac0e: Pull complete
+cec0a88383b6: Pull complete
+791bf148b1f6: Pull complete
+3d0b3f922e45: Pull complete
+ba0a1e53b09b: Pull complete
+6d9571c15edc: Pull complete
+Digest: sha256:8779f8157ddcc37b84014c94646073f46fd4ad776b7a5d95fc3b0dc73a24a8fa
+Status: Downloaded newer image for odoo:17.0
+docker.io/library/odoo:17.0
+18.0: Pulling from library/odoo
+8e8df94085bf: Pulling fs layer
+c6ee00496fb8: Pulling fs layer
+15b5cc012c05: Pulling fs layer
+ba9bf393922b: Pulling fs layer
+e133a7f33770: Pulling fs layer
+304138cae502: Pulling fs layer
+7e9537e06f94: Pulling fs layer
+5fde1fb3b862: Pulling fs layer
+0a8716829cec: Pulling fs layer
+304138cae502: Waiting
+7e9537e06f94: Waiting
+ba9bf393922b: Waiting
+5fde1fb3b862: Waiting
+e133a7f33770: Waiting
+0a8716829cec: Waiting
+15b5cc012c05: Verifying Checksum
+15b5cc012c05: Download complete
+8e8df94085bf: Verifying Checksum
+8e8df94085bf: Download complete
+ba9bf393922b: Verifying Checksum
+ba9bf393922b: Download complete
+304138cae502: Verifying Checksum
+304138cae502: Download complete
+7e9537e06f94: Download complete
+8e8df94085bf: Pull complete
+5fde1fb3b862: Verifying Checksum
+5fde1fb3b862: Download complete
+0a8716829cec: Verifying Checksum
+0a8716829cec: Download complete
+e133a7f33770: Verifying Checksum
+e133a7f33770: Download complete
+c6ee00496fb8: Verifying Checksum
+c6ee00496fb8: Download complete
+c6ee00496fb8: Pull complete
+15b5cc012c05: Pull complete
+ba9bf393922b: Pull complete
+e133a7f33770: Pull complete
+304138cae502: Pull complete
+7e9537e06f94: Pull complete
+5fde1fb3b862: Pull complete
+0a8716829cec: Pull complete
+Digest: sha256:0bd79cf07f59105c5697667c2241b86447e99c6adb036200df0e4e295785bdf3
+Status: Downloaded newer image for odoo:18.0
+docker.io/library/odoo:18.0

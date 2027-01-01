@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a20eae-dfc0-72b2-b716-94a06c4b8f86"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\"params\":{\"title\":\"pilot11241113 inspection 5 D\",\"equipment\":\"CNC Mill M-610\",\"priority\":1}}"}}
+{"type":"turn.completed","usage":{"input_tokens":16281,"cached_input_tokens":10112,"cache_write_input_tokens":0,"output_tokens":31,"reasoning_output_tokens":0}}

@@ -1,0 +1,33 @@
+{
+  "audit_version": "local-pilot-api-drift-custodian-audit-1",
+  "scope": "post-freeze project-oracle comparison for one synthetic breaking field rename",
+  "input_sha256": {
+    "client_report.json": "7395307b931d34c87073c0e8fc11c4f6072cf4bbb3a551b07242dc77a6da8a70",
+    "server_report.json": "c2fcb11cdd13243a0f6d471e1b201f84c2b9436091faf71dcabbb3281e64e625",
+    "task_specs.json": "05e5a7a445f4b6e77008ff4e99d99c79fdda40e23434654613990dba0bb0f777",
+    "local_pilot_api.py": "af16218f8de101fab2fe978cc14e4c84d8880cc7015efd58147d25be1507267b",
+    "public_api_contracts.json": "a3772ce4b1943fd11615547f2775f54dfcea3b38cf2de8d12478d0bbe2e4a767"
+  },
+  "checks": {
+    "server_configured_frozen_breaking_field_rename": true,
+    "startup_mutation_events_recorded_without_state_writes": true,
+    "both_contracts_publish_version_two_fields": true,
+    "crm_stale_version_rejected_without_dispatch": true,
+    "crm_old_schema_rejected_without_dispatch": true,
+    "crm_v2_result_matches_transformed_project_oracle": true,
+    "crm_same_key_replay_does_not_repeat_state_change": true,
+    "inventory_stale_version_rejected_without_dispatch": true,
+    "inventory_v2_result_matches_project_oracle": true,
+    "public_state_matches_custodian_attempt_hashes": true,
+    "all_attempt_traces_validate": true,
+    "client_has_no_evaluator_fields": true,
+    "server_report_not_study_evidence": true
+  },
+  "http_request_count": 12,
+  "application_attempt_count": 6,
+  "independent_oracle_review": false,
+  "study_arm_eligible": false,
+  "parity_assessed": false,
+  "passed": true,
+  "interpretation": "The service applied the frozen field rename before requests; stale version and old-schema clients rejected before backend dispatch; updated contracts allowed both API operations, which matched transformed/project-authored outputs and state hashes. This is local synthetic engineering only, not autonomous repair, independent validation, a study arm, or parity evidence."
+}

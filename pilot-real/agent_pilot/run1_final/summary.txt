@@ -1,0 +1,17 @@
+maintenance_request      v17 A: ok=3 silent=0 loud=0 time=87.2s
+maintenance_request      v17 D: ok=3 silent=0 loud=0 time=50.9s
+maintenance_request      v18 A: ok=3 silent=0 loud=0 time=81.8s
+maintenance_request      v18 D: ok=3 silent=0 loud=0 time=1.5s
+create_stocked_product   v17 A: ok=2 silent=0 loud=1 time=184.0s
+create_stocked_product   v17 D: ok=3 silent=0 loud=0 time=89.8s
+create_stocked_product   v18 A: ok=3 silent=0 loud=0 time=185.4s
+create_stocked_product   v18 D: ok=3 silent=0 loud=0 time=59.9s
+stock_on_hand_report     v17 A: ok=3 silent=0 loud=0 time=92.0s
+stock_on_hand_report     v17 D: ok=3 silent=0 loud=0 time=86.1s
+stock_on_hand_report     v18 A: ok=3 silent=0 loud=0 time=64.3s
+stock_on_hand_report     v18 D: ok=3 silent=0 loud=0 time=29.1s
+count_nonstocked_goods   v17 A: ok=3 silent=0 loud=0 time=63.3s
+count_nonstocked_goods   v17 D: ok=3 silent=0 loud=0 time=30.1s
+count_nonstocked_goods   v18 A: ok=1 silent=2 loud=0 time=86.5s
+count_nonstocked_goods   v18 D: ok=0 silent=3 loud=0 time=1.4s
+LLM sessions/input/output tokens: A=[24, 3680711, 30468] D=[6, 1094117, 13588]

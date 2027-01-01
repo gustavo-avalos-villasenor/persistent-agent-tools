@@ -1,0 +1,3 @@
+Herramienta creada y validada. El total neto es 78.860 kg.
+
+{"result":78.86}

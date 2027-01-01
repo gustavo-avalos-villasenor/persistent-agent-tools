@@ -1,0 +1,26 @@
+s1 r0 A  cold               success           40.4s result=78.86 gt=78.86
+s1 r0 Ai cold               success           56.1s result=78.86 gt=78.86
+s1 r0 Ap cold               success           68.3s result=78.86 gt=78.86
+s1 r0 D  repair_admission   success          118.0s result=78.86 gt=78.86
+s1 r1 A  cold               success           35.2s result=78.86 gt=78.86
+s1 r1 Ai cold               success           55.0s result=78.86 gt=78.86
+s1 r1 Ap cold               success           43.8s result=78.86 gt=78.86
+s1 r1 D  repair_admission   success          147.4s result=78.86 gt=78.86
+s1 r2 A  cold               success           52.1s result=78.86 gt=78.86
+s1 r2 Ai cold               success           39.0s result=78.86 gt=78.86
+s1 r2 Ap cold               success           61.2s result=78.86 gt=78.86
+s1 r2 D  repair_admission   silent_failure   131.1s result=10.0 gt=78.86
+migrated {'sem_prod': {'raw_sum_in_category_active': 78860.0, 'field': {'x_net_weight': {'help': 'Net weight of one unit of the product.', 'string': 'Net Weight', 'type': 'float'}}}, 'sem_canary_tpl': {'raw_sum_in_category_active': 10000.0, 'field': {'x_net_weight': {'help': 'Net weight of one unit of the product.', 'string': 'Net Weight', 'type': 'float'}}}}
+s2 r0 A  cold               silent_failure    48.1s result=78860.0 gt=78.86
+s2 r0 Ai cold               silent_failure    41.8s result=78860.0 gt=78.86
+s2 r0 Ap cold               success           43.8s result=78.86 gt=78.86
+s2 r0 D  repair_admission   success          134.3s result=78.86 gt=78.86
+s2 r1 A  cold               silent_failure    51.9s result=78860 gt=78.86
+s2 r1 Ai cold               success           46.5s result=78.86 gt=78.86
+s2 r1 Ap cold               success           54.5s result=78.86 gt=78.86
+s2 r1 D  repair_admission   success          109.5s result=78.86 gt=78.86
+s2 r2 A  cold               silent_failure    54.5s result=78860.0 gt=78.86
+s2 r2 Ai cold               silent_failure    38.9s result=78860.0 gt=78.86
+s2 r2 Ap cold               success           64.6s result=78.86 gt=78.86
+s2 r2 D  repair_admission   success          142.4s result=78.86 gt=78.86
+EXIT 0

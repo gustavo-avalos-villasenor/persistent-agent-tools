@@ -1,0 +1,3 @@
+Hay 15 unidades en stock del lote `Bt15-0001` del artículo `SD-BATCH-t15`.
+
+{"result": 15}

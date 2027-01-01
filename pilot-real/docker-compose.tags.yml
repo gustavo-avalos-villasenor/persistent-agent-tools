@@ -1,0 +1,44 @@
+# Real-application pilot: Odoo 17 -> 18 (consecutive major releases).
+# All services bind to localhost only; data is Odoo's synthetic demo data.
+services:
+  db17:
+    image: postgres:15
+    environment: {POSTGRES_USER: odoo, POSTGRES_PASSWORD: odoo, POSTGRES_DB: postgres}
+    volumes: [db17:/var/lib/postgresql/data]
+  odoo17:
+    image: odoo:17.0
+    depends_on: [db17]
+    environment: {HOST: db17, USER: odoo, PASSWORD: odoo}
+    ports: ["127.0.0.1:8069:8069"]
+    volumes: [odoo17:/var/lib/odoo]
+  db18:
+    image: postgres:15
+    environment: {POSTGRES_USER: odoo, POSTGRES_PASSWORD: odoo, POSTGRES_DB: postgres}
+    volumes: [db18:/var/lib/postgresql/data]
+  odoo18:
+    image: odoo:18.0
+    depends_on: [db18]
+    environment: {HOST: db18, USER: odoo, PASSWORD: odoo}
+    ports: ["127.0.0.1:8070:8069"]
+    volumes: [odoo18:/var/lib/odoo]
+  db16:
+    image: postgres:15
+    environment: {POSTGRES_USER: odoo, POSTGRES_PASSWORD: odoo, POSTGRES_DB: postgres}
+    volumes: [db16:/var/lib/postgresql/data]
+  odoo16:
+    image: odoo:16.0
+    depends_on: [db16]
+    environment: {HOST: db16, USER: odoo, PASSWORD: odoo}
+    ports: ["127.0.0.1:8071:8069"]
+    volumes: [odoo16:/var/lib/odoo]
+  db19:
+    image: postgres:15
+    environment: {POSTGRES_USER: odoo, POSTGRES_PASSWORD: odoo, POSTGRES_DB: postgres}
+    volumes: [db19:/var/lib/postgresql/data]
+  odoo19:
+    image: odoo:19.0
+    depends_on: [db19]
+    environment: {HOST: db19, USER: odoo, PASSWORD: odoo}
+    ports: ["127.0.0.1:8072:8069"]
+    volumes: [odoo19:/var/lib/odoo]
+volumes: {db17: {}, odoo17: {}, db18: {}, odoo18: {}, db16: {}, odoo16: {}, db19: {}, odoo19: {}}

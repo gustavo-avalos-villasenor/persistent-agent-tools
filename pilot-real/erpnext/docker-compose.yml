@@ -1,0 +1,23 @@
+# Minimal ERPNext stack (API only), one project per version:
+#   ERP_IMAGE=frappe/erpnext:v15.126.0 ERP_PORT=8115 docker compose -p erp15 up -d
+# Adapted from frappe_docker's pwd.yml; binds to localhost only; synthetic data only.
+x-erp: &erp
+  image: ${ERP_IMAGE}
+  volumes: [sites:/home/frappe/frappe-bench/sites]
+  depends_on: [db, redis-cache, redis-queue]
+services:
+  db:
+    image: ${DB_IMAGE:-mariadb:10.6}
+    command: [--character-set-server=utf8mb4, --collation-server=utf8mb4_unicode_ci,
+              --skip-character-set-client-handshake, --skip-innodb-read-only-compressed]
+    environment: {MYSQL_ROOT_PASSWORD: admin, MARIADB_ROOT_PASSWORD: admin}
+    volumes: [db:/var/lib/mysql]
+  redis-cache: {image: "redis:6.2-alpine"}
+  redis-queue: {image: "redis:6.2-alpine"}
+  backend:
+    <<: *erp
+    ports: ["127.0.0.1:${ERP_PORT}:8000"]
+  queue:
+    <<: *erp
+    command: [bench, worker, --queue, "long,default,short"]
+volumes: {sites: {}, db: {}}

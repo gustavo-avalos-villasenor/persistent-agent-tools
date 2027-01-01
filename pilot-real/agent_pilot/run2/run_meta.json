@@ -1,0 +1,10 @@
+{
+ "run_tag": "pilot11240411",
+ "urls": {
+  "17": "http://127.0.0.1:8069",
+  "18": "http://127.0.0.1:8070"
+ },
+ "requests_per_op_version": 3,
+ "model": "gpt-5.6-luna",
+ "effort": "low"
+}

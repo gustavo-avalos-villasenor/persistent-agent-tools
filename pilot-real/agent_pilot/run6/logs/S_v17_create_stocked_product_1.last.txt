@@ -1,0 +1,7 @@
+Created product template `105`:
+
+- Name: `pilot11241113 spare part 1 S`
+- Type: Storable/stocked
+- On-hand in `WH/Stock`: 10 units
+
+{"result": 105}

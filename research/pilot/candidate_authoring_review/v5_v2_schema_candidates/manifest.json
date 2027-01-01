@@ -1,0 +1,32 @@
+{
+  "artifact_set": "Stage A declarative v2-schema candidates",
+  "status": "design artifacts pending custodian integration",
+  "task_id": "MULTIAPP-DETERMINISTIC-TOOL-DSL-v3",
+  "artifact_version": 1,
+  "schema_version": 2,
+  "candidate_count": 12,
+  "identifier_renames": {
+    "crm_synth": "account_id",
+    "docs_synth": "file_id",
+    "inventory_synth": "item_sku"
+  },
+  "candidate_files": {
+    "CRM-01.json": "39b210d056cf530d91b8ee1a41b96e008781b76f2bd9755baa5ed60e62eefe96",
+    "CRM-02.json": "05c4fc574597c682c67cfddf24a3072cc0390674322163fb7391263c24fc6858",
+    "CRM-03.json": "c076617cf9a1bbcad7d25168e233f150c6e4ba4857827852cf58de1b71a9da2e",
+    "CRM-04.json": "e3e3693ea0e253739724fd21a0548a253933b30cb5d814f3b2d053387e364cb9",
+    "DOC-01.json": "f28758a989f98bfc8d524668c7bd5a50c676cba3cdea2741d4ca1ff3bf12ed4c",
+    "DOC-02.json": "52655f674bb8d0147b43d9c35bac9ac2d5902a683e01914067d4b27a7491f2fd",
+    "DOC-03.json": "587c40e9e8017d9c2e62e9ac07288a9999a03ce871704b76bd2405b823c3efff",
+    "DOC-04.json": "7ffe463df24ef7cac227ab77b70d43704aa6895e6d7186d4f04a4ff70d987801",
+    "INV-01.json": "af344422f70ad105abf3462daced7f8c73d4162282e93d7d7d42964afd9e0e32",
+    "INV-02.json": "5c3eb2cbb8454fad3e16737ba9e83f0c2969a81a5e83de8caee4730459af589f",
+    "INV-03.json": "b07daa0c84c9b950e660b6a4bf4729bfad12f65b390b159dc5685fbb4c9b529b",
+    "INV-04.json": "aed0c714b0d50bfd7892c702163f7df03cb8021f2ef1054605aee454c44afdd2"
+  },
+  "notes": [
+    "Generated from frozen v4 catalog with recursive $id_field resolution, including nested CRM-04 records and INV-04 updates.",
+    "No task_specs, expected outputs, oracle data, or workflow execution used.",
+    "The public Stage A reset-only mutation contract names inventory item_code, while the frozen PilotEnvironment field_rename mutation uses item_sku; candidates follow the requested frozen runtime item_sku schema."
+  ]
+}

@@ -1,0 +1,1 @@
+{"params":{"title":"pilot11241215 inspection 1 D","equipment":"Conveyor C-204","maintenance_type":"corrective","priority":1}}

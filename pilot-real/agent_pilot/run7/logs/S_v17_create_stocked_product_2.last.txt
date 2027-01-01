@@ -1,0 +1,3 @@
+Created the stocked product and set `WH/Stock` quantity to 15 units. Verified successfully.
+
+{"result": 121}

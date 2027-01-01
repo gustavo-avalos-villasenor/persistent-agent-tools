@@ -1,0 +1,1 @@
+{"description":"Create one corrective Odoo maintenance request for an exact equipment name, with a title and 0-3 priority.","params":{"title":"string: request title","equipment_name":"string: exact maintenance equipment name","priority":"integer: Odoo priority on the 0-3 star scale"}}

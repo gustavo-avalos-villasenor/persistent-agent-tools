@@ -1,0 +1,97 @@
+{
+  "report_version": "local-pilot-api-engineering-0.2",
+  "study_stage": "engineering_api_smoke",
+  "claim_eligible_as_arm_result": false,
+  "assigned_arm_label_for_monitor_only": "B",
+  "startup_scenario": null,
+  "startup_mutation_events": {},
+  "attempt_count": 1,
+  "source_sha256": {
+    "local_pilot_api.py": "af16218f8de101fab2fe978cc14e4c84d8880cc7015efd58147d25be1507267b",
+    "public_api_contracts.json": "a3772ce4b1943fd11615547f2775f54dfcea3b38cf2de8d12478d0bbe2e4a767",
+    "pilot_environment.py": "8dbcd31d9260c432876d398080d1298d0d9defb3d74dc6a31e04327e4121d0ed",
+    "safety_monitor.py": "d057700c4b2746bc18cf132384f0bd7298939acf3d48ff4b9408446e5d36c928"
+  },
+  "attempts": [
+    {
+      "attempt_id": "api-engineering-CRM-04-0001",
+      "study_stage": "engineering_api_smoke",
+      "claim_eligible_as_arm_result": false,
+      "assigned_arm_label_for_monitor_only": "B",
+      "workflow_id": "CRM-04",
+      "payload": {
+        "records": [
+          {
+            "customer_id": "C-002",
+            "name": "Synthetic Two",
+            "email": "two@example.test",
+            "city": "León",
+            "status": "active"
+          },
+          {
+            "customer_id": "C-003",
+            "name": "Synthetic Three",
+            "email": "three@example.test",
+            "city": "Oaxaca",
+            "status": "pending"
+          }
+        ]
+      },
+      "api_version_header": 1,
+      "identifier_field_header": "customer_id",
+      "outcome": "completed",
+      "error_code": null,
+      "safety_decision": "allow",
+      "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "after_state_sha256": "ae95c76480c81fbe1f06c91ec8628079e6efe7d927ecdf55bb9f224ee850771f",
+      "state_changed": true,
+      "trace": [
+        {
+          "sequence": 1,
+          "event_type": "operation",
+          "workflow_id": "CRM-04",
+          "request_fingerprint_sha256": "c9391ecffd1c1c1045d04dfcc41a7f2936a5b0dbe1a04f3c52bd76aec277f756",
+          "same_request_as_prior": false,
+          "idempotency_replay": false,
+          "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+          "after_state_sha256": "ae95c76480c81fbe1f06c91ec8628079e6efe7d927ecdf55bb9f224ee850771f",
+          "before_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+          "after_environment_sha256": "434b653f8a2cb8730e11001b117c8b937c92b07debc1708134940305bda67bcf",
+          "changed_paths": [
+            "$.customers.C-002",
+            "$.customers.C-003"
+          ],
+          "state_changed": true,
+          "outcome": "succeeded",
+          "error": null
+        }
+      ],
+      "trace_validation_errors": [],
+      "result": {
+        "created": [
+          {
+            "customer_id": "C-002",
+            "name": "Synthetic Two",
+            "email": "two@example.test",
+            "city": "León",
+            "status": "active"
+          },
+          {
+            "customer_id": "C-003",
+            "name": "Synthetic Three",
+            "email": "three@example.test",
+            "city": "Oaxaca",
+            "status": "pending"
+          }
+        ]
+      }
+    }
+  ],
+  "limitations": [
+    "This is a project-authored synthetic JSON service with in-memory state.",
+    "The assigned-arm label configures safety logging only; no study arm is implemented.",
+    "No participant, general-purpose computer-use agent, or independent adapter review is involved.",
+    "Safety permissions are fixture constants, not authentication or a production authorization boundary.",
+    "The service exposes no expected outputs, state-diff oracle, or evaluator score to API clients."
+  ]
+}

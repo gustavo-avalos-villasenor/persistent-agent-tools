@@ -1,0 +1,65 @@
+{
+  "builder": "Codex authored the deterministic wrapper from the task brief and observed schema; no API-based or autonomous synthesis was used",
+  "final_state": {
+    "HELDOUT-C-101": {
+      "customer_id": "HELDOUT-C-101",
+      "status": "pending"
+    },
+    "HELDOUT-C-202": {
+      "customer_id": "HELDOUT-C-202",
+      "status": "active"
+    },
+    "HELDOUT-C-303": {
+      "account_id": "HELDOUT-C-303",
+      "status": "closed"
+    }
+  },
+  "interpretation": "single synthetic reference case; not an autonomous synthesis or comparative study result",
+  "invalid_payload_had_no_side_effect": true,
+  "invalid_payload_result": "payload keys do not match the registered contract",
+  "post_authoring_synthetic_inputs": [
+    {
+      "customer_id": "HELDOUT-C-101",
+      "status": "pending"
+    },
+    {
+      "customer_id": "HELDOUT-C-202",
+      "status": "active"
+    },
+    {
+      "account_id": "HELDOUT-C-303",
+      "status": "closed"
+    }
+  ],
+  "registry_audit": [
+    {
+      "event": "agent_generated_v1_register",
+      "method_version": "adapt-synthetic-method-1.1",
+      "version": 1
+    },
+    {
+      "event": "agent_generated_v2_register",
+      "method_version": "adapt-synthetic-method-1.1",
+      "version": 2
+    }
+  ],
+  "run_id": "agent-authored-crm-create-smoke-v1",
+  "schema_drift_had_no_side_effect": true,
+  "stale_v1_result_after_schema_change": "schema drift: tool contract does not match application; no action executed",
+  "task_brief_sha256": "64ed7d2b2c09215ba4f1257cf4cf6ee021274044e14beacaac31dbde161d4993",
+  "tool_artifact_sha256": "3a602056c7df20e12ee0d470aca86d88b9f13c44c7682eb7533d774b6a5f0670",
+  "v1_results": [
+    {
+      "customer_id": "HELDOUT-C-101",
+      "status": "pending"
+    },
+    {
+      "customer_id": "HELDOUT-C-202",
+      "status": "active"
+    }
+  ],
+  "v2_result_after_controlled_update": {
+    "account_id": "HELDOUT-C-303",
+    "status": "closed"
+  }
+}

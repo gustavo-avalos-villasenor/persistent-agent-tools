@@ -1,0 +1,1 @@
+{"description":"Sums the Net Weight of each active product template in an exactly named product category, in kilograms, and rounds the total.","params":{"category":"string: exact product category name","decimals":"integer: number of decimal places for rounding (default 3)"}}

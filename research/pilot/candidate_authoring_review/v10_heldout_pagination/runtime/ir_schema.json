@@ -1,0 +1,694 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ADAPT generic plan IR v1",
+  "type": "object",
+  "properties": {
+    "ir_version": {
+      "const": "adapt-plan/1"
+    },
+    "task_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}(?![\\s\\S])",
+      "maxLength": 8192
+    },
+    "contract_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}(?![\\s\\S])",
+      "maxLength": 8192
+    },
+    "inputs": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}(?![\\s\\S])"
+      },
+      "additionalProperties": {
+        "enum": [
+          "json",
+          "null",
+          "boolean",
+          "integer",
+          "string",
+          "array",
+          "object",
+          "string_or_null"
+        ]
+      },
+      "maxProperties": 1000
+    },
+    "state": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}(?![\\s\\S])"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "enum": [
+              "json",
+              "null",
+              "boolean",
+              "integer",
+              "string",
+              "array",
+              "object",
+              "string_or_null"
+            ]
+          },
+          "initial": {
+            "$ref": "#/$defs/json"
+          }
+        },
+        "required": [
+          "type",
+          "initial"
+        ],
+        "additionalProperties": false
+      },
+      "maxProperties": 1000
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}(?![\\s\\S])",
+        "maxLength": 8192
+      },
+      "minItems": 0,
+      "maxItems": 1000
+    },
+    "body": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/instruction"
+      },
+      "minItems": 1,
+      "maxItems": 1000
+    }
+  },
+  "required": [
+    "ir_version",
+    "task_id",
+    "contract_id",
+    "inputs",
+    "state",
+    "results",
+    "body"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "json": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        {
+          "type": "string",
+          "maxLength": 8192
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/json"
+          },
+          "minItems": 0,
+          "maxItems": 1000
+        },
+        {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[\\s\\S]*$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/json"
+          },
+          "maxProperties": 1000
+        }
+      ]
+    },
+    "expression": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "expr": {
+              "const": "const"
+            },
+            "value": {
+              "$ref": "#/$defs/json"
+            }
+          },
+          "required": [
+            "expr",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "expr": {
+              "const": "input"
+            },
+            "name": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}(?![\\s\\S])",
+              "maxLength": 8192
+            }
+          },
+          "required": [
+            "expr",
+            "name"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "expr": {
+              "const": "state"
+            },
+            "name": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}(?![\\s\\S])",
+              "maxLength": 8192
+            }
+          },
+          "required": [
+            "expr",
+            "name"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "expr": {
+              "const": "array"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/expression"
+              },
+              "minItems": 0,
+              "maxItems": 1000
+            }
+          },
+          "required": [
+            "expr",
+            "items"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "expr": {
+              "const": "object"
+            },
+            "fields": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "pattern": "^[\\s\\S]*$"
+              },
+              "additionalProperties": {
+                "$ref": "#/$defs/expression"
+              },
+              "maxProperties": 1000
+            }
+          },
+          "required": [
+            "expr",
+            "fields"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "expr": {
+              "const": "append"
+            },
+            "list": {
+              "$ref": "#/$defs/expression"
+            },
+            "value": {
+              "$ref": "#/$defs/expression"
+            }
+          },
+          "required": [
+            "expr",
+            "list",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "expr": {
+              "const": "extend"
+            },
+            "list": {
+              "$ref": "#/$defs/expression"
+            },
+            "items": {
+              "$ref": "#/$defs/expression"
+            }
+          },
+          "required": [
+            "expr",
+            "list",
+            "items"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "expr": {
+              "const": "contains"
+            },
+            "list": {
+              "$ref": "#/$defs/expression"
+            },
+            "value": {
+              "$ref": "#/$defs/expression"
+            }
+          },
+          "required": [
+            "expr",
+            "list",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "expr": {
+              "const": "length"
+            },
+            "list": {
+              "$ref": "#/$defs/expression"
+            }
+          },
+          "required": [
+            "expr",
+            "list"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "expr": {
+              "const": "project"
+            },
+            "list": {
+              "$ref": "#/$defs/expression"
+            },
+            "fields": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "pattern": "^[\\s\\S]*$"
+              },
+              "additionalProperties": {
+                "enum": [
+                  "json",
+                  "null",
+                  "boolean",
+                  "integer",
+                  "string",
+                  "array",
+                  "object",
+                  "string_or_null"
+                ]
+              },
+              "maxProperties": 1000
+            }
+          },
+          "required": [
+            "expr",
+            "list",
+            "fields"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "expr": {
+              "const": "sort"
+            },
+            "list": {
+              "$ref": "#/$defs/expression"
+            },
+            "keys": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "field": {
+                    "type": "string",
+                    "maxLength": 8192
+                  },
+                  "type": {
+                    "enum": [
+                      "boolean",
+                      "integer",
+                      "string"
+                    ]
+                  },
+                  "direction": {
+                    "enum": [
+                      "asc",
+                      "desc"
+                    ]
+                  }
+                },
+                "required": [
+                  "field",
+                  "type",
+                  "direction"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1,
+              "maxItems": 1000
+            }
+          },
+          "required": [
+            "expr",
+            "list",
+            "keys"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "expr": {
+              "const": "is_null"
+            },
+            "value": {
+              "$ref": "#/$defs/expression"
+            }
+          },
+          "required": [
+            "expr",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "expr": {
+              "const": "equal"
+            },
+            "left": {
+              "$ref": "#/$defs/expression"
+            },
+            "right": {
+              "$ref": "#/$defs/expression"
+            }
+          },
+          "required": [
+            "expr",
+            "left",
+            "right"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "expr": {
+              "const": "increment"
+            },
+            "value": {
+              "$ref": "#/$defs/expression"
+            },
+            "max": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "expr",
+            "value",
+            "max"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "instruction": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "set"
+            },
+            "name": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}(?![\\s\\S])",
+              "maxLength": 8192
+            },
+            "value": {
+              "$ref": "#/$defs/expression"
+            }
+          },
+          "required": [
+            "op",
+            "name",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "call"
+            },
+            "operation": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}(?![\\s\\S])",
+              "maxLength": 8192
+            },
+            "args": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}(?![\\s\\S])"
+              },
+              "additionalProperties": {
+                "$ref": "#/$defs/expression"
+              },
+              "maxProperties": 1000
+            },
+            "into": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}(?![\\s\\S])",
+              "maxLength": 8192
+            }
+          },
+          "required": [
+            "op",
+            "operation",
+            "args",
+            "into"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "lookup"
+            },
+            "value": {
+              "$ref": "#/$defs/expression"
+            },
+            "pointer": {
+              "type": "string",
+              "pattern": "^(?:/(?:[^~/]|~[01])*)*(?![\\s\\S])",
+              "maxLength": 8192
+            },
+            "type": {
+              "enum": [
+                "json",
+                "null",
+                "boolean",
+                "integer",
+                "string",
+                "array",
+                "object",
+                "string_or_null"
+              ]
+            },
+            "into": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}(?![\\s\\S])",
+              "maxLength": 8192
+            }
+          },
+          "required": [
+            "op",
+            "value",
+            "pointer",
+            "type",
+            "into"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "branch_result"
+            },
+            "result": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}(?![\\s\\S])",
+              "maxLength": 8192
+            },
+            "bind": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}(?![\\s\\S])",
+              "maxLength": 8192
+            },
+            "ok": {
+              "$ref": "#/$defs/block"
+            },
+            "error": {
+              "$ref": "#/$defs/block"
+            }
+          },
+          "required": [
+            "op",
+            "result",
+            "bind",
+            "ok",
+            "error"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "if"
+            },
+            "condition": {
+              "$ref": "#/$defs/expression"
+            },
+            "then": {
+              "$ref": "#/$defs/block"
+            },
+            "else": {
+              "$ref": "#/$defs/block"
+            }
+          },
+          "required": [
+            "op",
+            "condition",
+            "then",
+            "else"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "repeat_until"
+            },
+            "max_iterations": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10000
+            },
+            "body": {
+              "$ref": "#/$defs/block"
+            },
+            "until": {
+              "$ref": "#/$defs/expression"
+            },
+            "exhausted": {
+              "$ref": "#/$defs/block"
+            }
+          },
+          "required": [
+            "op",
+            "max_iterations",
+            "body",
+            "until",
+            "exhausted"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "fail"
+            },
+            "code": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9_]{0,63}(?![\\s\\S])",
+              "maxLength": 8192
+            }
+          },
+          "required": [
+            "op",
+            "code"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "op": {
+              "const": "emit"
+            },
+            "value": {
+              "$ref": "#/$defs/expression"
+            }
+          },
+          "required": [
+            "op",
+            "value"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "block": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/instruction"
+      },
+      "minItems": 0,
+      "maxItems": 1000
+    }
+  }
+}

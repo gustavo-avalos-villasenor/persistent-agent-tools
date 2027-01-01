@@ -1,0 +1,3 @@
+La categoría “Export Pallet” contiene 8 productos activos. Su peso neto total es **78.860 kg**.
+
+{"result": 78.86}

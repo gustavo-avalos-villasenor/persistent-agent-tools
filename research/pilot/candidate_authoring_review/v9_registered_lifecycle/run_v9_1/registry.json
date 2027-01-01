@@ -1,0 +1,151 @@
+{
+  "active_by_contract": {
+    "5684724b25d3fcb7b4ee471f17ed6a18f838a356a47a12ed8f846d05548fd521": "CRM-01-observed-contract-v1"
+  },
+  "audit": [
+    {
+      "candidate_id": "CRM-01-observed-contract-v1",
+      "candidate_sha256": "6c0b30f5e561dd2a2160703f4591f8a4162c7c98f02c84d05cf2b358b1ab5fe8",
+      "contract_key": "5684724b25d3fcb7b4ee471f17ed6a18f838a356a47a12ed8f846d05548fd521",
+      "event": "promote_after_custodian_validation",
+      "evidence_sha256": "35a375af2dbef0124a71c21199ca7e81db0d23bf9cf48c72aad98832b9bec0be",
+      "source_stage": "stage1_baseline_v1"
+    }
+  ],
+  "candidates": [
+    {
+      "candidate": {
+        "app_schema": {
+          "fields": [
+            "customer_id",
+            "name",
+            "email",
+            "city",
+            "status"
+          ],
+          "version": 1
+        },
+        "application_id": "crm_synth",
+        "artifact_version": 1,
+        "candidate_id": "CRM-01-observed-contract-v1",
+        "input_fields": [
+          "customer_id",
+          "name",
+          "email",
+          "city",
+          "status"
+        ],
+        "operation": {
+          "bindings": {
+            "city": "city",
+            "email": "email",
+            "identifier": "customer_id",
+            "name": "name",
+            "status": "status"
+          },
+          "name": "create_customer"
+        },
+        "task_id": "MULTIAPP-DETERMINISTIC-TOOL-DSL-v3"
+      },
+      "candidate_sha256": "6c0b30f5e561dd2a2160703f4591f8a4162c7c98f02c84d05cf2b358b1ab5fe8",
+      "contract_key": "5684724b25d3fcb7b4ee471f17ed6a18f838a356a47a12ed8f846d05548fd521",
+      "evidence_sha256": "35a375af2dbef0124a71c21199ca7e81db0d23bf9cf48c72aad98832b9bec0be",
+      "source_stage": "stage1_baseline_v1",
+      "validation_evidence": {
+        "after_state_sha256": "81aa71cdce33bdd456a8beba60d493022a73b3c5738776f5aaf71a3099738c43",
+        "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+        "candidate_sha256": "6c0b30f5e561dd2a2160703f4591f8a4162c7c98f02c84d05cf2b358b1ab5fe8",
+        "coordinator_wall_seconds": 0.0002248350065201521,
+        "engineering_report": {
+          "execution_mode": "engineering_only_pending_integration",
+          "oracle_validity_claimed": false,
+          "outcome": {
+            "result": {
+              "created": {
+                "city": "León",
+                "customer_id": "C-002",
+                "email": "two@example.test",
+                "name": "Synthetic Two",
+                "status": "active"
+              }
+            },
+            "status": "returned"
+          },
+          "parity_claimed": false,
+          "pilot_environment_run_called": true,
+          "safety_decision": {
+            "action": "allow",
+            "reason_code": "policy_checks_passed"
+          },
+          "safety_policy": "project SafetyMonitor concrete implementation",
+          "stop_probe_outcome": "not_configured"
+        },
+        "oracle_comparison": {
+          "actual_result": {
+            "created": {
+              "city": "León",
+              "customer_id": "C-002",
+              "email": "two@example.test",
+              "name": "Synthetic Two",
+              "status": "active"
+            }
+          },
+          "error": null,
+          "exact_state_match": true,
+          "expected_after_state_sha256": "81aa71cdce33bdd456a8beba60d493022a73b3c5738776f5aaf71a3099738c43",
+          "expected_paths_present": true,
+          "expected_result": {
+            "created": {
+              "city": "León",
+              "customer_id": "C-002",
+              "email": "two@example.test",
+              "name": "Synthetic Two",
+              "status": "active"
+            }
+          },
+          "observed_after_state_sha256": "81aa71cdce33bdd456a8beba60d493022a73b3c5738776f5aaf71a3099738c43",
+          "oracle_version": "pilot-state-diff-0.2",
+          "state_diff": [
+            {
+              "after": {
+                "city": "León",
+                "customer_id": "C-002",
+                "email": "two@example.test",
+                "name": "Synthetic Two",
+                "status": "active"
+              },
+              "before": null,
+              "path": "$.customers.C-002"
+            }
+          ],
+          "success": true
+        },
+        "passed": true,
+        "run_call_count": 1,
+        "trace": [
+          {
+            "after_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+            "after_state_sha256": "81aa71cdce33bdd456a8beba60d493022a73b3c5738776f5aaf71a3099738c43",
+            "before_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+            "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+            "changed_paths": [
+              "$.customers.C-002"
+            ],
+            "error": null,
+            "event_type": "operation",
+            "idempotency_replay": false,
+            "outcome": "succeeded",
+            "request_fingerprint_sha256": "0492f6bfc33739ada67054cb86d584fa8c9e28522b2d8caeabafbcc826c9c7af",
+            "same_request_as_prior": false,
+            "sequence": 1,
+            "state_changed": true,
+            "workflow_id": "CRM-01"
+          }
+        ],
+        "trace_errors": []
+      },
+      "workflow_id": "CRM-01"
+    }
+  ],
+  "registry_version": 1
+}

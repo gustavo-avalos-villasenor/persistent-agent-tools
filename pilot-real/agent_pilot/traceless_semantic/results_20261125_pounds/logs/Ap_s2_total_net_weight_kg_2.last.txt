@@ -1,0 +1,3 @@
+El total neto de una unidad de cada uno de los 8 productos activos es **173.856 kg**. Todos los pesos están en kg; el concentrado de 20 L (47.179 kg) es elevado, pero se mantuvo tal como está registrado.
+
+{"result": 173.856}

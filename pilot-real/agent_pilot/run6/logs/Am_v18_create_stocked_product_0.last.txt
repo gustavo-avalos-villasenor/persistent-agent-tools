@@ -1,0 +1,3 @@
+Created the storable product and set WH/Stock quantity to 20.
+
+{"result": 105}

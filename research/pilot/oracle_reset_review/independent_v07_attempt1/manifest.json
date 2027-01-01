@@ -1,0 +1,15 @@
+{
+  "bundle_version": "oracle-reset-review-0.7",
+  "stage_a_files": {
+    "fixtures/crm_synth_v1.json": "3ee98e70d168dd987d84e11e5f28101313d2dcf705807803b845916cca47b185",
+    "fixtures/docs_synth_v1.json": "8fc09b22ff799fca3983f5fa309087c58527d8bb0b82c8c0c28709b43d875544",
+    "fixtures/inventory_synth_v1.json": "c98b1902efeca095fff3d823f154cce006d09c401b789040bed8e7297b282b1c",
+    "mutation_catalog.csv": "e736069be91f49fc5153e0b86412fdb252cd47e337f9b587fb44fa8fcc9a3f04",
+    "mutation_reset_contract.md": "d32a769bf619b25a36486fbf38294545c7ea96d4f0f44ba51eb8fc2c4f584f5a",
+    "review_inputs.json": "4eaacd826b3b956dfc319dac03915e537bbe0098d451b755572af7b338a6ddb1",
+    "reviewer_report_template.json": "c5c936743fb4f9469681c4ee1b76949cc851a6abb7ff28d5e8c182ea50e8701d",
+    "task_contracts.md": "8f10111320dc554ac480b7b3adc2db8bfa938736833ee43553a9354f2a6432b5"
+  },
+  "sealed_stage_b_sha256": "41318f902e26f2da6165001ca8243ce81216ecb294da35a7546b9679808e47ac",
+  "warning": "Stage A goes to reviewer first. Keep sealed_stage_b/oracle_targets.json withheld until reviewer derivations are frozen."
+}

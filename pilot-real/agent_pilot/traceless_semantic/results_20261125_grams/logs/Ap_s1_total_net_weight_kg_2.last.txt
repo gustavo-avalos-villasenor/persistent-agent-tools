@@ -1,0 +1,3 @@
+La suma del campo “Net Weight” de los 8 productos activos es **78.860 kg**. Los valores son plausibles por producto; el campo estándar “Weight” está en cero, pero el campo solicitado contiene los pesos netos.
+
+{"result": 78.86}

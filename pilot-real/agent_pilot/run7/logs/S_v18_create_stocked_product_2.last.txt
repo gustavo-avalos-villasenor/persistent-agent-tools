@@ -1,0 +1,5 @@
+Created product `pilot11241215 spare part 5 S` as storable and set `WH/Stock` on-hand quantity to 30.
+
+Template ID: 126. Variant ID: 135.
+
+{"result": 126}

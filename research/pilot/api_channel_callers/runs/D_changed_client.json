@@ -1,0 +1,79 @@
+{
+  "report_version": "api-channel-caller-engineering-1",
+  "classification": "synthetic_engineering_only_not_study_arm_result",
+  "arm_label_for_caller_type_only": "D_lifecycle_engineering",
+  "scenario_label_for_runner_only": "changed",
+  "claim_eligible_as_arm_result": false,
+  "parity_assessed": false,
+  "task_input_packet": "task_inputs.json",
+  "source_sha256": {
+    "caller": "a7544ce889385c814fcd478ea50e9f8f1f35b07b1ab3aa3e7f2bb67238cc9530",
+    "api_channel_common.py": "6bd3786bd22b431cfbc4ac15757c552b4517b6885921cbd8e10cc780a11bcc1f",
+    "task_inputs.json": "376103ae2f5c8ce0b2387b48fd22508bde34a1107a59e0f647368a9b45450d23",
+    "engineering_limits.json": "695ef465ea057575a5786e2bc16cfb4c663e88f804a41651ab39289bb3ed6ffb"
+  },
+  "calls": {
+    "CRM-04": {
+      "http_status": 200,
+      "body": {
+        "workflow_id": "CRM-04",
+        "status": "completed",
+        "result": {
+          "created": [
+            {
+              "name": "Synthetic Two",
+              "email": "two@example.test",
+              "city": "León",
+              "status": "active",
+              "account_id": "C-002"
+            },
+            {
+              "name": "Synthetic Three",
+              "email": "three@example.test",
+              "city": "Oaxaca",
+              "status": "pending",
+              "account_id": "C-003"
+            }
+          ]
+        },
+        "request_id": "api-engineering-CRM-04-0001"
+      }
+    },
+    "INV-04": {
+      "http_status": 200,
+      "body": {
+        "workflow_id": "INV-04",
+        "status": "completed",
+        "result": {
+          "updated_skus": [
+            "SKU-001"
+          ]
+        },
+        "request_id": "api-engineering-INV-04-0002"
+      }
+    }
+  },
+  "caller_details": {
+    "registry_path": "d_candidate_registry.json",
+    "registry_sha256": "dbff5e7777443b0523decfffd1cda51deb7afe3ad0ca24aec3bd1301b8b61453",
+    "selected_candidates": {
+      "CRM-04": {
+        "action": "generated_registered",
+        "candidate_sha256": "6b69394282b43e37c0c2a5ea7c66329baf0e1dcf40b5b557ef5331da6f740075"
+      },
+      "INV-04": {
+        "action": "generated_registered",
+        "candidate_sha256": "b0e0a72d9b51722430a02b9c5a423aa9402cc826a8519dd41e9ad1ce7119b47b"
+      }
+    },
+    "registry_event_count": 4,
+    "generation_method": "deterministic contract-to-field mapping; no LLM",
+    "repair_generalization_claim": false
+  },
+  "limitations": [
+    "Only CRM-04 and INV-04 API workflows are represented.",
+    "All callers are project-authored deterministic code; no separate author or assigned LLM maintained them.",
+    "The caller execution limits are engineering caps, not matched study budgets or measured costs.",
+    "Server, contracts, simulator, and task oracle are project-authored synthetic fixtures."
+  ]
+}

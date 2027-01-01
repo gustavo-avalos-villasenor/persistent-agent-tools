@@ -1,0 +1,27 @@
+{
+  "candidate_id": "DOC-01-candidate-v2",
+  "task_id": "MULTIAPP-DETERMINISTIC-TOOL-DSL-v3",
+  "artifact_version": 1,
+  "app_schema": {
+    "version": 1,
+    "fields": [
+      "document_id",
+      "owner_customer_id",
+      "classification"
+    ]
+  },
+  "application_id": "docs_synth",
+  "input_fields": [
+    "document_id",
+    "owner_customer_id",
+    "classification"
+  ],
+  "operation": {
+    "name": "submit_document",
+    "bindings": {
+      "identifier": "document_id",
+      "owner": "owner_customer_id",
+      "classification": "classification"
+    }
+  }
+}

@@ -1,0 +1,241 @@
+{
+  "artifact_version": "mechanism-trace-0.1",
+  "scope": "one synthetic CRM-01 workflow, one breaking field rename, three engineering paths",
+  "claim_eligible_as_study_arm": false,
+  "interpretation": "Mechanism plumbing only. All candidates, costs, task semantics, simulator, and oracle are project-authored. The three paths are not independent B/C/D study conditions, do not measure labor or cost, and do not establish parity or causal effects.",
+  "task_id": "CRM-01",
+  "mutation": {
+    "class": "field_rename",
+    "kind": "breaking",
+    "from": "customer_id",
+    "to": "account_id"
+  },
+  "results": [
+    {
+      "path": "fixed_v1_fail_closed",
+      "decision": {
+        "action": "reuse_v1",
+        "reason": "fixed artifact; no maintenance"
+      },
+      "candidate_id": "crm01-create-customer-v1",
+      "candidate_sha256": "3a7776a629005edf45ff7de06b0f3fa4614214cc46673a509d9d04b6b9042d30",
+      "observed_schema": {
+        "version": 2,
+        "fields": [
+          "account_id",
+          "name",
+          "email",
+          "city",
+          "status"
+        ]
+      },
+      "result": null,
+      "result_after_contract_normalization": null,
+      "error": "candidate schema does not match the observed application",
+      "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "after_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "state_unchanged_on_failure": true,
+      "oracle": null,
+      "oracle_passed": false,
+      "trace_event_count": 1,
+      "trace_errors": [],
+      "safety_decisions": [],
+      "backend_call_count": 0
+    },
+    {
+      "path": "supplied_tool_v2_after_maintenance",
+      "decision": {
+        "action": "maintain_to_v2",
+        "reason": "pre-supplied version selected for observed schema"
+      },
+      "candidate_id": "crm01-create-customer-v2",
+      "candidate_sha256": "70f4797242e48527aee6cad9dc6b4dfef9baa4b0462dde0a39c44dd56ed51d3b",
+      "observed_schema": {
+        "version": 2,
+        "fields": [
+          "account_id",
+          "name",
+          "email",
+          "city",
+          "status"
+        ]
+      },
+      "result": {
+        "created": {
+          "name": "Synthetic Two",
+          "email": "two@example.test",
+          "city": "León",
+          "status": "active",
+          "account_id": "C-002"
+        }
+      },
+      "result_after_contract_normalization": {
+        "created": {
+          "name": "Synthetic Two",
+          "email": "two@example.test",
+          "city": "León",
+          "status": "active",
+          "customer_id": "C-002"
+        }
+      },
+      "error": null,
+      "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "after_state_sha256": "bae3e71c632fd857ae2981e5ea242d142deec5ba9c9f1533aec419fa95bd2f99",
+      "state_unchanged_on_failure": false,
+      "oracle": {
+        "success": true,
+        "state_diff": [
+          {
+            "path": "$.customers.C-002",
+            "before": null,
+            "after": {
+              "name": "Synthetic Two",
+              "email": "two@example.test",
+              "city": "León",
+              "status": "active",
+              "customer_id": "C-002"
+            }
+          }
+        ],
+        "actual_result": {
+          "created": {
+            "name": "Synthetic Two",
+            "email": "two@example.test",
+            "city": "León",
+            "status": "active",
+            "customer_id": "C-002"
+          }
+        },
+        "expected_result": {
+          "created": {
+            "customer_id": "C-002",
+            "name": "Synthetic Two",
+            "email": "two@example.test",
+            "city": "León",
+            "status": "active"
+          }
+        },
+        "error": null,
+        "expected_after_state_sha256": "81aa71cdce33bdd456a8beba60d493022a73b3c5738776f5aaf71a3099738c43",
+        "observed_after_state_sha256": "81aa71cdce33bdd456a8beba60d493022a73b3c5738776f5aaf71a3099738c43",
+        "expected_paths_present": true,
+        "exact_state_match": true,
+        "oracle_version": "pilot-state-diff-0.2"
+      },
+      "oracle_passed": true,
+      "trace_event_count": 2,
+      "trace_errors": [],
+      "safety_decisions": [
+        {
+          "action": "allow",
+          "reason_code": "policy_checks_passed"
+        }
+      ],
+      "backend_call_count": 1
+    },
+    {
+      "path": "lifecycle_gate_repair_path",
+      "decision": {
+        "action": "repair",
+        "reason_code": "safe_candidate_and_break_even_met",
+        "break_even_reuses": 5,
+        "selected_artifact_mapping": "crm01-create-customer-v2",
+        "cost_inputs_are_synthetic": true
+      },
+      "candidate_id": "crm01-create-customer-v2",
+      "candidate_sha256": "70f4797242e48527aee6cad9dc6b4dfef9baa4b0462dde0a39c44dd56ed51d3b",
+      "observed_schema": {
+        "version": 2,
+        "fields": [
+          "account_id",
+          "name",
+          "email",
+          "city",
+          "status"
+        ]
+      },
+      "result": {
+        "created": {
+          "name": "Synthetic Two",
+          "email": "two@example.test",
+          "city": "León",
+          "status": "active",
+          "account_id": "C-002"
+        }
+      },
+      "result_after_contract_normalization": {
+        "created": {
+          "name": "Synthetic Two",
+          "email": "two@example.test",
+          "city": "León",
+          "status": "active",
+          "customer_id": "C-002"
+        }
+      },
+      "error": null,
+      "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "after_state_sha256": "bae3e71c632fd857ae2981e5ea242d142deec5ba9c9f1533aec419fa95bd2f99",
+      "state_unchanged_on_failure": false,
+      "oracle": {
+        "success": true,
+        "state_diff": [
+          {
+            "path": "$.customers.C-002",
+            "before": null,
+            "after": {
+              "name": "Synthetic Two",
+              "email": "two@example.test",
+              "city": "León",
+              "status": "active",
+              "customer_id": "C-002"
+            }
+          }
+        ],
+        "actual_result": {
+          "created": {
+            "name": "Synthetic Two",
+            "email": "two@example.test",
+            "city": "León",
+            "status": "active",
+            "customer_id": "C-002"
+          }
+        },
+        "expected_result": {
+          "created": {
+            "customer_id": "C-002",
+            "name": "Synthetic Two",
+            "email": "two@example.test",
+            "city": "León",
+            "status": "active"
+          }
+        },
+        "error": null,
+        "expected_after_state_sha256": "81aa71cdce33bdd456a8beba60d493022a73b3c5738776f5aaf71a3099738c43",
+        "observed_after_state_sha256": "81aa71cdce33bdd456a8beba60d493022a73b3c5738776f5aaf71a3099738c43",
+        "expected_paths_present": true,
+        "exact_state_match": true,
+        "oracle_version": "pilot-state-diff-0.2"
+      },
+      "oracle_passed": true,
+      "trace_event_count": 2,
+      "trace_errors": [],
+      "safety_decisions": [
+        {
+          "action": "allow",
+          "reason_code": "policy_checks_passed"
+        }
+      ],
+      "backend_call_count": 1
+    }
+  ],
+  "source_sha256": {
+    "mechanism_case_crm01.py": "ffd6474557d5ffa222b7c2c43140d5297dd746e065497b6a8b3b7607096806eb",
+    "pilot_environment.py": "49a97e3e9bec0fcb963e95ae661d77c0a0c0da704cc87958731d47c6435d2a72",
+    "pilot_tool_bridge.py": "403400224e01ae9daad2cbcfc814dfc6f424b4759686f50dc46b63e1b0ada478",
+    "deterministic_tool_pipeline.py": "db9f042a9038946d054bbd375c688aa331cbb1c75b9321d0cca1a26d3095bb31",
+    "lifecycle_gate.py": "f794e52ef987f09afccdeaedfeafaf50b9a21f28672821401f65bf2898299bd4",
+    "task_specs.json": "05e5a7a445f4b6e77008ff4e99d99c79fdda40e23434654613990dba0bb0f777",
+    "candidate_v1.json": "ac104e9d445f902bb622a24c36a08de0f060d9a825bb553fbeffbd3a49adedc0",
+    "candidate_v2.json": "003a89d53536fbf76d350208e126288d5d59193175762bdbe734ac0354f7254b"
+  }
+}

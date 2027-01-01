@@ -1,0 +1,306 @@
+{
+ "changed_values": [
+  {
+   "table": "product_template",
+   "column": "type",
+   "rows_changed": 115,
+   "matched_rows": 122,
+   "examples": [
+    [
+     "106",
+     "product",
+     "consu"
+    ],
+    [
+     "118",
+     "product",
+     "consu"
+    ],
+    [
+     "116",
+     "product",
+     "consu"
+    ]
+   ],
+   "top_transitions": [
+    [
+     "product",
+     "consu",
+     "115"
+    ]
+   ]
+  },
+  {
+   "table": "stock_move",
+   "column": "partner_id",
+   "rows_changed": 11,
+   "matched_rows": 157,
+   "examples": [
+    [
+     "19",
+     "9",
+     ""
+    ],
+    [
+     "27",
+     "9",
+     ""
+    ],
+    [
+     "21",
+     "9"
+    ]
+   ],
+   "top_transitions": [
+    [
+     "9",
+     "",
+     "11"
+    ]
+   ]
+  },
+  {
+   "table": "stock_picking",
+   "column": "partner_id",
+   "rows_changed": 11,
+   "matched_rows": 24,
+   "examples": [
+    [
+     "1",
+     "9",
+     ""
+    ],
+    [
+     "9",
+     "9",
+     ""
+    ],
+    [
+     "10",
+     "9"
+    ]
+   ],
+   "top_transitions": [
+    [
+     "9",
+     "",
+     "11"
+    ]
+   ]
+  },
+  {
+   "table": "stock_picking_type",
+   "column": "default_location_dest_id",
+   "rows_changed": 2,
+   "matched_rows": 16,
+   "examples": [
+    [
+     "2",
+     "",
+     "5"
+    ],
+    [
+     "7",
+     "",
+     "5"
+    ]
+   ],
+   "top_transitions": [
+    [
+     "5",
+     "2"
+    ]
+   ]
+  },
+  {
+   "table": "stock_picking_type",
+   "column": "default_location_src_id",
+   "rows_changed": 2,
+   "matched_rows": 16,
+   "examples": [
+    [
+     "1",
+     "",
+     "4"
+    ],
+    [
+     "6",
+     "",
+     "4"
+    ]
+   ],
+   "top_transitions": [
+    [
+     "4",
+     "2"
+    ]
+   ]
+  }
+ ],
+ "schema_changes": [
+  {
+   "table": "discuss_channel",
+   "matched_rows": 4,
+   "added": [
+    "from_message_id",
+    "last_interest_dt",
+    "parent_channel_id"
+   ],
+   "removed": []
+  },
+  {
+   "table": "discuss_channel_member",
+   "matched_rows": 2,
+   "added": [
+    "new_message_separator",
+    "unpin_dt"
+   ],
+   "removed": []
+  },
+  {
+   "table": "maintenance_equipment",
+   "matched_rows": 14,
+   "added": [
+    "equipment_properties"
+   ],
+   "removed": []
+  },
+  {
+   "table": "maintenance_equipment_category",
+   "matched_rows": 5,
+   "added": [
+    "equipment_properties_definition"
+   ],
+   "removed": []
+  },
+  {
+   "table": "mrp_production",
+   "matched_rows": 8,
+   "added": [
+    "location_final_id"
+   ],
+   "removed": []
+  },
+  {
+   "table": "mrp_workorder",
+   "matched_rows": 3,
+   "added": [
+    "sequence"
+   ],
+   "removed": []
+  },
+  {
+   "table": "product_attribute",
+   "matched_rows": 3,
+   "added": [
+    "active"
+   ],
+   "removed": []
+  },
+  {
+   "table": "product_attribute_value",
+   "matched_rows": 6,
+   "added": [
+    "active"
+   ],
+   "removed": []
+  },
+  {
+   "table": "product_document",
+   "matched_rows": 3,
+   "added": [
+    "attached_on_mrp",
+    "openupgrade_legacy_18_0_mrp_document_id",
+    "sequence"
+   ],
+   "removed": []
+  },
+  {
+   "table": "product_product",
+   "matched_rows": 125,
+   "added": [
+    "standard_price"
+   ],
+   "removed": []
+  },
+  {
+   "table": "product_template",
+   "matched_rows": 122,
+   "added": [
+    "is_favorite",
+    "is_storable",
+    "property_stock_inventory",
+    "property_stock_production",
+    "responsible_id",
+    "service_tracking"
+   ],
+   "removed": []
+  },
+  {
+   "table": "res_partner",
+   "matched_rows": 14,
+   "added": [
+    "barcode",
+    "property_stock_customer",
+    "property_stock_supplier",
+    "specific_property_product_pricelist"
+   ],
+   "removed": []
+  },
+  {
+   "table": "resource_calendar",
+   "matched_rows": 4,
+   "added": [
+    "flexible_hours",
+    "full_time_required_hours"
+   ],
+   "removed": []
+  },
+  {
+   "table": "stock_move",
+   "matched_rows": 157,
+   "added": [
+    "location_final_id",
+    "openupgrade_legacy_18_0_location_dest_id"
+   ],
+   "removed": []
+  },
+  {
+   "table": "stock_picking_type",
+   "matched_rows": 16,
+   "added": [
+    "move_type"
+   ],
+   "removed": []
+  },
+  {
+   "table": "stock_rule",
+   "matched_rows": 18,
+   "added": [
+    "location_dest_from_rule",
+    "push_domain"
+   ],
+   "removed": []
+  },
+  {
+   "table": "stock_warehouse",
+   "matched_rows": 2,
+   "added": [
+    "qc_type_id",
+    "store_type_id",
+    "xdock_type_id"
+   ],
+   "removed": []
+  },
+  {
+   "table": "stock_warehouse_orderpoint",
+   "matched_rows": 9,
+   "added": [
+    "qty_to_order_manual"
+   ],
+   "removed": [
+    "qty_to_order"
+   ]
+  }
+ ]
+}

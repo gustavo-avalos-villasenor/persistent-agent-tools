@@ -1,0 +1,44 @@
+{
+  "report_version": "local-api-two-process-isolation-smoke-1",
+  "classification": "synthetic_local_process_isolation_only_not_deployed_tenant_isolation",
+  "workflow_id": "CRM-04",
+  "instance_a_port": 54327,
+  "instance_b_port": 58951,
+  "source_sha256": {
+    "api_server": "af16218f8de101fab2fe978cc14e4c84d8880cc7015efd58147d25be1507267b",
+    "shared_task_inputs": "376103ae2f5c8ce0b2387b48fd22508bde34a1107a59e0f647368a9b45450d23"
+  },
+  "state_sha256": {
+    "A_initial": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+    "B_initial": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+    "A_after_own_write": "8524f14900bf4159f59cb25959d68c5127e5583c7dfedff73aa4958539167deb",
+    "B_after_A_write": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+    "B_after_stale_request": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+    "B_after_own_write": "8524f14900bf4159f59cb25959d68c5127e5583c7dfedff73aa4958539167deb",
+    "A_final": "8524f14900bf4159f59cb25959d68c5127e5583c7dfedff73aa4958539167deb"
+  },
+  "http_status": {
+    "A_baseline_write": 200,
+    "B_stale_v1": 400,
+    "B_renamed_v2_write": 200
+  },
+  "checks": {
+    "initial_fixture_states_equal": true,
+    "contracts_are_instance_specific": true,
+    "write_in_A_succeeds": true,
+    "A_write_changes_A_state": true,
+    "A_write_does_not_change_B_state": true,
+    "stale_request_to_B_fails_closed": true,
+    "stale_request_does_not_change_B_state": true,
+    "renamed_write_in_B_succeeds": true,
+    "B_write_changes_B_state": true,
+    "B_write_does_not_change_A_state": true
+  },
+  "passed": true,
+  "study_arm_eligible": false,
+  "limitations": [
+    "Separate local processes and in-memory simulator state do not establish deployed tenant, user, browser-session, or OS isolation.",
+    "The same project-authored server, fixture, safety monitor, and oracle are used in both instances.",
+    "This is one synthetic API workflow, not all 12 workflows or comparator parity."
+  ]
+}

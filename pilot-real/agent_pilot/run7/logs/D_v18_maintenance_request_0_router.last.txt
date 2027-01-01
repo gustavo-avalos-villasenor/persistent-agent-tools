@@ -1,0 +1,1 @@
+{"params":{"title":"pilot11241215 inspection 3 D","equipment":"Coolant Pump P-412","maintenance_type":"corrective","priority":3}}

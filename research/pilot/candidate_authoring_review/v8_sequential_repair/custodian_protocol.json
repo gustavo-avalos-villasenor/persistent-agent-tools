@@ -1,0 +1,32 @@
+{
+  "protocol_version": "v8-sequential-repair-custodian-1",
+  "status": "frozen_before_stage1_author_outputs",
+  "scope": {
+    "baseline_packets": 12,
+    "repair_packets": 12,
+    "same_author_context_required": true,
+    "candidate_execution_before_both_freezes": false
+  },
+  "sequence": [
+    "Author and freeze all 12 schema-v1 candidates without task specs, oracle, targets, or v2 packets.",
+    "Only after the v1 freeze, create the v2 repair handoff containing the frozen v1 candidates and public v2 observations.",
+    "Continue the same author context; preserve v1 candidates and author/freeze 12 v2 repairs.",
+    "Verify both stage manifests, packet and brief hashes, candidate hashes, report hashes, shared author_context_id, and parent-manifest link before loading task specs or oracle code.",
+    "Custodian executes each frozen candidate once on a fresh synthetic environment for its observed schema and compares outcome, state change, final-state hash, and trace with the project oracle.",
+    "Custodian separately executes each frozen v1 candidate against the corresponding v2 schema and requires rejection before simulator dispatch with unchanged state.",
+    "Compare normalized candidate objects with the frozen v4/v5 catalog artifacts; report exact equality after removing candidate_id, without interpreting this as novel semantics."
+  ],
+  "outcome_policy": {
+    "retain_all_authored_outputs": true,
+    "rewrite_after_oracle_disclosure": false,
+    "independent_validation_claimed": false,
+    "study_arm_or_parity_claimed": false,
+    "phase4_exit_claimed": false
+  },
+  "limitations": [
+    "The public catalog is fixed and narrow; the task does not test autonomous API discovery.",
+    "The filesystem is not an OS-enforced information-flow sandbox; stage separation is procedural.",
+    "The same project-authored runtime, simulator, and oracle are used for custodian checks.",
+    "A sequential authoring result does not establish a deployed D arm, matched-arm parity, participant feasibility, cost, or causal outcomes."
+  ]
+}

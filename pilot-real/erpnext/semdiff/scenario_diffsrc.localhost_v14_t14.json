@@ -1,0 +1,47 @@
+{
+ "version": "14",
+ "site": "diffsrc.localhost",
+ "tag": "t14",
+ "steps": {
+  "batch_item": {
+   "ok": true,
+   "result": "SD-BATCH-t14"
+  },
+  "batch_receipt": {
+   "ok": true,
+   "result": "MAT-STE-2026-00013"
+  },
+  "batch_issue": {
+   "ok": true,
+   "result": "MAT-STE-2026-00014"
+  },
+  "serial_item": {
+   "ok": true,
+   "result": "SD-SER-t14"
+  },
+  "serial_receipt": {
+   "ok": true,
+   "result": "MAT-STE-2026-00015"
+  },
+  "plain_item": {
+   "ok": true,
+   "result": "SD-PLAIN-t14"
+  },
+  "supplier": {
+   "ok": true,
+   "result": "SD Supplier t14"
+  },
+  "customer": {
+   "ok": false,
+   "error": "HTTP 417: frappe.exceptions.MandatoryError: [Customer, SD Customer t14]: territory"
+  },
+  "purchase_receipt": {
+   "ok": true,
+   "result": "MAT-PRE-2026-00001"
+  },
+  "delivery_note": {
+   "ok": false,
+   "error": "'result'"
+  }
+ }
+}

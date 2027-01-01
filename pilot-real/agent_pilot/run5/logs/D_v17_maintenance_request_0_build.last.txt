@@ -1,0 +1,9 @@
+Implemented and validated:
+
+- [tool.py](/home/Papers/Determ/pilot-ws/run5/D/maintenance_request/tool.py)
+- [signature.json](/home/Papers/Determ/pilot-ws/run5/D/maintenance_request/signature.json)
+- [contract.json](/home/Papers/Determ/pilot-ws/run5/D/maintenance_request/contract.json)
+
+Created the corrective maintenance request successfully.
+
+{"result":32}

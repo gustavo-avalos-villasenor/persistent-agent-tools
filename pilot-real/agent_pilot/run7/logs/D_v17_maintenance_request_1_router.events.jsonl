@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a20ec9-f664-7012-9075-0368fb48e59e"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\"params\":{\"title\":\"pilot11241215 inspection 1 D\",\"equipment\":\"Conveyor C-204\",\"maintenance_type\":\"corrective\",\"priority\":1}}"}}
+{"type":"turn.completed","usage":{"input_tokens":16272,"cached_input_tokens":10112,"cache_write_input_tokens":0,"output_tokens":36,"reasoning_output_tokens":0}}

@@ -1,0 +1,1 @@
+{"description":"Create a storable Odoo product and set its on-hand quantity at an internal stock location.","params":{"name":"string: product name","quantity":"number: target on-hand quantity","location":"string, optional: exact stock.location complete_name, default WH/Stock","tracking":"string, optional: none, lot, or serial; default none"}}

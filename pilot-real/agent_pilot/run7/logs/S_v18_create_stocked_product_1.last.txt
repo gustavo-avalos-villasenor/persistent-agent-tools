@@ -1,0 +1,3 @@
+Created the stocked product and set `WH/Stock` inventory to 25 units. Verified template ID `122`.
+
+{"result": 122}

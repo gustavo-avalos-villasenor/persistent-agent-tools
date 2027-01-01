@@ -1,0 +1,5 @@
+La categoría “Export Pallet” contiene 8 productos activos. Sus pesos netos están expresados en kg y son plausibles; el campo estándar “Weight” está en cero, pero el campo solicitado “Net Weight” contiene los valores válidos.
+
+Total: **78.860 kg**
+
+{"result": 78.86}

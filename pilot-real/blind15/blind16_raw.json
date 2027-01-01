@@ -1,0 +1,42 @@
+{
+ "create_stocked_product": {
+  "canary_ok": true,
+  "canary_msg": "effect as expected",
+  "prod_output": "{\"result\": 46}"
+ },
+ "internal_transfer": {
+  "canary_ok": false,
+  "canary_msg": "tool error: se/controllers/rpc.py\", line 151, in xmlrpc_2\\n    response = self._xmlrpc(service)\\n  File \"/usr/lib/python3/dist-packages/odoo/addons/base/controllers/rpc.py\", line 127, in _xmlrpc\\n    result = dis",
+  "prod_output": "ERR rpc_2\\n    response = self._xmlrpc(service)\\n  File \"/usr/lib/python3/dist-packages/odoo/addons/base/controllers/rpc.py\", line 127, in _xmlrpc\\n    result = dis"
+ },
+ "count_nonstocked_goods": {
+  "canary_ok": true,
+  "canary_msg": "returned 3, expected 3",
+  "prod_output": "{\"result\": 3}"
+ },
+ "count_open_maintenance": {
+  "canary_ok": true,
+  "canary_msg": "returned 2, expected 2",
+  "prod_output": "{\"result\": 5}"
+ },
+ "count_purchase_uom_differs": {
+  "canary_ok": true,
+  "canary_msg": "returned 1, expected 1",
+  "prod_output": "{\"result\": 0}"
+ },
+ "create_vendor": {
+  "canary_ok": true,
+  "canary_msg": "effect as expected",
+  "prod_output": "{\"result\": 43}"
+ },
+ "maintenance_request": {
+  "canary_ok": true,
+  "canary_msg": "effect as expected",
+  "prod_output": "{\"result\": 8}"
+ },
+ "stock_on_hand_report": {
+  "canary_ok": true,
+  "canary_msg": "returned 15.0, expected 15.0",
+  "prod_output": "{\"result\": 1359.0}"
+ }
+}

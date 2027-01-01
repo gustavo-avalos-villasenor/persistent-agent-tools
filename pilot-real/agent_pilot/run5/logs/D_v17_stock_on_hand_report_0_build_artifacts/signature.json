@@ -1,0 +1,1 @@
+{"description":"Returns the summed on-hand quantity of storable products in internal stock locations.","params":{"operation":"string; must be total_on_hand","location_usage":"string; must be internal","product_type":"string; must be product (storable)"}}

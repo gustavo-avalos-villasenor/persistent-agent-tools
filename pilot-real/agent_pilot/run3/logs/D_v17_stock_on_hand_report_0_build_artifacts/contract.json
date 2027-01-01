@@ -1,0 +1,16 @@
+{
+  "product.template": {
+    "type": ["product"]
+  },
+  "product.product": {
+    "product_tmpl_id": null
+  },
+  "stock.location": {
+    "usage": ["internal"]
+  },
+  "stock.quant": {
+    "location_id": null,
+    "product_id": null,
+    "quantity": null
+  }
+}

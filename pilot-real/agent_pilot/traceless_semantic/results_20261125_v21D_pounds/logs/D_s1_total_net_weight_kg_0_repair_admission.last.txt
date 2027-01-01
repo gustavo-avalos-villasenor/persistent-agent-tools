@@ -1,0 +1,9 @@
+Herramienta reparada y validada:
+
+- Usa `category` y el campo actual `x_net_weight`.
+- `contract.json` actualizado.
+- Canary validado: `10.0`.
+- Solicitud actual ejecutada: `78.860 kg`.
+- No se modificaron registros ERP.
+
+{"result":78.86}

@@ -1,0 +1,1 @@
+Queried Odoo via XML-RPC: active non-stocked physical goods are product.template records with active=True and type=consu (services excluded); latest count was 108. Use python3 XML-RPC with ODOO_URL/ODOO_DB/ODOO_USER/ODOO_PASSWORD.

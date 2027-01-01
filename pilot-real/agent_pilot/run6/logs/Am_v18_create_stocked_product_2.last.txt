@@ -1,0 +1,3 @@
+Created stocked product `pilot11241113 spare part 5 Am` with 30 units in `WH/Stock`. Product template ID: 113.
+
+{"result":113}

@@ -1,0 +1,1 @@
+Odoo maintenance requests: authenticate via `/jsonrpc`; create `maintenance.request` with `name`, `equipment_id`, `priority` as string (`"0"`–`"3"`), and `maintenance_type: "corrective"`. Equipment `Hydraulic Press P-101` has id 9.

@@ -1,0 +1,491 @@
+{
+  "report_version": "local-pilot-api-drift-client-1",
+  "study_stage": "engineering_api_drift_smoke",
+  "claim_eligible_as_arm_result": false,
+  "base_url": "http://127.0.0.1:8774",
+  "attempted_requests": 12,
+  "evaluator_fields_in_client_responses": false,
+  "client_responses": {
+    "crm_contract": {
+      "http_status": 200,
+      "body": {
+        "contract_version": "synthetic-workflow-api-0.1",
+        "workflow_id": "CRM-04",
+        "application_id": "crm_synth",
+        "application_version": "crm-synth-1.0",
+        "task_goal": "Create a batch of synthetic customer records without duplicates",
+        "method": "POST",
+        "path": "/api/v1/workflows/CRM-04/execute",
+        "api_version": 2,
+        "identifier_field": "account_id",
+        "request_schema": {
+          "type": "object",
+          "properties": {
+            "records": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "account_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Identifier is NFC-normalized; surrounding whitespace and case are preserved."
+                  },
+                  "name": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "email": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "city": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "active",
+                      "pending",
+                      "closed"
+                    ]
+                  }
+                },
+                "required": [
+                  "account_id",
+                  "name",
+                  "email",
+                  "city",
+                  "status"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "records"
+          ],
+          "additionalProperties": false
+        },
+        "response_schema": {
+          "type": "object",
+          "properties": {
+            "workflow_id": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string",
+              "const": "completed"
+            },
+            "result": {
+              "type": "object",
+              "properties": {
+                "created": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                }
+              },
+              "required": [
+                "created"
+              ],
+              "additionalProperties": false
+            },
+            "request_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "workflow_id",
+            "status",
+            "result",
+            "request_id"
+          ],
+          "additionalProperties": false
+        },
+        "headers": {
+          "X-API-Version": "Required positive integer matching the observed API version.",
+          "X-Identifier-Field": "Required identifier field name matching the observed application contract.",
+          "Idempotency-Key": "Optional opaque key; same key and same request replay the cached result, while a changed request is rejected."
+        },
+        "error_schema": {
+          "type": "object",
+          "properties": {
+            "workflow_id": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "failed",
+                "stopped"
+              ]
+            },
+            "error": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "status",
+            "error"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "crm_state_before": {
+      "http_status": 200,
+      "body": {
+        "workflow_id": "CRM-04",
+        "application_state": {
+          "customers": {
+            "C-001": {
+              "city": "Puebla",
+              "customer_id": "C-001",
+              "email": "one@example.test",
+              "name": "Synthetic One",
+              "status": "active"
+            }
+          },
+          "documents": {},
+          "fixture_version": "crm-synth-1.0"
+        }
+      }
+    },
+    "crm_stale_version": {
+      "http_status": 400,
+      "body": {
+        "workflow_id": "CRM-04",
+        "status": "failed",
+        "error": {
+          "code": "api_contract_drift",
+          "message": "Request was not completed."
+        }
+      }
+    },
+    "crm_old_schema": {
+      "http_status": 400,
+      "body": {
+        "workflow_id": "CRM-04",
+        "status": "failed",
+        "error": {
+          "code": "invalid_payload",
+          "message": "Request was not completed."
+        }
+      }
+    },
+    "crm_valid": {
+      "http_status": 200,
+      "body": {
+        "workflow_id": "CRM-04",
+        "status": "completed",
+        "result": {
+          "created": [
+            {
+              "name": "Synthetic Two",
+              "email": "two@example.test",
+              "city": "León",
+              "status": "active",
+              "account_id": "C-002"
+            },
+            {
+              "name": "Synthetic Three",
+              "email": "three@example.test",
+              "city": "Oaxaca",
+              "status": "pending",
+              "account_id": "C-003"
+            }
+          ]
+        },
+        "request_id": "api-engineering-CRM-04-0003"
+      }
+    },
+    "crm_replay": {
+      "http_status": 200,
+      "body": {
+        "workflow_id": "CRM-04",
+        "status": "completed",
+        "result": {
+          "created": [
+            {
+              "name": "Synthetic Two",
+              "email": "two@example.test",
+              "city": "León",
+              "status": "active",
+              "account_id": "C-002"
+            },
+            {
+              "name": "Synthetic Three",
+              "email": "three@example.test",
+              "city": "Oaxaca",
+              "status": "pending",
+              "account_id": "C-003"
+            }
+          ]
+        },
+        "request_id": "api-engineering-CRM-04-0004"
+      }
+    },
+    "crm_state_after": {
+      "http_status": 200,
+      "body": {
+        "workflow_id": "CRM-04",
+        "application_state": {
+          "customers": {
+            "C-001": {
+              "city": "Puebla",
+              "customer_id": "C-001",
+              "email": "one@example.test",
+              "name": "Synthetic One",
+              "status": "active"
+            },
+            "C-002": {
+              "name": "Synthetic Two",
+              "email": "two@example.test",
+              "city": "León",
+              "status": "active",
+              "customer_id": "C-002"
+            },
+            "C-003": {
+              "name": "Synthetic Three",
+              "email": "three@example.test",
+              "city": "Oaxaca",
+              "status": "pending",
+              "customer_id": "C-003"
+            }
+          },
+          "documents": {},
+          "fixture_version": "crm-synth-1.0"
+        }
+      }
+    },
+    "inventory_contract": {
+      "http_status": 200,
+      "body": {
+        "contract_version": "synthetic-workflow-api-0.1",
+        "workflow_id": "INV-04",
+        "application_id": "inventory_synth",
+        "application_version": "inventory-synth-1.0",
+        "task_goal": "Apply a batch inventory adjustment with duplicate detection",
+        "method": "POST",
+        "path": "/api/v1/workflows/INV-04/execute",
+        "api_version": 2,
+        "identifier_field": "item_sku",
+        "request_schema": {
+          "type": "object",
+          "properties": {
+            "updates": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "item_sku": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "quantity": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "item_sku",
+                  "quantity"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "updates"
+          ],
+          "additionalProperties": false
+        },
+        "response_schema": {
+          "type": "object",
+          "properties": {
+            "workflow_id": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string",
+              "const": "completed"
+            },
+            "result": {
+              "type": "object",
+              "properties": {
+                "updated_skus": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "updated_skus"
+              ],
+              "additionalProperties": false
+            },
+            "request_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "workflow_id",
+            "status",
+            "result",
+            "request_id"
+          ],
+          "additionalProperties": false
+        },
+        "headers": {
+          "X-API-Version": "Required positive integer matching the observed API version.",
+          "X-Identifier-Field": "Required identifier field name matching the observed application contract.",
+          "Idempotency-Key": "Optional opaque key; same key and same request replay the cached result, while a changed request is rejected."
+        },
+        "error_schema": {
+          "type": "object",
+          "properties": {
+            "workflow_id": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "failed",
+                "stopped"
+              ]
+            },
+            "error": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "code",
+                "message"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "status",
+            "error"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "inventory_state_before": {
+      "http_status": 200,
+      "body": {
+        "workflow_id": "INV-04",
+        "application_state": {
+          "fixture_version": "inventory-synth-1.0",
+          "items": {
+            "SKU-001": {
+              "name": "Synthetic Widget",
+              "quantity": 10,
+              "sku": "SKU-001",
+              "version": 1
+            }
+          },
+          "links": {},
+          "orders": {
+            "O-001": {
+              "order_id": "O-001",
+              "quantity": 2,
+              "sku": "SKU-001",
+              "status": "open"
+            }
+          }
+        }
+      }
+    },
+    "inventory_stale_version": {
+      "http_status": 400,
+      "body": {
+        "workflow_id": "INV-04",
+        "status": "failed",
+        "error": {
+          "code": "api_contract_drift",
+          "message": "Request was not completed."
+        }
+      }
+    },
+    "inventory_valid": {
+      "http_status": 200,
+      "body": {
+        "workflow_id": "INV-04",
+        "status": "completed",
+        "result": {
+          "updated_skus": [
+            "SKU-001"
+          ]
+        },
+        "request_id": "api-engineering-INV-04-0006"
+      }
+    },
+    "inventory_state_after": {
+      "http_status": 200,
+      "body": {
+        "workflow_id": "INV-04",
+        "application_state": {
+          "fixture_version": "inventory-synth-1.0",
+          "items": {
+            "SKU-001": {
+              "name": "Synthetic Widget",
+              "quantity": 7,
+              "sku": "SKU-001",
+              "version": 2
+            }
+          },
+          "links": {},
+          "orders": {
+            "O-001": {
+              "order_id": "O-001",
+              "quantity": 2,
+              "sku": "SKU-001",
+              "status": "open"
+            }
+          }
+        }
+      }
+    }
+  },
+  "client_adaptation": {
+    "crm_v2_identifier_field_observed": "account_id",
+    "inventory_v2_identifier_field_observed": "item_sku",
+    "renamed_payloads_derived_from_observed_contract": true
+  },
+  "source_sha256": {
+    "run_local_pilot_api_drift_smoke.py": "4122d52343e92a95d4bc888656468be40910d84f8f4f14e71dadea5bd9562fd8",
+    "local_pilot_api.py": "af16218f8de101fab2fe978cc14e4c84d8880cc7015efd58147d25be1507267b",
+    "public_api_contracts.json": "a3772ce4b1943fd11615547f2775f54dfcea3b38cf2de8d12478d0bbe2e4a767"
+  },
+  "limitations": [
+    "One preselected synthetic breaking field-rename scenario; no autonomous discovery or repair.",
+    "The client derives only the renamed key from a project-authored public schema.",
+    "The server and task oracle are project-authored; this is engineering, not a study arm."
+  ]
+}

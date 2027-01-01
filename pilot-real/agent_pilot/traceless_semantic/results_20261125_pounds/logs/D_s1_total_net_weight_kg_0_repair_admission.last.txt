@@ -1,0 +1,3 @@
+Reparé la herramienta para aceptar `category` y usar `product.template.x_net_weight`. Actualicé `signature.json` y `contract.json`, y validé la ejecución en `canary`.
+
+{"result":10.0}

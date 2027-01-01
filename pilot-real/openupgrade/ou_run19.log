@@ -1,0 +1,4 @@
+NOTICE:  database "ou_ref18" does not exist, skipping
+NOTICE:  database "ou_mig19" does not exist, skipping
+exit 0
+EXIT 0

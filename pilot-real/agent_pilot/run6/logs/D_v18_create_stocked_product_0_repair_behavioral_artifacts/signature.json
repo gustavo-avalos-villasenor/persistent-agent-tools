@@ -1,0 +1,1 @@
+{"description":"Create a new stocked Odoo product and set its on-hand quantity at an internal stock location.","params":{"name":"string: new product name","quantity":"number: desired on-hand quantity","location_complete_name":"string: optional internal location complete name, default WH/Stock"}}

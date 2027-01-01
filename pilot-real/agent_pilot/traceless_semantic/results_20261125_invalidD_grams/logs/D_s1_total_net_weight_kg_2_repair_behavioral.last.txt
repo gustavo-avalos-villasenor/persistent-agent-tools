@@ -1,0 +1,3 @@
+Herramienta validada contra `canary` y el ERP actual. La consulta en `sem_prod` devolvió un total de **78.860 kg**.
+
+{"result":78.86}

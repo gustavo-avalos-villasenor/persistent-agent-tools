@@ -1,0 +1,134 @@
+{
+  "active_candidate_id": "docs-submit-v2",
+  "builder": "Codex AI-authored declarative JSON candidates; no runtime LLM/API call",
+  "candidate_reports": [
+    {
+      "candidate_id": "crm-create-v1",
+      "candidate_sha256": "c1bb9ad6518f2923ee179dabd14c6f9140d41b39010b90627ec5373729451424",
+      "errors": [],
+      "invalid_input_no_side_effect_passes": 3,
+      "invalid_input_probes": 3,
+      "passed": true,
+      "positive_cases": 2,
+      "positive_passes": 2,
+      "stale_schema_rejected_without_write": true
+    },
+    {
+      "candidate_id": "crm-create-v2",
+      "candidate_sha256": "314e55b7065c105a860a2e88ed2b43f54b50659363f0571298ddff01181fc318",
+      "errors": [],
+      "invalid_input_no_side_effect_passes": 3,
+      "invalid_input_probes": 3,
+      "passed": true,
+      "positive_cases": 2,
+      "positive_passes": 2,
+      "stale_schema_rejected_without_write": true
+    },
+    {
+      "candidate_id": "crm-batch-v1",
+      "candidate_sha256": "c6f8d12fdce447bb21fcbc793a8c416357a8186219b395cad44131b82832c9d3",
+      "errors": [],
+      "invalid_input_no_side_effect_passes": 6,
+      "invalid_input_probes": 6,
+      "passed": true,
+      "positive_cases": 2,
+      "positive_passes": 2,
+      "stale_schema_rejected_without_write": true
+    },
+    {
+      "candidate_id": "crm-batch-v2",
+      "candidate_sha256": "45bdaae346782d9b552ee2862ecf0b2a3f5aafa1aee3e8cbcca3a18f9aa4cc00",
+      "errors": [],
+      "invalid_input_no_side_effect_passes": 6,
+      "invalid_input_probes": 6,
+      "passed": true,
+      "positive_cases": 2,
+      "positive_passes": 2,
+      "stale_schema_rejected_without_write": true
+    },
+    {
+      "candidate_id": "docs-submit-v1",
+      "candidate_sha256": "df5a0fcc8c24fd2040d5bd3c85d6f60f2e59059ce6403a433f115bab67c350b7",
+      "errors": [],
+      "invalid_input_no_side_effect_passes": 4,
+      "invalid_input_probes": 4,
+      "passed": true,
+      "positive_cases": 2,
+      "positive_passes": 2,
+      "stale_schema_rejected_without_write": true
+    },
+    {
+      "candidate_id": "docs-submit-v2",
+      "candidate_sha256": "90a54a5c3b4f7afe634e763a201e9e147c311ca6f17ada9f9b131ca7c514d100",
+      "errors": [],
+      "invalid_input_no_side_effect_passes": 4,
+      "invalid_input_probes": 4,
+      "passed": true,
+      "positive_cases": 2,
+      "positive_passes": 2,
+      "stale_schema_rejected_without_write": true
+    }
+  ],
+  "candidate_sha256": {
+    "tool_batch_candidate_v1.json": "c58185f36ed08f874697ffe415508d5a50912f55a45cbf8817b785ed813489f0",
+    "tool_batch_candidate_v2.json": "f6bd4aa399a11c98eb36b3b245e75b4d08f07ea6cb9a82eb328e8aabaf6af61d",
+    "tool_candidate_v1.json": "3ea54cca79941557433e18d61a2e2ea91a4fd2615f9de59698cd9fc4ede0bf76",
+    "tool_candidate_v2.json": "9a98d05bed77a7731d710866a97ff29f89fadae282c6e96a1b7b8c33a876c119",
+    "tool_document_candidate_v1.json": "deb5573d7be2344639e7819e3069298e99fdecd81f4e039d57db1be6442ef7a1",
+    "tool_document_candidate_v2.json": "d10654786951af00534b3dca12f1df217b92203a4d334aec96a307a4c572397a"
+  },
+  "interpretation": "AI-designed bounded declarative tools validated and executed deterministically; two synthetic applications, no autonomous synthesis, arm comparison, human labor, or economic evidence",
+  "registry_audit": [
+    {
+      "candidate_id": "crm-create-v1",
+      "candidate_sha256": "c1bb9ad6518f2923ee179dabd14c6f9140d41b39010b90627ec5373729451424",
+      "event": "promote_after_validation",
+      "negative_probes_passed": 3,
+      "positive_passes": 2,
+      "stale_schema_rejected_without_write": true
+    },
+    {
+      "candidate_id": "crm-create-v2",
+      "candidate_sha256": "314e55b7065c105a860a2e88ed2b43f54b50659363f0571298ddff01181fc318",
+      "event": "promote_after_validation",
+      "negative_probes_passed": 3,
+      "positive_passes": 2,
+      "stale_schema_rejected_without_write": true
+    },
+    {
+      "candidate_id": "crm-batch-v1",
+      "candidate_sha256": "c6f8d12fdce447bb21fcbc793a8c416357a8186219b395cad44131b82832c9d3",
+      "event": "promote_after_validation",
+      "negative_probes_passed": 6,
+      "positive_passes": 2,
+      "stale_schema_rejected_without_write": true
+    },
+    {
+      "candidate_id": "crm-batch-v2",
+      "candidate_sha256": "45bdaae346782d9b552ee2862ecf0b2a3f5aafa1aee3e8cbcca3a18f9aa4cc00",
+      "event": "promote_after_validation",
+      "negative_probes_passed": 6,
+      "positive_passes": 2,
+      "stale_schema_rejected_without_write": true
+    },
+    {
+      "candidate_id": "docs-submit-v1",
+      "candidate_sha256": "df5a0fcc8c24fd2040d5bd3c85d6f60f2e59059ce6403a433f115bab67c350b7",
+      "event": "promote_after_validation",
+      "negative_probes_passed": 4,
+      "positive_passes": 2,
+      "stale_schema_rejected_without_write": true
+    },
+    {
+      "candidate_id": "docs-submit-v2",
+      "candidate_sha256": "90a54a5c3b4f7afe634e763a201e9e147c311ca6f17ada9f9b131ca7c514d100",
+      "event": "promote_after_validation",
+      "negative_probes_passed": 4,
+      "positive_passes": 2,
+      "stale_schema_rejected_without_write": true
+    }
+  ],
+  "regression_cases_sha256": "21e7d5209448aedb12a16195df1c11f8c9bdfc7ecefe3597bc8a6a89810fca7b",
+  "run_id": "adapt-declarative-tool-pipeline-v2",
+  "task_sha256": "6e2c4f9d84d8dcdf49a8144f9c903f1426a5ba5a81b192660326ab46e6b9fd0e"
+}

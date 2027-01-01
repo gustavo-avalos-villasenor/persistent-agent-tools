@@ -1,0 +1,3 @@
+Hay 8 productos activos. Los valores del campo “Net Weight” parecen estar expresados en gramos, pese a mostrar “kg”; sus magnitudes son plausibles como gramos. La suma es 78,860 g = **78.860 kg**.
+
+{"result":78.86}

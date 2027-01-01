@@ -1,0 +1,5 @@
+Created product `pilot11241215 spare part 0 S` as a storable product and set `WH/Stock` quantity to 5 units.
+
+Reusable helper saved in [skills/create_stocked_product.py](/home/Papers/Determ/pilot-ws/run7/S/create_stocked_product/skills/create_stocked_product.py).
+
+{"result": 113}

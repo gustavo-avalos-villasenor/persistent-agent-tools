@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.env
+.env.*
+*.bak*
+pilot-real/openupgrade/src18/
+pilot-real/openupgrade/src19/

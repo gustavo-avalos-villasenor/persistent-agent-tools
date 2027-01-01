@@ -1,0 +1,185 @@
+{
+  "plan": {
+    "ir_version": "adapt-plan/1",
+    "task_id": "parts-board",
+    "contract_id": "workshop.1",
+    "inputs": {},
+    "state": {
+      "parts": {
+        "type": "json",
+        "initial": null
+      }
+    },
+    "results": [
+      "bin",
+      "field"
+    ],
+    "body": [
+      {
+        "op": "call",
+        "operation": "workshop.bin",
+        "args": {},
+        "into": "bin"
+      },
+      {
+        "op": "branch_result",
+        "result": "bin",
+        "bind": "parts",
+        "ok": [],
+        "error": [
+          {
+            "op": "fail",
+            "code": "BIN_ERROR"
+          }
+        ]
+      },
+      {
+        "op": "lookup",
+        "value": {
+          "expr": "state",
+          "name": "parts"
+        },
+        "pointer": "/bin~1west/~0spares/0",
+        "type": "array",
+        "into": "field"
+      },
+      {
+        "op": "branch_result",
+        "result": "field",
+        "bind": "parts",
+        "ok": [],
+        "error": [
+          {
+            "op": "fail",
+            "code": "MALFORMED_BIN"
+          }
+        ]
+      },
+      {
+        "op": "emit",
+        "value": {
+          "expr": "array",
+          "items": [
+            {
+              "expr": "sort",
+              "list": {
+                "expr": "project",
+                "list": {
+                  "expr": "state",
+                  "name": "parts"
+                },
+                "fields": {
+                  "part": "string",
+                  "urgent": "boolean",
+                  "stock": "integer"
+                }
+              },
+              "keys": [
+                {
+                  "field": "urgent",
+                  "type": "boolean",
+                  "direction": "desc"
+                },
+                {
+                  "field": "stock",
+                  "type": "integer",
+                  "direction": "desc"
+                }
+              ]
+            },
+            {
+              "expr": "contains",
+              "list": {
+                "expr": "array",
+                "items": [
+                  {
+                    "expr": "const",
+                    "value": 1
+                  }
+                ]
+              },
+              "value": {
+                "expr": "const",
+                "value": true
+              }
+            },
+            {
+              "expr": "equal",
+              "left": {
+                "expr": "const",
+                "value": [
+                  1
+                ]
+              },
+              "right": {
+                "expr": "const",
+                "value": [
+                  true
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "inputs": {},
+  "operations": {
+    "workshop.bin": {}
+  },
+  "script": [
+    {
+      "operation": "workshop.bin",
+      "args": {},
+      "ok": true,
+      "value": {
+        "bin/west": {
+          "~spares": [
+            [
+              {
+                "part": "gasket",
+                "urgent": true,
+                "stock": 2
+              },
+              {
+                "part": "valve",
+                "urgent": false,
+                "stock": 1
+              },
+              {
+                "part": "seal",
+                "urgent": true,
+                "stock": 4
+              }
+            ]
+          ]
+        }
+      }
+    }
+  ],
+  "expected": {
+    "ok": true,
+    "calls": 1,
+    "value": [
+      [
+        {
+          "part": "seal",
+          "urgent": true,
+          "stock": 4
+        },
+        {
+          "part": "gasket",
+          "urgent": true,
+          "stock": 2
+        },
+        {
+          "part": "valve",
+          "urgent": false,
+          "stock": 1
+        }
+      ],
+      false,
+      false
+    ]
+  }
+}

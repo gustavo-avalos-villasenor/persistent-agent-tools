@@ -1,0 +1,3 @@
+Built and validated `tool.py`, `signature.json`, and `contract.json`. The ERP query completed successfully.
+
+{"result":3}

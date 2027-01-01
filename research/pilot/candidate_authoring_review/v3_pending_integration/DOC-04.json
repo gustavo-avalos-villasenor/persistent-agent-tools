@@ -1,0 +1,25 @@
+{
+  "candidate_id": "DOC-04-baseline-v1",
+  "task_id": "MULTIAPP-DETERMINISTIC-TOOL-DSL-v3",
+  "artifact_version": 1,
+  "application_id": "docs_synth",
+  "app_schema": {
+    "version": 1,
+    "fields": [
+      "document_id",
+      "owner_customer_id",
+      "classification",
+      "status",
+      "audit_seq"
+    ]
+  },
+  "input_fields": [
+    "status"
+  ],
+  "operation": {
+    "name": "select_documents",
+    "bindings": {
+      "status": "status"
+    }
+  }
+}

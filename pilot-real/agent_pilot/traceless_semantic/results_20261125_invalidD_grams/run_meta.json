@@ -1,0 +1,9 @@
+{
+ "model": "gpt-5.6-luna",
+ "effort": "low",
+ "requests_per_release": 3,
+ "arms": "A,Ai,Ap,D(+canary)",
+ "prod_db": "sem_prod",
+ "canary_template": "sem_canary_tpl",
+ "started_note": "setup_env.py create must be run first; migrate() runs between s1 and s2"
+}

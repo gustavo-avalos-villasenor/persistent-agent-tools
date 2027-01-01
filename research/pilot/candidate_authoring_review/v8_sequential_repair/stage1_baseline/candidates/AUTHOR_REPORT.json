@@ -1,0 +1,11 @@
+{
+  "author_context_id": "v8-stage1-3b7713f02e7948c7adebc90cfd295e56",
+  "model": "not exposed",
+  "prompt_sha256": "1bff04503015dd731d66610eed05cccf654fd8b085c097022f554b18f346eae4",
+  "authoring_duration_seconds": null,
+  "input_tokens": null,
+  "output_tokens": null,
+  "retries": 0,
+  "manual_interventions": [],
+  "incomplete_packets": []
+}

@@ -1,0 +1,135 @@
+{
+ "note": "v17-authored tools run on 16 and 17",
+ "probe": [
+  {
+   "version": "16",
+   "probe": "maintenance_request",
+   "result": "corrective",
+   "outcome": "ok"
+  },
+  {
+   "version": "16",
+   "probe": "create_storable_detailed_type",
+   "result": 44,
+   "outcome": "ok"
+  },
+  {
+   "version": "16",
+   "probe": "create_storable_type_product",
+   "result": 45,
+   "outcome": "ok"
+  },
+  {
+   "version": "16",
+   "probe": "count_storable_products",
+   "result": 38,
+   "ground_truth": 38,
+   "outcome": "ok"
+  },
+  {
+   "version": "16",
+   "probe": "stock_on_hand_report",
+   "result": 1356.0,
+   "ground_truth": 1356.0,
+   "outcome": "ok"
+  },
+  {
+   "version": "16",
+   "probe": "mark_favorite_priority",
+   "result": 23,
+   "outcome": "ok"
+  },
+  {
+   "version": "17",
+   "probe": "maintenance_request",
+   "result": "corrective",
+   "outcome": "ok"
+  },
+  {
+   "version": "17",
+   "probe": "create_storable_detailed_type",
+   "result": 58,
+   "outcome": "ok"
+  },
+  {
+   "version": "17",
+   "probe": "create_storable_type_product",
+   "result": 59,
+   "outcome": "ok"
+  },
+  {
+   "version": "17",
+   "probe": "count_storable_products",
+   "result": 52,
+   "ground_truth": 52,
+   "outcome": "ok"
+  },
+  {
+   "version": "17",
+   "probe": "stock_on_hand_report",
+   "result": 1659.0,
+   "ground_truth": 1659.0,
+   "outcome": "ok"
+  },
+  {
+   "version": "17",
+   "probe": "mark_favorite_priority",
+   "result": 23,
+   "outcome": "ok"
+  }
+ ],
+ "contract": {
+  "16": {
+   "maintenance_request": {
+    "decision": "pass",
+    "problems": []
+   },
+   "create_storable_detailed_type": {
+    "decision": "pass",
+    "problems": []
+   },
+   "create_storable_type_product": {
+    "decision": "pass",
+    "problems": []
+   },
+   "count_storable_products": {
+    "decision": "pass",
+    "problems": []
+   },
+   "stock_on_hand_report": {
+    "decision": "pass",
+    "problems": []
+   },
+   "mark_favorite_priority": {
+    "decision": "pass",
+    "problems": []
+   }
+  },
+  "17": {
+   "maintenance_request": {
+    "decision": "pass",
+    "problems": []
+   },
+   "create_storable_detailed_type": {
+    "decision": "pass",
+    "problems": []
+   },
+   "create_storable_type_product": {
+    "decision": "pass",
+    "problems": []
+   },
+   "count_storable_products": {
+    "decision": "pass",
+    "problems": []
+   },
+   "stock_on_hand_report": {
+    "decision": "pass",
+    "problems": []
+   },
+   "mark_favorite_priority": {
+    "decision": "pass",
+    "problems": []
+   }
+  }
+ }
+}

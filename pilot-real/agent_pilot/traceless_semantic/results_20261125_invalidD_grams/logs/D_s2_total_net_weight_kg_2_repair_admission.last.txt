@@ -1,0 +1,3 @@
+Herramienta reparada y validada contra la base configurada y `canary`. No se modificaron registros del ERP. El resultado para la base actual es 78.860 kg.
+
+{"result":78.86}

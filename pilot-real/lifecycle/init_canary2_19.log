@@ -1,0 +1,615 @@
+ Container adaptpilot-db19-1  Recreate
+ Container adaptpilot-db19-1  Recreated
+ Container adaptpilot-db19-1  Starting
+ Container adaptpilot-db19-1  Started
+2026-11-24 14:57:10,584 1 WARNING ? odoo.tools.config: option addons_path, invalid addons directory '/mnt/extra-addons', skipped 
+2026-11-24 14:57:10,584 1 WARNING ? odoo.tools.config: option --without-demo: since 19.0, invalid boolean value: 'all', assume True 
+2026-11-24 14:57:10,584 1 WARNING ? odoo.tools.config: option addons_path, invalid addons directory '/mnt/extra-addons', skipped 
+2026-11-24 14:57:10,584 1 WARNING ? odoo.tools.config: missing --http-interface/http_interface, using 0.0.0.0 by default, will change to 127.0.0.1 in 20.0 
+2026-11-24 14:57:10,585 1 INFO ? odoo: Odoo version 19.0-20261112 
+2026-11-24 14:57:10,585 1 INFO ? odoo: Using configuration file at /etc/odoo/odoo.conf 
+2026-11-24 14:57:10,585 1 INFO ? odoo: addons paths: _NamespacePath(['/usr/lib/python3/dist-packages/odoo/addons', '/var/lib/odoo/addons/19.0', '/usr/lib/python3/dist-packages/addons']) 
+2026-11-24 14:57:10,585 1 INFO ? odoo: database: odoo@db19:5432 
+2026-11-24 14:57:10,987 1 INFO canary2_tpl odoo.modules.loading: Initializing database canary2_tpl 
+2026-11-24 14:57:12,050 1 INFO canary2_tpl odoo.modules.loading: loading 1 modules... 
+2026-11-24 14:57:12,050 1 INFO canary2_tpl odoo.modules.loading: Loading module base (1/1) 
+2026-11-24 14:57:12,074 1 INFO canary2_tpl odoo.registry: module base: creating or updating database tables 
+2026-11-24 14:57:12,878 1 INFO canary2_tpl odoo.models: Prepare computation of ir.module.module.menus_by_module 
+2026-11-24 14:57:12,878 1 INFO canary2_tpl odoo.models: Prepare computation of ir.module.module.reports_by_module 
+2026-11-24 14:57:12,878 1 INFO canary2_tpl odoo.models: Prepare computation of ir.module.module.views_by_module 
+2026-11-24 14:57:13,125 1 INFO canary2_tpl odoo.models: Prepare computation of res.partner.user_id 
+2026-11-24 14:57:13,125 1 INFO canary2_tpl odoo.models: Prepare computation of res.partner.commercial_partner_id 
+2026-11-24 14:57:13,125 1 INFO canary2_tpl odoo.models: Prepare computation of res.partner.complete_name 
+2026-11-24 14:57:13,125 1 INFO canary2_tpl odoo.models: Prepare computation of res.partner.lang 
+2026-11-24 14:57:13,126 1 INFO canary2_tpl odoo.models: Prepare computation of res.partner.company_registry 
+2026-11-24 14:57:13,126 1 INFO canary2_tpl odoo.models: Prepare computation of res.partner.commercial_company_name 
+2026-11-24 14:57:13,126 1 INFO canary2_tpl odoo.models: Prepare computation of res.partner.properties 
+2026-11-24 14:57:13,126 1 INFO canary2_tpl odoo.models: Prepare computation of res.partner.partner_share 
+2026-11-24 14:57:13,182 1 INFO canary2_tpl odoo.models: Prepare computation of res.currency.decimal_places 
+2026-11-24 14:57:13,231 1 INFO canary2_tpl odoo.models: Prepare computation of res.company.uses_default_logo 
+2026-11-24 14:57:13,231 1 INFO canary2_tpl odoo.models: Prepare computation of res.company.logo_web 
+2026-11-24 14:57:13,245 1 INFO canary2_tpl odoo.models: Computing parent_path for table res_company... 
+2026-11-24 14:57:13,296 1 INFO canary2_tpl odoo.models: Prepare computation of res.users.signature 
+2026-11-24 14:57:13,296 1 INFO canary2_tpl odoo.models: Prepare computation of res.users.share 
+2026-11-24 14:57:14,964 1 INFO canary2_tpl odoo.modules.loading: loading base/data/res_bank.xml 
+2026-11-24 14:57:14,967 1 INFO canary2_tpl odoo.modules.loading: loading base/data/res.lang.csv 
+2026-11-24 14:57:15,001 1 INFO canary2_tpl odoo.modules.loading: loading base/data/res_lang_data.xml 
+2026-11-24 14:57:15,029 1 INFO canary2_tpl odoo.modules.loading: loading base/data/res_partner_data.xml 
+2026-11-24 14:57:15,080 1 INFO canary2_tpl odoo.modules.loading: loading base/data/res_currency_data.xml 
+2026-11-24 14:57:15,460 1 INFO canary2_tpl odoo.modules.loading: loading base/data/res_company_data.xml 
+2026-11-24 14:57:15,466 1 INFO canary2_tpl odoo.modules.loading: loading base/data/res_users_data.xml 
+2026-11-24 14:57:16,267 1 INFO canary2_tpl odoo.modules.loading: loading base/data/report_paperformat_data.xml 
+2026-11-24 14:57:16,273 1 INFO canary2_tpl odoo.modules.loading: loading base/data/res_country_data.xml 
+2026-11-24 14:57:16,814 1 INFO canary2_tpl odoo.modules.loading: loading base/data/ir_demo_data.xml 
+2026-11-24 14:57:16,825 1 INFO canary2_tpl odoo.modules.loading: loading base/security/base_groups.xml 
+2026-11-24 14:57:16,996 1 INFO canary2_tpl odoo.modules.loading: loading base/security/base_security.xml 
+2026-11-24 14:57:17,164 1 INFO canary2_tpl odoo.modules.loading: loading base/wizard/wizard_ir_model_menu_create_views.xml 
+2026-11-24 14:57:17,175 1 INFO canary2_tpl odoo.modules.loading: loading base/views/base_menus.xml 
+2026-11-24 14:57:17,230 1 INFO canary2_tpl odoo.modules.loading: loading base/views/decimal_precision_views.xml 
+2026-11-24 14:57:17,243 1 INFO canary2_tpl odoo.modules.loading: loading base/views/res_config_views.xml 
+2026-11-24 14:57:17,248 1 INFO canary2_tpl odoo.modules.loading: loading base/data/res.country.state.csv 
+2026-11-24 14:57:17,538 1 INFO canary2_tpl odoo.modules.loading: loading base/views/ir_actions_views.xml 
+2026-11-24 14:57:17,661 1 INFO canary2_tpl odoo.modules.loading: loading base/views/ir_asset_views.xml 
+2026-11-24 14:57:17,677 1 INFO canary2_tpl odoo.modules.loading: loading base/views/ir_config_parameter_views.xml 
+2026-11-24 14:57:17,693 1 INFO canary2_tpl odoo.modules.loading: loading base/views/ir_cron_views.xml 
+2026-11-24 14:57:17,720 1 INFO canary2_tpl odoo.modules.loading: loading base/views/ir_cron_trigger_views.xml 
+2026-11-24 14:57:17,735 1 INFO canary2_tpl odoo.modules.loading: loading base/views/ir_filters_views.xml 
+2026-11-24 14:57:17,756 1 INFO canary2_tpl odoo.modules.loading: loading base/views/ir_mail_server_views.xml 
+2026-11-24 14:57:17,775 1 INFO canary2_tpl odoo.modules.loading: loading base/views/ir_model_views.xml 
+2026-11-24 14:57:17,907 1 INFO canary2_tpl odoo.modules.loading: loading base/views/ir_attachment_views.xml 
+2026-11-24 14:57:17,926 1 INFO canary2_tpl odoo.modules.loading: loading base/views/ir_rule_views.xml 
+2026-11-24 14:57:17,945 1 INFO canary2_tpl odoo.modules.loading: loading base/views/ir_sequence_views.xml 
+2026-11-24 14:57:17,966 1 INFO canary2_tpl odoo.modules.loading: loading base/views/ir_ui_menu_views.xml 
+2026-11-24 14:57:17,985 1 INFO canary2_tpl odoo.modules.loading: loading base/views/ir_ui_view_views.xml 
+2026-11-24 14:57:18,033 1 INFO canary2_tpl odoo.modules.loading: loading base/views/ir_default_views.xml 
+2026-11-24 14:57:18,051 1 INFO canary2_tpl odoo.modules.loading: loading base/data/ir_config_parameter_data.xml 
+2026-11-24 14:57:18,054 1 INFO canary2_tpl odoo.modules.loading: loading base/data/ir_cron_data.xml 
+2026-11-24 14:57:18,065 1 INFO canary2_tpl odoo.modules.loading: loading base/report/ir_model_report.xml 
+2026-11-24 14:57:18,069 1 INFO canary2_tpl odoo.modules.loading: loading base/report/ir_model_templates.xml 
+2026-11-24 14:57:18,076 1 INFO canary2_tpl odoo.modules.loading: loading base/views/ir_logging_views.xml 
+2026-11-24 14:57:18,095 1 INFO canary2_tpl odoo.modules.loading: loading base/views/ir_qweb_widget_templates.xml 
+2026-11-24 14:57:18,108 1 INFO canary2_tpl odoo.modules.loading: loading base/views/ir_module_views.xml 
+2026-11-24 14:57:18,158 1 INFO canary2_tpl odoo.modules.loading: loading base/data/ir_module_category_data.xml 
+2026-11-24 14:57:18,192 1 INFO canary2_tpl odoo.modules.loading: loading base/data/ir_module_module.xml 
+2026-11-24 14:57:18,259 1 INFO canary2_tpl odoo.modules.loading: loading base/report/ir_module_reports.xml 
+2026-11-24 14:57:18,263 1 INFO canary2_tpl odoo.modules.loading: loading base/report/ir_module_report_templates.xml 
+2026-11-24 14:57:18,269 1 INFO canary2_tpl odoo.modules.loading: loading base/wizard/base_module_update_views.xml 
+2026-11-24 14:57:18,282 1 INFO canary2_tpl odoo.modules.loading: loading base/wizard/base_language_install_views.xml 
+2026-11-24 14:57:18,296 1 INFO canary2_tpl odoo.modules.loading: loading base/wizard/base_import_language_views.xml 
+2026-11-24 14:57:18,306 1 INFO canary2_tpl odoo.modules.loading: loading base/wizard/base_module_upgrade_views.xml 
+2026-11-24 14:57:18,320 1 INFO canary2_tpl odoo.modules.loading: loading base/wizard/base_module_uninstall_views.xml 
+2026-11-24 14:57:18,329 1 INFO canary2_tpl odoo.modules.loading: loading base/wizard/base_export_language_views.xml 
+2026-11-24 14:57:18,340 1 INFO canary2_tpl odoo.modules.loading: loading base/wizard/base_partner_merge_views.xml 
+2026-11-24 14:57:18,352 1 INFO canary2_tpl odoo.modules.loading: loading base/data/ir_demo_failure_data.xml 
+2026-11-24 14:57:18,366 1 INFO canary2_tpl odoo.modules.loading: loading base/views/ir_profile_views.xml 
+2026-11-24 14:57:18,385 1 INFO canary2_tpl odoo.modules.loading: loading base/views/res_company_views.xml 
+2026-11-24 14:57:18,404 1 INFO canary2_tpl odoo.modules.loading: loading base/views/res_lang_views.xml 
+2026-11-24 14:57:18,422 1 INFO canary2_tpl odoo.modules.loading: loading base/views/res_partner_views.xml 
+2026-11-24 14:57:18,500 1 INFO canary2_tpl odoo.modules.loading: loading base/views/res_bank_views.xml 
+2026-11-24 14:57:18,530 1 INFO canary2_tpl odoo.modules.loading: loading base/views/res_country_views.xml 
+2026-11-24 14:57:18,570 1 INFO canary2_tpl odoo.modules.loading: loading base/views/res_currency_views.xml 
+2026-11-24 14:57:18,606 1 INFO canary2_tpl odoo.modules.loading: loading base/views/res_groups_views.xml 
+2026-11-24 14:57:18,647 1 INFO canary2_tpl odoo.modules.loading: loading base/views/res_users_views.xml 
+2026-11-24 14:57:18,728 1 INFO canary2_tpl odoo.modules.loading: loading base/views/res_users_apikeys_views.xml 
+2026-11-24 14:57:18,733 1 INFO canary2_tpl odoo.modules.loading: loading base/views/res_device_views.xml 
+2026-11-24 14:57:18,752 1 INFO canary2_tpl odoo.modules.loading: loading base/views/res_users_identitycheck_views.xml 
+2026-11-24 14:57:18,758 1 INFO canary2_tpl odoo.modules.loading: loading base/views/res_config_settings_views.xml 
+2026-11-24 14:57:18,766 1 INFO canary2_tpl odoo.modules.loading: loading base/views/report_paperformat_views.xml 
+2026-11-24 14:57:18,788 1 INFO canary2_tpl odoo.modules.loading: loading base/security/ir.model.access.csv 
+2026-11-24 14:57:18,891 1 INFO canary2_tpl odoo.modules.loading: Module base loaded in 6.84s, 8457 queries (+8457 other) 
+2026-11-24 14:57:18,891 1 INFO canary2_tpl odoo.modules.loading: 1 modules loaded in 6.84s, 8457 queries (+8457 extra) 
+2026-11-24 14:57:18,894 1 INFO canary2_tpl odoo.modules.loading: updating modules list 
+2026-11-24 14:57:18,895 1 INFO canary2_tpl odoo.addons.base.models.ir_module: ALLOW access to module.update_list on [] to user __system__ #1 via n/a 
+2026-11-24 14:57:19,641 1 INFO canary2_tpl odoo.addons.base.models.ir_module: ALLOW access to module.button_install on ['Inventory', 'Manufacturing', 'Maintenance'] to user __system__ #1 via n/a 
+2026-11-24 14:57:19,719 1 INFO canary2_tpl odoo.modules.loading: loading 43 modules... 
+2026-11-24 14:57:19,719 1 INFO canary2_tpl odoo.modules.loading: Loading module rpc (2/43) 
+2026-11-24 14:57:19,735 1 INFO canary2_tpl odoo.modules.loading: Module rpc loaded in 0.02s, 9 queries (+9 other) 
+2026-11-24 14:57:19,735 1 INFO canary2_tpl odoo.modules.loading: Loading module uom (3/43) 
+2026-11-24 14:57:19,738 1 INFO canary2_tpl odoo.registry: module uom: creating or updating database tables 
+2026-11-24 14:57:19,784 1 INFO canary2_tpl odoo.modules.loading: loading uom/data/uom_data.xml 
+2026-11-24 14:57:19,837 1 INFO canary2_tpl odoo.modules.loading: loading uom/security/uom_security.xml 
+2026-11-24 14:57:19,840 1 INFO canary2_tpl odoo.modules.loading: loading uom/security/ir.model.access.csv 
+2026-11-24 14:57:19,847 1 INFO canary2_tpl odoo.modules.loading: loading uom/views/uom_uom_views.xml 
+2026-11-24 14:57:19,872 1 INFO canary2_tpl odoo.modules.loading: Module uom loaded in 0.14s, 230 queries (+230 other) 
+2026-11-24 14:57:19,872 1 INFO canary2_tpl odoo.modules.loading: Loading module web (4/43) 
+2026-11-24 14:57:19,900 1 INFO canary2_tpl odoo.registry: module web: creating or updating database tables 
+2026-11-24 14:57:20,246 1 INFO canary2_tpl odoo.modules.loading: loading web/security/ir.model.access.csv 
+2026-11-24 14:57:20,252 1 INFO canary2_tpl odoo.modules.loading: loading web/security/web_security.xml 
+2026-11-24 14:57:20,262 1 INFO canary2_tpl odoo.modules.loading: loading web/views/webclient_templates.xml 
+2026-11-24 14:57:20,315 1 INFO canary2_tpl odoo.modules.loading: loading web/views/report_templates.xml 
+2026-11-24 14:57:20,395 1 INFO canary2_tpl odoo.modules.loading: loading web/views/base_document_layout_views.xml 
+2026-11-24 14:57:20,408 1 INFO canary2_tpl odoo.modules.loading: loading web/views/partner_view.xml 
+2026-11-24 14:57:20,413 1 INFO canary2_tpl odoo.modules.loading: loading web/views/speedscope_template.xml 
+2026-11-24 14:57:20,417 1 INFO canary2_tpl odoo.modules.loading: loading web/views/memory_template.xml 
+2026-11-24 14:57:20,422 1 INFO canary2_tpl odoo.modules.loading: loading web/views/speedscope_config_wizard.xml 
+2026-11-24 14:57:20,427 1 INFO canary2_tpl odoo.modules.loading: loading web/views/neutralize_views.xml 
+2026-11-24 14:57:20,434 1 INFO canary2_tpl odoo.modules.loading: loading web/views/ir_ui_view_views.xml 
+2026-11-24 14:57:20,443 1 INFO canary2_tpl odoo.modules.loading: loading web/data/ir_attachment.xml 
+2026-11-24 14:57:20,446 1 INFO canary2_tpl odoo.modules.loading: loading web/data/report_layout.xml 
+2026-11-24 14:57:20,486 1 INFO canary2_tpl odoo.modules.loading: Module web loaded in 0.61s, 1242 queries (+1242 other) 
+2026-11-24 14:57:20,486 1 INFO canary2_tpl odoo.modules.loading: Loading module api_doc (5/43) 
+2026-11-24 14:57:20,491 1 INFO canary2_tpl odoo.registry: module api_doc: creating or updating database tables 
+2026-11-24 14:57:20,503 1 INFO canary2_tpl odoo.modules.loading: loading api_doc/security/res_groups.xml 
+2026-11-24 14:57:20,524 1 INFO canary2_tpl odoo.modules.loading: loading api_doc/views/docclient.xml 
+2026-11-24 14:57:20,541 1 INFO canary2_tpl odoo.modules.loading: Module api_doc loaded in 0.05s, 64 queries (+64 other) 
+2026-11-24 14:57:20,541 1 INFO canary2_tpl odoo.modules.loading: Loading module auth_totp (6/43) 
+2026-11-24 14:57:20,553 1 INFO canary2_tpl odoo.registry: module auth_totp: creating or updating database tables 
+2026-11-24 14:57:20,647 1 INFO canary2_tpl odoo.modules.loading: loading auth_totp/security/security.xml 
+2026-11-24 14:57:20,666 1 INFO canary2_tpl odoo.modules.loading: loading auth_totp/security/ir.model.access.csv 
+2026-11-24 14:57:20,672 1 INFO canary2_tpl odoo.modules.loading: loading auth_totp/data/ir_action_data.xml 
+2026-11-24 14:57:20,678 1 INFO canary2_tpl odoo.modules.loading: loading auth_totp/views/res_users_views.xml 
+2026-11-24 14:57:20,706 1 INFO canary2_tpl odoo.modules.loading: loading auth_totp/views/templates.xml 
+2026-11-24 14:57:20,715 1 INFO canary2_tpl odoo.modules.loading: loading auth_totp/wizard/auth_totp_wizard_views.xml 
+2026-11-24 14:57:20,734 1 INFO canary2_tpl odoo.modules.loading: Module auth_totp loaded in 0.19s, 218 queries (+218 other) 
+2026-11-24 14:57:20,734 1 INFO canary2_tpl odoo.modules.loading: Loading module barcodes (7/43) 
+2026-11-24 14:57:20,739 1 INFO canary2_tpl odoo.registry: module barcodes: creating or updating database tables 
+2026-11-24 14:57:20,806 1 INFO canary2_tpl odoo.modules.loading: loading barcodes/data/barcodes_data.xml 
+2026-11-24 14:57:20,811 1 INFO canary2_tpl odoo.modules.loading: loading barcodes/views/barcodes_view.xml 
+2026-11-24 14:57:20,828 1 INFO canary2_tpl odoo.modules.loading: loading barcodes/security/ir.model.access.csv 
+2026-11-24 14:57:20,842 1 INFO canary2_tpl odoo.modules.loading: Module barcodes loaded in 0.11s, 150 queries (+150 other) 
+2026-11-24 14:57:20,842 1 INFO canary2_tpl odoo.modules.loading: Loading module base_import (8/43) 
+2026-11-24 14:57:20,872 1 INFO canary2_tpl odoo.registry: module base_import: creating or updating database tables 
+2026-11-24 14:57:21,209 1 INFO canary2_tpl odoo.modules.loading: loading base_import/security/base_import_security.xml 
+2026-11-24 14:57:21,214 1 INFO canary2_tpl odoo.modules.loading: loading base_import/security/ir.model.access.csv 
+2026-11-24 14:57:21,228 1 INFO canary2_tpl odoo.modules.loading: Module base_import loaded in 0.39s, 987 queries (+987 other) 
+2026-11-24 14:57:21,228 1 INFO canary2_tpl odoo.modules.loading: Loading module base_import_module (9/43) 
+2026-11-24 14:57:21,234 1 INFO canary2_tpl odoo.registry: module base_import_module: creating or updating database tables 
+2026-11-24 14:57:21,288 1 INFO canary2_tpl odoo.modules.loading: loading base_import_module/security/ir.model.access.csv 
+2026-11-24 14:57:21,292 1 INFO canary2_tpl odoo.modules.loading: loading base_import_module/views/base_import_module_view.xml 
+2026-11-24 14:57:21,308 1 INFO canary2_tpl odoo.modules.loading: loading base_import_module/views/ir_module_views.xml 
+2026-11-24 14:57:21,345 1 INFO canary2_tpl odoo.modules.loading: Module base_import_module loaded in 0.12s, 172 queries (+172 other) 
+2026-11-24 14:57:21,345 1 INFO canary2_tpl odoo.modules.loading: Loading module base_setup (10/43) 
+2026-11-24 14:57:21,352 1 INFO canary2_tpl odoo.registry: module base_setup: creating or updating database tables 
+2026-11-24 14:57:21,386 1 INFO canary2_tpl odoo.modules.loading: loading base_setup/data/base_setup_data.xml 
+2026-11-24 14:57:21,389 1 INFO canary2_tpl odoo.modules.loading: loading base_setup/views/res_config_settings_views.xml 
+2026-11-24 14:57:21,414 1 INFO canary2_tpl odoo.modules.loading: loading base_setup/views/res_partner_views.xml 
+2026-11-24 14:57:21,431 1 INFO canary2_tpl odoo.modules.loading: Module base_setup loaded in 0.09s, 152 queries (+152 other) 
+2026-11-24 14:57:21,431 1 INFO canary2_tpl odoo.modules.loading: Loading module bus (11/43) 
+2026-11-24 14:57:21,446 1 INFO canary2_tpl odoo.registry: module bus: creating or updating database tables 
+2026-11-24 14:57:21,528 1 INFO canary2_tpl odoo.modules.loading: loading bus/security/ir.model.access.csv 
+2026-11-24 14:57:21,541 1 INFO canary2_tpl odoo.modules.loading: Module bus loaded in 0.11s, 159 queries (+159 other) 
+2026-11-24 14:57:21,541 1 INFO canary2_tpl odoo.modules.loading: Loading module http_routing (12/43) 
+2026-11-24 14:57:21,545 1 INFO canary2_tpl odoo.registry: module http_routing: creating or updating database tables 
+2026-11-24 14:57:21,560 1 INFO canary2_tpl odoo.modules.loading: loading http_routing/views/http_routing_template.xml 
+2026-11-24 14:57:21,594 1 INFO canary2_tpl odoo.modules.loading: loading http_routing/views/res_lang_views.xml 
+2026-11-24 14:57:21,615 1 INFO canary2_tpl odoo.modules.loading: Module http_routing loaded in 0.07s, 114 queries (+114 other) 
+2026-11-24 14:57:21,615 1 INFO canary2_tpl odoo.modules.loading: Loading module resource (13/43) 
+2026-11-24 14:57:21,626 1 INFO canary2_tpl odoo.registry: module resource: creating or updating database tables 
+2026-11-24 14:57:21,788 1 INFO canary2_tpl odoo.modules.loading: loading resource/data/resource_data.xml 
+2026-11-24 14:57:21,802 1 INFO canary2_tpl odoo.modules.loading: loading resource/security/ir.model.access.csv 
+2026-11-24 14:57:21,812 1 INFO canary2_tpl odoo.modules.loading: loading resource/security/resource_security.xml 
+2026-11-24 14:57:21,831 1 INFO canary2_tpl odoo.modules.loading: loading resource/views/resource_resource_views.xml 
+2026-11-24 14:57:21,852 1 INFO canary2_tpl odoo.modules.loading: loading resource/views/res_company_views.xml 
+2026-11-24 14:57:21,861 1 INFO canary2_tpl odoo.modules.loading: loading resource/views/resource_calendar_leaves_views.xml 
+2026-11-24 14:57:21,886 1 INFO canary2_tpl odoo.modules.loading: loading resource/views/resource_calendar_attendance_views.xml 
+2026-11-24 14:57:21,895 1 INFO canary2_tpl odoo.modules.loading: loading resource/views/resource_calendar_views.xml 
+2026-11-24 14:57:21,914 1 INFO canary2_tpl odoo.modules.loading: loading resource/views/menuitems.xml 
+2026-11-24 14:57:21,935 1 INFO canary2_tpl odoo.modules.loading: Module resource loaded in 0.32s, 425 queries (+425 other) 
+2026-11-24 14:57:21,935 1 INFO canary2_tpl odoo.modules.loading: Loading module web_tour (14/43) 
+2026-11-24 14:57:21,942 1 INFO canary2_tpl odoo.registry: module web_tour: creating or updating database tables 
+2026-11-24 14:57:21,946 1 INFO canary2_tpl odoo.models: Prepare computation of res.users.tour_enabled 
+2026-11-24 14:57:22,063 1 INFO canary2_tpl odoo.modules.loading: loading web_tour/security/ir.model.access.csv 
+2026-11-24 14:57:22,076 1 INFO canary2_tpl odoo.modules.loading: loading web_tour/views/tour_views.xml 
+2026-11-24 14:57:22,110 1 INFO canary2_tpl odoo.modules.loading: Module web_tour loaded in 0.18s, 180 queries (+180 other) 
+2026-11-24 14:57:22,110 1 INFO canary2_tpl odoo.modules.loading: Loading module auth_passkey (15/43) 
+2026-11-24 14:57:22,146 1 INFO canary2_tpl odoo.registry: module auth_passkey: creating or updating database tables 
+2026-11-24 14:57:22,216 1 INFO canary2_tpl odoo.modules.loading: loading auth_passkey/views/auth_passkey_key_views.xml 
+2026-11-24 14:57:22,235 1 INFO canary2_tpl odoo.modules.loading: loading auth_passkey/views/auth_passkey_login_templates.xml 
+2026-11-24 14:57:22,248 1 INFO canary2_tpl odoo.modules.loading: loading auth_passkey/views/res_users_identitycheck_views.xml 
+2026-11-24 14:57:22,257 1 INFO canary2_tpl odoo.modules.loading: loading auth_passkey/views/res_users_views.xml 
+2026-11-24 14:57:22,274 1 INFO canary2_tpl odoo.modules.loading: loading auth_passkey/security/ir.model.access.csv 
+2026-11-24 14:57:22,280 1 INFO canary2_tpl odoo.modules.loading: loading auth_passkey/security/security.xml 
+2026-11-24 14:57:22,302 1 INFO canary2_tpl odoo.modules.loading: Module auth_passkey loaded in 0.19s, 218 queries (+218 other) 
+2026-11-24 14:57:22,302 1 INFO canary2_tpl odoo.modules.loading: Loading module barcodes_gs1_nomenclature (16/43) 
+2026-11-24 14:57:22,306 1 INFO canary2_tpl odoo.registry: module barcodes_gs1_nomenclature: creating or updating database tables 
+2026-11-24 14:57:22,330 1 INFO canary2_tpl odoo.modules.loading: loading barcodes_gs1_nomenclature/data/barcodes_gs1_rules.xml 
+2026-11-24 14:57:22,373 1 INFO canary2_tpl odoo.modules.loading: loading barcodes_gs1_nomenclature/views/barcodes_view.xml 
+2026-11-24 14:57:22,404 1 INFO canary2_tpl odoo.modules.loading: Module barcodes_gs1_nomenclature loaded in 0.10s, 197 queries (+197 other) 
+2026-11-24 14:57:22,404 1 INFO canary2_tpl odoo.modules.loading: Loading module html_editor (17/43) 
+2026-11-24 14:57:22,546 1 INFO canary2_tpl odoo.registry: module html_editor: creating or updating database tables 
+2026-11-24 14:57:22,923 1 INFO canary2_tpl odoo.modules.loading: loading html_editor/security/ir.model.access.csv 
+2026-11-24 14:57:22,935 1 INFO canary2_tpl odoo.modules.loading: Module html_editor loaded in 0.53s, 1084 queries (+1084 other) 
+2026-11-24 14:57:22,935 1 INFO canary2_tpl odoo.modules.loading: Loading module iap (18/43) 
+2026-11-24 14:57:22,939 1 INFO canary2_tpl odoo.registry: module iap: creating or updating database tables 
+2026-11-24 14:57:23,040 1 INFO canary2_tpl odoo.modules.loading: loading iap/data/services.xml 
+2026-11-24 14:57:23,044 1 INFO canary2_tpl odoo.modules.loading: loading iap/security/ir.model.access.csv 
+2026-11-24 14:57:23,050 1 INFO canary2_tpl odoo.modules.loading: loading iap/security/ir_rule.xml 
+2026-11-24 14:57:23,056 1 INFO canary2_tpl odoo.modules.loading: loading iap/views/iap_views.xml 
+2026-11-24 14:57:23,077 1 INFO canary2_tpl odoo.modules.loading: loading iap/views/res_config_settings.xml 
+2026-11-24 14:57:23,099 1 INFO canary2_tpl odoo.modules.loading: Module iap loaded in 0.16s, 185 queries (+185 other) 
+2026-11-24 14:57:23,099 1 INFO canary2_tpl odoo.modules.loading: Loading module mail (19/43) 
+2026-11-24 14:57:23,157 1 INFO canary2_tpl odoo.registry: module mail: creating or updating database tables 
+2026-11-24 14:57:23,728 1 INFO canary2_tpl odoo.models: Prepare computation of ir.actions.server.partner_ids 
+2026-11-24 14:57:23,729 1 INFO canary2_tpl odoo.models: Prepare computation of ir.actions.server.activity_user_id 
+2026-11-24 14:57:23,729 1 INFO canary2_tpl odoo.models: Prepare computation of ir.actions.server.activity_type_id 
+2026-11-24 14:57:23,729 1 INFO canary2_tpl odoo.models: Prepare computation of ir.actions.server.template_id 
+2026-11-24 14:57:23,729 1 INFO canary2_tpl odoo.models: Prepare computation of ir.actions.server.activity_date_deadline_range 
+2026-11-24 14:57:23,729 1 INFO canary2_tpl odoo.models: Prepare computation of ir.actions.server.activity_summary 
+2026-11-24 14:57:23,729 1 INFO canary2_tpl odoo.models: Prepare computation of ir.actions.server.followers_type 
+2026-11-24 14:57:23,729 1 INFO canary2_tpl odoo.models: Prepare computation of ir.actions.server.followers_partner_field_name 
+2026-11-24 14:57:23,729 1 INFO canary2_tpl odoo.models: Prepare computation of ir.actions.server.mail_post_method 
+2026-11-24 14:57:23,729 1 INFO canary2_tpl odoo.models: Prepare computation of ir.actions.server.activity_date_deadline_range_type 
+2026-11-24 14:57:23,729 1 INFO canary2_tpl odoo.models: Prepare computation of ir.actions.server.activity_user_type 
+2026-11-24 14:57:23,729 1 INFO canary2_tpl odoo.models: Prepare computation of ir.actions.server.activity_user_field_name 
+2026-11-24 14:57:23,729 1 INFO canary2_tpl odoo.models: Prepare computation of ir.actions.server.activity_note 
+2026-11-24 14:57:23,729 1 INFO canary2_tpl odoo.models: Prepare computation of ir.actions.server.mail_post_autofollow 
+2026-11-24 14:57:23,791 1 INFO canary2_tpl odoo.models: Prepare computation of res.users.notification_type 
+2026-11-24 14:57:23,918 1 INFO canary2_tpl odoo.models: Prepare computation of res.partner.email_normalized 
+2026-11-24 14:57:25,346 1 INFO canary2_tpl odoo.modules.loading: loading mail/data/mail_groups.xml 
+2026-11-24 14:57:25,367 1 INFO canary2_tpl odoo.modules.loading: loading mail/wizard/mail_activity_schedule_views.xml 
+2026-11-24 14:57:25,379 1 INFO canary2_tpl odoo.modules.loading: loading mail/wizard/mail_blacklist_remove_views.xml 
+2026-11-24 14:57:25,385 1 INFO canary2_tpl odoo.modules.loading: loading mail/wizard/mail_compose_message_views.xml 
+2026-11-24 14:57:25,401 1 INFO canary2_tpl odoo.modules.loading: loading mail/wizard/mail_template_preview_views.xml 
+2026-11-24 14:57:25,409 1 INFO canary2_tpl odoo.modules.loading: loading mail/wizard/mail_followers_edit_views.xml 
+2026-11-24 14:57:25,418 1 INFO canary2_tpl odoo.modules.loading: loading mail/wizard/mail_template_reset_views.xml 
+2026-11-24 14:57:25,426 1 INFO canary2_tpl odoo.modules.loading: loading mail/views/fetchmail_views.xml 
+2026-11-24 14:57:25,441 1 INFO canary2_tpl odoo.modules.loading: loading mail/views/ir_cron_views.xml 
+2026-11-24 14:57:25,451 1 INFO canary2_tpl odoo.modules.loading: loading mail/views/ir_filters_views.xml 
+2026-11-24 14:57:25,466 1 INFO canary2_tpl odoo.modules.loading: loading mail/views/ir_mail_server_views.xml 
+2026-11-24 14:57:25,474 1 INFO canary2_tpl odoo.modules.loading: loading mail/views/mail_message_subtype_views.xml 
+2026-11-24 14:57:25,486 1 INFO canary2_tpl odoo.modules.loading: loading mail/views/mail_tracking_value_views.xml 
+2026-11-24 14:57:25,497 1 INFO canary2_tpl odoo.modules.loading: loading mail/views/mail_notification_views.xml 
+2026-11-24 14:57:25,507 1 INFO canary2_tpl odoo.modules.loading: loading mail/views/mail_message_views.xml 
+2026-11-24 14:57:25,534 1 INFO canary2_tpl odoo.modules.loading: loading mail/views/mail_message_schedule_views.xml 
+2026-11-24 14:57:25,548 1 INFO canary2_tpl odoo.modules.loading: loading mail/views/mail_mail_views.xml 
+2026-11-24 14:57:25,572 1 INFO canary2_tpl odoo.modules.loading: loading mail/views/mail_followers_views.xml 
+2026-11-24 14:57:25,583 1 INFO canary2_tpl odoo.modules.loading: loading mail/views/mail_ice_server_views.xml 
+2026-11-24 14:57:25,601 1 INFO canary2_tpl odoo.modules.loading: loading mail/views/discuss_channel_member_views.xml 
+2026-11-24 14:57:25,612 1 INFO canary2_tpl odoo.modules.loading: loading mail/views/discuss_channel_rtc_session_views.xml 
+2026-11-24 14:57:25,627 1 INFO canary2_tpl odoo.modules.loading: loading mail/views/mail_link_preview_views.xml 
+2026-11-24 14:57:25,643 1 INFO canary2_tpl odoo.modules.loading: loading mail/views/discuss/discuss_gif_favorite_views.xml 
+2026-11-24 14:57:25,655 1 INFO canary2_tpl odoo.modules.loading: loading mail/views/discuss_channel_views.xml 
+2026-11-24 14:57:25,684 1 INFO canary2_tpl odoo.modules.loading: loading mail/views/mail_canned_response_views.xml 
+2026-11-24 14:57:25,708 1 INFO canary2_tpl odoo.modules.loading: loading mail/views/res_role_views.xml 
+2026-11-24 14:57:25,726 1 INFO canary2_tpl odoo.modules.loading: loading mail/views/mail_activity_views.xml 
+2026-11-24 14:57:25,824 1 INFO canary2_tpl odoo.modules.loading: loading mail/views/mail_activity_plan_views.xml 
+2026-11-24 14:57:25,863 1 INFO canary2_tpl odoo.modules.loading: loading mail/views/mail_activity_plan_template_views.xml 
+2026-11-24 14:57:25,873 1 INFO canary2_tpl odoo.modules.loading: loading mail/views/res_config_settings_views.xml 
+2026-11-24 14:57:25,896 1 INFO canary2_tpl odoo.modules.loading: loading mail/data/ir_config_parameter_data.xml 
+2026-11-24 14:57:25,902 1 INFO canary2_tpl odoo.modules.loading: loading mail/data/res_partner_data.xml 
+2026-11-24 14:57:25,972 1 INFO canary2_tpl odoo.modules.loading: loading mail/data/mail_message_subtype_data.xml 
+2026-11-24 14:57:25,980 1 INFO canary2_tpl odoo.modules.loading: loading mail/data/mail_templates_chatter.xml 
+2026-11-24 14:57:25,997 1 INFO canary2_tpl odoo.modules.loading: loading mail/data/mail_templates_email_layouts.xml 
+2026-11-24 14:57:26,017 1 INFO canary2_tpl odoo.modules.loading: loading mail/data/mail_templates_mailgateway.xml 
+2026-11-24 14:57:26,033 1 INFO canary2_tpl odoo.modules.loading: loading mail/data/discuss_channel_data.xml 
+2026-11-24 14:57:26,069 1 INFO canary2_tpl odoo.modules.loading: loading mail/data/mail_activity_type_data.xml 
+2026-11-24 14:57:26,080 1 INFO canary2_tpl odoo.modules.loading: loading mail/data/security_notifications_templates.xml 
+2026-11-24 14:57:26,086 1 INFO canary2_tpl odoo.modules.loading: loading mail/data/ir_cron_data.xml 
+2026-11-24 14:57:26,190 1 INFO canary2_tpl odoo.modules.loading: loading mail/data/ir_actions_client.xml 
+2026-11-24 14:57:26,195 1 INFO canary2_tpl odoo.modules.loading: loading mail/security/mail_security.xml 
+2026-11-24 14:57:26,328 1 INFO canary2_tpl odoo.modules.loading: loading mail/security/ir.model.access.csv 
+2026-11-24 14:57:26,368 1 INFO canary2_tpl odoo.modules.loading: loading mail/views/discuss_public_templates.xml 
+2026-11-24 14:57:26,373 1 INFO canary2_tpl odoo.modules.loading: loading mail/views/mail_alias_domain_views.xml 
+2026-11-24 14:57:26,389 1 INFO canary2_tpl odoo.modules.loading: loading mail/views/mail_alias_views.xml 
+2026-11-24 14:57:26,407 1 INFO canary2_tpl odoo.modules.loading: loading mail/views/mail_gateway_allowed_views.xml 
+2026-11-24 14:57:26,418 1 INFO canary2_tpl odoo.modules.loading: loading mail/views/mail_guest_views.xml 
+2026-11-24 14:57:26,431 1 INFO canary2_tpl odoo.modules.loading: loading mail/views/mail_message_reaction_views.xml 
+2026-11-24 14:57:26,444 1 INFO canary2_tpl odoo.modules.loading: loading mail/views/mail_templates_public.xml 
+2026-11-24 14:57:26,453 1 INFO canary2_tpl odoo.modules.loading: loading mail/views/res_users_views.xml 
+2026-11-24 14:57:26,477 1 INFO canary2_tpl odoo.modules.loading: loading mail/views/res_users_settings_views.xml 
+2026-11-24 14:57:26,492 1 INFO canary2_tpl odoo.modules.loading: loading mail/views/mail_template_views.xml 
+2026-11-24 14:57:26,514 1 INFO canary2_tpl odoo.modules.loading: loading mail/views/ir_actions_server_views.xml 
+2026-11-24 14:57:26,531 1 INFO canary2_tpl odoo.modules.loading: loading mail/views/ir_model_views.xml 
+2026-11-24 14:57:26,564 1 INFO canary2_tpl odoo.modules.loading: loading mail/views/res_partner_views.xml 
+2026-11-24 14:57:26,603 1 INFO canary2_tpl odoo.modules.loading: loading mail/views/mail_blacklist_views.xml 
+2026-11-24 14:57:26,619 1 INFO canary2_tpl odoo.modules.loading: loading mail/views/mail_menus.xml 
+2026-11-24 14:57:26,725 1 INFO canary2_tpl odoo.modules.loading: loading mail/views/discuss/discuss_menus.xml 
+2026-11-24 14:57:26,728 1 INFO canary2_tpl odoo.modules.loading: loading mail/views/discuss/discuss_call_history_views.xml 
+2026-11-24 14:57:26,743 1 INFO canary2_tpl odoo.modules.loading: loading mail/views/res_company_views.xml 
+2026-11-24 14:57:26,753 1 INFO canary2_tpl odoo.modules.loading: loading mail/views/mail_scheduled_message_views.xml 
+2026-11-24 14:57:26,761 1 INFO canary2_tpl odoo.modules.loading: loading mail/data/mail_canned_response_data.xml 
+2026-11-24 14:57:26,768 1 INFO canary2_tpl odoo.modules.loading: loading mail/data/mail_templates_invite.xml 
+2026-11-24 14:57:26,780 1 INFO canary2_tpl odoo.modules.loading: loading mail/data/web_tour_tour.xml 
+2026-11-24 14:57:26,832 1 INFO canary2_tpl odoo.modules.loading: Module mail loaded in 3.73s, 5041 queries (+5042 other) 
+2026-11-24 14:57:26,832 1 INFO canary2_tpl odoo.modules.loading: Loading module web_unsplash (20/43) 
+2026-11-24 14:57:26,843 1 INFO canary2_tpl odoo.registry: module web_unsplash: creating or updating database tables 
+2026-11-24 14:57:26,885 1 INFO canary2_tpl odoo.modules.loading: loading web_unsplash/views/res_config_settings_view.xml 
+2026-11-24 14:57:26,929 1 INFO canary2_tpl odoo.modules.loading: Module web_unsplash loaded in 0.10s, 101 queries (+101 other) 
+2026-11-24 14:57:26,929 1 INFO canary2_tpl odoo.modules.loading: Loading module auth_signup (21/43) 
+2026-11-24 14:57:26,942 1 INFO canary2_tpl odoo.registry: module auth_signup: creating or updating database tables 
+2026-11-24 14:57:27,001 1 INFO canary2_tpl odoo.modules.loading: loading auth_signup/data/ir_config_parameter_data.xml 
+2026-11-24 14:57:27,005 1 INFO canary2_tpl odoo.modules.loading: loading auth_signup/data/ir_cron_data.xml 
+2026-11-24 14:57:27,024 1 INFO canary2_tpl odoo.modules.loading: loading auth_signup/data/mail_template_data.xml 
+2026-11-24 14:57:27,093 1 INFO canary2_tpl odoo.modules.loading: loading auth_signup/views/res_config_settings_views.xml 
+2026-11-24 14:57:27,111 1 INFO canary2_tpl odoo.modules.loading: loading auth_signup/views/res_users_views.xml 
+2026-11-24 14:57:27,135 1 INFO canary2_tpl odoo.modules.loading: loading auth_signup/views/auth_signup_login_templates.xml 
+2026-11-24 14:57:27,155 1 INFO canary2_tpl odoo.modules.loading: loading auth_signup/views/auth_signup_templates_email.xml 
+2026-11-24 14:57:27,162 1 INFO canary2_tpl odoo.modules.loading: loading auth_signup/views/webclient_templates.xml 
+2026-11-24 14:57:27,186 1 INFO canary2_tpl odoo.modules.loading: Module auth_signup loaded in 0.26s, 253 queries (+253 other) 
+2026-11-24 14:57:27,186 1 INFO canary2_tpl odoo.modules.loading: Loading module auth_totp_mail (22/43) 
+2026-11-24 14:57:27,197 1 INFO canary2_tpl odoo.registry: module auth_totp_mail: creating or updating database tables 
+2026-11-24 14:57:27,232 1 INFO canary2_tpl odoo.modules.loading: loading auth_totp_mail/data/ir_action_data.xml 
+2026-11-24 14:57:27,258 1 INFO canary2_tpl odoo.modules.loading: loading auth_totp_mail/data/mail_template_data.xml 
+2026-11-24 14:57:27,289 1 INFO canary2_tpl odoo.modules.loading: loading auth_totp_mail/data/security_notifications_template.xml 
+2026-11-24 14:57:27,296 1 INFO canary2_tpl odoo.modules.loading: loading auth_totp_mail/views/res_config_settings_views.xml 
+2026-11-24 14:57:27,311 1 INFO canary2_tpl odoo.modules.loading: loading auth_totp_mail/views/res_users_views.xml 
+2026-11-24 14:57:27,328 1 INFO canary2_tpl odoo.modules.loading: loading auth_totp_mail/views/templates.xml 
+2026-11-24 14:57:27,352 1 INFO canary2_tpl odoo.modules.loading: Module auth_totp_mail loaded in 0.17s, 189 queries (+189 other) 
+2026-11-24 14:57:27,352 1 INFO canary2_tpl odoo.modules.loading: Loading module base_install_request (23/43) 
+2026-11-24 14:57:27,358 1 INFO canary2_tpl odoo.registry: module base_install_request: creating or updating database tables 
+2026-11-24 14:57:27,416 1 INFO canary2_tpl odoo.modules.loading: loading base_install_request/security/ir.model.access.csv 
+2026-11-24 14:57:27,424 1 INFO canary2_tpl odoo.modules.loading: loading base_install_request/wizard/base_module_install_request_views.xml 
+2026-11-24 14:57:27,440 1 INFO canary2_tpl odoo.modules.loading: loading base_install_request/data/mail_template_data.xml 
+2026-11-24 14:57:27,444 1 INFO canary2_tpl odoo.modules.loading: loading base_install_request/data/mail_templates_module_install.xml 
+2026-11-24 14:57:27,448 1 INFO canary2_tpl odoo.modules.loading: loading base_install_request/views/ir_module_module_views.xml 
+2026-11-24 14:57:27,471 1 INFO canary2_tpl odoo.modules.loading: Module base_install_request loaded in 0.12s, 154 queries (+154 other) 
+2026-11-24 14:57:27,471 1 INFO canary2_tpl odoo.modules.loading: Loading module google_gmail (24/43) 
+2026-11-24 14:57:27,483 1 INFO canary2_tpl odoo.registry: module google_gmail: creating or updating database tables 
+2026-11-24 14:57:27,538 1 INFO canary2_tpl odoo.modules.loading: loading google_gmail/views/fetchmail_server_views.xml 
+2026-11-24 14:57:27,550 1 INFO canary2_tpl odoo.modules.loading: loading google_gmail/views/ir_mail_server_views.xml 
+2026-11-24 14:57:27,560 1 INFO canary2_tpl odoo.modules.loading: loading google_gmail/views/res_config_settings_views.xml 
+2026-11-24 14:57:27,577 1 INFO canary2_tpl odoo.modules.loading: loading google_gmail/views/templates.xml 
+2026-11-24 14:57:27,589 1 INFO canary2_tpl odoo.modules.loading: Module google_gmail loaded in 0.12s, 153 queries (+153 other) 
+2026-11-24 14:57:27,589 1 INFO canary2_tpl odoo.modules.loading: Loading module iap_mail (25/43) 
+2026-11-24 14:57:27,594 1 INFO canary2_tpl odoo.registry: module iap_mail: creating or updating database tables 
+2026-11-24 14:57:27,618 1 INFO canary2_tpl odoo.modules.loading: loading iap_mail/data/mail_templates.xml 
+2026-11-24 14:57:27,629 1 INFO canary2_tpl odoo.modules.loading: loading iap_mail/views/iap_views.xml 
+2026-11-24 14:57:27,649 1 INFO canary2_tpl odoo.modules.loading: Module iap_mail loaded in 0.06s, 70 queries (+70 other) 
+2026-11-24 14:57:27,649 1 INFO canary2_tpl odoo.modules.loading: Loading module mail_bot (26/43) 
+2026-11-24 14:57:27,658 1 INFO canary2_tpl odoo.registry: module mail_bot: creating or updating database tables 
+2026-11-24 14:57:27,695 1 INFO canary2_tpl odoo.modules.loading: loading mail_bot/views/res_users_views.xml 
+2026-11-24 14:57:27,712 1 INFO canary2_tpl odoo.modules.loading: loading mail_bot/data/mailbot_data.xml 
+2026-11-24 14:57:27,726 1 INFO canary2_tpl odoo.modules.loading: Module mail_bot loaded in 0.08s, 109 queries (+109 other) 
+2026-11-24 14:57:27,726 1 INFO canary2_tpl odoo.modules.loading: Loading module maintenance (27/43) 
+2026-11-24 14:57:27,736 1 INFO canary2_tpl odoo.registry: module maintenance: creating or updating database tables 
+2026-11-24 14:57:27,962 1 INFO canary2_tpl odoo.modules.loading: loading maintenance/security/maintenance.xml 
+2026-11-24 14:57:28,009 1 INFO canary2_tpl odoo.modules.loading: loading maintenance/security/ir.model.access.csv 
+2026-11-24 14:57:28,017 1 INFO canary2_tpl odoo.modules.loading: loading maintenance/data/maintenance_data.xml 
+2026-11-24 14:57:28,023 1 INFO canary2_tpl odoo.modules.loading: loading maintenance/data/mail_activity_type_data.xml 
+2026-11-24 14:57:28,026 1 INFO canary2_tpl odoo.modules.loading: loading maintenance/data/mail_message_subtype_data.xml 
+2026-11-24 14:57:28,046 1 INFO canary2_tpl odoo.modules.loading: loading maintenance/views/maintenance_views.xml 
+2026-11-24 14:57:28,203 1 INFO canary2_tpl odoo.modules.loading: loading maintenance/views/mail_activity_views.xml 
+2026-11-24 14:57:28,209 1 INFO canary2_tpl odoo.modules.loading: loading maintenance/views/res_config_settings_views.xml 
+2026-11-24 14:57:28,234 1 INFO canary2_tpl odoo.modules.loading: Module maintenance loaded in 0.51s, 763 queries (+763 other) 
+2026-11-24 14:57:28,234 1 INFO canary2_tpl odoo.modules.loading: Loading module microsoft_outlook (28/43) 
+2026-11-24 14:57:28,246 1 INFO canary2_tpl odoo.registry: module microsoft_outlook: creating or updating database tables 
+2026-11-24 14:57:28,296 1 INFO canary2_tpl odoo.modules.loading: loading microsoft_outlook/views/fetchmail_server_views.xml 
+2026-11-24 14:57:28,312 1 INFO canary2_tpl odoo.modules.loading: loading microsoft_outlook/views/ir_mail_server_views.xml 
+2026-11-24 14:57:28,324 1 INFO canary2_tpl odoo.modules.loading: loading microsoft_outlook/views/res_config_settings_views.xml 
+2026-11-24 14:57:28,340 1 INFO canary2_tpl odoo.modules.loading: loading microsoft_outlook/views/templates.xml 
+2026-11-24 14:57:28,352 1 INFO canary2_tpl odoo.modules.loading: Module microsoft_outlook loaded in 0.12s, 156 queries (+156 other) 
+2026-11-24 14:57:28,353 1 INFO canary2_tpl odoo.modules.loading: Loading module phone_validation (29/43) 
+2026-11-24 14:57:28,438 1 INFO canary2_tpl odoo.registry: module phone_validation: creating or updating database tables 
+2026-11-24 14:57:28,462 1 INFO canary2_tpl odoo.models: Prepare computation of res.partner.phone_sanitized 
+2026-11-24 14:57:29,015 1 INFO canary2_tpl odoo.modules.loading: loading phone_validation/security/ir.model.access.csv 
+2026-11-24 14:57:29,021 1 INFO canary2_tpl odoo.modules.loading: loading phone_validation/views/phone_blacklist_views.xml 
+2026-11-24 14:57:29,044 1 INFO canary2_tpl odoo.modules.loading: loading phone_validation/views/res_partner_views.xml 
+2026-11-24 14:57:29,053 1 INFO canary2_tpl odoo.modules.loading: loading phone_validation/wizard/phone_blacklist_remove_view.xml 
+2026-11-24 14:57:29,067 1 INFO canary2_tpl odoo.modules.loading: Module phone_validation loaded in 0.71s, 1718 queries (+1718 other) 
+2026-11-24 14:57:29,067 1 INFO canary2_tpl odoo.modules.loading: Loading module privacy_lookup (30/43) 
+2026-11-24 14:57:29,081 1 INFO canary2_tpl odoo.registry: module privacy_lookup: creating or updating database tables 
+2026-11-24 14:57:29,187 1 INFO canary2_tpl odoo.modules.loading: loading privacy_lookup/wizard/privacy_lookup_wizard_views.xml 
+2026-11-24 14:57:29,231 1 INFO canary2_tpl odoo.modules.loading: loading privacy_lookup/views/privacy_log_views.xml 
+2026-11-24 14:57:29,247 1 INFO canary2_tpl odoo.modules.loading: loading privacy_lookup/security/ir.model.access.csv 
+2026-11-24 14:57:29,261 1 INFO canary2_tpl odoo.modules.loading: loading privacy_lookup/data/ir_actions_server_data.xml 
+2026-11-24 14:57:29,299 1 INFO canary2_tpl odoo.modules.loading: Module privacy_lookup loaded in 0.23s, 296 queries (+296 other) 
+2026-11-24 14:57:29,299 1 INFO canary2_tpl odoo.modules.loading: Loading module product (31/43) 
+2026-11-24 14:57:29,334 1 INFO canary2_tpl odoo.registry: module product: creating or updating database tables 
+2026-11-24 14:57:30,146 1 INFO canary2_tpl odoo.modules.loading: loading product/data/product_data.xml 
+2026-11-24 14:57:30,171 1 INFO canary2_tpl odoo.modules.loading: loading product/security/product_security.xml 
+2026-11-24 14:57:30,227 1 INFO canary2_tpl odoo.modules.loading: loading product/security/ir.model.access.csv 
+2026-11-24 14:57:30,245 1 INFO canary2_tpl odoo.modules.loading: loading product/wizard/product_label_layout_views.xml 
+2026-11-24 14:57:30,255 1 INFO canary2_tpl odoo.modules.loading: loading product/wizard/update_product_attribute_value_views.xml 
+2026-11-24 14:57:30,261 1 INFO canary2_tpl odoo.modules.loading: loading product/views/product_tag_views.xml 
+2026-11-24 14:57:30,273 1 INFO canary2_tpl odoo.modules.loading: loading product/views/product_views.xml 
+2026-11-24 14:57:30,371 1 INFO canary2_tpl odoo.modules.loading: loading product/views/res_config_settings_views.xml 
+2026-11-24 14:57:30,384 1 INFO canary2_tpl odoo.modules.loading: loading product/views/product_attribute_views.xml 
+2026-11-24 14:57:30,418 1 INFO canary2_tpl odoo.modules.loading: loading product/views/product_attribute_value_views.xml 
+2026-11-24 14:57:30,422 1 INFO canary2_tpl odoo.modules.loading: loading product/views/product_category_views.xml 
+2026-11-24 14:57:30,436 1 INFO canary2_tpl odoo.modules.loading: loading product/views/product_combo_views.xml 
+2026-11-24 14:57:30,449 1 INFO canary2_tpl odoo.modules.loading: loading product/views/product_document_views.xml 
+2026-11-24 14:57:30,466 1 INFO canary2_tpl odoo.modules.loading: loading product/views/product_pricelist_item_views.xml 
+2026-11-24 14:57:30,495 1 INFO canary2_tpl odoo.modules.loading: loading product/views/product_pricelist_views.xml 
+2026-11-24 14:57:30,516 1 INFO canary2_tpl odoo.modules.loading: loading product/views/product_supplierinfo_views.xml 
+2026-11-24 14:57:30,539 1 INFO canary2_tpl odoo.modules.loading: loading product/views/product_template_attribute_line_views.xml 
+2026-11-24 14:57:30,543 1 INFO canary2_tpl odoo.modules.loading: loading product/views/product_template_views.xml 
+2026-11-24 14:57:30,595 1 INFO canary2_tpl odoo.modules.loading: loading product/views/res_country_group_views.xml 
+2026-11-24 14:57:30,604 1 INFO canary2_tpl odoo.modules.loading: loading product/views/res_partner_views.xml 
+2026-11-24 14:57:30,615 1 INFO canary2_tpl odoo.modules.loading: loading product/views/uom_views.xml 
+2026-11-24 14:57:30,628 1 INFO canary2_tpl odoo.modules.loading: loading product/report/product_reports.xml 
+2026-11-24 14:57:30,648 1 INFO canary2_tpl odoo.modules.loading: loading product/report/product_product_templates.xml 
+2026-11-24 14:57:30,674 1 INFO canary2_tpl odoo.modules.loading: loading product/report/product_template_templates.xml 
+2026-11-24 14:57:30,690 1 INFO canary2_tpl odoo.modules.loading: loading product/report/product_packaging.xml 
+2026-11-24 14:57:30,695 1 INFO canary2_tpl odoo.modules.loading: loading product/report/product_pricelist_report_templates.xml 
+2026-11-24 14:57:30,735 1 INFO canary2_tpl odoo.modules.loading: Module product loaded in 1.44s, 1646 queries (+1646 other) 
+2026-11-24 14:57:30,735 1 INFO canary2_tpl odoo.modules.loading: Loading module resource_mail (32/43) 
+2026-11-24 14:57:30,743 1 INFO canary2_tpl odoo.registry: module resource_mail: creating or updating database tables 
+2026-11-24 14:57:30,779 1 INFO canary2_tpl odoo.modules.loading: Module resource_mail loaded in 0.04s, 36 queries (+36 other) 
+2026-11-24 14:57:30,779 1 INFO canary2_tpl odoo.modules.loading: Loading module partner_autocomplete (33/43) 
+2026-11-24 14:57:30,798 1 INFO canary2_tpl odoo.registry: module partner_autocomplete: creating or updating database tables 
+2026-11-24 14:57:30,862 1 INFO canary2_tpl odoo.modules.loading: loading partner_autocomplete/views/res_company_views.xml 
+2026-11-24 14:57:30,877 1 INFO canary2_tpl odoo.modules.loading: loading partner_autocomplete/views/res_config_settings_views.xml 
+2026-11-24 14:57:30,890 1 INFO canary2_tpl odoo.modules.loading: loading partner_autocomplete/data/iap_service_data.xml 
+2026-11-24 14:57:30,900 1 INFO canary2_tpl odoo.modules.loading: Module partner_autocomplete loaded in 0.12s, 144 queries (+144 other) 
+2026-11-24 14:57:30,900 1 INFO canary2_tpl odoo.modules.loading: Loading module portal (34/43) 
+2026-11-24 14:57:30,934 1 INFO canary2_tpl odoo.registry: module portal: creating or updating database tables 
+2026-11-24 14:57:31,162 1 INFO canary2_tpl odoo.modules.loading: loading portal/security/ir.model.access.csv 
+2026-11-24 14:57:31,169 1 INFO canary2_tpl odoo.modules.loading: loading portal/data/mail_templates.xml 
+2026-11-24 14:57:31,174 1 INFO canary2_tpl odoo.modules.loading: loading portal/views/address_templates.xml 
+2026-11-24 14:57:31,199 1 INFO canary2_tpl odoo.modules.loading: loading portal/views/mail_templates_public.xml 
+2026-11-24 14:57:31,204 1 INFO canary2_tpl odoo.modules.loading: loading portal/views/portal_templates.xml 
+2026-11-24 14:57:31,299 1 INFO canary2_tpl odoo.modules.loading: loading portal/views/res_config_settings_views.xml 
+2026-11-24 14:57:31,318 1 INFO canary2_tpl odoo.modules.loading: loading portal/wizard/portal_share_views.xml 
+2026-11-24 14:57:31,327 1 INFO canary2_tpl odoo.modules.loading: loading portal/wizard/portal_wizard_views.xml 
+2026-11-24 14:57:31,371 1 INFO canary2_tpl odoo.modules.loading: Module portal loaded in 0.47s, 622 queries (+622 other) 
+2026-11-24 14:57:31,371 1 INFO canary2_tpl odoo.modules.loading: Loading module sms (35/43) 
+2026-11-24 14:57:31,467 1 INFO canary2_tpl odoo.registry: module sms: creating or updating database tables 
+2026-11-24 14:57:31,474 1 INFO canary2_tpl odoo.models: Prepare computation of ir.actions.server.sms_template_id 
+2026-11-24 14:57:31,474 1 INFO canary2_tpl odoo.models: Prepare computation of ir.actions.server.sms_method 
+2026-11-24 14:57:32,291 1 INFO canary2_tpl odoo.modules.loading: loading sms/data/iap_service_data.xml 
+2026-11-24 14:57:32,296 1 INFO canary2_tpl odoo.modules.loading: loading sms/data/ir_cron_data.xml 
+2026-11-24 14:57:32,318 1 INFO canary2_tpl odoo.modules.loading: loading sms/wizard/sms_account_code_views.xml 
+2026-11-24 14:57:32,328 1 INFO canary2_tpl odoo.modules.loading: loading sms/wizard/sms_account_phone_views.xml 
+2026-11-24 14:57:32,333 1 INFO canary2_tpl odoo.modules.loading: loading sms/wizard/sms_account_sender_views.xml 
+2026-11-24 14:57:32,339 1 INFO canary2_tpl odoo.modules.loading: loading sms/wizard/sms_composer_views.xml 
+2026-11-24 14:57:32,349 1 INFO canary2_tpl odoo.modules.loading: loading sms/wizard/sms_template_preview_views.xml 
+2026-11-24 14:57:32,357 1 INFO canary2_tpl odoo.modules.loading: loading sms/wizard/sms_template_reset_views.xml 
+2026-11-24 14:57:32,366 1 INFO canary2_tpl odoo.modules.loading: loading sms/views/ir_actions_server_views.xml 
+2026-11-24 14:57:32,381 1 INFO canary2_tpl odoo.modules.loading: loading sms/views/mail_notification_views.xml 
+2026-11-24 14:57:32,395 1 INFO canary2_tpl odoo.modules.loading: loading sms/views/res_config_settings_views.xml 
+2026-11-24 14:57:32,408 1 INFO canary2_tpl odoo.modules.loading: loading sms/views/res_partner_views.xml 
+2026-11-24 14:57:32,424 1 INFO canary2_tpl odoo.modules.loading: loading sms/views/iap_account_views.xml 
+2026-11-24 14:57:32,434 1 INFO canary2_tpl odoo.modules.loading: loading sms/views/sms_sms_views.xml 
+2026-11-24 14:57:32,460 1 INFO canary2_tpl odoo.modules.loading: loading sms/views/sms_template_views.xml 
+2026-11-24 14:57:32,479 1 INFO canary2_tpl odoo.modules.loading: loading sms/security/ir.model.access.csv 
+2026-11-24 14:57:32,499 1 INFO canary2_tpl odoo.modules.loading: loading sms/security/sms_security.xml 
+2026-11-24 14:57:32,521 1 INFO canary2_tpl odoo.modules.loading: Module sms loaded in 1.15s, 2327 queries (+2327 other) 
+2026-11-24 14:57:32,522 1 INFO canary2_tpl odoo.modules.loading: Loading module snailmail (36/43) 
+2026-11-24 14:57:32,623 1 INFO canary2_tpl odoo.registry: module snailmail: creating or updating database tables 
+2026-11-24 14:57:32,821 1 INFO canary2_tpl odoo.modules.loading: loading snailmail/data/iap_service_data.xml 
+2026-11-24 14:57:32,825 1 INFO canary2_tpl odoo.modules.loading: loading snailmail/data/snailmail_data.xml 
+2026-11-24 14:57:32,846 1 INFO canary2_tpl odoo.modules.loading: loading snailmail/views/report_assets.xml 
+2026-11-24 14:57:32,859 1 INFO canary2_tpl odoo.modules.loading: loading snailmail/views/snailmail_views.xml 
+2026-11-24 14:57:32,875 1 INFO canary2_tpl odoo.modules.loading: loading snailmail/security/ir.model.access.csv 
+2026-11-24 14:57:32,898 1 INFO canary2_tpl odoo.modules.loading: Module snailmail loaded in 0.38s, 488 queries (+488 other) 
+2026-11-24 14:57:32,898 1 INFO canary2_tpl odoo.modules.loading: Loading module auth_passkey_portal (37/43) 
+2026-11-24 14:57:32,907 1 INFO canary2_tpl odoo.modules.loading: loading auth_passkey_portal/views/templates.xml 
+2026-11-24 14:57:32,931 1 INFO canary2_tpl odoo.modules.loading: Module auth_passkey_portal loaded in 0.03s, 22 queries (+22 other) 
+2026-11-24 14:57:32,931 1 INFO canary2_tpl odoo.modules.loading: Loading module auth_totp_portal (38/43) 
+2026-11-24 14:57:32,940 1 INFO canary2_tpl odoo.registry: module auth_totp_portal: creating or updating database tables 
+2026-11-24 14:57:32,963 1 INFO canary2_tpl odoo.modules.loading: loading auth_totp_portal/security/security.xml 
+2026-11-24 14:57:32,976 1 INFO canary2_tpl odoo.modules.loading: loading auth_totp_portal/views/templates.xml 
+2026-11-24 14:57:32,992 1 INFO canary2_tpl odoo.modules.loading: Module auth_totp_portal loaded in 0.06s, 70 queries (+70 other) 
+2026-11-24 14:57:32,992 1 INFO canary2_tpl odoo.modules.loading: Loading module digest (39/43) 
+2026-11-24 14:57:33,005 1 INFO canary2_tpl odoo.registry: module digest: creating or updating database tables 
+2026-11-24 14:57:33,111 1 INFO canary2_tpl odoo.modules.loading: loading digest/security/ir.model.access.csv 
+2026-11-24 14:57:33,118 1 INFO canary2_tpl odoo.modules.loading: loading digest/data/digest_data.xml 
+2026-11-24 14:57:33,134 1 INFO canary2_tpl odoo.modules.loading: loading digest/data/digest_tips_data.xml 
+2026-11-24 14:57:33,149 1 INFO canary2_tpl odoo.modules.loading: loading digest/data/ir_cron_data.xml 
+2026-11-24 14:57:33,167 1 INFO canary2_tpl odoo.modules.loading: loading digest/data/res_config_settings_data.xml 
+2026-11-24 14:57:33,172 1 INFO canary2_tpl odoo.modules.loading: loading digest/views/digest_views.xml 
+2026-11-24 14:57:33,214 1 INFO canary2_tpl odoo.modules.loading: loading digest/views/digest_templates.xml 
+2026-11-24 14:57:33,219 1 INFO canary2_tpl odoo.modules.loading: loading digest/views/res_config_settings_views.xml 
+2026-11-24 14:57:33,257 1 INFO canary2_tpl odoo.modules.loading: Module digest loaded in 0.26s, 326 queries (+326 other) 
+2026-11-24 14:57:33,257 1 INFO canary2_tpl odoo.modules.loading: Loading module stock (40/43) 
+2026-11-24 14:57:33,327 1 INFO canary2_tpl odoo.registry: module stock: creating or updating database tables 
+2026-11-24 14:57:35,408 1 INFO canary2_tpl odoo.modules.loading: loading stock/security/stock_security.xml 
+2026-11-24 14:57:35,500 1 INFO canary2_tpl odoo.modules.loading: loading stock/security/ir.model.access.csv 
+2026-11-24 14:57:35,528 1 INFO canary2_tpl odoo.modules.loading: loading stock/data/digest_data.xml 
+2026-11-24 14:57:35,532 1 INFO canary2_tpl odoo.modules.loading: loading stock/data/mail_templates.xml 
+2026-11-24 14:57:35,539 1 INFO canary2_tpl odoo.modules.loading: loading stock/data/default_barcode_patterns.xml 
+2026-11-24 14:57:35,545 1 INFO canary2_tpl odoo.modules.loading: loading stock/data/stock_data.xml 
+2026-11-24 14:57:35,678 1 INFO canary2_tpl odoo.modules.loading: loading stock/data/stock_sequence_data.xml 
+2026-11-24 14:57:35,701 1 INFO canary2_tpl odoo.modules.loading: loading stock/data/stock_traceability_report_data.xml 
+2026-11-24 14:57:35,704 1 INFO canary2_tpl odoo.modules.loading: loading stock/report/report_stock_quantity.xml 
+2026-11-24 14:57:35,710 1 INFO canary2_tpl odoo.modules.loading: loading stock/report/report_stock_reception.xml 
+2026-11-24 14:57:35,725 1 INFO canary2_tpl odoo.modules.loading: loading stock/report/stock_report_views.xml 
+2026-11-24 14:57:35,756 1 INFO canary2_tpl odoo.modules.loading: loading stock/report/report_package_barcode.xml 
+2026-11-24 14:57:35,779 1 INFO canary2_tpl odoo.modules.loading: loading stock/report/report_lot_barcode.xml 
+2026-11-24 14:57:35,784 1 INFO canary2_tpl odoo.modules.loading: loading stock/report/report_location_barcode.xml 
+2026-11-24 14:57:35,791 1 INFO canary2_tpl odoo.modules.loading: loading stock/report/report_stockpicking_operations.xml 
+2026-11-24 14:57:35,803 1 INFO canary2_tpl odoo.modules.loading: loading stock/report/report_deliveryslip.xml 
+2026-11-24 14:57:35,826 1 INFO canary2_tpl odoo.modules.loading: loading stock/report/report_stockinventory.xml 
+2026-11-24 14:57:35,830 1 INFO canary2_tpl odoo.modules.loading: loading stock/report/report_stock_rule.xml 
+2026-11-24 14:57:35,850 1 INFO canary2_tpl odoo.modules.loading: loading stock/report/package_templates.xml 
+2026-11-24 14:57:35,857 1 INFO canary2_tpl odoo.modules.loading: loading stock/report/packaging_barcode.xml 
+2026-11-24 14:57:35,861 1 INFO canary2_tpl odoo.modules.loading: loading stock/report/picking_templates.xml 
+2026-11-24 14:57:35,872 1 INFO canary2_tpl odoo.modules.loading: loading stock/report/product_templates.xml 
+2026-11-24 14:57:35,890 1 INFO canary2_tpl odoo.modules.loading: loading stock/report/report_return_slip.xml 
+2026-11-24 14:57:35,900 1 INFO canary2_tpl odoo.modules.loading: loading stock/data/mail_template_data.xml 
+2026-11-24 14:57:35,907 1 INFO canary2_tpl odoo.modules.loading: loading stock/views/stock_menu_views.xml 
+2026-11-24 14:57:35,947 1 INFO canary2_tpl odoo.modules.loading: loading stock/wizard/stock_picking_return_views.xml 
+2026-11-24 14:57:35,957 1 INFO canary2_tpl odoo.modules.loading: loading stock/wizard/stock_inventory_conflict.xml 
+2026-11-24 14:57:35,967 1 INFO canary2_tpl odoo.modules.loading: loading stock/wizard/stock_backorder_confirmation_views.xml 
+2026-11-24 14:57:35,975 1 INFO canary2_tpl odoo.modules.loading: loading stock/wizard/stock_quantity_history.xml 
+2026-11-24 14:57:35,980 1 INFO canary2_tpl odoo.modules.loading: loading stock/wizard/stock_request_count.xml 
+2026-11-24 14:57:35,989 1 INFO canary2_tpl odoo.modules.loading: loading stock/wizard/stock_replenishment_info.xml 
+2026-11-24 14:57:36,008 1 INFO canary2_tpl odoo.modules.loading: loading stock/wizard/stock_rules_report_views.xml 
+2026-11-24 14:57:36,016 1 INFO canary2_tpl odoo.modules.loading: loading stock/wizard/stock_warn_insufficient_qty_views.xml 
+2026-11-24 14:57:36,027 1 INFO canary2_tpl odoo.modules.loading: loading stock/wizard/product_replenish_views.xml 
+2026-11-24 14:57:36,035 1 INFO canary2_tpl odoo.modules.loading: loading stock/wizard/product_label_layout_views.xml 
+2026-11-24 14:57:36,049 1 INFO canary2_tpl odoo.modules.loading: loading stock/wizard/stock_orderpoint_snooze_views.xml 
+2026-11-24 14:57:36,055 1 INFO canary2_tpl odoo.modules.loading: loading stock/wizard/stock_package_destination_views.xml 
+2026-11-24 14:57:36,063 1 INFO canary2_tpl odoo.modules.loading: loading stock/wizard/stock_inventory_adjustment_name.xml 
+2026-11-24 14:57:36,070 1 INFO canary2_tpl odoo.modules.loading: loading stock/wizard/stock_inventory_warning.xml 
+2026-11-24 14:57:36,078 1 INFO canary2_tpl odoo.modules.loading: loading stock/wizard/stock_label_type.xml 
+2026-11-24 14:57:36,083 1 INFO canary2_tpl odoo.modules.loading: loading stock/wizard/stock_lot_label_layout.xml 
+2026-11-24 14:57:36,088 1 INFO canary2_tpl odoo.modules.loading: loading stock/wizard/stock_quant_relocate.xml 
+2026-11-24 14:57:36,094 1 INFO canary2_tpl odoo.modules.loading: loading stock/wizard/stock_put_in_pack_views.xml 
+2026-11-24 14:57:36,101 1 INFO canary2_tpl odoo.modules.loading: loading stock/views/res_partner_views.xml 
+2026-11-24 14:57:36,120 1 INFO canary2_tpl odoo.modules.loading: loading stock/views/product_strategy_views.xml 
+2026-11-24 14:57:36,145 1 INFO canary2_tpl odoo.modules.loading: loading stock/views/stock_lot_views.xml 
+2026-11-24 14:57:36,177 1 INFO canary2_tpl odoo.modules.loading: loading stock/views/stock_scrap_views.xml 
+2026-11-24 14:57:36,209 1 INFO canary2_tpl odoo.modules.loading: loading stock/views/stock_quant_views.xml 
+2026-11-24 14:57:36,511 1 INFO canary2_tpl odoo.modules.loading: loading stock/views/stock_warehouse_views.xml 
+2026-11-24 14:57:36,529 1 INFO canary2_tpl odoo.modules.loading: loading stock/views/stock_move_line_views.xml 
+2026-11-24 14:57:36,576 1 INFO canary2_tpl odoo.modules.loading: loading stock/views/stock_move_views.xml 
+2026-11-24 14:57:36,643 1 INFO canary2_tpl odoo.modules.loading: loading stock/views/stock_picking_views.xml 
+2026-11-24 14:57:36,801 1 INFO canary2_tpl odoo.modules.loading: loading stock/views/stock_picking_type_views.xml 
+2026-11-24 14:57:36,837 1 INFO canary2_tpl odoo.modules.loading: loading stock/views/product_views.xml 
+2026-11-24 14:57:36,998 1 INFO canary2_tpl odoo.modules.loading: loading stock/views/stock_location_views.xml 
+2026-11-24 14:57:37,050 1 INFO canary2_tpl odoo.modules.loading: loading stock/views/stock_orderpoint_views.xml 
+2026-11-24 14:57:37,101 1 INFO canary2_tpl odoo.modules.loading: loading stock/views/stock_storage_category_views.xml 
+2026-11-24 14:57:37,125 1 INFO canary2_tpl odoo.modules.loading: loading stock/views/res_config_settings_views.xml 
+2026-11-24 14:57:37,153 1 INFO canary2_tpl odoo.modules.loading: loading stock/views/report_stock_traceability.xml 
+2026-11-24 14:57:37,161 1 INFO canary2_tpl odoo.modules.loading: loading stock/views/stock_template.xml 
+2026-11-24 14:57:37,169 1 INFO canary2_tpl odoo.modules.loading: loading stock/views/stock_rule_views.xml 
+2026-11-24 14:57:37,195 1 INFO canary2_tpl odoo.modules.loading: loading stock/views/stock_package_history_views.xml 
+2026-11-24 14:57:37,204 1 INFO canary2_tpl odoo.modules.loading: loading stock/views/stock_package_type_view.xml 
+2026-11-24 14:57:37,224 1 INFO canary2_tpl odoo.modules.loading: loading stock/views/stock_package_views.xml 
+2026-11-24 14:57:37,253 1 INFO canary2_tpl odoo.modules.loading: loading stock/views/stock_forecasted.xml 
+2026-11-24 14:57:37,257 1 INFO canary2_tpl odoo.modules.loading: loading stock/views/stock_reference_views.xml 
+2026-11-24 14:57:37,273 1 INFO canary2_tpl odoo.modules.loading: loading stock/views/uom_uom_views.xml 
+2026-11-24 14:57:37,364 1 INFO canary2_tpl odoo.modules.loading: Module stock loaded in 4.11s, 5003 queries (+5003 other) 
+2026-11-24 14:57:37,364 1 INFO canary2_tpl odoo.modules.loading: Loading module mrp (41/43) 
+2026-11-24 14:57:37,419 1 INFO canary2_tpl odoo.registry: module mrp: creating or updating database tables 
+2026-11-24 14:57:38,520 1 INFO canary2_tpl odoo.modules.loading: loading mrp/security/mrp_security.xml 
+2026-11-24 14:57:38,586 1 INFO canary2_tpl odoo.modules.loading: loading mrp/security/ir.model.access.csv 
+2026-11-24 14:57:38,610 1 INFO canary2_tpl odoo.modules.loading: loading mrp/data/digest_data.xml 
+2026-11-24 14:57:38,613 1 INFO canary2_tpl odoo.modules.loading: loading mrp/data/mail_templates.xml 
+2026-11-24 14:57:38,622 1 INFO canary2_tpl odoo.modules.loading: loading mrp/data/mrp_data.xml 
+2026-11-24 14:57:38,743 1 INFO canary2_tpl odoo.modules.loading: loading mrp/data/mail_message_subtype_data.xml 
+2026-11-24 14:57:38,752 1 INFO canary2_tpl odoo.modules.loading: loading mrp/wizard/change_production_qty_views.xml 
+2026-11-24 14:57:38,760 1 INFO canary2_tpl odoo.modules.loading: loading mrp/wizard/mrp_workcenter_block_view.xml 
+2026-11-24 14:57:38,770 1 INFO canary2_tpl odoo.modules.loading: loading mrp/wizard/stock_warn_insufficient_qty_views.xml 
+2026-11-24 14:57:38,781 1 INFO canary2_tpl odoo.modules.loading: loading mrp/wizard/mrp_production_backorder.xml 
+2026-11-24 14:57:38,789 1 INFO canary2_tpl odoo.modules.loading: loading mrp/wizard/mrp_consumption_warning_views.xml 
+2026-11-24 14:57:38,797 1 INFO canary2_tpl odoo.modules.loading: loading mrp/wizard/mrp_production_split.xml 
+2026-11-24 14:57:38,812 1 INFO canary2_tpl odoo.modules.loading: loading mrp/wizard/mrp_production_serial_numbers.xml 
+2026-11-24 14:57:38,819 1 INFO canary2_tpl odoo.modules.loading: loading mrp/views/mrp_views_menus.xml 
+2026-11-24 14:57:38,835 1 INFO canary2_tpl odoo.modules.loading: loading mrp/views/stock_move_views.xml 
+2026-11-24 14:57:38,881 1 INFO canary2_tpl odoo.modules.loading: loading mrp/views/mrp_workorder_views.xml 
+2026-11-24 14:57:38,965 1 INFO canary2_tpl odoo.modules.loading: loading mrp/views/mrp_workcenter_views.xml 
+2026-11-24 14:57:39,045 1 INFO canary2_tpl odoo.modules.loading: loading mrp/views/mrp_bom_views.xml 
+2026-11-24 14:57:39,092 1 INFO canary2_tpl odoo.modules.loading: loading mrp/views/mrp_production_views.xml 
+2026-11-24 14:57:39,226 1 INFO canary2_tpl odoo.modules.loading: loading mrp/views/mrp_routing_views.xml 
+2026-11-24 14:57:39,260 1 INFO canary2_tpl odoo.modules.loading: loading mrp/views/product_document_views.xml 
+2026-11-24 14:57:39,268 1 INFO canary2_tpl odoo.modules.loading: loading mrp/views/product_views.xml 
+2026-11-24 14:57:39,330 1 INFO canary2_tpl odoo.modules.loading: loading mrp/views/stock_orderpoint_views.xml 
+2026-11-24 14:57:39,346 1 INFO canary2_tpl odoo.modules.loading: loading mrp/views/stock_warehouse_views.xml 
+2026-11-24 14:57:39,354 1 INFO canary2_tpl odoo.modules.loading: loading mrp/views/stock_picking_views.xml 
+2026-11-24 14:57:39,388 1 INFO canary2_tpl odoo.modules.loading: loading mrp/views/stock_rule_views.xml 
+2026-11-24 14:57:39,399 1 INFO canary2_tpl odoo.modules.loading: loading mrp/views/mrp_unbuild_views.xml 
+2026-11-24 14:57:39,426 1 INFO canary2_tpl odoo.modules.loading: loading mrp/views/res_config_settings_views.xml 
+2026-11-24 14:57:39,446 1 INFO canary2_tpl odoo.modules.loading: loading mrp/views/stock_scrap_views.xml 
+2026-11-24 14:57:39,465 1 INFO canary2_tpl odoo.modules.loading: loading mrp/wizard/stock_replenishment_info.xml 
+2026-11-24 14:57:39,476 1 INFO canary2_tpl odoo.modules.loading: loading mrp/report/report_deliveryslip.xml 
+2026-11-24 14:57:39,489 1 INFO canary2_tpl odoo.modules.loading: loading mrp/report/mrp_report_views_main.xml 
+2026-11-24 14:57:39,501 1 INFO canary2_tpl odoo.modules.loading: loading mrp/report/mrp_report_bom_structure.xml 
+2026-11-24 14:57:39,512 1 INFO canary2_tpl odoo.modules.loading: loading mrp/report/mrp_report_mo_overview.xml 
+2026-11-24 14:57:39,533 1 INFO canary2_tpl odoo.modules.loading: loading mrp/report/mrp_production_templates.xml 
+2026-11-24 14:57:39,545 1 INFO canary2_tpl odoo.modules.loading: loading mrp/report/report_stock_reception.xml 
+2026-11-24 14:57:39,547 1 INFO canary2_tpl odoo.modules.loading: loading mrp/report/report_stock_rule.xml 
+2026-11-24 14:57:39,554 1 INFO canary2_tpl odoo.modules.loading: loading mrp/report/mrp_zebra_production_templates.xml 
+2026-11-24 14:57:39,558 1 INFO canary2_tpl odoo.modules.loading: loading mrp/report/mrp_workorder_templates.xml 
+2026-11-24 14:57:39,615 1 INFO canary2_tpl odoo.modules.loading: Module mrp loaded in 2.25s, 3200 queries (+3200 other) 
+2026-11-24 14:57:39,615 1 INFO canary2_tpl odoo.modules.loading: Loading module stock_maintenance (42/43) 
+2026-11-24 14:57:39,624 1 INFO canary2_tpl odoo.registry: module stock_maintenance: creating or updating database tables 
+2026-11-24 14:57:39,666 1 INFO canary2_tpl odoo.modules.loading: loading stock_maintenance/views/maintenance_views.xml 
+2026-11-24 14:57:39,688 1 INFO canary2_tpl odoo.modules.loading: loading stock_maintenance/views/stock_location.xml 
+2026-11-24 14:57:39,704 1 INFO canary2_tpl odoo.modules.loading: Module stock_maintenance loaded in 0.09s, 97 queries (+97 other) 
+2026-11-24 14:57:39,704 1 INFO canary2_tpl odoo.modules.loading: Loading module stock_sms (43/43) 
+2026-11-24 14:57:39,715 1 INFO canary2_tpl odoo.registry: module stock_sms: creating or updating database tables 
+2026-11-24 14:57:39,792 1 INFO canary2_tpl odoo.modules.loading: loading stock_sms/data/sms_data.xml 
+2026-11-24 14:57:39,796 1 INFO canary2_tpl odoo.modules.loading: loading stock_sms/views/res_config_settings_views.xml 
+2026-11-24 14:57:39,817 1 INFO canary2_tpl odoo.modules.loading: loading stock_sms/wizard/confirm_stock_sms_views.xml 
+2026-11-24 14:57:39,822 1 INFO canary2_tpl odoo.modules.loading: loading stock_sms/security/ir.model.access.csv 
+2026-11-24 14:57:39,829 1 INFO canary2_tpl odoo.modules.loading: loading stock_sms/security/sms_security.xml 
+2026-11-24 14:57:39,844 1 INFO canary2_tpl odoo.modules.loading: Module stock_sms loaded in 0.14s, 163 queries (+163 other) 
+2026-11-24 14:57:39,844 1 INFO canary2_tpl odoo.modules.loading: 43 modules loaded in 20.12s, 28933 queries (+28934 extra) 
+2026-11-24 14:57:40,338 1 INFO canary2_tpl odoo.modules.loading: Modules loaded. 
+2026-11-24 14:57:40,346 1 INFO canary2_tpl odoo.registry: Registry changed, signaling through the database 
+2026-11-24 14:57:40,348 1 INFO canary2_tpl odoo.registry: Registry loaded in 29.408s 
+2026-11-24 14:57:40,348 1 INFO canary2_tpl odoo.service.server: Initiating shutdown 
+2026-11-24 14:57:40,348 1 INFO canary2_tpl odoo.service.server: Hit CTRL-C again or send a second signal to force the shutdown. 
+2026-11-24 14:57:40,348 1 INFO canary2_tpl odoo.sql_db: ConnectionPool(read/write;used=0/count=0/max=64): Closed 1 connections  

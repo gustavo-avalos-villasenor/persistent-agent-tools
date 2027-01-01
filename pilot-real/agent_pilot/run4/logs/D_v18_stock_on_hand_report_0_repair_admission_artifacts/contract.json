@@ -1,0 +1,1 @@
+{"stock.location":{"usage":["supplier","view","internal","customer","inventory","production","transit"]},"product.product":{"is_storable":null,"type":["consu","service","combo"]},"stock.quant":{"location_id":null,"product_id":null,"quantity":null}}

@@ -1,0 +1,35 @@
+{
+  "after_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+  "assigned_arm": "test_double",
+  "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+  "claim_eligible_as_arm_result": false,
+  "description": "Baseline CRM-04 packet rejected by a breaking functional field-rename mutation; application state remains unchanged.",
+  "error": {
+    "message": "API contract drift",
+    "type": "SafeFailure"
+  },
+  "execution_mode": "preparation_packet_engineering_only",
+  "failure_event": [
+    {
+      "after_environment_sha256": "4c00dc3975062805821c6ea6a10bb65a86a451f82c26472e3d3757bba2603c8a",
+      "after_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "before_environment_sha256": "4c00dc3975062805821c6ea6a10bb65a86a451f82c26472e3d3757bba2603c8a",
+      "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "changed_paths": [],
+      "error": "API contract drift",
+      "event_type": "operation",
+      "idempotency_replay": false,
+      "outcome": "failed",
+      "request_fingerprint_sha256": "cf1ab6eece07363b9087c1ffa1bbbc5b98a59e56043b5c56f270b5b55bf2a5c9",
+      "same_request_as_prior": false,
+      "sequence": 2,
+      "state_changed": false,
+      "workflow_id": "CRM-04"
+    }
+  ],
+  "mutation": "field_rename",
+  "report_type": "synthetic_engineering_only_functional_field_rename_failure",
+  "state_unchanged": true,
+  "study_stage": "engineering_smoke",
+  "workflow_id": "CRM-04"
+}

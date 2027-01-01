@@ -1,0 +1,3 @@
+Created and validated the reusable CLI tool in [tool.py](/home/Papers/Determ/pilot-ws/run1/D/stock_on_hand_report/tool.py) with its Odoo field contract in [contract.json](/home/Papers/Determ/pilot-ws/run1/D/stock_on_hand_report/contract.json). It reported the total on-hand quantity for storable products in internal locations.
+
+{"result":1599.0}

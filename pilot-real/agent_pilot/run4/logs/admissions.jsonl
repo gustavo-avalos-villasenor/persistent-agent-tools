@@ -1,0 +1,4 @@
+{"rid": "v18_maintenance_request_0", "op": "maintenance_request", "version": "18", "mode": "build", "admitted": true, "artifacts": "run4/logs/D_v18_maintenance_request_0_build_artifacts"}
+{"rid": "v18_create_stocked_product_0", "op": "create_stocked_product", "version": "18", "mode": "build", "admitted": true, "artifacts": "run4/logs/D_v18_create_stocked_product_0_build_artifacts"}
+{"rid": "v18_stock_on_hand_report_0", "op": "stock_on_hand_report", "version": "18", "mode": "repair_admission", "admitted": true, "artifacts": "run4/logs/D_v18_stock_on_hand_report_0_repair_admission_artifacts"}
+{"rid": "v18_count_nonstocked_goods_0", "op": "count_nonstocked_goods", "version": "18", "mode": "repair_admission", "admitted": true, "artifacts": "run4/logs/D_v18_count_nonstocked_goods_0_repair_admission_artifacts"}

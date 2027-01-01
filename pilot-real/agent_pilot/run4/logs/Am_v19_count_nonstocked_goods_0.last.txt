@@ -1,0 +1,3 @@
+The number of active physical goods not stocked in inventory is **0**.
+
+{"result": 0}

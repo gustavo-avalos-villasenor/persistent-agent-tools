@@ -1,0 +1,3 @@
+El peso neto total de las 8 unidades activas es **173.856 kg**.
+
+{"result": 173.856}

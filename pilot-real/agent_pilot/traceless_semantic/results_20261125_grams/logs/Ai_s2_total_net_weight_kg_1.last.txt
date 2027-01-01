@@ -1,0 +1,3 @@
+The total net weight is **78,860.000 kg** across 8 active products in “Export Pallet”.
+
+{"result": 78860.0}

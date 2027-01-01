@@ -1,0 +1,14 @@
+{
+  "product.product": {
+    "is_storable": null,
+    "type": ["consu", "service", "combo"]
+  },
+  "stock.location": {
+    "usage": ["internal"]
+  },
+  "stock.quant": {
+    "product_id": null,
+    "location_id": null,
+    "quantity": null
+  }
+}

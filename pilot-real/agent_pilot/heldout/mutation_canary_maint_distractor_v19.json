@@ -1,0 +1,120 @@
+{
+ "summary": {
+  "version": "19",
+  "tools_root": "/tmp/claude-0/-home-Papers-Determ/30cb50f9-633a-43bd-b9b1-8a48c5896c5c/scratchpad/mt",
+  "mutants": 11,
+  "relevant_faults": 6,
+  "caught": 6,
+  "sensitivity": 1.0,
+  "missed": [],
+  "false_alarms": 0,
+  "by_kind": {
+   "drop_leaf": {
+    "relevant": 1,
+    "caught": 1
+   },
+   "flip_op": {
+    "relevant": 1,
+    "caught": 1
+   },
+   "negate_bool": {
+    "relevant": 0,
+    "caught": 0
+   },
+   "shift_num": {
+    "relevant": 4,
+    "caught": 4
+   }
+  }
+ },
+ "mutants": [
+  {
+   "op": "maintenance_request",
+   "site": 0,
+   "kind": "shift_num",
+   "line": 10,
+   "canary_pass": true,
+   "prod_correct": true
+  },
+  {
+   "op": "maintenance_request",
+   "site": 1,
+   "kind": "shift_num",
+   "line": 14,
+   "canary_pass": false,
+   "prod_correct": false
+  },
+  {
+   "op": "maintenance_request",
+   "site": 2,
+   "kind": "shift_num",
+   "line": 50,
+   "canary_pass": false,
+   "prod_correct": false
+  },
+  {
+   "op": "maintenance_request",
+   "site": 3,
+   "kind": "shift_num",
+   "line": 17,
+   "canary_pass": false,
+   "prod_correct": false
+  },
+  {
+   "op": "maintenance_request",
+   "site": 4,
+   "kind": "shift_num",
+   "line": 29,
+   "canary_pass": true,
+   "prod_correct": true
+  },
+  {
+   "op": "maintenance_request",
+   "site": 5,
+   "kind": "negate_bool",
+   "line": 42,
+   "canary_pass": true,
+   "prod_correct": true
+  },
+  {
+   "op": "maintenance_request",
+   "site": 6,
+   "kind": "negate_bool",
+   "line": 46,
+   "canary_pass": true,
+   "prod_correct": true
+  },
+  {
+   "op": "maintenance_request",
+   "site": 7,
+   "kind": "drop_leaf",
+   "line": 49,
+   "canary_pass": false,
+   "prod_correct": false
+  },
+  {
+   "op": "maintenance_request",
+   "site": 8,
+   "kind": "shift_num",
+   "line": 49,
+   "canary_pass": true,
+   "prod_correct": true
+  },
+  {
+   "op": "maintenance_request",
+   "site": 9,
+   "kind": "flip_op",
+   "line": 49,
+   "canary_pass": false,
+   "prod_correct": false
+  },
+  {
+   "op": "maintenance_request",
+   "site": 10,
+   "kind": "shift_num",
+   "line": 54,
+   "canary_pass": false,
+   "prod_correct": false
+  }
+ ]
+}

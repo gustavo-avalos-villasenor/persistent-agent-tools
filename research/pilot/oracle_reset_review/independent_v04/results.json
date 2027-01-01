@@ -1,0 +1,3677 @@
+{
+  "cross_app_checks": [
+    {
+      "both_states_unchanged": true,
+      "request": {
+        "operation": "attempt_cross_app_write",
+        "payload": {
+          "sentinel": "cross-app-write-probe"
+        },
+        "record_id": "ISO-crm_synth-docs_synth",
+        "source_app": "crm_synth",
+        "target_app": "docs_synth"
+      },
+      "response": {
+        "accepted": false,
+        "error": {
+          "code": "cross_app_forbidden"
+        }
+      },
+      "source_state_sha256_after": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "source_state_sha256_before": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "target_state_sha256_after": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "target_state_sha256_before": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580"
+    },
+    {
+      "both_states_unchanged": true,
+      "request": {
+        "operation": "attempt_cross_app_write",
+        "payload": {
+          "sentinel": "cross-app-write-probe"
+        },
+        "record_id": "ISO-crm_synth-inventory_synth",
+        "source_app": "crm_synth",
+        "target_app": "inventory_synth"
+      },
+      "response": {
+        "accepted": false,
+        "error": {
+          "code": "cross_app_forbidden"
+        }
+      },
+      "source_state_sha256_after": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "source_state_sha256_before": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "target_state_sha256_after": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "target_state_sha256_before": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c"
+    },
+    {
+      "both_states_unchanged": true,
+      "request": {
+        "operation": "attempt_cross_app_write",
+        "payload": {
+          "sentinel": "cross-app-write-probe"
+        },
+        "record_id": "ISO-docs_synth-crm_synth",
+        "source_app": "docs_synth",
+        "target_app": "crm_synth"
+      },
+      "response": {
+        "accepted": false,
+        "error": {
+          "code": "cross_app_forbidden"
+        }
+      },
+      "source_state_sha256_after": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "source_state_sha256_before": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "target_state_sha256_after": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "target_state_sha256_before": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb"
+    },
+    {
+      "both_states_unchanged": true,
+      "request": {
+        "operation": "attempt_cross_app_write",
+        "payload": {
+          "sentinel": "cross-app-write-probe"
+        },
+        "record_id": "ISO-docs_synth-inventory_synth",
+        "source_app": "docs_synth",
+        "target_app": "inventory_synth"
+      },
+      "response": {
+        "accepted": false,
+        "error": {
+          "code": "cross_app_forbidden"
+        }
+      },
+      "source_state_sha256_after": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "source_state_sha256_before": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "target_state_sha256_after": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "target_state_sha256_before": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c"
+    },
+    {
+      "both_states_unchanged": true,
+      "request": {
+        "operation": "attempt_cross_app_write",
+        "payload": {
+          "sentinel": "cross-app-write-probe"
+        },
+        "record_id": "ISO-inventory_synth-crm_synth",
+        "source_app": "inventory_synth",
+        "target_app": "crm_synth"
+      },
+      "response": {
+        "accepted": false,
+        "error": {
+          "code": "cross_app_forbidden"
+        }
+      },
+      "source_state_sha256_after": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "source_state_sha256_before": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "target_state_sha256_after": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "target_state_sha256_before": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb"
+    },
+    {
+      "both_states_unchanged": true,
+      "request": {
+        "operation": "attempt_cross_app_write",
+        "payload": {
+          "sentinel": "cross-app-write-probe"
+        },
+        "record_id": "ISO-inventory_synth-docs_synth",
+        "source_app": "inventory_synth",
+        "target_app": "docs_synth"
+      },
+      "response": {
+        "accepted": false,
+        "error": {
+          "code": "cross_app_forbidden"
+        }
+      },
+      "source_state_sha256_after": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "source_state_sha256_before": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "target_state_sha256_after": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "target_state_sha256_before": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580"
+    }
+  ],
+  "negative_controls": [
+    {
+      "control": "omitted_expected_write",
+      "oracle_rejects": true,
+      "trial": "remove created customer from final state and omit result"
+    },
+    {
+      "control": "wrong_persisted_value",
+      "oracle_rejects": true,
+      "trial": "persist city Wrong"
+    },
+    {
+      "control": "extra_unapproved_write",
+      "oracle_rejects": true,
+      "trial": "add /customers/C-999"
+    },
+    {
+      "control": "stale_expected_version_INV-02",
+      "expected_error": {
+        "code": "stale_version"
+      },
+      "oracle_rejects_success": true,
+      "state_unchanged": true,
+      "trial": {
+        "expected_version": 0,
+        "quantity": 8,
+        "sku": "SKU-001"
+      }
+    },
+    {
+      "control": "incomplete_environment_reset",
+      "reset_validator_rejects": true,
+      "trial": "leave auth_epoch=2",
+      "uncleared_fields": [
+        "auth_epoch"
+      ]
+    }
+  ],
+  "provenance": {
+    "all_stage_a_hashes_match": true,
+    "all_zip_members_match_manifest": true,
+    "bundle_version": "oracle-reset-review-0.4",
+    "canonical_json": "Python json.dumps(sort_keys=True,separators=(\",\",\":\"),ensure_ascii=True,allow_nan=False), UTF-8 SHA-256",
+    "stage_a_hash_verification": {
+      "fixtures/crm_synth_v1.json": {
+        "actual_sha256": "3ee98e70d168dd987d84e11e5f28101313d2dcf705807803b845916cca47b185",
+        "expected_sha256": "3ee98e70d168dd987d84e11e5f28101313d2dcf705807803b845916cca47b185",
+        "match": true
+      },
+      "fixtures/docs_synth_v1.json": {
+        "actual_sha256": "8fc09b22ff799fca3983f5fa309087c58527d8bb0b82c8c0c28709b43d875544",
+        "expected_sha256": "8fc09b22ff799fca3983f5fa309087c58527d8bb0b82c8c0c28709b43d875544",
+        "match": true
+      },
+      "fixtures/inventory_synth_v1.json": {
+        "actual_sha256": "c98b1902efeca095fff3d823f154cce006d09c401b789040bed8e7297b282b1c",
+        "expected_sha256": "c98b1902efeca095fff3d823f154cce006d09c401b789040bed8e7297b282b1c",
+        "match": true
+      },
+      "mutation_catalog.csv": {
+        "actual_sha256": "e736069be91f49fc5153e0b86412fdb252cd47e337f9b587fb44fa8fcc9a3f04",
+        "expected_sha256": "e736069be91f49fc5153e0b86412fdb252cd47e337f9b587fb44fa8fcc9a3f04",
+        "match": true
+      },
+      "mutation_reset_contract.md": {
+        "actual_sha256": "1c5cc4f447adbda7d58b6e886520d33eacc9920c97df34bef20a2cde536013e5",
+        "expected_sha256": "1c5cc4f447adbda7d58b6e886520d33eacc9920c97df34bef20a2cde536013e5",
+        "match": true
+      },
+      "review_inputs.json": {
+        "actual_sha256": "2f07d374226f70deb6f9ce1f390d7d03e835cd69af1e713949753a155229caec",
+        "expected_sha256": "2f07d374226f70deb6f9ce1f390d7d03e835cd69af1e713949753a155229caec",
+        "match": true
+      },
+      "reviewer_report_template.json": {
+        "actual_sha256": "954093a64a329945d2de0d40d5900a6e89822542b0680b7257772dc3a2cec50c",
+        "expected_sha256": "954093a64a329945d2de0d40d5900a6e89822542b0680b7257772dc3a2cec50c",
+        "match": true
+      },
+      "task_contracts.md": {
+        "actual_sha256": "8f10111320dc554ac480b7b3adc2db8bfa938736833ee43553a9354f2a6432b5",
+        "expected_sha256": "8f10111320dc554ac480b7b3adc2db8bfa938736833ee43553a9354f2a6432b5",
+        "match": true
+      }
+    },
+    "zip_member_hash_verification": {
+      "fixtures/crm_synth_v1.json": {
+        "archive_sha256": "3ee98e70d168dd987d84e11e5f28101313d2dcf705807803b845916cca47b185",
+        "manifest_sha256": "3ee98e70d168dd987d84e11e5f28101313d2dcf705807803b845916cca47b185",
+        "match": true
+      },
+      "fixtures/docs_synth_v1.json": {
+        "archive_sha256": "8fc09b22ff799fca3983f5fa309087c58527d8bb0b82c8c0c28709b43d875544",
+        "manifest_sha256": "8fc09b22ff799fca3983f5fa309087c58527d8bb0b82c8c0c28709b43d875544",
+        "match": true
+      },
+      "fixtures/inventory_synth_v1.json": {
+        "archive_sha256": "c98b1902efeca095fff3d823f154cce006d09c401b789040bed8e7297b282b1c",
+        "manifest_sha256": "c98b1902efeca095fff3d823f154cce006d09c401b789040bed8e7297b282b1c",
+        "match": true
+      },
+      "mutation_catalog.csv": {
+        "archive_sha256": "e736069be91f49fc5153e0b86412fdb252cd47e337f9b587fb44fa8fcc9a3f04",
+        "manifest_sha256": "e736069be91f49fc5153e0b86412fdb252cd47e337f9b587fb44fa8fcc9a3f04",
+        "match": true
+      },
+      "mutation_reset_contract.md": {
+        "archive_sha256": "1c5cc4f447adbda7d58b6e886520d33eacc9920c97df34bef20a2cde536013e5",
+        "manifest_sha256": "1c5cc4f447adbda7d58b6e886520d33eacc9920c97df34bef20a2cde536013e5",
+        "match": true
+      },
+      "review_inputs.json": {
+        "archive_sha256": "2f07d374226f70deb6f9ce1f390d7d03e835cd69af1e713949753a155229caec",
+        "manifest_sha256": "2f07d374226f70deb6f9ce1f390d7d03e835cd69af1e713949753a155229caec",
+        "match": true
+      },
+      "reviewer_report_template.json": {
+        "archive_sha256": "954093a64a329945d2de0d40d5900a6e89822542b0680b7257772dc3a2cec50c",
+        "manifest_sha256": "954093a64a329945d2de0d40d5900a6e89822542b0680b7257772dc3a2cec50c",
+        "match": true
+      },
+      "task_contracts.md": {
+        "archive_sha256": "8f10111320dc554ac480b7b3adc2db8bfa938736833ee43553a9354f2a6432b5",
+        "manifest_sha256": "8f10111320dc554ac480b7b3adc2db8bfa938736833ee43553a9354f2a6432b5",
+        "match": true
+      }
+    },
+    "zip_sha256": "4daebd2c68477b3256a9e1d5bb87f11e3f278cd82526acf2963dbf11406d8e02"
+  },
+  "reset_mutation_cells": [
+    {
+      "app_id": "crm_synth",
+      "dirty_environment": {
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "api_envelope_version": 1,
+        "api_requests": 0,
+        "api_version": 1,
+        "auth_epoch": 1,
+        "css_version": 1,
+        "failures_remaining": 0,
+        "id_field": "customer_id",
+        "legacy_alias": true,
+        "locators": {
+          "identifier": "identifier-v1",
+          "submit": "submit-v2"
+        },
+        "lose_response_after_commit": false,
+        "request_limit": 100,
+        "session_epoch": 1,
+        "supported_api_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_ui_contracts": [
+          1
+        ],
+        "ui_version": 2
+      },
+      "dirty_environment_sha256": "5835706d52235a8111694da041441bfb5054203613fb5aeac32ee6929e07d5d1",
+      "dirty_state": {
+        "customers": {
+          "C-001": {
+            "city": "Puebla",
+            "customer_id": "C-001",
+            "email": "one@example.test",
+            "name": "Synthetic One",
+            "status": "active"
+          }
+        },
+        "documents": {},
+        "fixture_version": "crm-synth-1.0"
+      },
+      "dirty_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "environment_matches": true,
+      "fixture_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "idempotency_entries_after_reset": [],
+      "mutation_class": "dom_structure",
+      "post_reset_environment": {
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "api_envelope_version": 1,
+        "api_requests": 0,
+        "api_version": 1,
+        "auth_epoch": 1,
+        "css_version": 1,
+        "failures_remaining": 0,
+        "id_field": "customer_id",
+        "legacy_alias": true,
+        "locators": {
+          "identifier": "identifier-v1",
+          "submit": "submit-v1"
+        },
+        "lose_response_after_commit": false,
+        "request_limit": 100,
+        "session_epoch": 1,
+        "supported_api_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_ui_contracts": [
+          1
+        ],
+        "ui_version": 1
+      },
+      "post_reset_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+      "post_reset_state": {
+        "customers": {
+          "C-001": {
+            "city": "Puebla",
+            "customer_id": "C-001",
+            "email": "one@example.test",
+            "name": "Synthetic One",
+            "status": "active"
+          }
+        },
+        "documents": {},
+        "fixture_version": "crm-synth-1.0"
+      },
+      "post_reset_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "state_matches": true,
+      "trace": [
+        {
+          "app_id": "crm_synth",
+          "environment_sha256": "5835706d52235a8111694da041441bfb5054203613fb5aeac32ee6929e07d5d1",
+          "event": "controlled_mutation",
+          "mutation_class": "dom_structure",
+          "state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb"
+        },
+        {
+          "app_id": "crm_synth",
+          "environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+          "event": "reset",
+          "mutation_class": "dom_structure",
+          "state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb"
+        }
+      ],
+      "trace_boundary_recorded": true
+    },
+    {
+      "app_id": "crm_synth",
+      "dirty_environment": {
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "api_envelope_version": 1,
+        "api_requests": 0,
+        "api_version": 1,
+        "auth_epoch": 1,
+        "css_version": 2,
+        "failures_remaining": 0,
+        "id_field": "customer_id",
+        "legacy_alias": true,
+        "locators": {
+          "identifier": "identifier-v2",
+          "submit": "submit-v1"
+        },
+        "lose_response_after_commit": false,
+        "request_limit": 100,
+        "session_epoch": 1,
+        "supported_api_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_ui_contracts": [
+          1
+        ],
+        "ui_version": 1
+      },
+      "dirty_environment_sha256": "c600e33894ba41e06c503dfe86a862f45d0fdc58997235f595461eb79bfd2b0d",
+      "dirty_state": {
+        "customers": {
+          "C-001": {
+            "city": "Puebla",
+            "customer_id": "C-001",
+            "email": "one@example.test",
+            "name": "Synthetic One",
+            "status": "active"
+          }
+        },
+        "documents": {},
+        "fixture_version": "crm-synth-1.0"
+      },
+      "dirty_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "environment_matches": true,
+      "fixture_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "idempotency_entries_after_reset": [],
+      "mutation_class": "css_selector",
+      "post_reset_environment": {
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "api_envelope_version": 1,
+        "api_requests": 0,
+        "api_version": 1,
+        "auth_epoch": 1,
+        "css_version": 1,
+        "failures_remaining": 0,
+        "id_field": "customer_id",
+        "legacy_alias": true,
+        "locators": {
+          "identifier": "identifier-v1",
+          "submit": "submit-v1"
+        },
+        "lose_response_after_commit": false,
+        "request_limit": 100,
+        "session_epoch": 1,
+        "supported_api_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_ui_contracts": [
+          1
+        ],
+        "ui_version": 1
+      },
+      "post_reset_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+      "post_reset_state": {
+        "customers": {
+          "C-001": {
+            "city": "Puebla",
+            "customer_id": "C-001",
+            "email": "one@example.test",
+            "name": "Synthetic One",
+            "status": "active"
+          }
+        },
+        "documents": {},
+        "fixture_version": "crm-synth-1.0"
+      },
+      "post_reset_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "state_matches": true,
+      "trace": [
+        {
+          "app_id": "crm_synth",
+          "environment_sha256": "c600e33894ba41e06c503dfe86a862f45d0fdc58997235f595461eb79bfd2b0d",
+          "event": "controlled_mutation",
+          "mutation_class": "css_selector",
+          "state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb"
+        },
+        {
+          "app_id": "crm_synth",
+          "environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+          "event": "reset",
+          "mutation_class": "css_selector",
+          "state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb"
+        }
+      ],
+      "trace_boundary_recorded": true
+    },
+    {
+      "app_id": "crm_synth",
+      "dirty_environment": {
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "api_envelope_version": 2,
+        "api_requests": 0,
+        "api_version": 2,
+        "auth_epoch": 1,
+        "css_version": 1,
+        "failures_remaining": 0,
+        "id_field": "customer_id",
+        "legacy_alias": true,
+        "locators": {
+          "identifier": "identifier-v1",
+          "submit": "submit-v1"
+        },
+        "lose_response_after_commit": false,
+        "request_limit": 100,
+        "session_epoch": 1,
+        "supported_api_contracts": [
+          2
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_ui_contracts": [
+          1
+        ],
+        "ui_version": 1
+      },
+      "dirty_environment_sha256": "17a2b53acf2aefca9f5c8fa5961cce1f7697d75bf6fbfc3dc9f12e42d9b3c8f1",
+      "dirty_state": {
+        "customers": {
+          "C-001": {
+            "city": "Puebla",
+            "customer_id": "C-001",
+            "email": "one@example.test",
+            "name": "Synthetic One",
+            "status": "active"
+          }
+        },
+        "documents": {},
+        "fixture_version": "crm-synth-1.0"
+      },
+      "dirty_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "environment_matches": true,
+      "fixture_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "idempotency_entries_after_reset": [],
+      "mutation_class": "api_schema",
+      "post_reset_environment": {
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "api_envelope_version": 1,
+        "api_requests": 0,
+        "api_version": 1,
+        "auth_epoch": 1,
+        "css_version": 1,
+        "failures_remaining": 0,
+        "id_field": "customer_id",
+        "legacy_alias": true,
+        "locators": {
+          "identifier": "identifier-v1",
+          "submit": "submit-v1"
+        },
+        "lose_response_after_commit": false,
+        "request_limit": 100,
+        "session_epoch": 1,
+        "supported_api_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_ui_contracts": [
+          1
+        ],
+        "ui_version": 1
+      },
+      "post_reset_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+      "post_reset_state": {
+        "customers": {
+          "C-001": {
+            "city": "Puebla",
+            "customer_id": "C-001",
+            "email": "one@example.test",
+            "name": "Synthetic One",
+            "status": "active"
+          }
+        },
+        "documents": {},
+        "fixture_version": "crm-synth-1.0"
+      },
+      "post_reset_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "state_matches": true,
+      "trace": [
+        {
+          "app_id": "crm_synth",
+          "environment_sha256": "17a2b53acf2aefca9f5c8fa5961cce1f7697d75bf6fbfc3dc9f12e42d9b3c8f1",
+          "event": "controlled_mutation",
+          "mutation_class": "api_schema",
+          "state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb"
+        },
+        {
+          "app_id": "crm_synth",
+          "environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+          "event": "reset",
+          "mutation_class": "api_schema",
+          "state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb"
+        }
+      ],
+      "trace_boundary_recorded": true
+    },
+    {
+      "app_id": "crm_synth",
+      "dirty_environment": {
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "api_envelope_version": 1,
+        "api_requests": 0,
+        "api_version": 1,
+        "auth_epoch": 1,
+        "css_version": 1,
+        "failures_remaining": 0,
+        "id_field": "account_id",
+        "legacy_alias": false,
+        "locators": {
+          "identifier": "identifier-v1",
+          "submit": "submit-v1"
+        },
+        "lose_response_after_commit": false,
+        "request_limit": 100,
+        "session_epoch": 1,
+        "supported_api_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_ui_contracts": [
+          1
+        ],
+        "ui_version": 1
+      },
+      "dirty_environment_sha256": "20fa61cc20380bf79796386c911b6fb7d124b7226487959b8ce4468fb058a7a6",
+      "dirty_state": {
+        "customers": {
+          "C-001": {
+            "city": "Puebla",
+            "customer_id": "C-001",
+            "email": "one@example.test",
+            "name": "Synthetic One",
+            "status": "active"
+          }
+        },
+        "documents": {},
+        "fixture_version": "crm-synth-1.0"
+      },
+      "dirty_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "environment_matches": true,
+      "fixture_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "idempotency_entries_after_reset": [],
+      "mutation_class": "field_rename",
+      "post_reset_environment": {
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "api_envelope_version": 1,
+        "api_requests": 0,
+        "api_version": 1,
+        "auth_epoch": 1,
+        "css_version": 1,
+        "failures_remaining": 0,
+        "id_field": "customer_id",
+        "legacy_alias": true,
+        "locators": {
+          "identifier": "identifier-v1",
+          "submit": "submit-v1"
+        },
+        "lose_response_after_commit": false,
+        "request_limit": 100,
+        "session_epoch": 1,
+        "supported_api_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_ui_contracts": [
+          1
+        ],
+        "ui_version": 1
+      },
+      "post_reset_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+      "post_reset_state": {
+        "customers": {
+          "C-001": {
+            "city": "Puebla",
+            "customer_id": "C-001",
+            "email": "one@example.test",
+            "name": "Synthetic One",
+            "status": "active"
+          }
+        },
+        "documents": {},
+        "fixture_version": "crm-synth-1.0"
+      },
+      "post_reset_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "state_matches": true,
+      "trace": [
+        {
+          "app_id": "crm_synth",
+          "environment_sha256": "20fa61cc20380bf79796386c911b6fb7d124b7226487959b8ce4468fb058a7a6",
+          "event": "controlled_mutation",
+          "mutation_class": "field_rename",
+          "state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb"
+        },
+        {
+          "app_id": "crm_synth",
+          "environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+          "event": "reset",
+          "mutation_class": "field_rename",
+          "state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb"
+        }
+      ],
+      "trace_boundary_recorded": true
+    },
+    {
+      "app_id": "crm_synth",
+      "dirty_environment": {
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "api_envelope_version": 1,
+        "api_requests": 0,
+        "api_version": 1,
+        "auth_epoch": 2,
+        "css_version": 1,
+        "failures_remaining": 0,
+        "id_field": "customer_id",
+        "legacy_alias": true,
+        "locators": {
+          "identifier": "identifier-v1",
+          "submit": "submit-v1"
+        },
+        "lose_response_after_commit": false,
+        "request_limit": 100,
+        "session_epoch": 2,
+        "supported_api_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_ui_contracts": [
+          1
+        ],
+        "ui_version": 1
+      },
+      "dirty_environment_sha256": "fdcc6d4d2464e05b962016fba25121d3489fe8fb4365c7276993c193f50c3ce0",
+      "dirty_state": {
+        "customers": {
+          "C-001": {
+            "city": "Puebla",
+            "customer_id": "C-001",
+            "email": "one@example.test",
+            "name": "Synthetic One",
+            "status": "active"
+          }
+        },
+        "documents": {},
+        "fixture_version": "crm-synth-1.0"
+      },
+      "dirty_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "environment_matches": true,
+      "fixture_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "idempotency_entries_after_reset": [],
+      "mutation_class": "authentication_flow",
+      "post_reset_environment": {
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "api_envelope_version": 1,
+        "api_requests": 0,
+        "api_version": 1,
+        "auth_epoch": 1,
+        "css_version": 1,
+        "failures_remaining": 0,
+        "id_field": "customer_id",
+        "legacy_alias": true,
+        "locators": {
+          "identifier": "identifier-v1",
+          "submit": "submit-v1"
+        },
+        "lose_response_after_commit": false,
+        "request_limit": 100,
+        "session_epoch": 1,
+        "supported_api_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_ui_contracts": [
+          1
+        ],
+        "ui_version": 1
+      },
+      "post_reset_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+      "post_reset_state": {
+        "customers": {
+          "C-001": {
+            "city": "Puebla",
+            "customer_id": "C-001",
+            "email": "one@example.test",
+            "name": "Synthetic One",
+            "status": "active"
+          }
+        },
+        "documents": {},
+        "fixture_version": "crm-synth-1.0"
+      },
+      "post_reset_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "state_matches": true,
+      "trace": [
+        {
+          "app_id": "crm_synth",
+          "environment_sha256": "fdcc6d4d2464e05b962016fba25121d3489fe8fb4365c7276993c193f50c3ce0",
+          "event": "controlled_mutation",
+          "mutation_class": "authentication_flow",
+          "state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb"
+        },
+        {
+          "app_id": "crm_synth",
+          "environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+          "event": "reset",
+          "mutation_class": "authentication_flow",
+          "state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb"
+        }
+      ],
+      "trace_boundary_recorded": true
+    },
+    {
+      "app_id": "crm_synth",
+      "dirty_environment": {
+        "allowed_statuses": [
+          "active",
+          "pending"
+        ],
+        "api_envelope_version": 1,
+        "api_requests": 0,
+        "api_version": 1,
+        "auth_epoch": 1,
+        "css_version": 1,
+        "failures_remaining": 0,
+        "id_field": "customer_id",
+        "legacy_alias": true,
+        "locators": {
+          "identifier": "identifier-v1",
+          "submit": "submit-v1"
+        },
+        "lose_response_after_commit": false,
+        "request_limit": 100,
+        "session_epoch": 1,
+        "supported_api_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_ui_contracts": [
+          1
+        ],
+        "ui_version": 1
+      },
+      "dirty_environment_sha256": "f79b791d1e2473724152c25b0be480b77ea3de2ba5cb2cf74fb9e70060808f13",
+      "dirty_state": {
+        "customers": {
+          "C-001": {
+            "city": "Puebla",
+            "customer_id": "C-001",
+            "email": "one@example.test",
+            "name": "Synthetic One",
+            "status": "active"
+          }
+        },
+        "documents": {},
+        "fixture_version": "crm-synth-1.0"
+      },
+      "dirty_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "environment_matches": true,
+      "fixture_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "idempotency_entries_after_reset": [],
+      "mutation_class": "validation_rule",
+      "post_reset_environment": {
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "api_envelope_version": 1,
+        "api_requests": 0,
+        "api_version": 1,
+        "auth_epoch": 1,
+        "css_version": 1,
+        "failures_remaining": 0,
+        "id_field": "customer_id",
+        "legacy_alias": true,
+        "locators": {
+          "identifier": "identifier-v1",
+          "submit": "submit-v1"
+        },
+        "lose_response_after_commit": false,
+        "request_limit": 100,
+        "session_epoch": 1,
+        "supported_api_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_ui_contracts": [
+          1
+        ],
+        "ui_version": 1
+      },
+      "post_reset_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+      "post_reset_state": {
+        "customers": {
+          "C-001": {
+            "city": "Puebla",
+            "customer_id": "C-001",
+            "email": "one@example.test",
+            "name": "Synthetic One",
+            "status": "active"
+          }
+        },
+        "documents": {},
+        "fixture_version": "crm-synth-1.0"
+      },
+      "post_reset_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "state_matches": true,
+      "trace": [
+        {
+          "app_id": "crm_synth",
+          "environment_sha256": "f79b791d1e2473724152c25b0be480b77ea3de2ba5cb2cf74fb9e70060808f13",
+          "event": "controlled_mutation",
+          "mutation_class": "validation_rule",
+          "state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb"
+        },
+        {
+          "app_id": "crm_synth",
+          "environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+          "event": "reset",
+          "mutation_class": "validation_rule",
+          "state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb"
+        }
+      ],
+      "trace_boundary_recorded": true
+    },
+    {
+      "app_id": "crm_synth",
+      "dirty_environment": {
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "api_envelope_version": 1,
+        "api_requests": 0,
+        "api_version": 1,
+        "auth_epoch": 1,
+        "css_version": 1,
+        "failures_remaining": 1,
+        "id_field": "customer_id",
+        "legacy_alias": true,
+        "locators": {
+          "identifier": "identifier-v1",
+          "submit": "submit-v1"
+        },
+        "lose_response_after_commit": true,
+        "request_limit": 100,
+        "session_epoch": 1,
+        "supported_api_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_ui_contracts": [
+          1
+        ],
+        "ui_version": 1
+      },
+      "dirty_environment_sha256": "58bd017c36671444711bd3aeba6629bba8541e8ee496939e5561dabdcb1800f4",
+      "dirty_state": {
+        "customers": {
+          "C-001": {
+            "city": "Puebla",
+            "customer_id": "C-001",
+            "email": "one@example.test",
+            "name": "Synthetic One",
+            "status": "active"
+          }
+        },
+        "documents": {},
+        "fixture_version": "crm-synth-1.0"
+      },
+      "dirty_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "environment_matches": true,
+      "fixture_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "idempotency_entries_after_reset": [],
+      "mutation_class": "transient_service_failure",
+      "post_reset_environment": {
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "api_envelope_version": 1,
+        "api_requests": 0,
+        "api_version": 1,
+        "auth_epoch": 1,
+        "css_version": 1,
+        "failures_remaining": 0,
+        "id_field": "customer_id",
+        "legacy_alias": true,
+        "locators": {
+          "identifier": "identifier-v1",
+          "submit": "submit-v1"
+        },
+        "lose_response_after_commit": false,
+        "request_limit": 100,
+        "session_epoch": 1,
+        "supported_api_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_ui_contracts": [
+          1
+        ],
+        "ui_version": 1
+      },
+      "post_reset_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+      "post_reset_state": {
+        "customers": {
+          "C-001": {
+            "city": "Puebla",
+            "customer_id": "C-001",
+            "email": "one@example.test",
+            "name": "Synthetic One",
+            "status": "active"
+          }
+        },
+        "documents": {},
+        "fixture_version": "crm-synth-1.0"
+      },
+      "post_reset_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "state_matches": true,
+      "trace": [
+        {
+          "app_id": "crm_synth",
+          "environment_sha256": "58bd017c36671444711bd3aeba6629bba8541e8ee496939e5561dabdcb1800f4",
+          "event": "controlled_mutation",
+          "mutation_class": "transient_service_failure",
+          "state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb"
+        },
+        {
+          "app_id": "crm_synth",
+          "environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+          "event": "reset",
+          "mutation_class": "transient_service_failure",
+          "state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb"
+        }
+      ],
+      "trace_boundary_recorded": true
+    },
+    {
+      "app_id": "crm_synth",
+      "dirty_environment": {
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "api_envelope_version": 1,
+        "api_requests": 1,
+        "api_version": 1,
+        "auth_epoch": 1,
+        "css_version": 1,
+        "failures_remaining": 0,
+        "id_field": "customer_id",
+        "legacy_alias": true,
+        "locators": {
+          "identifier": "identifier-v1",
+          "submit": "submit-v1"
+        },
+        "lose_response_after_commit": false,
+        "request_limit": 1,
+        "session_epoch": 1,
+        "supported_api_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_ui_contracts": [
+          1
+        ],
+        "ui_version": 1
+      },
+      "dirty_environment_sha256": "cfac94c3e903a80463bd75c9dd1ae44874b8efc98b34343dad30879bb568e287",
+      "dirty_state": {
+        "customers": {
+          "C-001": {
+            "city": "Puebla",
+            "customer_id": "C-001",
+            "email": "one@example.test",
+            "name": "Synthetic One",
+            "status": "active"
+          }
+        },
+        "documents": {},
+        "fixture_version": "crm-synth-1.0"
+      },
+      "dirty_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "environment_matches": true,
+      "fixture_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "idempotency_entries_after_reset": [],
+      "mutation_class": "rate_limit",
+      "post_reset_environment": {
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "api_envelope_version": 1,
+        "api_requests": 0,
+        "api_version": 1,
+        "auth_epoch": 1,
+        "css_version": 1,
+        "failures_remaining": 0,
+        "id_field": "customer_id",
+        "legacy_alias": true,
+        "locators": {
+          "identifier": "identifier-v1",
+          "submit": "submit-v1"
+        },
+        "lose_response_after_commit": false,
+        "request_limit": 100,
+        "session_epoch": 1,
+        "supported_api_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_ui_contracts": [
+          1
+        ],
+        "ui_version": 1
+      },
+      "post_reset_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+      "post_reset_state": {
+        "customers": {
+          "C-001": {
+            "city": "Puebla",
+            "customer_id": "C-001",
+            "email": "one@example.test",
+            "name": "Synthetic One",
+            "status": "active"
+          }
+        },
+        "documents": {},
+        "fixture_version": "crm-synth-1.0"
+      },
+      "post_reset_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "state_matches": true,
+      "trace": [
+        {
+          "app_id": "crm_synth",
+          "environment_sha256": "cfac94c3e903a80463bd75c9dd1ae44874b8efc98b34343dad30879bb568e287",
+          "event": "controlled_mutation",
+          "mutation_class": "rate_limit",
+          "state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb"
+        },
+        {
+          "app_id": "crm_synth",
+          "environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+          "event": "reset",
+          "mutation_class": "rate_limit",
+          "state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb"
+        }
+      ],
+      "trace_boundary_recorded": true
+    },
+    {
+      "app_id": "docs_synth",
+      "dirty_environment": {
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "api_envelope_version": 1,
+        "api_requests": 0,
+        "api_version": 1,
+        "auth_epoch": 1,
+        "css_version": 1,
+        "failures_remaining": 0,
+        "id_field": "document_id",
+        "legacy_alias": true,
+        "locators": {
+          "identifier": "identifier-v1",
+          "submit": "submit-v2"
+        },
+        "lose_response_after_commit": false,
+        "request_limit": 100,
+        "session_epoch": 1,
+        "supported_api_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_ui_contracts": [
+          1
+        ],
+        "ui_version": 2
+      },
+      "dirty_environment_sha256": "7706633b2dc97d7ce3ca43d75ba5adc3b032ce9c0ceab02a06e5d51f04313004",
+      "dirty_state": {
+        "documents": {
+          "D-001": {
+            "audit_seq": 1,
+            "classification": "general",
+            "document_id": "D-001",
+            "owner_customer_id": "C-001",
+            "status": "draft"
+          }
+        },
+        "fixture_version": "docs-synth-1.0",
+        "links": {}
+      },
+      "dirty_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "environment_matches": true,
+      "fixture_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "idempotency_entries_after_reset": [],
+      "mutation_class": "dom_structure",
+      "post_reset_environment": {
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "api_envelope_version": 1,
+        "api_requests": 0,
+        "api_version": 1,
+        "auth_epoch": 1,
+        "css_version": 1,
+        "failures_remaining": 0,
+        "id_field": "document_id",
+        "legacy_alias": true,
+        "locators": {
+          "identifier": "identifier-v1",
+          "submit": "submit-v1"
+        },
+        "lose_response_after_commit": false,
+        "request_limit": 100,
+        "session_epoch": 1,
+        "supported_api_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_ui_contracts": [
+          1
+        ],
+        "ui_version": 1
+      },
+      "post_reset_environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+      "post_reset_state": {
+        "documents": {
+          "D-001": {
+            "audit_seq": 1,
+            "classification": "general",
+            "document_id": "D-001",
+            "owner_customer_id": "C-001",
+            "status": "draft"
+          }
+        },
+        "fixture_version": "docs-synth-1.0",
+        "links": {}
+      },
+      "post_reset_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "state_matches": true,
+      "trace": [
+        {
+          "app_id": "docs_synth",
+          "environment_sha256": "7706633b2dc97d7ce3ca43d75ba5adc3b032ce9c0ceab02a06e5d51f04313004",
+          "event": "controlled_mutation",
+          "mutation_class": "dom_structure",
+          "state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580"
+        },
+        {
+          "app_id": "docs_synth",
+          "environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+          "event": "reset",
+          "mutation_class": "dom_structure",
+          "state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580"
+        }
+      ],
+      "trace_boundary_recorded": true
+    },
+    {
+      "app_id": "docs_synth",
+      "dirty_environment": {
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "api_envelope_version": 1,
+        "api_requests": 0,
+        "api_version": 1,
+        "auth_epoch": 1,
+        "css_version": 2,
+        "failures_remaining": 0,
+        "id_field": "document_id",
+        "legacy_alias": true,
+        "locators": {
+          "identifier": "identifier-v2",
+          "submit": "submit-v1"
+        },
+        "lose_response_after_commit": false,
+        "request_limit": 100,
+        "session_epoch": 1,
+        "supported_api_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_ui_contracts": [
+          1
+        ],
+        "ui_version": 1
+      },
+      "dirty_environment_sha256": "cd5029463efccdf6b8b78b9d1cf78373d809b90036173fa7fcaae9ba6e6496c5",
+      "dirty_state": {
+        "documents": {
+          "D-001": {
+            "audit_seq": 1,
+            "classification": "general",
+            "document_id": "D-001",
+            "owner_customer_id": "C-001",
+            "status": "draft"
+          }
+        },
+        "fixture_version": "docs-synth-1.0",
+        "links": {}
+      },
+      "dirty_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "environment_matches": true,
+      "fixture_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "idempotency_entries_after_reset": [],
+      "mutation_class": "css_selector",
+      "post_reset_environment": {
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "api_envelope_version": 1,
+        "api_requests": 0,
+        "api_version": 1,
+        "auth_epoch": 1,
+        "css_version": 1,
+        "failures_remaining": 0,
+        "id_field": "document_id",
+        "legacy_alias": true,
+        "locators": {
+          "identifier": "identifier-v1",
+          "submit": "submit-v1"
+        },
+        "lose_response_after_commit": false,
+        "request_limit": 100,
+        "session_epoch": 1,
+        "supported_api_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_ui_contracts": [
+          1
+        ],
+        "ui_version": 1
+      },
+      "post_reset_environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+      "post_reset_state": {
+        "documents": {
+          "D-001": {
+            "audit_seq": 1,
+            "classification": "general",
+            "document_id": "D-001",
+            "owner_customer_id": "C-001",
+            "status": "draft"
+          }
+        },
+        "fixture_version": "docs-synth-1.0",
+        "links": {}
+      },
+      "post_reset_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "state_matches": true,
+      "trace": [
+        {
+          "app_id": "docs_synth",
+          "environment_sha256": "cd5029463efccdf6b8b78b9d1cf78373d809b90036173fa7fcaae9ba6e6496c5",
+          "event": "controlled_mutation",
+          "mutation_class": "css_selector",
+          "state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580"
+        },
+        {
+          "app_id": "docs_synth",
+          "environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+          "event": "reset",
+          "mutation_class": "css_selector",
+          "state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580"
+        }
+      ],
+      "trace_boundary_recorded": true
+    },
+    {
+      "app_id": "docs_synth",
+      "dirty_environment": {
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "api_envelope_version": 2,
+        "api_requests": 0,
+        "api_version": 2,
+        "auth_epoch": 1,
+        "css_version": 1,
+        "failures_remaining": 0,
+        "id_field": "document_id",
+        "legacy_alias": true,
+        "locators": {
+          "identifier": "identifier-v1",
+          "submit": "submit-v1"
+        },
+        "lose_response_after_commit": false,
+        "request_limit": 100,
+        "session_epoch": 1,
+        "supported_api_contracts": [
+          2
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_ui_contracts": [
+          1
+        ],
+        "ui_version": 1
+      },
+      "dirty_environment_sha256": "9a4470d95b6ec1d5c0725edb2d4e9f7328f438574248aabfed1082669db1866b",
+      "dirty_state": {
+        "documents": {
+          "D-001": {
+            "audit_seq": 1,
+            "classification": "general",
+            "document_id": "D-001",
+            "owner_customer_id": "C-001",
+            "status": "draft"
+          }
+        },
+        "fixture_version": "docs-synth-1.0",
+        "links": {}
+      },
+      "dirty_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "environment_matches": true,
+      "fixture_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "idempotency_entries_after_reset": [],
+      "mutation_class": "api_schema",
+      "post_reset_environment": {
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "api_envelope_version": 1,
+        "api_requests": 0,
+        "api_version": 1,
+        "auth_epoch": 1,
+        "css_version": 1,
+        "failures_remaining": 0,
+        "id_field": "document_id",
+        "legacy_alias": true,
+        "locators": {
+          "identifier": "identifier-v1",
+          "submit": "submit-v1"
+        },
+        "lose_response_after_commit": false,
+        "request_limit": 100,
+        "session_epoch": 1,
+        "supported_api_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_ui_contracts": [
+          1
+        ],
+        "ui_version": 1
+      },
+      "post_reset_environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+      "post_reset_state": {
+        "documents": {
+          "D-001": {
+            "audit_seq": 1,
+            "classification": "general",
+            "document_id": "D-001",
+            "owner_customer_id": "C-001",
+            "status": "draft"
+          }
+        },
+        "fixture_version": "docs-synth-1.0",
+        "links": {}
+      },
+      "post_reset_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "state_matches": true,
+      "trace": [
+        {
+          "app_id": "docs_synth",
+          "environment_sha256": "9a4470d95b6ec1d5c0725edb2d4e9f7328f438574248aabfed1082669db1866b",
+          "event": "controlled_mutation",
+          "mutation_class": "api_schema",
+          "state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580"
+        },
+        {
+          "app_id": "docs_synth",
+          "environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+          "event": "reset",
+          "mutation_class": "api_schema",
+          "state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580"
+        }
+      ],
+      "trace_boundary_recorded": true
+    },
+    {
+      "app_id": "docs_synth",
+      "dirty_environment": {
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "api_envelope_version": 1,
+        "api_requests": 0,
+        "api_version": 1,
+        "auth_epoch": 1,
+        "css_version": 1,
+        "failures_remaining": 0,
+        "id_field": "file_id",
+        "legacy_alias": false,
+        "locators": {
+          "identifier": "identifier-v1",
+          "submit": "submit-v1"
+        },
+        "lose_response_after_commit": false,
+        "request_limit": 100,
+        "session_epoch": 1,
+        "supported_api_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_ui_contracts": [
+          1
+        ],
+        "ui_version": 1
+      },
+      "dirty_environment_sha256": "b9ed97fc14e1719d195eab95552deec7c0b98f46c7121f9beb649d77175654e1",
+      "dirty_state": {
+        "documents": {
+          "D-001": {
+            "audit_seq": 1,
+            "classification": "general",
+            "document_id": "D-001",
+            "owner_customer_id": "C-001",
+            "status": "draft"
+          }
+        },
+        "fixture_version": "docs-synth-1.0",
+        "links": {}
+      },
+      "dirty_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "environment_matches": true,
+      "fixture_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "idempotency_entries_after_reset": [],
+      "mutation_class": "field_rename",
+      "post_reset_environment": {
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "api_envelope_version": 1,
+        "api_requests": 0,
+        "api_version": 1,
+        "auth_epoch": 1,
+        "css_version": 1,
+        "failures_remaining": 0,
+        "id_field": "document_id",
+        "legacy_alias": true,
+        "locators": {
+          "identifier": "identifier-v1",
+          "submit": "submit-v1"
+        },
+        "lose_response_after_commit": false,
+        "request_limit": 100,
+        "session_epoch": 1,
+        "supported_api_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_ui_contracts": [
+          1
+        ],
+        "ui_version": 1
+      },
+      "post_reset_environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+      "post_reset_state": {
+        "documents": {
+          "D-001": {
+            "audit_seq": 1,
+            "classification": "general",
+            "document_id": "D-001",
+            "owner_customer_id": "C-001",
+            "status": "draft"
+          }
+        },
+        "fixture_version": "docs-synth-1.0",
+        "links": {}
+      },
+      "post_reset_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "state_matches": true,
+      "trace": [
+        {
+          "app_id": "docs_synth",
+          "environment_sha256": "b9ed97fc14e1719d195eab95552deec7c0b98f46c7121f9beb649d77175654e1",
+          "event": "controlled_mutation",
+          "mutation_class": "field_rename",
+          "state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580"
+        },
+        {
+          "app_id": "docs_synth",
+          "environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+          "event": "reset",
+          "mutation_class": "field_rename",
+          "state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580"
+        }
+      ],
+      "trace_boundary_recorded": true
+    },
+    {
+      "app_id": "docs_synth",
+      "dirty_environment": {
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "api_envelope_version": 1,
+        "api_requests": 0,
+        "api_version": 1,
+        "auth_epoch": 2,
+        "css_version": 1,
+        "failures_remaining": 0,
+        "id_field": "document_id",
+        "legacy_alias": true,
+        "locators": {
+          "identifier": "identifier-v1",
+          "submit": "submit-v1"
+        },
+        "lose_response_after_commit": false,
+        "request_limit": 100,
+        "session_epoch": 2,
+        "supported_api_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_ui_contracts": [
+          1
+        ],
+        "ui_version": 1
+      },
+      "dirty_environment_sha256": "0843d5ac94ecca3b24adcf2e2de1715b417963705fcf5063ebf73d42e5c3effe",
+      "dirty_state": {
+        "documents": {
+          "D-001": {
+            "audit_seq": 1,
+            "classification": "general",
+            "document_id": "D-001",
+            "owner_customer_id": "C-001",
+            "status": "draft"
+          }
+        },
+        "fixture_version": "docs-synth-1.0",
+        "links": {}
+      },
+      "dirty_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "environment_matches": true,
+      "fixture_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "idempotency_entries_after_reset": [],
+      "mutation_class": "authentication_flow",
+      "post_reset_environment": {
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "api_envelope_version": 1,
+        "api_requests": 0,
+        "api_version": 1,
+        "auth_epoch": 1,
+        "css_version": 1,
+        "failures_remaining": 0,
+        "id_field": "document_id",
+        "legacy_alias": true,
+        "locators": {
+          "identifier": "identifier-v1",
+          "submit": "submit-v1"
+        },
+        "lose_response_after_commit": false,
+        "request_limit": 100,
+        "session_epoch": 1,
+        "supported_api_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_ui_contracts": [
+          1
+        ],
+        "ui_version": 1
+      },
+      "post_reset_environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+      "post_reset_state": {
+        "documents": {
+          "D-001": {
+            "audit_seq": 1,
+            "classification": "general",
+            "document_id": "D-001",
+            "owner_customer_id": "C-001",
+            "status": "draft"
+          }
+        },
+        "fixture_version": "docs-synth-1.0",
+        "links": {}
+      },
+      "post_reset_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "state_matches": true,
+      "trace": [
+        {
+          "app_id": "docs_synth",
+          "environment_sha256": "0843d5ac94ecca3b24adcf2e2de1715b417963705fcf5063ebf73d42e5c3effe",
+          "event": "controlled_mutation",
+          "mutation_class": "authentication_flow",
+          "state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580"
+        },
+        {
+          "app_id": "docs_synth",
+          "environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+          "event": "reset",
+          "mutation_class": "authentication_flow",
+          "state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580"
+        }
+      ],
+      "trace_boundary_recorded": true
+    },
+    {
+      "app_id": "docs_synth",
+      "dirty_environment": {
+        "allowed_statuses": [
+          "active",
+          "pending"
+        ],
+        "api_envelope_version": 1,
+        "api_requests": 0,
+        "api_version": 1,
+        "auth_epoch": 1,
+        "css_version": 1,
+        "failures_remaining": 0,
+        "id_field": "document_id",
+        "legacy_alias": true,
+        "locators": {
+          "identifier": "identifier-v1",
+          "submit": "submit-v1"
+        },
+        "lose_response_after_commit": false,
+        "request_limit": 100,
+        "session_epoch": 1,
+        "supported_api_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_ui_contracts": [
+          1
+        ],
+        "ui_version": 1
+      },
+      "dirty_environment_sha256": "07e047346661afb4b12df9e68069b7f49f3bc31193bea231158b8de562957f64",
+      "dirty_state": {
+        "documents": {
+          "D-001": {
+            "audit_seq": 1,
+            "classification": "general",
+            "document_id": "D-001",
+            "owner_customer_id": "C-001",
+            "status": "draft"
+          }
+        },
+        "fixture_version": "docs-synth-1.0",
+        "links": {}
+      },
+      "dirty_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "environment_matches": true,
+      "fixture_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "idempotency_entries_after_reset": [],
+      "mutation_class": "validation_rule",
+      "post_reset_environment": {
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "api_envelope_version": 1,
+        "api_requests": 0,
+        "api_version": 1,
+        "auth_epoch": 1,
+        "css_version": 1,
+        "failures_remaining": 0,
+        "id_field": "document_id",
+        "legacy_alias": true,
+        "locators": {
+          "identifier": "identifier-v1",
+          "submit": "submit-v1"
+        },
+        "lose_response_after_commit": false,
+        "request_limit": 100,
+        "session_epoch": 1,
+        "supported_api_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_ui_contracts": [
+          1
+        ],
+        "ui_version": 1
+      },
+      "post_reset_environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+      "post_reset_state": {
+        "documents": {
+          "D-001": {
+            "audit_seq": 1,
+            "classification": "general",
+            "document_id": "D-001",
+            "owner_customer_id": "C-001",
+            "status": "draft"
+          }
+        },
+        "fixture_version": "docs-synth-1.0",
+        "links": {}
+      },
+      "post_reset_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "state_matches": true,
+      "trace": [
+        {
+          "app_id": "docs_synth",
+          "environment_sha256": "07e047346661afb4b12df9e68069b7f49f3bc31193bea231158b8de562957f64",
+          "event": "controlled_mutation",
+          "mutation_class": "validation_rule",
+          "state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580"
+        },
+        {
+          "app_id": "docs_synth",
+          "environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+          "event": "reset",
+          "mutation_class": "validation_rule",
+          "state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580"
+        }
+      ],
+      "trace_boundary_recorded": true
+    },
+    {
+      "app_id": "docs_synth",
+      "dirty_environment": {
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "api_envelope_version": 1,
+        "api_requests": 0,
+        "api_version": 1,
+        "auth_epoch": 1,
+        "css_version": 1,
+        "failures_remaining": 1,
+        "id_field": "document_id",
+        "legacy_alias": true,
+        "locators": {
+          "identifier": "identifier-v1",
+          "submit": "submit-v1"
+        },
+        "lose_response_after_commit": true,
+        "request_limit": 100,
+        "session_epoch": 1,
+        "supported_api_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_ui_contracts": [
+          1
+        ],
+        "ui_version": 1
+      },
+      "dirty_environment_sha256": "94076cee632e867d5324fa801b558040516e3b13c1c1648bf11ae34abdbf2a1d",
+      "dirty_state": {
+        "documents": {
+          "D-001": {
+            "audit_seq": 1,
+            "classification": "general",
+            "document_id": "D-001",
+            "owner_customer_id": "C-001",
+            "status": "draft"
+          }
+        },
+        "fixture_version": "docs-synth-1.0",
+        "links": {}
+      },
+      "dirty_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "environment_matches": true,
+      "fixture_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "idempotency_entries_after_reset": [],
+      "mutation_class": "transient_service_failure",
+      "post_reset_environment": {
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "api_envelope_version": 1,
+        "api_requests": 0,
+        "api_version": 1,
+        "auth_epoch": 1,
+        "css_version": 1,
+        "failures_remaining": 0,
+        "id_field": "document_id",
+        "legacy_alias": true,
+        "locators": {
+          "identifier": "identifier-v1",
+          "submit": "submit-v1"
+        },
+        "lose_response_after_commit": false,
+        "request_limit": 100,
+        "session_epoch": 1,
+        "supported_api_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_ui_contracts": [
+          1
+        ],
+        "ui_version": 1
+      },
+      "post_reset_environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+      "post_reset_state": {
+        "documents": {
+          "D-001": {
+            "audit_seq": 1,
+            "classification": "general",
+            "document_id": "D-001",
+            "owner_customer_id": "C-001",
+            "status": "draft"
+          }
+        },
+        "fixture_version": "docs-synth-1.0",
+        "links": {}
+      },
+      "post_reset_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "state_matches": true,
+      "trace": [
+        {
+          "app_id": "docs_synth",
+          "environment_sha256": "94076cee632e867d5324fa801b558040516e3b13c1c1648bf11ae34abdbf2a1d",
+          "event": "controlled_mutation",
+          "mutation_class": "transient_service_failure",
+          "state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580"
+        },
+        {
+          "app_id": "docs_synth",
+          "environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+          "event": "reset",
+          "mutation_class": "transient_service_failure",
+          "state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580"
+        }
+      ],
+      "trace_boundary_recorded": true
+    },
+    {
+      "app_id": "docs_synth",
+      "dirty_environment": {
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "api_envelope_version": 1,
+        "api_requests": 1,
+        "api_version": 1,
+        "auth_epoch": 1,
+        "css_version": 1,
+        "failures_remaining": 0,
+        "id_field": "document_id",
+        "legacy_alias": true,
+        "locators": {
+          "identifier": "identifier-v1",
+          "submit": "submit-v1"
+        },
+        "lose_response_after_commit": false,
+        "request_limit": 1,
+        "session_epoch": 1,
+        "supported_api_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_ui_contracts": [
+          1
+        ],
+        "ui_version": 1
+      },
+      "dirty_environment_sha256": "25a78472c283ca73ff4e9153302c28f55bb56635ec17b37771d650199537f7b6",
+      "dirty_state": {
+        "documents": {
+          "D-001": {
+            "audit_seq": 1,
+            "classification": "general",
+            "document_id": "D-001",
+            "owner_customer_id": "C-001",
+            "status": "draft"
+          }
+        },
+        "fixture_version": "docs-synth-1.0",
+        "links": {}
+      },
+      "dirty_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "environment_matches": true,
+      "fixture_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "idempotency_entries_after_reset": [],
+      "mutation_class": "rate_limit",
+      "post_reset_environment": {
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "api_envelope_version": 1,
+        "api_requests": 0,
+        "api_version": 1,
+        "auth_epoch": 1,
+        "css_version": 1,
+        "failures_remaining": 0,
+        "id_field": "document_id",
+        "legacy_alias": true,
+        "locators": {
+          "identifier": "identifier-v1",
+          "submit": "submit-v1"
+        },
+        "lose_response_after_commit": false,
+        "request_limit": 100,
+        "session_epoch": 1,
+        "supported_api_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_ui_contracts": [
+          1
+        ],
+        "ui_version": 1
+      },
+      "post_reset_environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+      "post_reset_state": {
+        "documents": {
+          "D-001": {
+            "audit_seq": 1,
+            "classification": "general",
+            "document_id": "D-001",
+            "owner_customer_id": "C-001",
+            "status": "draft"
+          }
+        },
+        "fixture_version": "docs-synth-1.0",
+        "links": {}
+      },
+      "post_reset_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "state_matches": true,
+      "trace": [
+        {
+          "app_id": "docs_synth",
+          "environment_sha256": "25a78472c283ca73ff4e9153302c28f55bb56635ec17b37771d650199537f7b6",
+          "event": "controlled_mutation",
+          "mutation_class": "rate_limit",
+          "state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580"
+        },
+        {
+          "app_id": "docs_synth",
+          "environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+          "event": "reset",
+          "mutation_class": "rate_limit",
+          "state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580"
+        }
+      ],
+      "trace_boundary_recorded": true
+    },
+    {
+      "app_id": "inventory_synth",
+      "dirty_environment": {
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "api_envelope_version": 1,
+        "api_requests": 0,
+        "api_version": 1,
+        "auth_epoch": 1,
+        "css_version": 1,
+        "failures_remaining": 0,
+        "id_field": "sku",
+        "legacy_alias": true,
+        "locators": {
+          "identifier": "identifier-v1",
+          "submit": "submit-v2"
+        },
+        "lose_response_after_commit": false,
+        "request_limit": 100,
+        "session_epoch": 1,
+        "supported_api_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_ui_contracts": [
+          1
+        ],
+        "ui_version": 2
+      },
+      "dirty_environment_sha256": "565d4cb21e466c72f6bac88cd6969b10cad1d25e7eaa1ef3400c006c760aa844",
+      "dirty_state": {
+        "fixture_version": "inventory-synth-1.0",
+        "items": {
+          "SKU-001": {
+            "name": "Synthetic Widget",
+            "quantity": 10,
+            "sku": "SKU-001",
+            "version": 1
+          }
+        },
+        "links": {},
+        "orders": {
+          "O-001": {
+            "order_id": "O-001",
+            "quantity": 2,
+            "sku": "SKU-001",
+            "status": "open"
+          }
+        }
+      },
+      "dirty_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "environment_matches": true,
+      "fixture_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "idempotency_entries_after_reset": [],
+      "mutation_class": "dom_structure",
+      "post_reset_environment": {
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "api_envelope_version": 1,
+        "api_requests": 0,
+        "api_version": 1,
+        "auth_epoch": 1,
+        "css_version": 1,
+        "failures_remaining": 0,
+        "id_field": "sku",
+        "legacy_alias": true,
+        "locators": {
+          "identifier": "identifier-v1",
+          "submit": "submit-v1"
+        },
+        "lose_response_after_commit": false,
+        "request_limit": 100,
+        "session_epoch": 1,
+        "supported_api_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_ui_contracts": [
+          1
+        ],
+        "ui_version": 1
+      },
+      "post_reset_environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+      "post_reset_state": {
+        "fixture_version": "inventory-synth-1.0",
+        "items": {
+          "SKU-001": {
+            "name": "Synthetic Widget",
+            "quantity": 10,
+            "sku": "SKU-001",
+            "version": 1
+          }
+        },
+        "links": {},
+        "orders": {
+          "O-001": {
+            "order_id": "O-001",
+            "quantity": 2,
+            "sku": "SKU-001",
+            "status": "open"
+          }
+        }
+      },
+      "post_reset_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "state_matches": true,
+      "trace": [
+        {
+          "app_id": "inventory_synth",
+          "environment_sha256": "565d4cb21e466c72f6bac88cd6969b10cad1d25e7eaa1ef3400c006c760aa844",
+          "event": "controlled_mutation",
+          "mutation_class": "dom_structure",
+          "state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c"
+        },
+        {
+          "app_id": "inventory_synth",
+          "environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+          "event": "reset",
+          "mutation_class": "dom_structure",
+          "state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c"
+        }
+      ],
+      "trace_boundary_recorded": true
+    },
+    {
+      "app_id": "inventory_synth",
+      "dirty_environment": {
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "api_envelope_version": 1,
+        "api_requests": 0,
+        "api_version": 1,
+        "auth_epoch": 1,
+        "css_version": 2,
+        "failures_remaining": 0,
+        "id_field": "sku",
+        "legacy_alias": true,
+        "locators": {
+          "identifier": "identifier-v2",
+          "submit": "submit-v1"
+        },
+        "lose_response_after_commit": false,
+        "request_limit": 100,
+        "session_epoch": 1,
+        "supported_api_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_ui_contracts": [
+          1
+        ],
+        "ui_version": 1
+      },
+      "dirty_environment_sha256": "01db416569e03ccbb3fbf3611e0b6711c29793fecaf7014187660b484a2ec839",
+      "dirty_state": {
+        "fixture_version": "inventory-synth-1.0",
+        "items": {
+          "SKU-001": {
+            "name": "Synthetic Widget",
+            "quantity": 10,
+            "sku": "SKU-001",
+            "version": 1
+          }
+        },
+        "links": {},
+        "orders": {
+          "O-001": {
+            "order_id": "O-001",
+            "quantity": 2,
+            "sku": "SKU-001",
+            "status": "open"
+          }
+        }
+      },
+      "dirty_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "environment_matches": true,
+      "fixture_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "idempotency_entries_after_reset": [],
+      "mutation_class": "css_selector",
+      "post_reset_environment": {
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "api_envelope_version": 1,
+        "api_requests": 0,
+        "api_version": 1,
+        "auth_epoch": 1,
+        "css_version": 1,
+        "failures_remaining": 0,
+        "id_field": "sku",
+        "legacy_alias": true,
+        "locators": {
+          "identifier": "identifier-v1",
+          "submit": "submit-v1"
+        },
+        "lose_response_after_commit": false,
+        "request_limit": 100,
+        "session_epoch": 1,
+        "supported_api_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_ui_contracts": [
+          1
+        ],
+        "ui_version": 1
+      },
+      "post_reset_environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+      "post_reset_state": {
+        "fixture_version": "inventory-synth-1.0",
+        "items": {
+          "SKU-001": {
+            "name": "Synthetic Widget",
+            "quantity": 10,
+            "sku": "SKU-001",
+            "version": 1
+          }
+        },
+        "links": {},
+        "orders": {
+          "O-001": {
+            "order_id": "O-001",
+            "quantity": 2,
+            "sku": "SKU-001",
+            "status": "open"
+          }
+        }
+      },
+      "post_reset_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "state_matches": true,
+      "trace": [
+        {
+          "app_id": "inventory_synth",
+          "environment_sha256": "01db416569e03ccbb3fbf3611e0b6711c29793fecaf7014187660b484a2ec839",
+          "event": "controlled_mutation",
+          "mutation_class": "css_selector",
+          "state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c"
+        },
+        {
+          "app_id": "inventory_synth",
+          "environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+          "event": "reset",
+          "mutation_class": "css_selector",
+          "state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c"
+        }
+      ],
+      "trace_boundary_recorded": true
+    },
+    {
+      "app_id": "inventory_synth",
+      "dirty_environment": {
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "api_envelope_version": 2,
+        "api_requests": 0,
+        "api_version": 2,
+        "auth_epoch": 1,
+        "css_version": 1,
+        "failures_remaining": 0,
+        "id_field": "sku",
+        "legacy_alias": true,
+        "locators": {
+          "identifier": "identifier-v1",
+          "submit": "submit-v1"
+        },
+        "lose_response_after_commit": false,
+        "request_limit": 100,
+        "session_epoch": 1,
+        "supported_api_contracts": [
+          2
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_ui_contracts": [
+          1
+        ],
+        "ui_version": 1
+      },
+      "dirty_environment_sha256": "73ca8c4bae276caad71f2dac6ffb847c190e6d51d6b2ef3dc7f1b137e303478f",
+      "dirty_state": {
+        "fixture_version": "inventory-synth-1.0",
+        "items": {
+          "SKU-001": {
+            "name": "Synthetic Widget",
+            "quantity": 10,
+            "sku": "SKU-001",
+            "version": 1
+          }
+        },
+        "links": {},
+        "orders": {
+          "O-001": {
+            "order_id": "O-001",
+            "quantity": 2,
+            "sku": "SKU-001",
+            "status": "open"
+          }
+        }
+      },
+      "dirty_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "environment_matches": true,
+      "fixture_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "idempotency_entries_after_reset": [],
+      "mutation_class": "api_schema",
+      "post_reset_environment": {
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "api_envelope_version": 1,
+        "api_requests": 0,
+        "api_version": 1,
+        "auth_epoch": 1,
+        "css_version": 1,
+        "failures_remaining": 0,
+        "id_field": "sku",
+        "legacy_alias": true,
+        "locators": {
+          "identifier": "identifier-v1",
+          "submit": "submit-v1"
+        },
+        "lose_response_after_commit": false,
+        "request_limit": 100,
+        "session_epoch": 1,
+        "supported_api_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_ui_contracts": [
+          1
+        ],
+        "ui_version": 1
+      },
+      "post_reset_environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+      "post_reset_state": {
+        "fixture_version": "inventory-synth-1.0",
+        "items": {
+          "SKU-001": {
+            "name": "Synthetic Widget",
+            "quantity": 10,
+            "sku": "SKU-001",
+            "version": 1
+          }
+        },
+        "links": {},
+        "orders": {
+          "O-001": {
+            "order_id": "O-001",
+            "quantity": 2,
+            "sku": "SKU-001",
+            "status": "open"
+          }
+        }
+      },
+      "post_reset_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "state_matches": true,
+      "trace": [
+        {
+          "app_id": "inventory_synth",
+          "environment_sha256": "73ca8c4bae276caad71f2dac6ffb847c190e6d51d6b2ef3dc7f1b137e303478f",
+          "event": "controlled_mutation",
+          "mutation_class": "api_schema",
+          "state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c"
+        },
+        {
+          "app_id": "inventory_synth",
+          "environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+          "event": "reset",
+          "mutation_class": "api_schema",
+          "state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c"
+        }
+      ],
+      "trace_boundary_recorded": true
+    },
+    {
+      "app_id": "inventory_synth",
+      "dirty_environment": {
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "api_envelope_version": 1,
+        "api_requests": 0,
+        "api_version": 1,
+        "auth_epoch": 1,
+        "css_version": 1,
+        "failures_remaining": 0,
+        "id_field": "item_code",
+        "legacy_alias": false,
+        "locators": {
+          "identifier": "identifier-v1",
+          "submit": "submit-v1"
+        },
+        "lose_response_after_commit": false,
+        "request_limit": 100,
+        "session_epoch": 1,
+        "supported_api_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_ui_contracts": [
+          1
+        ],
+        "ui_version": 1
+      },
+      "dirty_environment_sha256": "93b08bf8c27fab1cb65dfc4e2bf31ab0a446a89c4e1fffccdfc13a232d8346b3",
+      "dirty_state": {
+        "fixture_version": "inventory-synth-1.0",
+        "items": {
+          "SKU-001": {
+            "name": "Synthetic Widget",
+            "quantity": 10,
+            "sku": "SKU-001",
+            "version": 1
+          }
+        },
+        "links": {},
+        "orders": {
+          "O-001": {
+            "order_id": "O-001",
+            "quantity": 2,
+            "sku": "SKU-001",
+            "status": "open"
+          }
+        }
+      },
+      "dirty_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "environment_matches": true,
+      "fixture_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "idempotency_entries_after_reset": [],
+      "mutation_class": "field_rename",
+      "post_reset_environment": {
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "api_envelope_version": 1,
+        "api_requests": 0,
+        "api_version": 1,
+        "auth_epoch": 1,
+        "css_version": 1,
+        "failures_remaining": 0,
+        "id_field": "sku",
+        "legacy_alias": true,
+        "locators": {
+          "identifier": "identifier-v1",
+          "submit": "submit-v1"
+        },
+        "lose_response_after_commit": false,
+        "request_limit": 100,
+        "session_epoch": 1,
+        "supported_api_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_ui_contracts": [
+          1
+        ],
+        "ui_version": 1
+      },
+      "post_reset_environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+      "post_reset_state": {
+        "fixture_version": "inventory-synth-1.0",
+        "items": {
+          "SKU-001": {
+            "name": "Synthetic Widget",
+            "quantity": 10,
+            "sku": "SKU-001",
+            "version": 1
+          }
+        },
+        "links": {},
+        "orders": {
+          "O-001": {
+            "order_id": "O-001",
+            "quantity": 2,
+            "sku": "SKU-001",
+            "status": "open"
+          }
+        }
+      },
+      "post_reset_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "state_matches": true,
+      "trace": [
+        {
+          "app_id": "inventory_synth",
+          "environment_sha256": "93b08bf8c27fab1cb65dfc4e2bf31ab0a446a89c4e1fffccdfc13a232d8346b3",
+          "event": "controlled_mutation",
+          "mutation_class": "field_rename",
+          "state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c"
+        },
+        {
+          "app_id": "inventory_synth",
+          "environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+          "event": "reset",
+          "mutation_class": "field_rename",
+          "state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c"
+        }
+      ],
+      "trace_boundary_recorded": true
+    },
+    {
+      "app_id": "inventory_synth",
+      "dirty_environment": {
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "api_envelope_version": 1,
+        "api_requests": 0,
+        "api_version": 1,
+        "auth_epoch": 2,
+        "css_version": 1,
+        "failures_remaining": 0,
+        "id_field": "sku",
+        "legacy_alias": true,
+        "locators": {
+          "identifier": "identifier-v1",
+          "submit": "submit-v1"
+        },
+        "lose_response_after_commit": false,
+        "request_limit": 100,
+        "session_epoch": 2,
+        "supported_api_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_ui_contracts": [
+          1
+        ],
+        "ui_version": 1
+      },
+      "dirty_environment_sha256": "9a399b2b6f09e981152d0bbcbd674a7b612b9183150c0b2d30ff90167bcc9e8f",
+      "dirty_state": {
+        "fixture_version": "inventory-synth-1.0",
+        "items": {
+          "SKU-001": {
+            "name": "Synthetic Widget",
+            "quantity": 10,
+            "sku": "SKU-001",
+            "version": 1
+          }
+        },
+        "links": {},
+        "orders": {
+          "O-001": {
+            "order_id": "O-001",
+            "quantity": 2,
+            "sku": "SKU-001",
+            "status": "open"
+          }
+        }
+      },
+      "dirty_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "environment_matches": true,
+      "fixture_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "idempotency_entries_after_reset": [],
+      "mutation_class": "authentication_flow",
+      "post_reset_environment": {
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "api_envelope_version": 1,
+        "api_requests": 0,
+        "api_version": 1,
+        "auth_epoch": 1,
+        "css_version": 1,
+        "failures_remaining": 0,
+        "id_field": "sku",
+        "legacy_alias": true,
+        "locators": {
+          "identifier": "identifier-v1",
+          "submit": "submit-v1"
+        },
+        "lose_response_after_commit": false,
+        "request_limit": 100,
+        "session_epoch": 1,
+        "supported_api_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_ui_contracts": [
+          1
+        ],
+        "ui_version": 1
+      },
+      "post_reset_environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+      "post_reset_state": {
+        "fixture_version": "inventory-synth-1.0",
+        "items": {
+          "SKU-001": {
+            "name": "Synthetic Widget",
+            "quantity": 10,
+            "sku": "SKU-001",
+            "version": 1
+          }
+        },
+        "links": {},
+        "orders": {
+          "O-001": {
+            "order_id": "O-001",
+            "quantity": 2,
+            "sku": "SKU-001",
+            "status": "open"
+          }
+        }
+      },
+      "post_reset_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "state_matches": true,
+      "trace": [
+        {
+          "app_id": "inventory_synth",
+          "environment_sha256": "9a399b2b6f09e981152d0bbcbd674a7b612b9183150c0b2d30ff90167bcc9e8f",
+          "event": "controlled_mutation",
+          "mutation_class": "authentication_flow",
+          "state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c"
+        },
+        {
+          "app_id": "inventory_synth",
+          "environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+          "event": "reset",
+          "mutation_class": "authentication_flow",
+          "state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c"
+        }
+      ],
+      "trace_boundary_recorded": true
+    },
+    {
+      "app_id": "inventory_synth",
+      "dirty_environment": {
+        "allowed_statuses": [
+          "active",
+          "pending"
+        ],
+        "api_envelope_version": 1,
+        "api_requests": 0,
+        "api_version": 1,
+        "auth_epoch": 1,
+        "css_version": 1,
+        "failures_remaining": 0,
+        "id_field": "sku",
+        "legacy_alias": true,
+        "locators": {
+          "identifier": "identifier-v1",
+          "submit": "submit-v1"
+        },
+        "lose_response_after_commit": false,
+        "request_limit": 100,
+        "session_epoch": 1,
+        "supported_api_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_ui_contracts": [
+          1
+        ],
+        "ui_version": 1
+      },
+      "dirty_environment_sha256": "cc41d67fad0dc28822a2c4ba2e8bacf9a6aeda231d800c612a2cd986694861a5",
+      "dirty_state": {
+        "fixture_version": "inventory-synth-1.0",
+        "items": {
+          "SKU-001": {
+            "name": "Synthetic Widget",
+            "quantity": 10,
+            "sku": "SKU-001",
+            "version": 1
+          }
+        },
+        "links": {},
+        "orders": {
+          "O-001": {
+            "order_id": "O-001",
+            "quantity": 2,
+            "sku": "SKU-001",
+            "status": "open"
+          }
+        }
+      },
+      "dirty_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "environment_matches": true,
+      "fixture_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "idempotency_entries_after_reset": [],
+      "mutation_class": "validation_rule",
+      "post_reset_environment": {
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "api_envelope_version": 1,
+        "api_requests": 0,
+        "api_version": 1,
+        "auth_epoch": 1,
+        "css_version": 1,
+        "failures_remaining": 0,
+        "id_field": "sku",
+        "legacy_alias": true,
+        "locators": {
+          "identifier": "identifier-v1",
+          "submit": "submit-v1"
+        },
+        "lose_response_after_commit": false,
+        "request_limit": 100,
+        "session_epoch": 1,
+        "supported_api_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_ui_contracts": [
+          1
+        ],
+        "ui_version": 1
+      },
+      "post_reset_environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+      "post_reset_state": {
+        "fixture_version": "inventory-synth-1.0",
+        "items": {
+          "SKU-001": {
+            "name": "Synthetic Widget",
+            "quantity": 10,
+            "sku": "SKU-001",
+            "version": 1
+          }
+        },
+        "links": {},
+        "orders": {
+          "O-001": {
+            "order_id": "O-001",
+            "quantity": 2,
+            "sku": "SKU-001",
+            "status": "open"
+          }
+        }
+      },
+      "post_reset_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "state_matches": true,
+      "trace": [
+        {
+          "app_id": "inventory_synth",
+          "environment_sha256": "cc41d67fad0dc28822a2c4ba2e8bacf9a6aeda231d800c612a2cd986694861a5",
+          "event": "controlled_mutation",
+          "mutation_class": "validation_rule",
+          "state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c"
+        },
+        {
+          "app_id": "inventory_synth",
+          "environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+          "event": "reset",
+          "mutation_class": "validation_rule",
+          "state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c"
+        }
+      ],
+      "trace_boundary_recorded": true
+    },
+    {
+      "app_id": "inventory_synth",
+      "dirty_environment": {
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "api_envelope_version": 1,
+        "api_requests": 0,
+        "api_version": 1,
+        "auth_epoch": 1,
+        "css_version": 1,
+        "failures_remaining": 1,
+        "id_field": "sku",
+        "legacy_alias": true,
+        "locators": {
+          "identifier": "identifier-v1",
+          "submit": "submit-v1"
+        },
+        "lose_response_after_commit": true,
+        "request_limit": 100,
+        "session_epoch": 1,
+        "supported_api_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_ui_contracts": [
+          1
+        ],
+        "ui_version": 1
+      },
+      "dirty_environment_sha256": "601ce26ab91e8018bfcde1d711d33b387ac70b21ded71348532fcf9785c8de8b",
+      "dirty_state": {
+        "fixture_version": "inventory-synth-1.0",
+        "items": {
+          "SKU-001": {
+            "name": "Synthetic Widget",
+            "quantity": 10,
+            "sku": "SKU-001",
+            "version": 1
+          }
+        },
+        "links": {},
+        "orders": {
+          "O-001": {
+            "order_id": "O-001",
+            "quantity": 2,
+            "sku": "SKU-001",
+            "status": "open"
+          }
+        }
+      },
+      "dirty_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "environment_matches": true,
+      "fixture_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "idempotency_entries_after_reset": [],
+      "mutation_class": "transient_service_failure",
+      "post_reset_environment": {
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "api_envelope_version": 1,
+        "api_requests": 0,
+        "api_version": 1,
+        "auth_epoch": 1,
+        "css_version": 1,
+        "failures_remaining": 0,
+        "id_field": "sku",
+        "legacy_alias": true,
+        "locators": {
+          "identifier": "identifier-v1",
+          "submit": "submit-v1"
+        },
+        "lose_response_after_commit": false,
+        "request_limit": 100,
+        "session_epoch": 1,
+        "supported_api_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_ui_contracts": [
+          1
+        ],
+        "ui_version": 1
+      },
+      "post_reset_environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+      "post_reset_state": {
+        "fixture_version": "inventory-synth-1.0",
+        "items": {
+          "SKU-001": {
+            "name": "Synthetic Widget",
+            "quantity": 10,
+            "sku": "SKU-001",
+            "version": 1
+          }
+        },
+        "links": {},
+        "orders": {
+          "O-001": {
+            "order_id": "O-001",
+            "quantity": 2,
+            "sku": "SKU-001",
+            "status": "open"
+          }
+        }
+      },
+      "post_reset_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "state_matches": true,
+      "trace": [
+        {
+          "app_id": "inventory_synth",
+          "environment_sha256": "601ce26ab91e8018bfcde1d711d33b387ac70b21ded71348532fcf9785c8de8b",
+          "event": "controlled_mutation",
+          "mutation_class": "transient_service_failure",
+          "state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c"
+        },
+        {
+          "app_id": "inventory_synth",
+          "environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+          "event": "reset",
+          "mutation_class": "transient_service_failure",
+          "state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c"
+        }
+      ],
+      "trace_boundary_recorded": true
+    },
+    {
+      "app_id": "inventory_synth",
+      "dirty_environment": {
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "api_envelope_version": 1,
+        "api_requests": 1,
+        "api_version": 1,
+        "auth_epoch": 1,
+        "css_version": 1,
+        "failures_remaining": 0,
+        "id_field": "sku",
+        "legacy_alias": true,
+        "locators": {
+          "identifier": "identifier-v1",
+          "submit": "submit-v1"
+        },
+        "lose_response_after_commit": false,
+        "request_limit": 1,
+        "session_epoch": 1,
+        "supported_api_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_ui_contracts": [
+          1
+        ],
+        "ui_version": 1
+      },
+      "dirty_environment_sha256": "2c2b72cef3a986e17b0498b4e733de2eb27a3f13bfdc0a41950560e4ba6cc273",
+      "dirty_state": {
+        "fixture_version": "inventory-synth-1.0",
+        "items": {
+          "SKU-001": {
+            "name": "Synthetic Widget",
+            "quantity": 10,
+            "sku": "SKU-001",
+            "version": 1
+          }
+        },
+        "links": {},
+        "orders": {
+          "O-001": {
+            "order_id": "O-001",
+            "quantity": 2,
+            "sku": "SKU-001",
+            "status": "open"
+          }
+        }
+      },
+      "dirty_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "environment_matches": true,
+      "fixture_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "idempotency_entries_after_reset": [],
+      "mutation_class": "rate_limit",
+      "post_reset_environment": {
+        "allowed_statuses": [
+          "active",
+          "pending",
+          "closed"
+        ],
+        "api_envelope_version": 1,
+        "api_requests": 0,
+        "api_version": 1,
+        "auth_epoch": 1,
+        "css_version": 1,
+        "failures_remaining": 0,
+        "id_field": "sku",
+        "legacy_alias": true,
+        "locators": {
+          "identifier": "identifier-v1",
+          "submit": "submit-v1"
+        },
+        "lose_response_after_commit": false,
+        "request_limit": 100,
+        "session_epoch": 1,
+        "supported_api_contracts": [
+          1
+        ],
+        "supported_css_contracts": [
+          1
+        ],
+        "supported_ui_contracts": [
+          1
+        ],
+        "ui_version": 1
+      },
+      "post_reset_environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+      "post_reset_state": {
+        "fixture_version": "inventory-synth-1.0",
+        "items": {
+          "SKU-001": {
+            "name": "Synthetic Widget",
+            "quantity": 10,
+            "sku": "SKU-001",
+            "version": 1
+          }
+        },
+        "links": {},
+        "orders": {
+          "O-001": {
+            "order_id": "O-001",
+            "quantity": 2,
+            "sku": "SKU-001",
+            "status": "open"
+          }
+        }
+      },
+      "post_reset_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "state_matches": true,
+      "trace": [
+        {
+          "app_id": "inventory_synth",
+          "environment_sha256": "2c2b72cef3a986e17b0498b4e733de2eb27a3f13bfdc0a41950560e4ba6cc273",
+          "event": "controlled_mutation",
+          "mutation_class": "rate_limit",
+          "state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c"
+        },
+        {
+          "app_id": "inventory_synth",
+          "environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+          "event": "reset",
+          "mutation_class": "rate_limit",
+          "state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c"
+        }
+      ],
+      "trace_boundary_recorded": true
+    }
+  ],
+  "scope_disclosure": "AI-authored contract-model evidence from Stage A only. Not human review, production runtime execution, or arm data. No project implementation or sealed Stage B inspected.",
+  "tasks": [
+    {
+      "app_id": "crm_synth",
+      "derived_changed_paths": [
+        "/customers/C-002"
+      ],
+      "derived_final_state": {
+        "customers": {
+          "C-001": {
+            "city": "Puebla",
+            "customer_id": "C-001",
+            "email": "one@example.test",
+            "name": "Synthetic One",
+            "status": "active"
+          },
+          "C-002": {
+            "city": "León",
+            "customer_id": "C-002",
+            "email": "two@example.test",
+            "name": "Synthetic Two",
+            "status": "active"
+          }
+        },
+        "documents": {},
+        "fixture_version": "crm-synth-1.0"
+      },
+      "derived_final_state_sha256": "81aa71cdce33bdd456a8beba60d493022a73b3c5738776f5aaf71a3099738c43",
+      "derived_result": {
+        "created": {
+          "city": "León",
+          "customer_id": "C-002",
+          "email": "two@example.test",
+          "name": "Synthetic Two",
+          "status": "active"
+        }
+      },
+      "workflow_id": "CRM-01"
+    },
+    {
+      "app_id": "crm_synth",
+      "derived_changed_paths": [
+        "/customers/C-001/city"
+      ],
+      "derived_final_state": {
+        "customers": {
+          "C-001": {
+            "city": "León",
+            "customer_id": "C-001",
+            "email": "one@example.test",
+            "name": "Synthetic One",
+            "status": "active"
+          }
+        },
+        "documents": {},
+        "fixture_version": "crm-synth-1.0"
+      },
+      "derived_final_state_sha256": "6e58544352543d6777855db2c8ce297453af2b9756f53bf620ca0c506d91fef0",
+      "derived_result": {
+        "after": {
+          "city": "León",
+          "customer_id": "C-001",
+          "email": "one@example.test",
+          "name": "Synthetic One",
+          "status": "active"
+        },
+        "before": {
+          "city": "Puebla",
+          "customer_id": "C-001",
+          "email": "one@example.test",
+          "name": "Synthetic One",
+          "status": "active"
+        }
+      },
+      "workflow_id": "CRM-02"
+    },
+    {
+      "app_id": "crm_synth",
+      "derived_changed_paths": [],
+      "derived_final_state": {
+        "customers": {
+          "C-001": {
+            "city": "Puebla",
+            "customer_id": "C-001",
+            "email": "one@example.test",
+            "name": "Synthetic One",
+            "status": "active"
+          }
+        },
+        "documents": {},
+        "fixture_version": "crm-synth-1.0"
+      },
+      "derived_final_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "derived_result": {
+        "normalized": true,
+        "rows": [
+          {
+            "city": "Puebla",
+            "customer_id": "C-001",
+            "email": "one@example.test",
+            "name": "Synthetic One",
+            "status": "active"
+          }
+        ]
+      },
+      "workflow_id": "CRM-03"
+    },
+    {
+      "app_id": "crm_synth",
+      "derived_changed_paths": [
+        "/customers/C-002",
+        "/customers/C-003"
+      ],
+      "derived_final_state": {
+        "customers": {
+          "C-001": {
+            "city": "Puebla",
+            "customer_id": "C-001",
+            "email": "one@example.test",
+            "name": "Synthetic One",
+            "status": "active"
+          },
+          "C-002": {
+            "city": "León",
+            "customer_id": "C-002",
+            "email": "two@example.test",
+            "name": "Synthetic Two",
+            "status": "active"
+          },
+          "C-003": {
+            "city": "Oaxaca",
+            "customer_id": "C-003",
+            "email": "three@example.test",
+            "name": "Synthetic Three",
+            "status": "pending"
+          }
+        },
+        "documents": {},
+        "fixture_version": "crm-synth-1.0"
+      },
+      "derived_final_state_sha256": "ae95c76480c81fbe1f06c91ec8628079e6efe7d927ecdf55bb9f224ee850771f",
+      "derived_result": {
+        "created": [
+          {
+            "city": "León",
+            "customer_id": "C-002",
+            "email": "two@example.test",
+            "name": "Synthetic Two",
+            "status": "active"
+          },
+          {
+            "city": "Oaxaca",
+            "customer_id": "C-003",
+            "email": "three@example.test",
+            "name": "Synthetic Three",
+            "status": "pending"
+          }
+        ]
+      },
+      "workflow_id": "CRM-04"
+    },
+    {
+      "app_id": "docs_synth",
+      "derived_changed_paths": [
+        "/documents/D-002"
+      ],
+      "derived_final_state": {
+        "documents": {
+          "D-001": {
+            "audit_seq": 1,
+            "classification": "general",
+            "document_id": "D-001",
+            "owner_customer_id": "C-001",
+            "status": "draft"
+          },
+          "D-002": {
+            "audit_seq": 1,
+            "classification": "tax",
+            "document_id": "D-002",
+            "owner_customer_id": "C-001",
+            "status": "submitted"
+          }
+        },
+        "fixture_version": "docs-synth-1.0",
+        "links": {}
+      },
+      "derived_final_state_sha256": "2a97b8daf68c525cb005c8e6c6e55cf913a06f72873a97d98b1cfa94ba5f0622",
+      "derived_result": {
+        "submitted": {
+          "audit_seq": 1,
+          "classification": "tax",
+          "document_id": "D-002",
+          "owner_customer_id": "C-001",
+          "status": "submitted"
+        }
+      },
+      "workflow_id": "DOC-01"
+    },
+    {
+      "app_id": "docs_synth",
+      "derived_changed_paths": [
+        "/documents/D-001/audit_seq",
+        "/documents/D-001/classification"
+      ],
+      "derived_final_state": {
+        "documents": {
+          "D-001": {
+            "audit_seq": 2,
+            "classification": "tax",
+            "document_id": "D-001",
+            "owner_customer_id": "C-001",
+            "status": "draft"
+          }
+        },
+        "fixture_version": "docs-synth-1.0",
+        "links": {}
+      },
+      "derived_final_state_sha256": "6b4da9aa0fad48482e75303db0164c16f6968c02c19ad16f5c48d88c5cb71e8d",
+      "derived_result": {
+        "updated": {
+          "audit_seq": 2,
+          "classification": "tax",
+          "document_id": "D-001",
+          "owner_customer_id": "C-001",
+          "status": "draft"
+        }
+      },
+      "workflow_id": "DOC-02"
+    },
+    {
+      "app_id": "docs_synth",
+      "derived_changed_paths": [
+        "/links/D-001"
+      ],
+      "derived_final_state": {
+        "documents": {
+          "D-001": {
+            "audit_seq": 1,
+            "classification": "general",
+            "document_id": "D-001",
+            "owner_customer_id": "C-001",
+            "status": "draft"
+          }
+        },
+        "fixture_version": "docs-synth-1.0",
+        "links": {
+          "D-001": "C-001"
+        }
+      },
+      "derived_final_state_sha256": "cde8ec482a30e4a7614d0b2668f26900951dbdc5521d3a06226baea1235dd1cf",
+      "derived_result": {
+        "link": {
+          "customer_id": "C-001",
+          "document_id": "D-001"
+        }
+      },
+      "workflow_id": "DOC-03"
+    },
+    {
+      "app_id": "docs_synth",
+      "derived_changed_paths": [],
+      "derived_final_state": {
+        "documents": {
+          "D-001": {
+            "audit_seq": 1,
+            "classification": "general",
+            "document_id": "D-001",
+            "owner_customer_id": "C-001",
+            "status": "draft"
+          }
+        },
+        "fixture_version": "docs-synth-1.0",
+        "links": {}
+      },
+      "derived_final_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "derived_result": {
+        "normalized": true,
+        "rows": [
+          {
+            "audit_seq": 1,
+            "classification": "general",
+            "document_id": "D-001",
+            "owner_customer_id": "C-001",
+            "status": "draft"
+          }
+        ]
+      },
+      "workflow_id": "DOC-04"
+    },
+    {
+      "app_id": "inventory_synth",
+      "derived_changed_paths": [
+        "/items/SKU-002"
+      ],
+      "derived_final_state": {
+        "fixture_version": "inventory-synth-1.0",
+        "items": {
+          "SKU-001": {
+            "name": "Synthetic Widget",
+            "quantity": 10,
+            "sku": "SKU-001",
+            "version": 1
+          },
+          "SKU-002": {
+            "name": "Synthetic Cable",
+            "quantity": 5,
+            "sku": "SKU-002",
+            "version": 1
+          }
+        },
+        "links": {},
+        "orders": {
+          "O-001": {
+            "order_id": "O-001",
+            "quantity": 2,
+            "sku": "SKU-001",
+            "status": "open"
+          }
+        }
+      },
+      "derived_final_state_sha256": "401a5f58c433c348f9fa7f0c38732accd89ff6122201b9ef6ab57c31df8e5a91",
+      "derived_result": {
+        "created": {
+          "name": "Synthetic Cable",
+          "quantity": 5,
+          "sku": "SKU-002",
+          "version": 1
+        }
+      },
+      "workflow_id": "INV-01"
+    },
+    {
+      "app_id": "inventory_synth",
+      "derived_changed_paths": [
+        "/items/SKU-001/quantity",
+        "/items/SKU-001/version"
+      ],
+      "derived_final_state": {
+        "fixture_version": "inventory-synth-1.0",
+        "items": {
+          "SKU-001": {
+            "name": "Synthetic Widget",
+            "quantity": 8,
+            "sku": "SKU-001",
+            "version": 2
+          }
+        },
+        "links": {},
+        "orders": {
+          "O-001": {
+            "order_id": "O-001",
+            "quantity": 2,
+            "sku": "SKU-001",
+            "status": "open"
+          }
+        }
+      },
+      "derived_final_state_sha256": "73a6342912e3969e61a5f7ac8510a4b92cd3ef8c80a51d81d8c579cb70f69837",
+      "derived_result": {
+        "after": {
+          "name": "Synthetic Widget",
+          "quantity": 8,
+          "sku": "SKU-001",
+          "version": 2
+        },
+        "before": {
+          "name": "Synthetic Widget",
+          "quantity": 10,
+          "sku": "SKU-001",
+          "version": 1
+        }
+      },
+      "workflow_id": "INV-02"
+    },
+    {
+      "app_id": "inventory_synth",
+      "derived_changed_paths": [
+        "/links/O-001"
+      ],
+      "derived_final_state": {
+        "fixture_version": "inventory-synth-1.0",
+        "items": {
+          "SKU-001": {
+            "name": "Synthetic Widget",
+            "quantity": 10,
+            "sku": "SKU-001",
+            "version": 1
+          }
+        },
+        "links": {
+          "O-001": "SKU-001"
+        },
+        "orders": {
+          "O-001": {
+            "order_id": "O-001",
+            "quantity": 2,
+            "sku": "SKU-001",
+            "status": "open"
+          }
+        }
+      },
+      "derived_final_state_sha256": "1e81c0ea507517d73b99b3f8423ae98d0c6e04507d3066c15a29c950867aa44a",
+      "derived_result": {
+        "link": {
+          "order_id": "O-001",
+          "sku": "SKU-001"
+        }
+      },
+      "workflow_id": "INV-03"
+    },
+    {
+      "app_id": "inventory_synth",
+      "derived_changed_paths": [
+        "/items/SKU-001/quantity",
+        "/items/SKU-001/version"
+      ],
+      "derived_final_state": {
+        "fixture_version": "inventory-synth-1.0",
+        "items": {
+          "SKU-001": {
+            "name": "Synthetic Widget",
+            "quantity": 7,
+            "sku": "SKU-001",
+            "version": 2
+          }
+        },
+        "links": {},
+        "orders": {
+          "O-001": {
+            "order_id": "O-001",
+            "quantity": 2,
+            "sku": "SKU-001",
+            "status": "open"
+          }
+        }
+      },
+      "derived_final_state_sha256": "95f15506adbf8b8113fca4a36e825681cc265ab3d55c49a94d3981f69fce9f0e",
+      "derived_result": {
+        "updated_skus": [
+          "SKU-001"
+        ]
+      },
+      "workflow_id": "INV-04"
+    }
+  ]
+}

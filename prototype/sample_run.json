@@ -1,0 +1,37 @@
+{
+  "active_after_update": 2,
+  "audit": [
+    {
+      "event": "register",
+      "method_version": "adapt-synthetic-method-1.1",
+      "version": 1
+    },
+    {
+      "event": "controlled_update",
+      "method_version": "adapt-synthetic-method-1.1",
+      "version": 2
+    },
+    {
+      "event": "rollback",
+      "from": 2,
+      "method_version": "adapt-synthetic-method-1.1",
+      "to": 1
+    }
+  ],
+  "builder": "manually supplied specification (no AI generation)",
+  "drift_had_no_side_effect": true,
+  "drift_result": "schema drift: tool contract does not match application; no action executed",
+  "environment_version": "fake-web-workflow-v1-to-v2-schema-mutation",
+  "first_result": {
+    "customer_id": "SYN-001",
+    "status": "open"
+  },
+  "method_version": "adapt-synthetic-method-1.1",
+  "registry_rollback_did_not_undo_application_state": true,
+  "rollback_active_version": 1,
+  "stale_tool_after_registry_rollback": "schema drift: tool contract does not match application; no action executed",
+  "updated_result": {
+    "account_id": "SYN-002",
+    "status": "open"
+  }
+}

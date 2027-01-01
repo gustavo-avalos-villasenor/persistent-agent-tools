@@ -1,0 +1,2 @@
+A correct 2/12 introspected 2/12 answers [120, 120, 120, 120, 120, 120, 4, 4, 120, 120, 120, 120] median_s 28.11
+Ai correct 12/12 introspected 12/12 answers [4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4] median_s 36.54

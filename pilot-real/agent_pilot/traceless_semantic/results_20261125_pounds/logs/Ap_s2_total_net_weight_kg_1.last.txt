@@ -1,0 +1,3 @@
+El total neto de una unidad de cada uno de los 8 productos activos es **173.856 kg**. Los valores están en kg y las unidades de medida son “Units”; el campo estándar “Weight” está en cero, pero “Net Weight” contiene los valores solicitados.
+
+{"result": 173.856}

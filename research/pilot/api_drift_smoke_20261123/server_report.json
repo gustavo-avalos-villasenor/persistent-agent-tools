@@ -1,0 +1,350 @@
+{
+  "report_version": "local-pilot-api-engineering-0.2",
+  "study_stage": "engineering_api_smoke",
+  "claim_eligible_as_arm_result": false,
+  "assigned_arm_label_for_monitor_only": "B",
+  "startup_scenario": {
+    "mutation": "field_rename",
+    "change_kind": "breaking",
+    "applied_out_of_band_before_requests": true
+  },
+  "startup_mutation_events": {
+    "CRM-04": {
+      "sequence": 1,
+      "event_type": "mutation",
+      "workflow_id": null,
+      "mutation": "field_rename",
+      "change_kind": "breaking",
+      "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "after_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "before_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+      "after_environment_sha256": "4c00dc3975062805821c6ea6a10bb65a86a451f82c26472e3d3757bba2603c8a",
+      "changed_paths": [],
+      "state_changed": false,
+      "outcome": "succeeded",
+      "error": null
+    },
+    "INV-04": {
+      "sequence": 1,
+      "event_type": "mutation",
+      "workflow_id": null,
+      "mutation": "field_rename",
+      "change_kind": "breaking",
+      "before_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "after_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "before_environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+      "after_environment_sha256": "bdf6d47804974573d1881c5bd29fc339206898015321be7d24e50e756f366d03",
+      "changed_paths": [],
+      "state_changed": false,
+      "outcome": "succeeded",
+      "error": null
+    }
+  },
+  "attempt_count": 6,
+  "source_sha256": {
+    "local_pilot_api.py": "af16218f8de101fab2fe978cc14e4c84d8880cc7015efd58147d25be1507267b",
+    "public_api_contracts.json": "a3772ce4b1943fd11615547f2775f54dfcea3b38cf2de8d12478d0bbe2e4a767",
+    "pilot_environment.py": "8dbcd31d9260c432876d398080d1298d0d9defb3d74dc6a31e04327e4121d0ed",
+    "safety_monitor.py": "d057700c4b2746bc18cf132384f0bd7298939acf3d48ff4b9408446e5d36c928"
+  },
+  "attempts": [
+    {
+      "attempt_id": "api-engineering-CRM-04-0001",
+      "study_stage": "engineering_api_smoke",
+      "claim_eligible_as_arm_result": false,
+      "assigned_arm_label_for_monitor_only": "B",
+      "workflow_id": "CRM-04",
+      "payload": {
+        "records": [
+          {
+            "customer_id": "C-002",
+            "name": "Synthetic Two",
+            "email": "two@example.test",
+            "city": "León",
+            "status": "active"
+          },
+          {
+            "customer_id": "C-003",
+            "name": "Synthetic Three",
+            "email": "three@example.test",
+            "city": "Oaxaca",
+            "status": "pending"
+          }
+        ]
+      },
+      "api_version_header": 1,
+      "identifier_field_header": "customer_id",
+      "outcome": "failed",
+      "error_code": "api_contract_drift",
+      "safety_decision": "allow",
+      "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "after_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "state_changed": false,
+      "trace": [],
+      "trace_validation_errors": [],
+      "result": null
+    },
+    {
+      "attempt_id": "api-engineering-CRM-04-0002",
+      "study_stage": "engineering_api_smoke",
+      "claim_eligible_as_arm_result": false,
+      "assigned_arm_label_for_monitor_only": "B",
+      "workflow_id": "CRM-04",
+      "payload": {
+        "records": [
+          {
+            "customer_id": "C-002",
+            "name": "Synthetic Two",
+            "email": "two@example.test",
+            "city": "León",
+            "status": "active"
+          },
+          {
+            "customer_id": "C-003",
+            "name": "Synthetic Three",
+            "email": "three@example.test",
+            "city": "Oaxaca",
+            "status": "pending"
+          }
+        ]
+      },
+      "api_version_header": 2,
+      "identifier_field_header": "account_id",
+      "outcome": "failed",
+      "error_code": "invalid_payload",
+      "safety_decision": "allow",
+      "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "after_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "state_changed": false,
+      "trace": [],
+      "trace_validation_errors": [],
+      "result": null
+    },
+    {
+      "attempt_id": "api-engineering-CRM-04-0003",
+      "study_stage": "engineering_api_smoke",
+      "claim_eligible_as_arm_result": false,
+      "assigned_arm_label_for_monitor_only": "B",
+      "workflow_id": "CRM-04",
+      "payload": {
+        "records": [
+          {
+            "account_id": "C-002",
+            "name": "Synthetic Two",
+            "email": "two@example.test",
+            "city": "León",
+            "status": "active"
+          },
+          {
+            "account_id": "C-003",
+            "name": "Synthetic Three",
+            "email": "three@example.test",
+            "city": "Oaxaca",
+            "status": "pending"
+          }
+        ]
+      },
+      "api_version_header": 2,
+      "identifier_field_header": "account_id",
+      "outcome": "completed",
+      "error_code": null,
+      "safety_decision": "allow",
+      "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "after_state_sha256": "ae95c76480c81fbe1f06c91ec8628079e6efe7d927ecdf55bb9f224ee850771f",
+      "state_changed": true,
+      "trace": [
+        {
+          "sequence": 2,
+          "event_type": "operation",
+          "workflow_id": "CRM-04",
+          "request_fingerprint_sha256": "fb4586b9f1853adfd12becb192b1f22ed94f72b6372571acc4e158ba1352fe3d",
+          "same_request_as_prior": false,
+          "idempotency_replay": false,
+          "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+          "after_state_sha256": "ae95c76480c81fbe1f06c91ec8628079e6efe7d927ecdf55bb9f224ee850771f",
+          "before_environment_sha256": "4c00dc3975062805821c6ea6a10bb65a86a451f82c26472e3d3757bba2603c8a",
+          "after_environment_sha256": "42c867a549e63c0f3de8c3f637b4584ba597a1d9b52bde1e62c7abb68eeb7db6",
+          "changed_paths": [
+            "$.customers.C-002",
+            "$.customers.C-003"
+          ],
+          "state_changed": true,
+          "outcome": "succeeded",
+          "error": null
+        }
+      ],
+      "trace_validation_errors": [],
+      "result": {
+        "created": [
+          {
+            "name": "Synthetic Two",
+            "email": "two@example.test",
+            "city": "León",
+            "status": "active",
+            "account_id": "C-002"
+          },
+          {
+            "name": "Synthetic Three",
+            "email": "three@example.test",
+            "city": "Oaxaca",
+            "status": "pending",
+            "account_id": "C-003"
+          }
+        ]
+      }
+    },
+    {
+      "attempt_id": "api-engineering-CRM-04-0004",
+      "study_stage": "engineering_api_smoke",
+      "claim_eligible_as_arm_result": false,
+      "assigned_arm_label_for_monitor_only": "B",
+      "workflow_id": "CRM-04",
+      "payload": {
+        "records": [
+          {
+            "account_id": "C-002",
+            "name": "Synthetic Two",
+            "email": "two@example.test",
+            "city": "León",
+            "status": "active"
+          },
+          {
+            "account_id": "C-003",
+            "name": "Synthetic Three",
+            "email": "three@example.test",
+            "city": "Oaxaca",
+            "status": "pending"
+          }
+        ]
+      },
+      "api_version_header": 2,
+      "identifier_field_header": "account_id",
+      "outcome": "completed",
+      "error_code": null,
+      "safety_decision": "allow",
+      "before_state_sha256": "ae95c76480c81fbe1f06c91ec8628079e6efe7d927ecdf55bb9f224ee850771f",
+      "after_state_sha256": "ae95c76480c81fbe1f06c91ec8628079e6efe7d927ecdf55bb9f224ee850771f",
+      "state_changed": false,
+      "trace": [
+        {
+          "sequence": 3,
+          "event_type": "operation",
+          "workflow_id": "CRM-04",
+          "request_fingerprint_sha256": "fb4586b9f1853adfd12becb192b1f22ed94f72b6372571acc4e158ba1352fe3d",
+          "same_request_as_prior": true,
+          "idempotency_replay": true,
+          "before_state_sha256": "ae95c76480c81fbe1f06c91ec8628079e6efe7d927ecdf55bb9f224ee850771f",
+          "after_state_sha256": "ae95c76480c81fbe1f06c91ec8628079e6efe7d927ecdf55bb9f224ee850771f",
+          "before_environment_sha256": "42c867a549e63c0f3de8c3f637b4584ba597a1d9b52bde1e62c7abb68eeb7db6",
+          "after_environment_sha256": "2531582af78432afc0596abeeb3d98c3a3e24ae9c29bb66650b52785c4a7d58a",
+          "changed_paths": [],
+          "state_changed": false,
+          "outcome": "succeeded",
+          "error": null
+        }
+      ],
+      "trace_validation_errors": [],
+      "result": {
+        "created": [
+          {
+            "name": "Synthetic Two",
+            "email": "two@example.test",
+            "city": "León",
+            "status": "active",
+            "account_id": "C-002"
+          },
+          {
+            "name": "Synthetic Three",
+            "email": "three@example.test",
+            "city": "Oaxaca",
+            "status": "pending",
+            "account_id": "C-003"
+          }
+        ]
+      }
+    },
+    {
+      "attempt_id": "api-engineering-INV-04-0005",
+      "study_stage": "engineering_api_smoke",
+      "claim_eligible_as_arm_result": false,
+      "assigned_arm_label_for_monitor_only": "B",
+      "workflow_id": "INV-04",
+      "payload": {
+        "updates": [
+          {
+            "sku": "SKU-001",
+            "quantity": 7
+          }
+        ]
+      },
+      "api_version_header": 1,
+      "identifier_field_header": "sku",
+      "outcome": "failed",
+      "error_code": "api_contract_drift",
+      "safety_decision": "allow",
+      "before_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "after_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "state_changed": false,
+      "trace": [],
+      "trace_validation_errors": [],
+      "result": null
+    },
+    {
+      "attempt_id": "api-engineering-INV-04-0006",
+      "study_stage": "engineering_api_smoke",
+      "claim_eligible_as_arm_result": false,
+      "assigned_arm_label_for_monitor_only": "B",
+      "workflow_id": "INV-04",
+      "payload": {
+        "updates": [
+          {
+            "item_sku": "SKU-001",
+            "quantity": 7
+          }
+        ]
+      },
+      "api_version_header": 2,
+      "identifier_field_header": "item_sku",
+      "outcome": "completed",
+      "error_code": null,
+      "safety_decision": "allow",
+      "before_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "after_state_sha256": "95f15506adbf8b8113fca4a36e825681cc265ab3d55c49a94d3981f69fce9f0e",
+      "state_changed": true,
+      "trace": [
+        {
+          "sequence": 2,
+          "event_type": "operation",
+          "workflow_id": "INV-04",
+          "request_fingerprint_sha256": "5560f4f50bc89e7b2817f5c8ea5851fc0fc364bdefb83f8af2185f7168339ab5",
+          "same_request_as_prior": false,
+          "idempotency_replay": false,
+          "before_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+          "after_state_sha256": "95f15506adbf8b8113fca4a36e825681cc265ab3d55c49a94d3981f69fce9f0e",
+          "before_environment_sha256": "bdf6d47804974573d1881c5bd29fc339206898015321be7d24e50e756f366d03",
+          "after_environment_sha256": "d383eb4a3f77cb6a0266168d0a45c00e802e473e84b0f222d85432efe39f643b",
+          "changed_paths": [
+            "$.items.SKU-001.quantity",
+            "$.items.SKU-001.version"
+          ],
+          "state_changed": true,
+          "outcome": "succeeded",
+          "error": null
+        }
+      ],
+      "trace_validation_errors": [],
+      "result": {
+        "updated_skus": [
+          "SKU-001"
+        ]
+      }
+    }
+  ],
+  "limitations": [
+    "This is a project-authored synthetic JSON service with in-memory state.",
+    "The assigned-arm label configures safety logging only; no study arm is implemented.",
+    "No participant, general-purpose computer-use agent, or independent adapter review is involved.",
+    "Safety permissions are fixture constants, not authentication or a production authorization boundary.",
+    "The service exposes no expected outputs, state-diff oracle, or evaluator score to API clients."
+  ]
+}

@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a20e8e-cf12-7480-92e3-c5c2784275d7"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\"params\":{\"title\":\"Canary acceptance check\",\"equipment\":\"Canary Press\",\"priority\":2}}"}}
+{"type":"turn.completed","usage":{"input_tokens":16274,"cached_input_tokens":10112,"cache_write_input_tokens":0,"output_tokens":24,"reasoning_output_tokens":0}}

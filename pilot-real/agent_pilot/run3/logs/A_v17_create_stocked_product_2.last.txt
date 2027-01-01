@@ -1,0 +1,3 @@
+Created storable product `pilot11240455 spare part 2 A` and set `WH/Stock` on-hand quantity to 15 units. Verified successfully.
+
+{"result": 64}

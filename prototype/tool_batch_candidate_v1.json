@@ -1,0 +1,23 @@
+{
+  "candidate_id": "crm-batch-v1",
+  "task_id": "MULTIAPP-DETERMINISTIC-TOOL-DSL-v3",
+  "artifact_version": 1,
+  "app_schema": {
+    "version": 1,
+    "fields": [
+      "customer_id",
+      "status"
+    ]
+  },
+  "input_fields": [
+    "records"
+  ],
+  "operation": {
+    "name": "create_batch",
+    "bindings": {
+      "identifier": "customer_id",
+      "status": "status"
+    }
+  },
+  "application_id": "crm_synth"
+}

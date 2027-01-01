@@ -1,0 +1,3 @@
+Implementado y validado el comando reutilizable. El total neto de una unidad de cada producto activo en “Export Pallet” es:
+
+{"result":0.0}

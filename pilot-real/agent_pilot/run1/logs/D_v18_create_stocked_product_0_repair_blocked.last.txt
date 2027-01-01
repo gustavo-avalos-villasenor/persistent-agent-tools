@@ -1,0 +1,3 @@
+Updated [tool.py](/home/Papers/Determ/pilot-ws/run1/D/create_stocked_product/tool.py) and [contract.json](/home/Papers/Determ/pilot-ws/run1/D/create_stocked_product/contract.json) to use the live `is_storable` field. The contract validates, and I verified the new product is storable with 20 units on hand in `WH/Stock`.
+
+{"result": 50}

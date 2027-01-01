@@ -1,0 +1,60 @@
+{
+  "task_id": "MULTIAPP-DETERMINISTIC-TOOL-DSL-v3",
+  "language": "English",
+  "goal": "Design deterministic AI-authored tools for CRM single/batch creation and synthetic document submission across versioned application schemas.",
+  "tool_dsl": {
+    "candidate_fields": [
+      "candidate_id",
+      "task_id",
+      "artifact_version",
+      "application_id",
+      "app_schema",
+      "input_fields",
+      "operation"
+    ],
+    "allowed_bindings": [
+      "identifier",
+      "status",
+      "name",
+      "email",
+      "city"
+    ],
+    "execution": "A fixed interpreter implements the allowlisted operation; candidate JSON is never executed as code.",
+    "allowed_operations": [
+      "create_record",
+      "create_customer",
+      "create_batch",
+      "submit_document"
+    ]
+  },
+  "requirements": [
+    "Reject extra, missing, empty, or non-string input values before changing application state.",
+    "Reject a candidate if the observed schema differs from the schema embedded in that candidate.",
+    "Use a separately versioned candidate after an identifier-field rename.",
+    "Run separate post-authoring exact-output and state regression checks before registry promotion.",
+    "Keep regression cases and expected states in a separate artifact from the candidate authoring brief; this repository does not enforce blinding or access control.",
+    "For batch creation, reject malformed and duplicate records before writing and preserve all-or-nothing state on failure.",
+    "Use separate post-authoring regression cases for both single and batch workflows; their files are not independently blinded.",
+    "Support document submission in a separate synthetic application without broadening the CRM operation bindings.",
+    "Use a separately versioned document candidate after the pilot's breaking field_rename mutation changes the input identifier to file_id.",
+    "Reject document submissions whose owner_customer_id does not exist in the synthetic CRM account set."
+  ],
+  "authoring_provenance": "This brief was supplied to Codex, which proposed the declarative candidate artifacts. No runtime LLM/API call is implemented or claimed.",
+  "observed_schemas": {
+    "crm_synth": {
+      "version": 1,
+      "fields": [
+        "customer_id",
+        "status"
+      ]
+    },
+    "docs_synth": {
+      "version": 1,
+      "fields": [
+        "document_id",
+        "owner_customer_id",
+        "classification"
+      ]
+    }
+  }
+}

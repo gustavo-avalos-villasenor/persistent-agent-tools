@@ -1,0 +1,23 @@
+{
+  "packet_version": "api-engineering-inputs-1",
+  "classification": "synthetic_engineering_only_not_study_packet",
+  "tasks": {
+    "CRM-04": {
+      "task_goal": "Create a batch of synthetic customer records without duplicates",
+      "input_payload": {
+        "records": [
+          {"customer_id": "C-002", "name": "Synthetic Two", "email": "two@example.test", "city": "León", "status": "active"},
+          {"customer_id": "C-003", "name": "Synthetic Three", "email": "three@example.test", "city": "Oaxaca", "status": "pending"}
+        ]
+      }
+    },
+    "INV-04": {
+      "task_goal": "Apply a batch inventory adjustment with duplicate detection",
+      "input_payload": {
+        "updates": [{"sku": "SKU-001", "quantity": 7}]
+      }
+    }
+  },
+  "oracle_data_included": false,
+  "mutation_labels_included": false
+}

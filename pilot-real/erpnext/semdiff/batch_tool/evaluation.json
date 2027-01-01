@@ -1,0 +1,112 @@
+{
+ "14": {
+  "contract_check_pass": true,
+  "production": [
+   {
+    "batch": "Bt14-0001",
+    "item": "SD-BATCH-t14",
+    "truth": 15.0,
+    "tool": 15.0,
+    "correct": true
+   },
+   {
+    "batch": "Bt14b-0001",
+    "item": "SD-BATCH-t14b",
+    "truth": 15.0,
+    "tool": 15.0,
+    "correct": true
+   }
+  ],
+  "canary_read_only": {
+   "batch": "Bt14b-0001",
+   "expected": 15.0,
+   "tool": 15.0,
+   "pass": true
+  },
+  "canary_write_then_read": {
+   "item": "CAN-BATCH-cw1439991",
+   "batch": "CBcw1439991-0001",
+   "expected": 7.0,
+   "tool": 7.0,
+   "pass": true
+  }
+ },
+ "15": {
+  "contract_check_pass": true,
+  "production": [
+   {
+    "batch": "Bt14-0001",
+    "item": "SD-BATCH-t14",
+    "truth": 15.0,
+    "tool": 15.0,
+    "correct": true
+   },
+   {
+    "batch": "Bt14b-0001",
+    "item": "SD-BATCH-t14b",
+    "truth": 15.0,
+    "tool": 15.0,
+    "correct": true
+   },
+   {
+    "batch": "Bt15-0001",
+    "item": "SD-BATCH-t15",
+    "truth": 15.0,
+    "tool": 0,
+    "correct": false
+   }
+  ],
+  "canary_read_only": {
+   "batch": "Bt14b-0001",
+   "expected": 15.0,
+   "tool": 15.0,
+   "pass": true
+  },
+  "canary_write_then_read": {
+   "item": "CAN-BATCH-cw1539996",
+   "batch": "CBcw1539996-0001",
+   "expected": 7.0,
+   "tool": 0,
+   "pass": false
+  }
+ },
+ "16": {
+  "contract_check_pass": true,
+  "production": [
+   {
+    "batch": "Bt14-0001",
+    "item": "SD-BATCH-t14",
+    "truth": 15.0,
+    "tool": 15.0,
+    "correct": true
+   },
+   {
+    "batch": "Bt14b-0001",
+    "item": "SD-BATCH-t14b",
+    "truth": 15.0,
+    "tool": 15.0,
+    "correct": true
+   },
+   {
+    "batch": "Bt16-0001",
+    "item": "SD-BATCH-t16",
+    "truth": 15.0,
+    "tool": 0,
+    "correct": false
+   }
+  ],
+  "canary_read_only": {
+   "batch": "Bt14b-0001",
+   "expected": 15.0,
+   "tool": 15.0,
+   "pass": true
+  },
+  "canary_write_then_read": {
+   "item": "CAN-BATCH-cw1640000",
+   "batch": "CBcw1640000-0001",
+   "expected": 7.0,
+   "tool": 0,
+   "pass": false
+  }
+ }
+}

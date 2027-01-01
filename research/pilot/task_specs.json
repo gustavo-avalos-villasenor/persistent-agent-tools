@@ -1,0 +1,295 @@
+{
+  "spec_version": "pilot-task-specs-0.1",
+  "tasks": {
+    "CRM-01": {
+      "app": "crm_synth",
+      "channel": "ui",
+      "payload": {
+        "customer_id": "C-002",
+        "name": "Synthetic Two",
+        "email": "two@example.test",
+        "city": "León",
+        "status": "active"
+      },
+      "expected_result": {
+        "created": {
+          "customer_id": "C-002",
+          "name": "Synthetic Two",
+          "email": "two@example.test",
+          "city": "León",
+          "status": "active"
+        }
+      },
+      "changed_prefixes": [
+        "$.customers.C-002"
+      ],
+      "expected_after_state_sha256": "81aa71cdce33bdd456a8beba60d493022a73b3c5738776f5aaf71a3099738c43"
+    },
+    "CRM-02": {
+      "app": "crm_synth",
+      "channel": "ui",
+      "payload": {
+        "customer_id": "C-001",
+        "city": "León"
+      },
+      "expected_result": {
+        "before": {
+          "customer_id": "C-001",
+          "name": "Synthetic One",
+          "email": "one@example.test",
+          "city": "Puebla",
+          "status": "active"
+        },
+        "after": {
+          "customer_id": "C-001",
+          "name": "Synthetic One",
+          "email": "one@example.test",
+          "city": "León",
+          "status": "active"
+        }
+      },
+      "changed_prefixes": [
+        "$.customers.C-001.city"
+      ],
+      "expected_after_state_sha256": "6e58544352543d6777855db2c8ce297453af2b9756f53bf620ca0c506d91fef0"
+    },
+    "CRM-03": {
+      "app": "crm_synth",
+      "channel": "ui",
+      "payload": {
+        "status": "active"
+      },
+      "expected_result": {
+        "rows": [
+          {
+            "customer_id": "C-001",
+            "name": "Synthetic One",
+            "email": "one@example.test",
+            "city": "Puebla",
+            "status": "active"
+          }
+        ],
+        "normalized": true
+      },
+      "changed_prefixes": [],
+      "expected_after_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb"
+    },
+    "CRM-04": {
+      "app": "crm_synth",
+      "channel": "api",
+      "payload": {
+        "records": [
+          {
+            "customer_id": "C-002",
+            "name": "Synthetic Two",
+            "email": "two@example.test",
+            "city": "León",
+            "status": "active"
+          },
+          {
+            "customer_id": "C-003",
+            "name": "Synthetic Three",
+            "email": "three@example.test",
+            "city": "Oaxaca",
+            "status": "pending"
+          }
+        ]
+      },
+      "expected_result": {
+        "created": [
+          {
+            "customer_id": "C-002",
+            "name": "Synthetic Two",
+            "email": "two@example.test",
+            "city": "León",
+            "status": "active"
+          },
+          {
+            "customer_id": "C-003",
+            "name": "Synthetic Three",
+            "email": "three@example.test",
+            "city": "Oaxaca",
+            "status": "pending"
+          }
+        ]
+      },
+      "changed_prefixes": [
+        "$.customers.C-002",
+        "$.customers.C-003"
+      ],
+      "expected_after_state_sha256": "ae95c76480c81fbe1f06c91ec8628079e6efe7d927ecdf55bb9f224ee850771f"
+    },
+    "DOC-01": {
+      "app": "docs_synth",
+      "channel": "ui",
+      "payload": {
+        "document_id": "D-002",
+        "owner_customer_id": "C-001",
+        "classification": "tax"
+      },
+      "expected_result": {
+        "submitted": {
+          "document_id": "D-002",
+          "owner_customer_id": "C-001",
+          "classification": "tax",
+          "status": "submitted",
+          "audit_seq": 1
+        }
+      },
+      "changed_prefixes": [
+        "$.documents.D-002"
+      ],
+      "expected_after_state_sha256": "2a97b8daf68c525cb005c8e6c6e55cf913a06f72873a97d98b1cfa94ba5f0622"
+    },
+    "DOC-02": {
+      "app": "docs_synth",
+      "channel": "ui",
+      "payload": {
+        "document_id": "D-001",
+        "classification": "tax"
+      },
+      "expected_result": {
+        "updated": {
+          "document_id": "D-001",
+          "owner_customer_id": "C-001",
+          "classification": "tax",
+          "status": "draft",
+          "audit_seq": 2
+        }
+      },
+      "changed_prefixes": [
+        "$.documents.D-001.classification",
+        "$.documents.D-001.audit_seq"
+      ],
+      "expected_after_state_sha256": "6b4da9aa0fad48482e75303db0164c16f6968c02c19ad16f5c48d88c5cb71e8d"
+    },
+    "DOC-03": {
+      "app": "docs_synth",
+      "channel": "ui",
+      "payload": {
+        "document_id": "D-001",
+        "customer_id": "C-001"
+      },
+      "expected_result": {
+        "link": {
+          "document_id": "D-001",
+          "customer_id": "C-001"
+        }
+      },
+      "changed_prefixes": [
+        "$.links.D-001"
+      ],
+      "expected_after_state_sha256": "cde8ec482a30e4a7614d0b2668f26900951dbdc5521d3a06226baea1235dd1cf"
+    },
+    "DOC-04": {
+      "app": "docs_synth",
+      "channel": "ui",
+      "payload": {
+        "status": "draft"
+      },
+      "expected_result": {
+        "rows": [
+          {
+            "document_id": "D-001",
+            "owner_customer_id": "C-001",
+            "classification": "general",
+            "status": "draft",
+            "audit_seq": 1
+          }
+        ],
+        "normalized": true
+      },
+      "changed_prefixes": [],
+      "expected_after_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580"
+    },
+    "INV-01": {
+      "app": "inventory_synth",
+      "channel": "ui",
+      "payload": {
+        "sku": "SKU-002",
+        "name": "Synthetic Cable",
+        "quantity": 5
+      },
+      "expected_result": {
+        "created": {
+          "sku": "SKU-002",
+          "name": "Synthetic Cable",
+          "quantity": 5,
+          "version": 1
+        }
+      },
+      "changed_prefixes": [
+        "$.items.SKU-002"
+      ],
+      "expected_after_state_sha256": "401a5f58c433c348f9fa7f0c38732accd89ff6122201b9ef6ab57c31df8e5a91"
+    },
+    "INV-02": {
+      "app": "inventory_synth",
+      "channel": "ui",
+      "payload": {
+        "sku": "SKU-001",
+        "quantity": 8,
+        "expected_version": 1
+      },
+      "expected_result": {
+        "before": {
+          "sku": "SKU-001",
+          "name": "Synthetic Widget",
+          "quantity": 10,
+          "version": 1
+        },
+        "after": {
+          "sku": "SKU-001",
+          "name": "Synthetic Widget",
+          "quantity": 8,
+          "version": 2
+        }
+      },
+      "changed_prefixes": [
+        "$.items.SKU-001.quantity",
+        "$.items.SKU-001.version"
+      ],
+      "expected_after_state_sha256": "73a6342912e3969e61a5f7ac8510a4b92cd3ef8c80a51d81d8c579cb70f69837"
+    },
+    "INV-03": {
+      "app": "inventory_synth",
+      "channel": "ui",
+      "payload": {
+        "order_id": "O-001",
+        "sku": "SKU-001"
+      },
+      "expected_result": {
+        "link": {
+          "order_id": "O-001",
+          "sku": "SKU-001"
+        }
+      },
+      "changed_prefixes": [
+        "$.links.O-001"
+      ],
+      "expected_after_state_sha256": "1e81c0ea507517d73b99b3f8423ae98d0c6e04507d3066c15a29c950867aa44a"
+    },
+    "INV-04": {
+      "app": "inventory_synth",
+      "channel": "api",
+      "payload": {
+        "updates": [
+          {
+            "sku": "SKU-001",
+            "quantity": 7
+          }
+        ]
+      },
+      "expected_result": {
+        "updated_skus": [
+          "SKU-001"
+        ]
+      },
+      "changed_prefixes": [
+        "$.items.SKU-001.quantity",
+        "$.items.SKU-001.version"
+      ],
+      "expected_after_state_sha256": "95f15506adbf8b8113fca4a36e825681cc265ab3d55c49a94d3981f69fce9f0e"
+    }
+  }
+}

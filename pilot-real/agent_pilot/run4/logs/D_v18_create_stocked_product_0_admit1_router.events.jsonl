@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a20d5f-3a3a-73b0-b4ab-df0e2eb184b7"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\"params\":{\"name\":\"Canary acceptance product\",\"quantity\":7,\"location_path\":\"WH/Stock\"}}"}}
+{"type":"turn.completed","usage":{"input_tokens":13835,"cached_input_tokens":10112,"cache_write_input_tokens":0,"output_tokens":58,"reasoning_output_tokens":31}}

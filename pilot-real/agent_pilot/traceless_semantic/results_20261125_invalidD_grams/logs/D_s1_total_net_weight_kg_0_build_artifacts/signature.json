@@ -1,0 +1,1 @@
+{"description":"Sums the net weight in kilograms of one unit of every active product template in a named product category, rounded to 3 decimals.","params":{"category_name":"string: exact product category name","include_child_categories":"boolean: whether to include products in descendant categories; defaults to false"}}

@@ -1,0 +1,33 @@
+{
+  "protocol_version": "v9-registered-lifecycle-engineering-1",
+  "status": "frozen_before_registry_execution",
+  "scope": {
+    "workflows": 12,
+    "schema_versions": [1, 2],
+    "frozen_author_source": "v8 sequential baseline and repair outputs",
+    "persistent_registry": true
+  },
+  "sequence": [
+    "Verify all public protocol pins, v8 stage manifests/reports/candidate hashes, and frozen source hashes before loading task specs or oracle code.",
+    "For each v1 artifact, execute one validation attempt on a fresh baseline fixture; retain the entire report and register only exact oracle/trace/safety passes.",
+    "Resolve each v1 candidate from the persistent registry by exact workflow and observed contract, then perform a second fresh-fixture execution and oracle comparison.",
+    "Observe the functional breaking field rename; attempt each registered v1 artifact on the v2 environment and require candidate-contract rejection before dispatch with unchanged state.",
+    "Import the previously frozen v8 v2 repair artifact for each workflow, validate it on a fresh renamed fixture, and register it under the distinct v2 contract while preserving v1 history.",
+    "Resolve each v2 candidate by exact workflow and observed contract, replay on a fresh renamed fixture, and retain result/state/trace/oracle evidence.",
+    "Report all failed validation or replay cases without rewriting authored artifacts. Record coordinator wall times separately from unavailable author/model/time/token measures."
+  ],
+  "outcome_policy": {
+    "candidate_failures_retained": true,
+    "overwrite_existing_registry_or_report": false,
+    "independent_validation_claimed": false,
+    "study_arm_eligible": false,
+    "parity_claimed": false,
+    "phase4_exit_claimed": false
+  },
+  "limitations": [
+    "The v8 authoring process is external to the coordinator; this is not a runtime LLM call.",
+    "The operation catalog, deterministic runtime, simulator, and oracle are project-authored.",
+    "The field rename is synthetic and its candidate mappings reconstruct the existing v4/v5 catalog artifacts.",
+    "No independent reviewer, participant, human effort, token cost, operational change distribution, or causal outcome is measured."
+  ]
+}

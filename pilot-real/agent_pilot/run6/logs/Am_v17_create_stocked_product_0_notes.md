@@ -1,0 +1,1 @@
+Created product template 100 / variant 108 for `pilot11241113 spare part 0 Am`; `WH/Stock` is location 8. Set stock via `stock.quant` inventory_quantity=5 and `action_apply_inventory` (not `action_apply`); verified quantity=5.

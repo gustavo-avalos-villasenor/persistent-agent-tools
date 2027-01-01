@@ -1,0 +1,1 @@
+The first attempted invocation passed hash preflight and wrote only an empty initialized registry. It stopped before candidate execution on a candidate task_id/workflow_id KeyError. Earlier invocation stopped at pre-execution verification and wrote no registry.

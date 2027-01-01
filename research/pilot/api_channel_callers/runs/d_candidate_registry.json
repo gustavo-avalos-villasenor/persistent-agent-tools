@@ -1,0 +1,81 @@
+{
+  "registry_version": 1,
+  "candidates": {
+    "CRM-04:1:e7d34030a8dd78cf57e95ff12e54f42f88ac126b4a834bc0bfe55ef5b4e6f289": {
+      "workflow_id": "CRM-04",
+      "api_version": 1,
+      "identifier_field": "customer_id",
+      "request_schema_sha256": "e7d34030a8dd78cf57e95ff12e54f42f88ac126b4a834bc0bfe55ef5b4e6f289",
+      "input_identifier_field": "customer_id",
+      "minimal_contract_check_passed": true,
+      "full_json_schema_validation_performed": false,
+      "payload_validation_delegated_to_api_server": true,
+      "candidate_sha256": "aa7e1882c5aff5e5b3478e11d6e0a660d21bfa4bfea5c838d61fa40e5d2171a0"
+    },
+    "INV-04:1:15d06815dd0ef4be96dc9cf960ff32fd5ea7b61fbb60ce25fd397f1ad221bf63": {
+      "workflow_id": "INV-04",
+      "api_version": 1,
+      "identifier_field": "sku",
+      "request_schema_sha256": "15d06815dd0ef4be96dc9cf960ff32fd5ea7b61fbb60ce25fd397f1ad221bf63",
+      "input_identifier_field": "sku",
+      "minimal_contract_check_passed": true,
+      "full_json_schema_validation_performed": false,
+      "payload_validation_delegated_to_api_server": true,
+      "candidate_sha256": "5c989969189168d7a3de6195090925b749477723f1126138d343e3b8d92d1027"
+    },
+    "CRM-04:2:291ade27aaf814d001eb173aa6aed856c1d6ff30cd76be10250071fbe2549bc4": {
+      "workflow_id": "CRM-04",
+      "api_version": 2,
+      "identifier_field": "account_id",
+      "request_schema_sha256": "291ade27aaf814d001eb173aa6aed856c1d6ff30cd76be10250071fbe2549bc4",
+      "input_identifier_field": "customer_id",
+      "minimal_contract_check_passed": true,
+      "full_json_schema_validation_performed": false,
+      "payload_validation_delegated_to_api_server": true,
+      "candidate_sha256": "6b69394282b43e37c0c2a5ea7c66329baf0e1dcf40b5b557ef5331da6f740075"
+    },
+    "INV-04:2:38cf57c31b11e99b46f690a6c6d8ad1d0874b624cc79eebd6555fb4ec2d5126c": {
+      "workflow_id": "INV-04",
+      "api_version": 2,
+      "identifier_field": "item_sku",
+      "request_schema_sha256": "38cf57c31b11e99b46f690a6c6d8ad1d0874b624cc79eebd6555fb4ec2d5126c",
+      "input_identifier_field": "sku",
+      "minimal_contract_check_passed": true,
+      "full_json_schema_validation_performed": false,
+      "payload_validation_delegated_to_api_server": true,
+      "candidate_sha256": "b0e0a72d9b51722430a02b9c5a423aa9402cc826a8519dd41e9ad1ce7119b47b"
+    }
+  },
+  "events": [
+    {
+      "workflow_id": "CRM-04",
+      "event": "generate_validate_register",
+      "candidate_sha256": "aa7e1882c5aff5e5b3478e11d6e0a660d21bfa4bfea5c838d61fa40e5d2171a0"
+    },
+    {
+      "workflow_id": "INV-04",
+      "event": "generate_validate_register",
+      "candidate_sha256": "5c989969189168d7a3de6195090925b749477723f1126138d343e3b8d92d1027"
+    },
+    {
+      "workflow_id": "CRM-04",
+      "event": "generate_validate_register",
+      "candidate_sha256": "6b69394282b43e37c0c2a5ea7c66329baf0e1dcf40b5b557ef5331da6f740075"
+    },
+    {
+      "workflow_id": "INV-04",
+      "event": "generate_validate_register",
+      "candidate_sha256": "b0e0a72d9b51722430a02b9c5a423aa9402cc826a8519dd41e9ad1ce7119b47b"
+    },
+    {
+      "workflow_id": "CRM-04",
+      "event": "exact_contract_reuse",
+      "candidate_sha256": "6b69394282b43e37c0c2a5ea7c66329baf0e1dcf40b5b557ef5331da6f740075"
+    },
+    {
+      "workflow_id": "INV-04",
+      "event": "exact_contract_reuse",
+      "candidate_sha256": "b0e0a72d9b51722430a02b9c5a423aa9402cc826a8519dd41e9ad1ce7119b47b"
+    }
+  ]
+}

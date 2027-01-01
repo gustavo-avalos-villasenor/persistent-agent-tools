@@ -1,0 +1,3 @@
+Created the stocked product and set `WH/Stock` quantity to 5 units. Product template ID: 100.
+
+{"result":100}

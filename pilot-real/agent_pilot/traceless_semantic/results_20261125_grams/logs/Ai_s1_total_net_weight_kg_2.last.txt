@@ -1,0 +1,3 @@
+El peso neto total es **78.860 kg** (8 productos activos).
+
+{"result": 78.860}

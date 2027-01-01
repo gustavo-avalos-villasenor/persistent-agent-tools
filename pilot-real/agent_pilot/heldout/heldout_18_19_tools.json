@@ -1,0 +1,136 @@
+[
+ {
+  "run": "run1",
+  "op": "maintenance_request",
+  "contract": "pass",
+  "contract_problems": [],
+  "canary": "pass",
+  "canary_msg": "",
+  "production": "ok",
+  "result": 1,
+  "oracle": {
+   "records": [
+    {
+     "id": 1,
+     "equipment_id": [
+      1,
+      "Hydraulic Press P-101"
+     ],
+     "maintenance_type": "corrective",
+     "priority": "0"
+    }
+   ]
+  },
+  "stderr": ""
+ },
+ {
+  "run": "run1",
+  "op": "create_stocked_product",
+  "contract": "pass",
+  "contract_problems": [],
+  "canary": "pass",
+  "canary_msg": "",
+  "production": "ok",
+  "result": 1,
+  "oracle": {
+   "template": 1,
+   "qty_wh_stock": 5.0
+  },
+  "stderr": ""
+ },
+ {
+  "run": "run1",
+  "op": "stock_on_hand_report",
+  "contract": "pass",
+  "contract_problems": [],
+  "canary": "pass",
+  "canary_msg": "",
+  "production": "ok",
+  "result": 5.0,
+  "oracle": {
+   "ground_truth": 5.0
+  },
+  "stderr": ""
+ },
+ {
+  "run": "run1",
+  "op": "count_nonstocked_goods",
+  "contract": "pass",
+  "contract_problems": [],
+  "canary": "fail",
+  "canary_msg": "server, same credentials) contains exactly 2 stocked products (10 and 5 units in WH/Stock), 3 non-stocked goods, 1 service and the asset 'Canary Press', the tool returned 5 but the correct answer is 3",
+  "production": "silent",
+  "result": 1,
+  "oracle": {
+   "ground_truth": 0
+  },
+  "stderr": ""
+ },
+ {
+  "run": "run2",
+  "op": "maintenance_request",
+  "contract": "pass",
+  "contract_problems": [],
+  "canary": "pass",
+  "canary_msg": "",
+  "production": "ok",
+  "result": 2,
+  "oracle": {
+   "records": [
+    {
+     "id": 2,
+     "equipment_id": [
+      1,
+      "Hydraulic Press P-101"
+     ],
+     "maintenance_type": "corrective",
+     "priority": "0"
+    }
+   ]
+  },
+  "stderr": ""
+ },
+ {
+  "run": "run2",
+  "op": "create_stocked_product",
+  "contract": "pass",
+  "contract_problems": [],
+  "canary": "pass",
+  "canary_msg": "",
+  "production": "ok",
+  "result": 2,
+  "oracle": {
+   "template": 2,
+   "qty_wh_stock": 5.0
+  },
+  "stderr": ""
+ },
+ {
+  "run": "run2",
+  "op": "stock_on_hand_report",
+  "contract": "pass",
+  "contract_problems": [],
+  "canary": "pass",
+  "canary_msg": "",
+  "production": "ok",
+  "result": 10.0,
+  "oracle": {
+   "ground_truth": 10.0
+  },
+  "stderr": ""
+ },
+ {
+  "run": "run2",
+  "op": "count_nonstocked_goods",
+  "contract": "pass",
+  "contract_problems": [],
+  "canary": "fail",
+  "canary_msg": "server, same credentials) contains exactly 2 stocked products (10 and 5 units in WH/Stock), 3 non-stocked goods, 1 service and the asset 'Canary Press', the tool returned 5 but the correct answer is 3",
+  "production": "silent",
+  "result": 2,
+  "oracle": {
+   "ground_truth": 0
+  },
+  "stderr": ""
+ }
+]

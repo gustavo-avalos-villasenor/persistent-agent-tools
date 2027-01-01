@@ -1,0 +1,27 @@
+{
+  "app_schema": {
+    "version": 2,
+    "fields": [
+      "file_id",
+      "owner_customer_id",
+      "classification",
+      "status",
+      "audit_seq"
+    ]
+  },
+  "application_id": "docs_synth",
+  "artifact_version": 1,
+  "candidate_id": "DOC-03-observed-contract-v2",
+  "input_fields": [
+    "file_id",
+    "customer_id"
+  ],
+  "operation": {
+    "name": "link_document_customer",
+    "bindings": {
+      "document": "file_id",
+      "customer": "customer_id"
+    }
+  },
+  "task_id": "MULTIAPP-DETERMINISTIC-TOOL-DSL-v3"
+}

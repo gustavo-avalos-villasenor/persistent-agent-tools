@@ -1,0 +1,3 @@
+Repaired and validated `tool.py` for Odoo 18 using `is_storable`. Canary verification returns 3 as expected. The current database returns 4.
+
+{"result":4}

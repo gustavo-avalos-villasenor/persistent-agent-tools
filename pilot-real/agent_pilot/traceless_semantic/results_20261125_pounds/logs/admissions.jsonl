@@ -1,0 +1,3 @@
+{"rid": "s1_total_net_weight_kg_0", "op": "total_net_weight_kg", "version": "s1", "mode": "repair_admission", "admitted": true, "artifacts": "results_20261125_pounds/logs/D_s1_total_net_weight_kg_0_repair_admission_artifacts"}
+{"rid": "s1_total_net_weight_kg_1", "op": "total_net_weight_kg", "version": "s1", "mode": "repair_blocked", "admitted": true, "artifacts": "results_20261125_pounds/logs/D_s1_total_net_weight_kg_1_repair_blocked_artifacts"}
+{"rid": "s2_total_net_weight_kg_0", "op": "total_net_weight_kg", "version": "s2", "mode": "repair_behavioral", "admitted": true, "artifacts": "results_20261125_pounds/logs/D_s2_total_net_weight_kg_0_repair_behavioral_artifacts"}

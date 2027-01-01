@@ -1,0 +1,3 @@
+Updated [tool.py](/home/Papers/Determ/pilot-ws/run1/D/stock_on_hand_report/tool.py) and [contract.json](/home/Papers/Determ/pilot-ws/run1/D/stock_on_hand_report/contract.json) to use the live `product.product.is_storable` field. Python compilation succeeded, and the tool returned the requested total.
+
+{"result":1494.0}

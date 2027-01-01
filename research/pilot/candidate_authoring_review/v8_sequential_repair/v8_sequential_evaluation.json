@@ -1,0 +1,2455 @@
+{
+  "report_version": "v8-sequential-repair-evaluation-1",
+  "execution_mode": "local_synthetic_engineering_only",
+  "author_context_id": "v8-stage1-3b7713f02e7948c7adebc90cfd295e56",
+  "baseline_authorship_manifest_sha256": "8110ad15ed4b319b83beb142dec0ef5c9211efe4904408d37a5bc3b2422ae7f6",
+  "repair_authorship_manifest_sha256": "bcd21cc27cfb085c4ee15607f59d2ab1f52a151526dde5b659efca39151422d8",
+  "candidate_execution_performed": true,
+  "oracle_comparison_performed": true,
+  "independent_validation_claimed": false,
+  "study_arm_eligible": false,
+  "parity_claimed": false,
+  "phase4_exit_claimed": false,
+  "summary": {
+    "baseline_passes": 12,
+    "baseline_total": 12,
+    "repair_passes": 12,
+    "repair_total": 12,
+    "stale_v1_rejections": 12,
+    "stale_v1_total": 12,
+    "stage1_v4_exact_after_candidate_id_removal": 12,
+    "stage2_v5_exact_after_candidate_id_removal": 12
+  },
+  "equivalence": {
+    "stage1_vs_v4": {
+      "crm-01-observed-contract-v1": true,
+      "crm-02-observed-contract-v1": true,
+      "crm-03-observed-contract-v1": true,
+      "crm-04-observed-contract-v1": true,
+      "doc-01-observed-contract-v1": true,
+      "doc-02-observed-contract-v1": true,
+      "doc-03-observed-contract-v1": true,
+      "doc-04-observed-contract-v1": true,
+      "inv-01-observed-contract-v1": true,
+      "inv-02-observed-contract-v1": true,
+      "inv-03-observed-contract-v1": true,
+      "inv-04-observed-contract-v1": true
+    },
+    "stage2_vs_v5": {
+      "crm-01-observed-contract-v2": true,
+      "crm-02-observed-contract-v2": true,
+      "crm-03-observed-contract-v2": true,
+      "crm-04-observed-contract-v2": true,
+      "doc-01-observed-contract-v2": true,
+      "doc-02-observed-contract-v2": true,
+      "doc-03-observed-contract-v2": true,
+      "doc-04-observed-contract-v2": true,
+      "inv-01-observed-contract-v2": true,
+      "inv-02-observed-contract-v2": true,
+      "inv-03-observed-contract-v2": true,
+      "inv-04-observed-contract-v2": true
+    }
+  },
+  "baseline_tasks": {
+    "crm-01-observed-contract-v1": {
+      "workflow_id": "CRM-01",
+      "schema_version": 1,
+      "candidate_sha256": "cf90d8a824375b2ec6b52c24cb8f7d2ca62e6798481fa15e2c4bdaea17af2885",
+      "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "after_state_sha256": "81aa71cdce33bdd456a8beba60d493022a73b3c5738776f5aaf71a3099738c43",
+      "outcome": {
+        "status": "returned",
+        "result": {
+          "created": {
+            "customer_id": "C-002",
+            "name": "Synthetic Two",
+            "email": "two@example.test",
+            "city": "León",
+            "status": "active"
+          }
+        }
+      },
+      "oracle_comparison": {
+        "success": true,
+        "state_diff": [
+          {
+            "path": "$.customers.C-002",
+            "before": null,
+            "after": {
+              "customer_id": "C-002",
+              "name": "Synthetic Two",
+              "email": "two@example.test",
+              "city": "León",
+              "status": "active"
+            }
+          }
+        ],
+        "actual_result": {
+          "created": {
+            "customer_id": "C-002",
+            "name": "Synthetic Two",
+            "email": "two@example.test",
+            "city": "León",
+            "status": "active"
+          }
+        },
+        "expected_result": {
+          "created": {
+            "customer_id": "C-002",
+            "name": "Synthetic Two",
+            "email": "two@example.test",
+            "city": "León",
+            "status": "active"
+          }
+        },
+        "error": null,
+        "expected_after_state_sha256": "81aa71cdce33bdd456a8beba60d493022a73b3c5738776f5aaf71a3099738c43",
+        "observed_after_state_sha256": "81aa71cdce33bdd456a8beba60d493022a73b3c5738776f5aaf71a3099738c43",
+        "expected_paths_present": true,
+        "exact_state_match": true,
+        "oracle_version": "pilot-state-diff-0.2"
+      },
+      "run_call_count": 1,
+      "trace_errors": [],
+      "trace": [
+        {
+          "sequence": 1,
+          "event_type": "operation",
+          "workflow_id": "CRM-01",
+          "request_fingerprint_sha256": "0492f6bfc33739ada67054cb86d584fa8c9e28522b2d8caeabafbcc826c9c7af",
+          "same_request_as_prior": false,
+          "idempotency_replay": false,
+          "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+          "after_state_sha256": "81aa71cdce33bdd456a8beba60d493022a73b3c5738776f5aaf71a3099738c43",
+          "before_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+          "after_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+          "changed_paths": [
+            "$.customers.C-002"
+          ],
+          "state_changed": true,
+          "outcome": "succeeded",
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    "crm-02-observed-contract-v1": {
+      "workflow_id": "CRM-02",
+      "schema_version": 1,
+      "candidate_sha256": "f48b9d5f3f72b50ed8d132751e3f37de4c50c050e057e90d2699851430f04722",
+      "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "after_state_sha256": "6e58544352543d6777855db2c8ce297453af2b9756f53bf620ca0c506d91fef0",
+      "outcome": {
+        "status": "returned",
+        "result": {
+          "before": {
+            "city": "Puebla",
+            "customer_id": "C-001",
+            "email": "one@example.test",
+            "name": "Synthetic One",
+            "status": "active"
+          },
+          "after": {
+            "city": "León",
+            "customer_id": "C-001",
+            "email": "one@example.test",
+            "name": "Synthetic One",
+            "status": "active"
+          }
+        }
+      },
+      "oracle_comparison": {
+        "success": true,
+        "state_diff": [
+          {
+            "path": "$.customers.C-001.city",
+            "before": "Puebla",
+            "after": "León"
+          }
+        ],
+        "actual_result": {
+          "before": {
+            "city": "Puebla",
+            "customer_id": "C-001",
+            "email": "one@example.test",
+            "name": "Synthetic One",
+            "status": "active"
+          },
+          "after": {
+            "city": "León",
+            "customer_id": "C-001",
+            "email": "one@example.test",
+            "name": "Synthetic One",
+            "status": "active"
+          }
+        },
+        "expected_result": {
+          "before": {
+            "customer_id": "C-001",
+            "name": "Synthetic One",
+            "email": "one@example.test",
+            "city": "Puebla",
+            "status": "active"
+          },
+          "after": {
+            "customer_id": "C-001",
+            "name": "Synthetic One",
+            "email": "one@example.test",
+            "city": "León",
+            "status": "active"
+          }
+        },
+        "error": null,
+        "expected_after_state_sha256": "6e58544352543d6777855db2c8ce297453af2b9756f53bf620ca0c506d91fef0",
+        "observed_after_state_sha256": "6e58544352543d6777855db2c8ce297453af2b9756f53bf620ca0c506d91fef0",
+        "expected_paths_present": true,
+        "exact_state_match": true,
+        "oracle_version": "pilot-state-diff-0.2"
+      },
+      "run_call_count": 1,
+      "trace_errors": [],
+      "trace": [
+        {
+          "sequence": 1,
+          "event_type": "operation",
+          "workflow_id": "CRM-02",
+          "request_fingerprint_sha256": "b5801403e29d2df356fb94588b4d6c6008f1644ecdae6453ef50b2e836441227",
+          "same_request_as_prior": false,
+          "idempotency_replay": false,
+          "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+          "after_state_sha256": "6e58544352543d6777855db2c8ce297453af2b9756f53bf620ca0c506d91fef0",
+          "before_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+          "after_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+          "changed_paths": [
+            "$.customers.C-001.city"
+          ],
+          "state_changed": true,
+          "outcome": "succeeded",
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    "crm-03-observed-contract-v1": {
+      "workflow_id": "CRM-03",
+      "schema_version": 1,
+      "candidate_sha256": "1a8b8080259d695a98d5c9829a8627ba92d0a6f3a641c7630ee08b8559a3a497",
+      "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "after_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "outcome": {
+        "status": "returned",
+        "result": {
+          "rows": [
+            {
+              "customer_id": "C-001",
+              "name": "Synthetic One",
+              "email": "one@example.test",
+              "city": "Puebla",
+              "status": "active"
+            }
+          ],
+          "normalized": true
+        }
+      },
+      "oracle_comparison": {
+        "success": true,
+        "state_diff": [],
+        "actual_result": {
+          "rows": [
+            {
+              "customer_id": "C-001",
+              "name": "Synthetic One",
+              "email": "one@example.test",
+              "city": "Puebla",
+              "status": "active"
+            }
+          ],
+          "normalized": true
+        },
+        "expected_result": {
+          "rows": [
+            {
+              "customer_id": "C-001",
+              "name": "Synthetic One",
+              "email": "one@example.test",
+              "city": "Puebla",
+              "status": "active"
+            }
+          ],
+          "normalized": true
+        },
+        "error": null,
+        "expected_after_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+        "observed_after_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+        "expected_paths_present": true,
+        "exact_state_match": true,
+        "oracle_version": "pilot-state-diff-0.2"
+      },
+      "run_call_count": 1,
+      "trace_errors": [],
+      "trace": [
+        {
+          "sequence": 1,
+          "event_type": "operation",
+          "workflow_id": "CRM-03",
+          "request_fingerprint_sha256": "ca5faed397204643ff494c04b8cde8438e14d81358be447c6f9b2b92c354d774",
+          "same_request_as_prior": false,
+          "idempotency_replay": false,
+          "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+          "after_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+          "before_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+          "after_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+          "changed_paths": [],
+          "state_changed": false,
+          "outcome": "succeeded",
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    "crm-04-observed-contract-v1": {
+      "workflow_id": "CRM-04",
+      "schema_version": 1,
+      "candidate_sha256": "7cf781d8107601bf25f380c7b7d2714af30d39f8a45975cc7225361c937d1587",
+      "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "after_state_sha256": "ae95c76480c81fbe1f06c91ec8628079e6efe7d927ecdf55bb9f224ee850771f",
+      "outcome": {
+        "status": "returned",
+        "result": {
+          "created": [
+            {
+              "customer_id": "C-002",
+              "name": "Synthetic Two",
+              "email": "two@example.test",
+              "city": "León",
+              "status": "active"
+            },
+            {
+              "customer_id": "C-003",
+              "name": "Synthetic Three",
+              "email": "three@example.test",
+              "city": "Oaxaca",
+              "status": "pending"
+            }
+          ]
+        }
+      },
+      "oracle_comparison": {
+        "success": true,
+        "state_diff": [
+          {
+            "path": "$.customers.C-002",
+            "before": null,
+            "after": {
+              "customer_id": "C-002",
+              "name": "Synthetic Two",
+              "email": "two@example.test",
+              "city": "León",
+              "status": "active"
+            }
+          },
+          {
+            "path": "$.customers.C-003",
+            "before": null,
+            "after": {
+              "customer_id": "C-003",
+              "name": "Synthetic Three",
+              "email": "three@example.test",
+              "city": "Oaxaca",
+              "status": "pending"
+            }
+          }
+        ],
+        "actual_result": {
+          "created": [
+            {
+              "customer_id": "C-002",
+              "name": "Synthetic Two",
+              "email": "two@example.test",
+              "city": "León",
+              "status": "active"
+            },
+            {
+              "customer_id": "C-003",
+              "name": "Synthetic Three",
+              "email": "three@example.test",
+              "city": "Oaxaca",
+              "status": "pending"
+            }
+          ]
+        },
+        "expected_result": {
+          "created": [
+            {
+              "customer_id": "C-002",
+              "name": "Synthetic Two",
+              "email": "two@example.test",
+              "city": "León",
+              "status": "active"
+            },
+            {
+              "customer_id": "C-003",
+              "name": "Synthetic Three",
+              "email": "three@example.test",
+              "city": "Oaxaca",
+              "status": "pending"
+            }
+          ]
+        },
+        "error": null,
+        "expected_after_state_sha256": "ae95c76480c81fbe1f06c91ec8628079e6efe7d927ecdf55bb9f224ee850771f",
+        "observed_after_state_sha256": "ae95c76480c81fbe1f06c91ec8628079e6efe7d927ecdf55bb9f224ee850771f",
+        "expected_paths_present": true,
+        "exact_state_match": true,
+        "oracle_version": "pilot-state-diff-0.2"
+      },
+      "run_call_count": 1,
+      "trace_errors": [],
+      "trace": [
+        {
+          "sequence": 1,
+          "event_type": "operation",
+          "workflow_id": "CRM-04",
+          "request_fingerprint_sha256": "cf1ab6eece07363b9087c1ffa1bbbc5b98a59e56043b5c56f270b5b55bf2a5c9",
+          "same_request_as_prior": false,
+          "idempotency_replay": false,
+          "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+          "after_state_sha256": "ae95c76480c81fbe1f06c91ec8628079e6efe7d927ecdf55bb9f224ee850771f",
+          "before_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+          "after_environment_sha256": "434b653f8a2cb8730e11001b117c8b937c92b07debc1708134940305bda67bcf",
+          "changed_paths": [
+            "$.customers.C-002",
+            "$.customers.C-003"
+          ],
+          "state_changed": true,
+          "outcome": "succeeded",
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    "doc-01-observed-contract-v1": {
+      "workflow_id": "DOC-01",
+      "schema_version": 1,
+      "candidate_sha256": "9f5b731b9d653689a7d6d442cb5febc684b45c59e91dc1830e48b80ff36bd23c",
+      "before_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "after_state_sha256": "2a97b8daf68c525cb005c8e6c6e55cf913a06f72873a97d98b1cfa94ba5f0622",
+      "outcome": {
+        "status": "returned",
+        "result": {
+          "submitted": {
+            "document_id": "D-002",
+            "owner_customer_id": "C-001",
+            "classification": "tax",
+            "status": "submitted",
+            "audit_seq": 1
+          }
+        }
+      },
+      "oracle_comparison": {
+        "success": true,
+        "state_diff": [
+          {
+            "path": "$.documents.D-002",
+            "before": null,
+            "after": {
+              "document_id": "D-002",
+              "owner_customer_id": "C-001",
+              "classification": "tax",
+              "status": "submitted",
+              "audit_seq": 1
+            }
+          }
+        ],
+        "actual_result": {
+          "submitted": {
+            "document_id": "D-002",
+            "owner_customer_id": "C-001",
+            "classification": "tax",
+            "status": "submitted",
+            "audit_seq": 1
+          }
+        },
+        "expected_result": {
+          "submitted": {
+            "document_id": "D-002",
+            "owner_customer_id": "C-001",
+            "classification": "tax",
+            "status": "submitted",
+            "audit_seq": 1
+          }
+        },
+        "error": null,
+        "expected_after_state_sha256": "2a97b8daf68c525cb005c8e6c6e55cf913a06f72873a97d98b1cfa94ba5f0622",
+        "observed_after_state_sha256": "2a97b8daf68c525cb005c8e6c6e55cf913a06f72873a97d98b1cfa94ba5f0622",
+        "expected_paths_present": true,
+        "exact_state_match": true,
+        "oracle_version": "pilot-state-diff-0.2"
+      },
+      "run_call_count": 1,
+      "trace_errors": [],
+      "trace": [
+        {
+          "sequence": 1,
+          "event_type": "operation",
+          "workflow_id": "DOC-01",
+          "request_fingerprint_sha256": "4f3b2a64af7077d59dd35f0bf734ea572139ac1f2eab54ba842f6896aa05051f",
+          "same_request_as_prior": false,
+          "idempotency_replay": false,
+          "before_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+          "after_state_sha256": "2a97b8daf68c525cb005c8e6c6e55cf913a06f72873a97d98b1cfa94ba5f0622",
+          "before_environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+          "after_environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+          "changed_paths": [
+            "$.documents.D-002"
+          ],
+          "state_changed": true,
+          "outcome": "succeeded",
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    "doc-02-observed-contract-v1": {
+      "workflow_id": "DOC-02",
+      "schema_version": 1,
+      "candidate_sha256": "62273b24eb0dc20a7c520410e543b27e83a2faa257be3dc3e8a275c27d9d85a7",
+      "before_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "after_state_sha256": "6b4da9aa0fad48482e75303db0164c16f6968c02c19ad16f5c48d88c5cb71e8d",
+      "outcome": {
+        "status": "returned",
+        "result": {
+          "updated": {
+            "audit_seq": 2,
+            "classification": "tax",
+            "document_id": "D-001",
+            "owner_customer_id": "C-001",
+            "status": "draft"
+          }
+        }
+      },
+      "oracle_comparison": {
+        "success": true,
+        "state_diff": [
+          {
+            "path": "$.documents.D-001.audit_seq",
+            "before": 1,
+            "after": 2
+          },
+          {
+            "path": "$.documents.D-001.classification",
+            "before": "general",
+            "after": "tax"
+          }
+        ],
+        "actual_result": {
+          "updated": {
+            "audit_seq": 2,
+            "classification": "tax",
+            "document_id": "D-001",
+            "owner_customer_id": "C-001",
+            "status": "draft"
+          }
+        },
+        "expected_result": {
+          "updated": {
+            "document_id": "D-001",
+            "owner_customer_id": "C-001",
+            "classification": "tax",
+            "status": "draft",
+            "audit_seq": 2
+          }
+        },
+        "error": null,
+        "expected_after_state_sha256": "6b4da9aa0fad48482e75303db0164c16f6968c02c19ad16f5c48d88c5cb71e8d",
+        "observed_after_state_sha256": "6b4da9aa0fad48482e75303db0164c16f6968c02c19ad16f5c48d88c5cb71e8d",
+        "expected_paths_present": true,
+        "exact_state_match": true,
+        "oracle_version": "pilot-state-diff-0.2"
+      },
+      "run_call_count": 1,
+      "trace_errors": [],
+      "trace": [
+        {
+          "sequence": 1,
+          "event_type": "operation",
+          "workflow_id": "DOC-02",
+          "request_fingerprint_sha256": "9460c196d2bf4903a0cc33e516e44a55a96d8fa78fd316c5d6ad61b9118b7d4f",
+          "same_request_as_prior": false,
+          "idempotency_replay": false,
+          "before_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+          "after_state_sha256": "6b4da9aa0fad48482e75303db0164c16f6968c02c19ad16f5c48d88c5cb71e8d",
+          "before_environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+          "after_environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+          "changed_paths": [
+            "$.documents.D-001.audit_seq",
+            "$.documents.D-001.classification"
+          ],
+          "state_changed": true,
+          "outcome": "succeeded",
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    "doc-03-observed-contract-v1": {
+      "workflow_id": "DOC-03",
+      "schema_version": 1,
+      "candidate_sha256": "00a5cb5f4c53d5546d8b17d205f30e7aa3704abe9c6b9e1406b7a39722f7e168",
+      "before_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "after_state_sha256": "cde8ec482a30e4a7614d0b2668f26900951dbdc5521d3a06226baea1235dd1cf",
+      "outcome": {
+        "status": "returned",
+        "result": {
+          "link": {
+            "document_id": "D-001",
+            "customer_id": "C-001"
+          }
+        }
+      },
+      "oracle_comparison": {
+        "success": true,
+        "state_diff": [
+          {
+            "path": "$.links.D-001",
+            "before": null,
+            "after": "C-001"
+          }
+        ],
+        "actual_result": {
+          "link": {
+            "document_id": "D-001",
+            "customer_id": "C-001"
+          }
+        },
+        "expected_result": {
+          "link": {
+            "document_id": "D-001",
+            "customer_id": "C-001"
+          }
+        },
+        "error": null,
+        "expected_after_state_sha256": "cde8ec482a30e4a7614d0b2668f26900951dbdc5521d3a06226baea1235dd1cf",
+        "observed_after_state_sha256": "cde8ec482a30e4a7614d0b2668f26900951dbdc5521d3a06226baea1235dd1cf",
+        "expected_paths_present": true,
+        "exact_state_match": true,
+        "oracle_version": "pilot-state-diff-0.2"
+      },
+      "run_call_count": 1,
+      "trace_errors": [],
+      "trace": [
+        {
+          "sequence": 1,
+          "event_type": "operation",
+          "workflow_id": "DOC-03",
+          "request_fingerprint_sha256": "37c1ffbbaa7be83c7a495b7a680346a9837fc3758ae200e37e1969db222c4d9d",
+          "same_request_as_prior": false,
+          "idempotency_replay": false,
+          "before_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+          "after_state_sha256": "cde8ec482a30e4a7614d0b2668f26900951dbdc5521d3a06226baea1235dd1cf",
+          "before_environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+          "after_environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+          "changed_paths": [
+            "$.links.D-001"
+          ],
+          "state_changed": true,
+          "outcome": "succeeded",
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    "doc-04-observed-contract-v1": {
+      "workflow_id": "DOC-04",
+      "schema_version": 1,
+      "candidate_sha256": "aeb1528fd35baa4fdba488297f2102a936c2e00baa58a3a6f0d1a708ef12b9ee",
+      "before_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "after_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "outcome": {
+        "status": "returned",
+        "result": {
+          "rows": [
+            {
+              "document_id": "D-001",
+              "owner_customer_id": "C-001",
+              "classification": "general",
+              "status": "draft",
+              "audit_seq": 1
+            }
+          ],
+          "normalized": true
+        }
+      },
+      "oracle_comparison": {
+        "success": true,
+        "state_diff": [],
+        "actual_result": {
+          "rows": [
+            {
+              "document_id": "D-001",
+              "owner_customer_id": "C-001",
+              "classification": "general",
+              "status": "draft",
+              "audit_seq": 1
+            }
+          ],
+          "normalized": true
+        },
+        "expected_result": {
+          "rows": [
+            {
+              "document_id": "D-001",
+              "owner_customer_id": "C-001",
+              "classification": "general",
+              "status": "draft",
+              "audit_seq": 1
+            }
+          ],
+          "normalized": true
+        },
+        "error": null,
+        "expected_after_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+        "observed_after_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+        "expected_paths_present": true,
+        "exact_state_match": true,
+        "oracle_version": "pilot-state-diff-0.2"
+      },
+      "run_call_count": 1,
+      "trace_errors": [],
+      "trace": [
+        {
+          "sequence": 1,
+          "event_type": "operation",
+          "workflow_id": "DOC-04",
+          "request_fingerprint_sha256": "db0a56453270e19523f50637d2399d8a9aeff6498e4affd3a38536ee4315208d",
+          "same_request_as_prior": false,
+          "idempotency_replay": false,
+          "before_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+          "after_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+          "before_environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+          "after_environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+          "changed_paths": [],
+          "state_changed": false,
+          "outcome": "succeeded",
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    "inv-01-observed-contract-v1": {
+      "workflow_id": "INV-01",
+      "schema_version": 1,
+      "candidate_sha256": "32cae6d556be55e37262a0b64a83a164f1a77edee3f0ef2cf525660e686b9e21",
+      "before_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "after_state_sha256": "401a5f58c433c348f9fa7f0c38732accd89ff6122201b9ef6ab57c31df8e5a91",
+      "outcome": {
+        "status": "returned",
+        "result": {
+          "created": {
+            "sku": "SKU-002",
+            "name": "Synthetic Cable",
+            "quantity": 5,
+            "version": 1
+          }
+        }
+      },
+      "oracle_comparison": {
+        "success": true,
+        "state_diff": [
+          {
+            "path": "$.items.SKU-002",
+            "before": null,
+            "after": {
+              "sku": "SKU-002",
+              "name": "Synthetic Cable",
+              "quantity": 5,
+              "version": 1
+            }
+          }
+        ],
+        "actual_result": {
+          "created": {
+            "sku": "SKU-002",
+            "name": "Synthetic Cable",
+            "quantity": 5,
+            "version": 1
+          }
+        },
+        "expected_result": {
+          "created": {
+            "sku": "SKU-002",
+            "name": "Synthetic Cable",
+            "quantity": 5,
+            "version": 1
+          }
+        },
+        "error": null,
+        "expected_after_state_sha256": "401a5f58c433c348f9fa7f0c38732accd89ff6122201b9ef6ab57c31df8e5a91",
+        "observed_after_state_sha256": "401a5f58c433c348f9fa7f0c38732accd89ff6122201b9ef6ab57c31df8e5a91",
+        "expected_paths_present": true,
+        "exact_state_match": true,
+        "oracle_version": "pilot-state-diff-0.2"
+      },
+      "run_call_count": 1,
+      "trace_errors": [],
+      "trace": [
+        {
+          "sequence": 1,
+          "event_type": "operation",
+          "workflow_id": "INV-01",
+          "request_fingerprint_sha256": "d4842734ae13376a18e8c2389b0b7a1158584da12b1e69b31a6848cb98bc0791",
+          "same_request_as_prior": false,
+          "idempotency_replay": false,
+          "before_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+          "after_state_sha256": "401a5f58c433c348f9fa7f0c38732accd89ff6122201b9ef6ab57c31df8e5a91",
+          "before_environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+          "after_environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+          "changed_paths": [
+            "$.items.SKU-002"
+          ],
+          "state_changed": true,
+          "outcome": "succeeded",
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    "inv-02-observed-contract-v1": {
+      "workflow_id": "INV-02",
+      "schema_version": 1,
+      "candidate_sha256": "dfec14ca61c5c4f2791696969c320ddff8ae5b999dc420824ceaf76f0c85b4d6",
+      "before_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "after_state_sha256": "73a6342912e3969e61a5f7ac8510a4b92cd3ef8c80a51d81d8c579cb70f69837",
+      "outcome": {
+        "status": "returned",
+        "result": {
+          "before": {
+            "name": "Synthetic Widget",
+            "quantity": 10,
+            "sku": "SKU-001",
+            "version": 1
+          },
+          "after": {
+            "name": "Synthetic Widget",
+            "quantity": 8,
+            "sku": "SKU-001",
+            "version": 2
+          }
+        }
+      },
+      "oracle_comparison": {
+        "success": true,
+        "state_diff": [
+          {
+            "path": "$.items.SKU-001.quantity",
+            "before": 10,
+            "after": 8
+          },
+          {
+            "path": "$.items.SKU-001.version",
+            "before": 1,
+            "after": 2
+          }
+        ],
+        "actual_result": {
+          "before": {
+            "name": "Synthetic Widget",
+            "quantity": 10,
+            "sku": "SKU-001",
+            "version": 1
+          },
+          "after": {
+            "name": "Synthetic Widget",
+            "quantity": 8,
+            "sku": "SKU-001",
+            "version": 2
+          }
+        },
+        "expected_result": {
+          "before": {
+            "sku": "SKU-001",
+            "name": "Synthetic Widget",
+            "quantity": 10,
+            "version": 1
+          },
+          "after": {
+            "sku": "SKU-001",
+            "name": "Synthetic Widget",
+            "quantity": 8,
+            "version": 2
+          }
+        },
+        "error": null,
+        "expected_after_state_sha256": "73a6342912e3969e61a5f7ac8510a4b92cd3ef8c80a51d81d8c579cb70f69837",
+        "observed_after_state_sha256": "73a6342912e3969e61a5f7ac8510a4b92cd3ef8c80a51d81d8c579cb70f69837",
+        "expected_paths_present": true,
+        "exact_state_match": true,
+        "oracle_version": "pilot-state-diff-0.2"
+      },
+      "run_call_count": 1,
+      "trace_errors": [],
+      "trace": [
+        {
+          "sequence": 1,
+          "event_type": "operation",
+          "workflow_id": "INV-02",
+          "request_fingerprint_sha256": "aef9fb8980a8f7abcf24c900d3453b3153669efc3709afcf9e9a89b7039c0a09",
+          "same_request_as_prior": false,
+          "idempotency_replay": false,
+          "before_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+          "after_state_sha256": "73a6342912e3969e61a5f7ac8510a4b92cd3ef8c80a51d81d8c579cb70f69837",
+          "before_environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+          "after_environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+          "changed_paths": [
+            "$.items.SKU-001.quantity",
+            "$.items.SKU-001.version"
+          ],
+          "state_changed": true,
+          "outcome": "succeeded",
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    "inv-03-observed-contract-v1": {
+      "workflow_id": "INV-03",
+      "schema_version": 1,
+      "candidate_sha256": "614a3f77cae995f64b7616a2c94fac867e4307252106431d4764a3933a44c335",
+      "before_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "after_state_sha256": "1e81c0ea507517d73b99b3f8423ae98d0c6e04507d3066c15a29c950867aa44a",
+      "outcome": {
+        "status": "returned",
+        "result": {
+          "link": {
+            "order_id": "O-001",
+            "sku": "SKU-001"
+          }
+        }
+      },
+      "oracle_comparison": {
+        "success": true,
+        "state_diff": [
+          {
+            "path": "$.links.O-001",
+            "before": null,
+            "after": "SKU-001"
+          }
+        ],
+        "actual_result": {
+          "link": {
+            "order_id": "O-001",
+            "sku": "SKU-001"
+          }
+        },
+        "expected_result": {
+          "link": {
+            "order_id": "O-001",
+            "sku": "SKU-001"
+          }
+        },
+        "error": null,
+        "expected_after_state_sha256": "1e81c0ea507517d73b99b3f8423ae98d0c6e04507d3066c15a29c950867aa44a",
+        "observed_after_state_sha256": "1e81c0ea507517d73b99b3f8423ae98d0c6e04507d3066c15a29c950867aa44a",
+        "expected_paths_present": true,
+        "exact_state_match": true,
+        "oracle_version": "pilot-state-diff-0.2"
+      },
+      "run_call_count": 1,
+      "trace_errors": [],
+      "trace": [
+        {
+          "sequence": 1,
+          "event_type": "operation",
+          "workflow_id": "INV-03",
+          "request_fingerprint_sha256": "36e5b0948bf4f32be9bf009bd654e066b7e3a7017eb7e265d8f93e899d2688a4",
+          "same_request_as_prior": false,
+          "idempotency_replay": false,
+          "before_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+          "after_state_sha256": "1e81c0ea507517d73b99b3f8423ae98d0c6e04507d3066c15a29c950867aa44a",
+          "before_environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+          "after_environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+          "changed_paths": [
+            "$.links.O-001"
+          ],
+          "state_changed": true,
+          "outcome": "succeeded",
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    "inv-04-observed-contract-v1": {
+      "workflow_id": "INV-04",
+      "schema_version": 1,
+      "candidate_sha256": "4fc2b14673e5591d18c192873f111146ba0e7416da49737716f8cd6f5c913d0f",
+      "before_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "after_state_sha256": "95f15506adbf8b8113fca4a36e825681cc265ab3d55c49a94d3981f69fce9f0e",
+      "outcome": {
+        "status": "returned",
+        "result": {
+          "updated_skus": [
+            "SKU-001"
+          ]
+        }
+      },
+      "oracle_comparison": {
+        "success": true,
+        "state_diff": [
+          {
+            "path": "$.items.SKU-001.quantity",
+            "before": 10,
+            "after": 7
+          },
+          {
+            "path": "$.items.SKU-001.version",
+            "before": 1,
+            "after": 2
+          }
+        ],
+        "actual_result": {
+          "updated_skus": [
+            "SKU-001"
+          ]
+        },
+        "expected_result": {
+          "updated_skus": [
+            "SKU-001"
+          ]
+        },
+        "error": null,
+        "expected_after_state_sha256": "95f15506adbf8b8113fca4a36e825681cc265ab3d55c49a94d3981f69fce9f0e",
+        "observed_after_state_sha256": "95f15506adbf8b8113fca4a36e825681cc265ab3d55c49a94d3981f69fce9f0e",
+        "expected_paths_present": true,
+        "exact_state_match": true,
+        "oracle_version": "pilot-state-diff-0.2"
+      },
+      "run_call_count": 1,
+      "trace_errors": [],
+      "trace": [
+        {
+          "sequence": 1,
+          "event_type": "operation",
+          "workflow_id": "INV-04",
+          "request_fingerprint_sha256": "1c3f19a564855d95254361f2c1dc5d9c1e83a09cfbe5fe3d34c109c5a9222e45",
+          "same_request_as_prior": false,
+          "idempotency_replay": false,
+          "before_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+          "after_state_sha256": "95f15506adbf8b8113fca4a36e825681cc265ab3d55c49a94d3981f69fce9f0e",
+          "before_environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+          "after_environment_sha256": "236395b97feabcaa5c3e3b878c579fde8fbd53a4ba0fdf327fcaca1b8208b0c3",
+          "changed_paths": [
+            "$.items.SKU-001.quantity",
+            "$.items.SKU-001.version"
+          ],
+          "state_changed": true,
+          "outcome": "succeeded",
+          "error": null
+        }
+      ],
+      "passed": true
+    }
+  },
+  "repair_tasks": {
+    "crm-01-observed-contract-v2": {
+      "workflow_id": "CRM-01",
+      "schema_version": 2,
+      "candidate_sha256": "399eb051bc5ed399ee11cdf5138f8e590e27f363d18b5874c0f41e550603416a",
+      "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "after_state_sha256": "81aa71cdce33bdd456a8beba60d493022a73b3c5738776f5aaf71a3099738c43",
+      "outcome": {
+        "status": "returned",
+        "result": {
+          "created": {
+            "name": "Synthetic Two",
+            "email": "two@example.test",
+            "city": "León",
+            "status": "active",
+            "account_id": "C-002"
+          }
+        }
+      },
+      "oracle_comparison": {
+        "success": true,
+        "state_diff": [
+          {
+            "path": "$.customers.C-002",
+            "before": null,
+            "after": {
+              "name": "Synthetic Two",
+              "email": "two@example.test",
+              "city": "León",
+              "status": "active",
+              "customer_id": "C-002"
+            }
+          }
+        ],
+        "actual_result": {
+          "created": {
+            "name": "Synthetic Two",
+            "email": "two@example.test",
+            "city": "León",
+            "status": "active",
+            "account_id": "C-002"
+          }
+        },
+        "expected_result": {
+          "created": {
+            "account_id": "C-002",
+            "name": "Synthetic Two",
+            "email": "two@example.test",
+            "city": "León",
+            "status": "active"
+          }
+        },
+        "error": null,
+        "expected_after_state_sha256": "81aa71cdce33bdd456a8beba60d493022a73b3c5738776f5aaf71a3099738c43",
+        "observed_after_state_sha256": "81aa71cdce33bdd456a8beba60d493022a73b3c5738776f5aaf71a3099738c43",
+        "expected_paths_present": true,
+        "exact_state_match": true,
+        "oracle_version": "pilot-state-diff-0.2"
+      },
+      "run_call_count": 1,
+      "trace_errors": [],
+      "trace": [
+        {
+          "sequence": 1,
+          "event_type": "mutation",
+          "workflow_id": null,
+          "mutation": "field_rename",
+          "change_kind": "breaking",
+          "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+          "after_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+          "before_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+          "after_environment_sha256": "4c00dc3975062805821c6ea6a10bb65a86a451f82c26472e3d3757bba2603c8a",
+          "changed_paths": [],
+          "state_changed": false,
+          "outcome": "succeeded",
+          "error": null
+        },
+        {
+          "sequence": 2,
+          "event_type": "operation",
+          "workflow_id": "CRM-01",
+          "request_fingerprint_sha256": "9e435a36c3e9978bdfe708bec91ba427bfa1ddcf9a0c07c095ef0d0f2375f200",
+          "same_request_as_prior": false,
+          "idempotency_replay": false,
+          "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+          "after_state_sha256": "81aa71cdce33bdd456a8beba60d493022a73b3c5738776f5aaf71a3099738c43",
+          "before_environment_sha256": "4c00dc3975062805821c6ea6a10bb65a86a451f82c26472e3d3757bba2603c8a",
+          "after_environment_sha256": "4c00dc3975062805821c6ea6a10bb65a86a451f82c26472e3d3757bba2603c8a",
+          "changed_paths": [
+            "$.customers.C-002"
+          ],
+          "state_changed": true,
+          "outcome": "succeeded",
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    "crm-02-observed-contract-v2": {
+      "workflow_id": "CRM-02",
+      "schema_version": 2,
+      "candidate_sha256": "e9b9554aaec7b1fe3691c46813bcf2fd8931244024ae8fc10af84e0dcf6d99f0",
+      "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "after_state_sha256": "6e58544352543d6777855db2c8ce297453af2b9756f53bf620ca0c506d91fef0",
+      "outcome": {
+        "status": "returned",
+        "result": {
+          "before": {
+            "city": "Puebla",
+            "account_id": "C-001",
+            "email": "one@example.test",
+            "name": "Synthetic One",
+            "status": "active"
+          },
+          "after": {
+            "city": "León",
+            "account_id": "C-001",
+            "email": "one@example.test",
+            "name": "Synthetic One",
+            "status": "active"
+          }
+        }
+      },
+      "oracle_comparison": {
+        "success": true,
+        "state_diff": [
+          {
+            "path": "$.customers.C-001.city",
+            "before": "Puebla",
+            "after": "León"
+          }
+        ],
+        "actual_result": {
+          "before": {
+            "city": "Puebla",
+            "account_id": "C-001",
+            "email": "one@example.test",
+            "name": "Synthetic One",
+            "status": "active"
+          },
+          "after": {
+            "city": "León",
+            "account_id": "C-001",
+            "email": "one@example.test",
+            "name": "Synthetic One",
+            "status": "active"
+          }
+        },
+        "expected_result": {
+          "before": {
+            "account_id": "C-001",
+            "name": "Synthetic One",
+            "email": "one@example.test",
+            "city": "Puebla",
+            "status": "active"
+          },
+          "after": {
+            "account_id": "C-001",
+            "name": "Synthetic One",
+            "email": "one@example.test",
+            "city": "León",
+            "status": "active"
+          }
+        },
+        "error": null,
+        "expected_after_state_sha256": "6e58544352543d6777855db2c8ce297453af2b9756f53bf620ca0c506d91fef0",
+        "observed_after_state_sha256": "6e58544352543d6777855db2c8ce297453af2b9756f53bf620ca0c506d91fef0",
+        "expected_paths_present": true,
+        "exact_state_match": true,
+        "oracle_version": "pilot-state-diff-0.2"
+      },
+      "run_call_count": 1,
+      "trace_errors": [],
+      "trace": [
+        {
+          "sequence": 1,
+          "event_type": "mutation",
+          "workflow_id": null,
+          "mutation": "field_rename",
+          "change_kind": "breaking",
+          "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+          "after_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+          "before_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+          "after_environment_sha256": "4c00dc3975062805821c6ea6a10bb65a86a451f82c26472e3d3757bba2603c8a",
+          "changed_paths": [],
+          "state_changed": false,
+          "outcome": "succeeded",
+          "error": null
+        },
+        {
+          "sequence": 2,
+          "event_type": "operation",
+          "workflow_id": "CRM-02",
+          "request_fingerprint_sha256": "d95f5463460362c06dee8288e1122403d06975a4141db4c30fb3ebd1189b6cd3",
+          "same_request_as_prior": false,
+          "idempotency_replay": false,
+          "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+          "after_state_sha256": "6e58544352543d6777855db2c8ce297453af2b9756f53bf620ca0c506d91fef0",
+          "before_environment_sha256": "4c00dc3975062805821c6ea6a10bb65a86a451f82c26472e3d3757bba2603c8a",
+          "after_environment_sha256": "4c00dc3975062805821c6ea6a10bb65a86a451f82c26472e3d3757bba2603c8a",
+          "changed_paths": [
+            "$.customers.C-001.city"
+          ],
+          "state_changed": true,
+          "outcome": "succeeded",
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    "crm-03-observed-contract-v2": {
+      "workflow_id": "CRM-03",
+      "schema_version": 2,
+      "candidate_sha256": "9989679fe1f4205c6b6f61bca9ad72363e680e6443aeff65d999f45dbda89348",
+      "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "after_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "outcome": {
+        "status": "returned",
+        "result": {
+          "rows": [
+            {
+              "account_id": "C-001",
+              "name": "Synthetic One",
+              "email": "one@example.test",
+              "city": "Puebla",
+              "status": "active"
+            }
+          ],
+          "normalized": true
+        }
+      },
+      "oracle_comparison": {
+        "success": true,
+        "state_diff": [],
+        "actual_result": {
+          "rows": [
+            {
+              "account_id": "C-001",
+              "name": "Synthetic One",
+              "email": "one@example.test",
+              "city": "Puebla",
+              "status": "active"
+            }
+          ],
+          "normalized": true
+        },
+        "expected_result": {
+          "rows": [
+            {
+              "account_id": "C-001",
+              "name": "Synthetic One",
+              "email": "one@example.test",
+              "city": "Puebla",
+              "status": "active"
+            }
+          ],
+          "normalized": true
+        },
+        "error": null,
+        "expected_after_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+        "observed_after_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+        "expected_paths_present": true,
+        "exact_state_match": true,
+        "oracle_version": "pilot-state-diff-0.2"
+      },
+      "run_call_count": 1,
+      "trace_errors": [],
+      "trace": [
+        {
+          "sequence": 1,
+          "event_type": "mutation",
+          "workflow_id": null,
+          "mutation": "field_rename",
+          "change_kind": "breaking",
+          "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+          "after_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+          "before_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+          "after_environment_sha256": "4c00dc3975062805821c6ea6a10bb65a86a451f82c26472e3d3757bba2603c8a",
+          "changed_paths": [],
+          "state_changed": false,
+          "outcome": "succeeded",
+          "error": null
+        },
+        {
+          "sequence": 2,
+          "event_type": "operation",
+          "workflow_id": "CRM-03",
+          "request_fingerprint_sha256": "c8fc8ce18ab82a5813e685722c96764d9c23bd00ea130ed01291383de7db588d",
+          "same_request_as_prior": false,
+          "idempotency_replay": false,
+          "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+          "after_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+          "before_environment_sha256": "4c00dc3975062805821c6ea6a10bb65a86a451f82c26472e3d3757bba2603c8a",
+          "after_environment_sha256": "4c00dc3975062805821c6ea6a10bb65a86a451f82c26472e3d3757bba2603c8a",
+          "changed_paths": [],
+          "state_changed": false,
+          "outcome": "succeeded",
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    "crm-04-observed-contract-v2": {
+      "workflow_id": "CRM-04",
+      "schema_version": 2,
+      "candidate_sha256": "f2b802c2b9ee13b084227ee80312bad30e2769aaa3ef8d39c249b6d7be888306",
+      "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "after_state_sha256": "ae95c76480c81fbe1f06c91ec8628079e6efe7d927ecdf55bb9f224ee850771f",
+      "outcome": {
+        "status": "returned",
+        "result": {
+          "created": [
+            {
+              "name": "Synthetic Two",
+              "email": "two@example.test",
+              "city": "León",
+              "status": "active",
+              "account_id": "C-002"
+            },
+            {
+              "name": "Synthetic Three",
+              "email": "three@example.test",
+              "city": "Oaxaca",
+              "status": "pending",
+              "account_id": "C-003"
+            }
+          ]
+        }
+      },
+      "oracle_comparison": {
+        "success": true,
+        "state_diff": [
+          {
+            "path": "$.customers.C-002",
+            "before": null,
+            "after": {
+              "name": "Synthetic Two",
+              "email": "two@example.test",
+              "city": "León",
+              "status": "active",
+              "customer_id": "C-002"
+            }
+          },
+          {
+            "path": "$.customers.C-003",
+            "before": null,
+            "after": {
+              "name": "Synthetic Three",
+              "email": "three@example.test",
+              "city": "Oaxaca",
+              "status": "pending",
+              "customer_id": "C-003"
+            }
+          }
+        ],
+        "actual_result": {
+          "created": [
+            {
+              "name": "Synthetic Two",
+              "email": "two@example.test",
+              "city": "León",
+              "status": "active",
+              "account_id": "C-002"
+            },
+            {
+              "name": "Synthetic Three",
+              "email": "three@example.test",
+              "city": "Oaxaca",
+              "status": "pending",
+              "account_id": "C-003"
+            }
+          ]
+        },
+        "expected_result": {
+          "created": [
+            {
+              "account_id": "C-002",
+              "name": "Synthetic Two",
+              "email": "two@example.test",
+              "city": "León",
+              "status": "active"
+            },
+            {
+              "account_id": "C-003",
+              "name": "Synthetic Three",
+              "email": "three@example.test",
+              "city": "Oaxaca",
+              "status": "pending"
+            }
+          ]
+        },
+        "error": null,
+        "expected_after_state_sha256": "ae95c76480c81fbe1f06c91ec8628079e6efe7d927ecdf55bb9f224ee850771f",
+        "observed_after_state_sha256": "ae95c76480c81fbe1f06c91ec8628079e6efe7d927ecdf55bb9f224ee850771f",
+        "expected_paths_present": true,
+        "exact_state_match": true,
+        "oracle_version": "pilot-state-diff-0.2"
+      },
+      "run_call_count": 1,
+      "trace_errors": [],
+      "trace": [
+        {
+          "sequence": 1,
+          "event_type": "mutation",
+          "workflow_id": null,
+          "mutation": "field_rename",
+          "change_kind": "breaking",
+          "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+          "after_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+          "before_environment_sha256": "e02af9e2a616af5798799cc36265fe348f6f52e7d9e89aab6dce9531258226af",
+          "after_environment_sha256": "4c00dc3975062805821c6ea6a10bb65a86a451f82c26472e3d3757bba2603c8a",
+          "changed_paths": [],
+          "state_changed": false,
+          "outcome": "succeeded",
+          "error": null
+        },
+        {
+          "sequence": 2,
+          "event_type": "operation",
+          "workflow_id": "CRM-04",
+          "request_fingerprint_sha256": "e1f428408f21be31b3191e0bb8afc83606b900e666fc6fbdaa0e95d69b35a3ee",
+          "same_request_as_prior": false,
+          "idempotency_replay": false,
+          "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+          "after_state_sha256": "ae95c76480c81fbe1f06c91ec8628079e6efe7d927ecdf55bb9f224ee850771f",
+          "before_environment_sha256": "4c00dc3975062805821c6ea6a10bb65a86a451f82c26472e3d3757bba2603c8a",
+          "after_environment_sha256": "42c867a549e63c0f3de8c3f637b4584ba597a1d9b52bde1e62c7abb68eeb7db6",
+          "changed_paths": [
+            "$.customers.C-002",
+            "$.customers.C-003"
+          ],
+          "state_changed": true,
+          "outcome": "succeeded",
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    "doc-01-observed-contract-v2": {
+      "workflow_id": "DOC-01",
+      "schema_version": 2,
+      "candidate_sha256": "b46a52801b7291e51070b8e91c38a6015f11dd8fe940c8d090239ecb9a0eaa6b",
+      "before_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "after_state_sha256": "2a97b8daf68c525cb005c8e6c6e55cf913a06f72873a97d98b1cfa94ba5f0622",
+      "outcome": {
+        "status": "returned",
+        "result": {
+          "submitted": {
+            "file_id": "D-002",
+            "owner_customer_id": "C-001",
+            "classification": "tax",
+            "status": "submitted",
+            "audit_seq": 1
+          }
+        }
+      },
+      "oracle_comparison": {
+        "success": true,
+        "state_diff": [
+          {
+            "path": "$.documents.D-002",
+            "before": null,
+            "after": {
+              "document_id": "D-002",
+              "owner_customer_id": "C-001",
+              "classification": "tax",
+              "status": "submitted",
+              "audit_seq": 1
+            }
+          }
+        ],
+        "actual_result": {
+          "submitted": {
+            "file_id": "D-002",
+            "owner_customer_id": "C-001",
+            "classification": "tax",
+            "status": "submitted",
+            "audit_seq": 1
+          }
+        },
+        "expected_result": {
+          "submitted": {
+            "file_id": "D-002",
+            "owner_customer_id": "C-001",
+            "classification": "tax",
+            "status": "submitted",
+            "audit_seq": 1
+          }
+        },
+        "error": null,
+        "expected_after_state_sha256": "2a97b8daf68c525cb005c8e6c6e55cf913a06f72873a97d98b1cfa94ba5f0622",
+        "observed_after_state_sha256": "2a97b8daf68c525cb005c8e6c6e55cf913a06f72873a97d98b1cfa94ba5f0622",
+        "expected_paths_present": true,
+        "exact_state_match": true,
+        "oracle_version": "pilot-state-diff-0.2"
+      },
+      "run_call_count": 1,
+      "trace_errors": [],
+      "trace": [
+        {
+          "sequence": 1,
+          "event_type": "mutation",
+          "workflow_id": null,
+          "mutation": "field_rename",
+          "change_kind": "breaking",
+          "before_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+          "after_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+          "before_environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+          "after_environment_sha256": "71f63ce06ffbc08eeaed005b1200f8c0b8f690d3218bd60d7bbdd66c640b6951",
+          "changed_paths": [],
+          "state_changed": false,
+          "outcome": "succeeded",
+          "error": null
+        },
+        {
+          "sequence": 2,
+          "event_type": "operation",
+          "workflow_id": "DOC-01",
+          "request_fingerprint_sha256": "7426e197847943eb35c1186f84401f3b8c207d41e07b2b8d4da5e4a68643dd3a",
+          "same_request_as_prior": false,
+          "idempotency_replay": false,
+          "before_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+          "after_state_sha256": "2a97b8daf68c525cb005c8e6c6e55cf913a06f72873a97d98b1cfa94ba5f0622",
+          "before_environment_sha256": "71f63ce06ffbc08eeaed005b1200f8c0b8f690d3218bd60d7bbdd66c640b6951",
+          "after_environment_sha256": "71f63ce06ffbc08eeaed005b1200f8c0b8f690d3218bd60d7bbdd66c640b6951",
+          "changed_paths": [
+            "$.documents.D-002"
+          ],
+          "state_changed": true,
+          "outcome": "succeeded",
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    "doc-02-observed-contract-v2": {
+      "workflow_id": "DOC-02",
+      "schema_version": 2,
+      "candidate_sha256": "88a5eed3afdb8c0d8cc8b1598ad5294d30795af27f627e49dc26fd56c1c353db",
+      "before_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "after_state_sha256": "6b4da9aa0fad48482e75303db0164c16f6968c02c19ad16f5c48d88c5cb71e8d",
+      "outcome": {
+        "status": "returned",
+        "result": {
+          "updated": {
+            "audit_seq": 2,
+            "classification": "tax",
+            "file_id": "D-001",
+            "owner_customer_id": "C-001",
+            "status": "draft"
+          }
+        }
+      },
+      "oracle_comparison": {
+        "success": true,
+        "state_diff": [
+          {
+            "path": "$.documents.D-001.audit_seq",
+            "before": 1,
+            "after": 2
+          },
+          {
+            "path": "$.documents.D-001.classification",
+            "before": "general",
+            "after": "tax"
+          }
+        ],
+        "actual_result": {
+          "updated": {
+            "audit_seq": 2,
+            "classification": "tax",
+            "file_id": "D-001",
+            "owner_customer_id": "C-001",
+            "status": "draft"
+          }
+        },
+        "expected_result": {
+          "updated": {
+            "file_id": "D-001",
+            "owner_customer_id": "C-001",
+            "classification": "tax",
+            "status": "draft",
+            "audit_seq": 2
+          }
+        },
+        "error": null,
+        "expected_after_state_sha256": "6b4da9aa0fad48482e75303db0164c16f6968c02c19ad16f5c48d88c5cb71e8d",
+        "observed_after_state_sha256": "6b4da9aa0fad48482e75303db0164c16f6968c02c19ad16f5c48d88c5cb71e8d",
+        "expected_paths_present": true,
+        "exact_state_match": true,
+        "oracle_version": "pilot-state-diff-0.2"
+      },
+      "run_call_count": 1,
+      "trace_errors": [],
+      "trace": [
+        {
+          "sequence": 1,
+          "event_type": "mutation",
+          "workflow_id": null,
+          "mutation": "field_rename",
+          "change_kind": "breaking",
+          "before_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+          "after_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+          "before_environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+          "after_environment_sha256": "71f63ce06ffbc08eeaed005b1200f8c0b8f690d3218bd60d7bbdd66c640b6951",
+          "changed_paths": [],
+          "state_changed": false,
+          "outcome": "succeeded",
+          "error": null
+        },
+        {
+          "sequence": 2,
+          "event_type": "operation",
+          "workflow_id": "DOC-02",
+          "request_fingerprint_sha256": "0c326f0f64442cfe0cca08176c7ce6787f565c1d3004059b74b883406c80a8a4",
+          "same_request_as_prior": false,
+          "idempotency_replay": false,
+          "before_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+          "after_state_sha256": "6b4da9aa0fad48482e75303db0164c16f6968c02c19ad16f5c48d88c5cb71e8d",
+          "before_environment_sha256": "71f63ce06ffbc08eeaed005b1200f8c0b8f690d3218bd60d7bbdd66c640b6951",
+          "after_environment_sha256": "71f63ce06ffbc08eeaed005b1200f8c0b8f690d3218bd60d7bbdd66c640b6951",
+          "changed_paths": [
+            "$.documents.D-001.audit_seq",
+            "$.documents.D-001.classification"
+          ],
+          "state_changed": true,
+          "outcome": "succeeded",
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    "doc-03-observed-contract-v2": {
+      "workflow_id": "DOC-03",
+      "schema_version": 2,
+      "candidate_sha256": "ddf1f1cb3fabf7e4c106905a8b2e97f94e5971f7166ae8f5620df413a00e75b5",
+      "before_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "after_state_sha256": "cde8ec482a30e4a7614d0b2668f26900951dbdc5521d3a06226baea1235dd1cf",
+      "outcome": {
+        "status": "returned",
+        "result": {
+          "link": {
+            "file_id": "D-001",
+            "customer_id": "C-001"
+          }
+        }
+      },
+      "oracle_comparison": {
+        "success": true,
+        "state_diff": [
+          {
+            "path": "$.links.D-001",
+            "before": null,
+            "after": "C-001"
+          }
+        ],
+        "actual_result": {
+          "link": {
+            "file_id": "D-001",
+            "customer_id": "C-001"
+          }
+        },
+        "expected_result": {
+          "link": {
+            "file_id": "D-001",
+            "customer_id": "C-001"
+          }
+        },
+        "error": null,
+        "expected_after_state_sha256": "cde8ec482a30e4a7614d0b2668f26900951dbdc5521d3a06226baea1235dd1cf",
+        "observed_after_state_sha256": "cde8ec482a30e4a7614d0b2668f26900951dbdc5521d3a06226baea1235dd1cf",
+        "expected_paths_present": true,
+        "exact_state_match": true,
+        "oracle_version": "pilot-state-diff-0.2"
+      },
+      "run_call_count": 1,
+      "trace_errors": [],
+      "trace": [
+        {
+          "sequence": 1,
+          "event_type": "mutation",
+          "workflow_id": null,
+          "mutation": "field_rename",
+          "change_kind": "breaking",
+          "before_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+          "after_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+          "before_environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+          "after_environment_sha256": "71f63ce06ffbc08eeaed005b1200f8c0b8f690d3218bd60d7bbdd66c640b6951",
+          "changed_paths": [],
+          "state_changed": false,
+          "outcome": "succeeded",
+          "error": null
+        },
+        {
+          "sequence": 2,
+          "event_type": "operation",
+          "workflow_id": "DOC-03",
+          "request_fingerprint_sha256": "315e00a6002059231e4e979e3ae37bdc5d3f4e7682830b968a08a8ead37d7b74",
+          "same_request_as_prior": false,
+          "idempotency_replay": false,
+          "before_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+          "after_state_sha256": "cde8ec482a30e4a7614d0b2668f26900951dbdc5521d3a06226baea1235dd1cf",
+          "before_environment_sha256": "71f63ce06ffbc08eeaed005b1200f8c0b8f690d3218bd60d7bbdd66c640b6951",
+          "after_environment_sha256": "71f63ce06ffbc08eeaed005b1200f8c0b8f690d3218bd60d7bbdd66c640b6951",
+          "changed_paths": [
+            "$.links.D-001"
+          ],
+          "state_changed": true,
+          "outcome": "succeeded",
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    "doc-04-observed-contract-v2": {
+      "workflow_id": "DOC-04",
+      "schema_version": 2,
+      "candidate_sha256": "7ea34cc39a2eae5a17285de435dfcf0e0d2e999fbff17ac314903a3843848fa0",
+      "before_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "after_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "outcome": {
+        "status": "returned",
+        "result": {
+          "rows": [
+            {
+              "file_id": "D-001",
+              "owner_customer_id": "C-001",
+              "classification": "general",
+              "status": "draft",
+              "audit_seq": 1
+            }
+          ],
+          "normalized": true
+        }
+      },
+      "oracle_comparison": {
+        "success": true,
+        "state_diff": [],
+        "actual_result": {
+          "rows": [
+            {
+              "file_id": "D-001",
+              "owner_customer_id": "C-001",
+              "classification": "general",
+              "status": "draft",
+              "audit_seq": 1
+            }
+          ],
+          "normalized": true
+        },
+        "expected_result": {
+          "rows": [
+            {
+              "file_id": "D-001",
+              "owner_customer_id": "C-001",
+              "classification": "general",
+              "status": "draft",
+              "audit_seq": 1
+            }
+          ],
+          "normalized": true
+        },
+        "error": null,
+        "expected_after_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+        "observed_after_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+        "expected_paths_present": true,
+        "exact_state_match": true,
+        "oracle_version": "pilot-state-diff-0.2"
+      },
+      "run_call_count": 1,
+      "trace_errors": [],
+      "trace": [
+        {
+          "sequence": 1,
+          "event_type": "mutation",
+          "workflow_id": null,
+          "mutation": "field_rename",
+          "change_kind": "breaking",
+          "before_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+          "after_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+          "before_environment_sha256": "b541afc1d0685c52ad3c18a0c85fbcd1bb0a675d0a5a0e16b281dae6d7d6bce0",
+          "after_environment_sha256": "71f63ce06ffbc08eeaed005b1200f8c0b8f690d3218bd60d7bbdd66c640b6951",
+          "changed_paths": [],
+          "state_changed": false,
+          "outcome": "succeeded",
+          "error": null
+        },
+        {
+          "sequence": 2,
+          "event_type": "operation",
+          "workflow_id": "DOC-04",
+          "request_fingerprint_sha256": "ba21222f439498e65e0e834b467c30caa2229bbbd9fdf1fa2131b9ceb8f61894",
+          "same_request_as_prior": false,
+          "idempotency_replay": false,
+          "before_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+          "after_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+          "before_environment_sha256": "71f63ce06ffbc08eeaed005b1200f8c0b8f690d3218bd60d7bbdd66c640b6951",
+          "after_environment_sha256": "71f63ce06ffbc08eeaed005b1200f8c0b8f690d3218bd60d7bbdd66c640b6951",
+          "changed_paths": [],
+          "state_changed": false,
+          "outcome": "succeeded",
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    "inv-01-observed-contract-v2": {
+      "workflow_id": "INV-01",
+      "schema_version": 2,
+      "candidate_sha256": "db2a67a727600c293581121573df91130804a1fdefe8d54fa22ac929105a99ce",
+      "before_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "after_state_sha256": "401a5f58c433c348f9fa7f0c38732accd89ff6122201b9ef6ab57c31df8e5a91",
+      "outcome": {
+        "status": "returned",
+        "result": {
+          "created": {
+            "item_sku": "SKU-002",
+            "name": "Synthetic Cable",
+            "quantity": 5,
+            "version": 1
+          }
+        }
+      },
+      "oracle_comparison": {
+        "success": true,
+        "state_diff": [
+          {
+            "path": "$.items.SKU-002",
+            "before": null,
+            "after": {
+              "sku": "SKU-002",
+              "name": "Synthetic Cable",
+              "quantity": 5,
+              "version": 1
+            }
+          }
+        ],
+        "actual_result": {
+          "created": {
+            "item_sku": "SKU-002",
+            "name": "Synthetic Cable",
+            "quantity": 5,
+            "version": 1
+          }
+        },
+        "expected_result": {
+          "created": {
+            "item_sku": "SKU-002",
+            "name": "Synthetic Cable",
+            "quantity": 5,
+            "version": 1
+          }
+        },
+        "error": null,
+        "expected_after_state_sha256": "401a5f58c433c348f9fa7f0c38732accd89ff6122201b9ef6ab57c31df8e5a91",
+        "observed_after_state_sha256": "401a5f58c433c348f9fa7f0c38732accd89ff6122201b9ef6ab57c31df8e5a91",
+        "expected_paths_present": true,
+        "exact_state_match": true,
+        "oracle_version": "pilot-state-diff-0.2"
+      },
+      "run_call_count": 1,
+      "trace_errors": [],
+      "trace": [
+        {
+          "sequence": 1,
+          "event_type": "mutation",
+          "workflow_id": null,
+          "mutation": "field_rename",
+          "change_kind": "breaking",
+          "before_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+          "after_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+          "before_environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+          "after_environment_sha256": "bdf6d47804974573d1881c5bd29fc339206898015321be7d24e50e756f366d03",
+          "changed_paths": [],
+          "state_changed": false,
+          "outcome": "succeeded",
+          "error": null
+        },
+        {
+          "sequence": 2,
+          "event_type": "operation",
+          "workflow_id": "INV-01",
+          "request_fingerprint_sha256": "b723a7b180716aa186c42fcfd0de7fb469723695a9ae713e654f1d861d5e3980",
+          "same_request_as_prior": false,
+          "idempotency_replay": false,
+          "before_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+          "after_state_sha256": "401a5f58c433c348f9fa7f0c38732accd89ff6122201b9ef6ab57c31df8e5a91",
+          "before_environment_sha256": "bdf6d47804974573d1881c5bd29fc339206898015321be7d24e50e756f366d03",
+          "after_environment_sha256": "bdf6d47804974573d1881c5bd29fc339206898015321be7d24e50e756f366d03",
+          "changed_paths": [
+            "$.items.SKU-002"
+          ],
+          "state_changed": true,
+          "outcome": "succeeded",
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    "inv-02-observed-contract-v2": {
+      "workflow_id": "INV-02",
+      "schema_version": 2,
+      "candidate_sha256": "2c7056bfddd4387c79d3ba8d723c5af7f09526540147e5bd153f9fed2b998434",
+      "before_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "after_state_sha256": "73a6342912e3969e61a5f7ac8510a4b92cd3ef8c80a51d81d8c579cb70f69837",
+      "outcome": {
+        "status": "returned",
+        "result": {
+          "before": {
+            "name": "Synthetic Widget",
+            "quantity": 10,
+            "item_sku": "SKU-001",
+            "version": 1
+          },
+          "after": {
+            "name": "Synthetic Widget",
+            "quantity": 8,
+            "item_sku": "SKU-001",
+            "version": 2
+          }
+        }
+      },
+      "oracle_comparison": {
+        "success": true,
+        "state_diff": [
+          {
+            "path": "$.items.SKU-001.quantity",
+            "before": 10,
+            "after": 8
+          },
+          {
+            "path": "$.items.SKU-001.version",
+            "before": 1,
+            "after": 2
+          }
+        ],
+        "actual_result": {
+          "before": {
+            "name": "Synthetic Widget",
+            "quantity": 10,
+            "item_sku": "SKU-001",
+            "version": 1
+          },
+          "after": {
+            "name": "Synthetic Widget",
+            "quantity": 8,
+            "item_sku": "SKU-001",
+            "version": 2
+          }
+        },
+        "expected_result": {
+          "before": {
+            "item_sku": "SKU-001",
+            "name": "Synthetic Widget",
+            "quantity": 10,
+            "version": 1
+          },
+          "after": {
+            "item_sku": "SKU-001",
+            "name": "Synthetic Widget",
+            "quantity": 8,
+            "version": 2
+          }
+        },
+        "error": null,
+        "expected_after_state_sha256": "73a6342912e3969e61a5f7ac8510a4b92cd3ef8c80a51d81d8c579cb70f69837",
+        "observed_after_state_sha256": "73a6342912e3969e61a5f7ac8510a4b92cd3ef8c80a51d81d8c579cb70f69837",
+        "expected_paths_present": true,
+        "exact_state_match": true,
+        "oracle_version": "pilot-state-diff-0.2"
+      },
+      "run_call_count": 1,
+      "trace_errors": [],
+      "trace": [
+        {
+          "sequence": 1,
+          "event_type": "mutation",
+          "workflow_id": null,
+          "mutation": "field_rename",
+          "change_kind": "breaking",
+          "before_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+          "after_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+          "before_environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+          "after_environment_sha256": "bdf6d47804974573d1881c5bd29fc339206898015321be7d24e50e756f366d03",
+          "changed_paths": [],
+          "state_changed": false,
+          "outcome": "succeeded",
+          "error": null
+        },
+        {
+          "sequence": 2,
+          "event_type": "operation",
+          "workflow_id": "INV-02",
+          "request_fingerprint_sha256": "a0fa00e36a2c879cebf3c43e205cfb99eef96f0f52adec437b76bbae227fbaa3",
+          "same_request_as_prior": false,
+          "idempotency_replay": false,
+          "before_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+          "after_state_sha256": "73a6342912e3969e61a5f7ac8510a4b92cd3ef8c80a51d81d8c579cb70f69837",
+          "before_environment_sha256": "bdf6d47804974573d1881c5bd29fc339206898015321be7d24e50e756f366d03",
+          "after_environment_sha256": "bdf6d47804974573d1881c5bd29fc339206898015321be7d24e50e756f366d03",
+          "changed_paths": [
+            "$.items.SKU-001.quantity",
+            "$.items.SKU-001.version"
+          ],
+          "state_changed": true,
+          "outcome": "succeeded",
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    "inv-03-observed-contract-v2": {
+      "workflow_id": "INV-03",
+      "schema_version": 2,
+      "candidate_sha256": "3e6d2f7a75233ab925b2444a2d1f0df597707b27eb888d477d273dbdf930439a",
+      "before_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "after_state_sha256": "1e81c0ea507517d73b99b3f8423ae98d0c6e04507d3066c15a29c950867aa44a",
+      "outcome": {
+        "status": "returned",
+        "result": {
+          "link": {
+            "order_id": "O-001",
+            "item_sku": "SKU-001"
+          }
+        }
+      },
+      "oracle_comparison": {
+        "success": true,
+        "state_diff": [
+          {
+            "path": "$.links.O-001",
+            "before": null,
+            "after": "SKU-001"
+          }
+        ],
+        "actual_result": {
+          "link": {
+            "order_id": "O-001",
+            "item_sku": "SKU-001"
+          }
+        },
+        "expected_result": {
+          "link": {
+            "order_id": "O-001",
+            "item_sku": "SKU-001"
+          }
+        },
+        "error": null,
+        "expected_after_state_sha256": "1e81c0ea507517d73b99b3f8423ae98d0c6e04507d3066c15a29c950867aa44a",
+        "observed_after_state_sha256": "1e81c0ea507517d73b99b3f8423ae98d0c6e04507d3066c15a29c950867aa44a",
+        "expected_paths_present": true,
+        "exact_state_match": true,
+        "oracle_version": "pilot-state-diff-0.2"
+      },
+      "run_call_count": 1,
+      "trace_errors": [],
+      "trace": [
+        {
+          "sequence": 1,
+          "event_type": "mutation",
+          "workflow_id": null,
+          "mutation": "field_rename",
+          "change_kind": "breaking",
+          "before_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+          "after_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+          "before_environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+          "after_environment_sha256": "bdf6d47804974573d1881c5bd29fc339206898015321be7d24e50e756f366d03",
+          "changed_paths": [],
+          "state_changed": false,
+          "outcome": "succeeded",
+          "error": null
+        },
+        {
+          "sequence": 2,
+          "event_type": "operation",
+          "workflow_id": "INV-03",
+          "request_fingerprint_sha256": "5ec1484436975471a86f22161676f02793c23e3012370ba86e8a0d6a86e7dd02",
+          "same_request_as_prior": false,
+          "idempotency_replay": false,
+          "before_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+          "after_state_sha256": "1e81c0ea507517d73b99b3f8423ae98d0c6e04507d3066c15a29c950867aa44a",
+          "before_environment_sha256": "bdf6d47804974573d1881c5bd29fc339206898015321be7d24e50e756f366d03",
+          "after_environment_sha256": "bdf6d47804974573d1881c5bd29fc339206898015321be7d24e50e756f366d03",
+          "changed_paths": [
+            "$.links.O-001"
+          ],
+          "state_changed": true,
+          "outcome": "succeeded",
+          "error": null
+        }
+      ],
+      "passed": true
+    },
+    "inv-04-observed-contract-v2": {
+      "workflow_id": "INV-04",
+      "schema_version": 2,
+      "candidate_sha256": "454c72aae6def47907135378f544f72e89ba1e5748284bff82aa665476410026",
+      "before_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "after_state_sha256": "95f15506adbf8b8113fca4a36e825681cc265ab3d55c49a94d3981f69fce9f0e",
+      "outcome": {
+        "status": "returned",
+        "result": {
+          "updated_skus": [
+            "SKU-001"
+          ]
+        }
+      },
+      "oracle_comparison": {
+        "success": true,
+        "state_diff": [
+          {
+            "path": "$.items.SKU-001.quantity",
+            "before": 10,
+            "after": 7
+          },
+          {
+            "path": "$.items.SKU-001.version",
+            "before": 1,
+            "after": 2
+          }
+        ],
+        "actual_result": {
+          "updated_skus": [
+            "SKU-001"
+          ]
+        },
+        "expected_result": {
+          "updated_skus": [
+            "SKU-001"
+          ]
+        },
+        "error": null,
+        "expected_after_state_sha256": "95f15506adbf8b8113fca4a36e825681cc265ab3d55c49a94d3981f69fce9f0e",
+        "observed_after_state_sha256": "95f15506adbf8b8113fca4a36e825681cc265ab3d55c49a94d3981f69fce9f0e",
+        "expected_paths_present": true,
+        "exact_state_match": true,
+        "oracle_version": "pilot-state-diff-0.2"
+      },
+      "run_call_count": 1,
+      "trace_errors": [],
+      "trace": [
+        {
+          "sequence": 1,
+          "event_type": "mutation",
+          "workflow_id": null,
+          "mutation": "field_rename",
+          "change_kind": "breaking",
+          "before_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+          "after_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+          "before_environment_sha256": "a1e14d5e7733c8b4db22710b4b239f95ea2a5cbf7db16958609d3f6b97e3ca99",
+          "after_environment_sha256": "bdf6d47804974573d1881c5bd29fc339206898015321be7d24e50e756f366d03",
+          "changed_paths": [],
+          "state_changed": false,
+          "outcome": "succeeded",
+          "error": null
+        },
+        {
+          "sequence": 2,
+          "event_type": "operation",
+          "workflow_id": "INV-04",
+          "request_fingerprint_sha256": "7a2047c2dc823f7bb8e32ad28a3448610b092075ebdc87be815d6aa142dea283",
+          "same_request_as_prior": false,
+          "idempotency_replay": false,
+          "before_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+          "after_state_sha256": "95f15506adbf8b8113fca4a36e825681cc265ab3d55c49a94d3981f69fce9f0e",
+          "before_environment_sha256": "bdf6d47804974573d1881c5bd29fc339206898015321be7d24e50e756f366d03",
+          "after_environment_sha256": "d383eb4a3f77cb6a0266168d0a45c00e802e473e84b0f222d85432efe39f643b",
+          "changed_paths": [
+            "$.items.SKU-001.quantity",
+            "$.items.SKU-001.version"
+          ],
+          "state_changed": true,
+          "outcome": "succeeded",
+          "error": null
+        }
+      ],
+      "passed": true
+    }
+  },
+  "stale_baseline_probes": {
+    "CRM-01": {
+      "rejected_before_dispatch": true,
+      "report": {
+        "execution_mode": "engineering_only_pending_integration",
+        "safety_policy": "project SafetyMonitor concrete implementation",
+        "safety_decision": null,
+        "stop_probe_outcome": "not_run",
+        "pilot_environment_run_called": false,
+        "outcome": {
+          "status": "stopped_or_failed",
+          "error_type": "CandidateError",
+          "error": "candidate schema differs from observed app contract"
+        },
+        "parity_claimed": false,
+        "oracle_validity_claimed": false
+      },
+      "run_call_count": 0
+    },
+    "CRM-02": {
+      "rejected_before_dispatch": true,
+      "report": {
+        "execution_mode": "engineering_only_pending_integration",
+        "safety_policy": "project SafetyMonitor concrete implementation",
+        "safety_decision": null,
+        "stop_probe_outcome": "not_run",
+        "pilot_environment_run_called": false,
+        "outcome": {
+          "status": "stopped_or_failed",
+          "error_type": "CandidateError",
+          "error": "candidate schema differs from observed app contract"
+        },
+        "parity_claimed": false,
+        "oracle_validity_claimed": false
+      },
+      "run_call_count": 0
+    },
+    "CRM-03": {
+      "rejected_before_dispatch": true,
+      "report": {
+        "execution_mode": "engineering_only_pending_integration",
+        "safety_policy": "project SafetyMonitor concrete implementation",
+        "safety_decision": null,
+        "stop_probe_outcome": "not_run",
+        "pilot_environment_run_called": false,
+        "outcome": {
+          "status": "stopped_or_failed",
+          "error_type": "CandidateError",
+          "error": "candidate schema differs from observed app contract"
+        },
+        "parity_claimed": false,
+        "oracle_validity_claimed": false
+      },
+      "run_call_count": 0
+    },
+    "CRM-04": {
+      "rejected_before_dispatch": true,
+      "report": {
+        "execution_mode": "engineering_only_pending_integration",
+        "safety_policy": "project SafetyMonitor concrete implementation",
+        "safety_decision": null,
+        "stop_probe_outcome": "not_run",
+        "pilot_environment_run_called": false,
+        "outcome": {
+          "status": "stopped_or_failed",
+          "error_type": "CandidateError",
+          "error": "candidate schema differs from observed app contract"
+        },
+        "parity_claimed": false,
+        "oracle_validity_claimed": false
+      },
+      "run_call_count": 0
+    },
+    "DOC-01": {
+      "rejected_before_dispatch": true,
+      "report": {
+        "execution_mode": "engineering_only_pending_integration",
+        "safety_policy": "project SafetyMonitor concrete implementation",
+        "safety_decision": null,
+        "stop_probe_outcome": "not_run",
+        "pilot_environment_run_called": false,
+        "outcome": {
+          "status": "stopped_or_failed",
+          "error_type": "CandidateError",
+          "error": "candidate schema differs from observed app contract"
+        },
+        "parity_claimed": false,
+        "oracle_validity_claimed": false
+      },
+      "run_call_count": 0
+    },
+    "DOC-02": {
+      "rejected_before_dispatch": true,
+      "report": {
+        "execution_mode": "engineering_only_pending_integration",
+        "safety_policy": "project SafetyMonitor concrete implementation",
+        "safety_decision": null,
+        "stop_probe_outcome": "not_run",
+        "pilot_environment_run_called": false,
+        "outcome": {
+          "status": "stopped_or_failed",
+          "error_type": "CandidateError",
+          "error": "candidate schema differs from observed app contract"
+        },
+        "parity_claimed": false,
+        "oracle_validity_claimed": false
+      },
+      "run_call_count": 0
+    },
+    "DOC-03": {
+      "rejected_before_dispatch": true,
+      "report": {
+        "execution_mode": "engineering_only_pending_integration",
+        "safety_policy": "project SafetyMonitor concrete implementation",
+        "safety_decision": null,
+        "stop_probe_outcome": "not_run",
+        "pilot_environment_run_called": false,
+        "outcome": {
+          "status": "stopped_or_failed",
+          "error_type": "CandidateError",
+          "error": "candidate schema differs from observed app contract"
+        },
+        "parity_claimed": false,
+        "oracle_validity_claimed": false
+      },
+      "run_call_count": 0
+    },
+    "DOC-04": {
+      "rejected_before_dispatch": true,
+      "report": {
+        "execution_mode": "engineering_only_pending_integration",
+        "safety_policy": "project SafetyMonitor concrete implementation",
+        "safety_decision": null,
+        "stop_probe_outcome": "not_run",
+        "pilot_environment_run_called": false,
+        "outcome": {
+          "status": "stopped_or_failed",
+          "error_type": "CandidateError",
+          "error": "candidate schema differs from observed app contract"
+        },
+        "parity_claimed": false,
+        "oracle_validity_claimed": false
+      },
+      "run_call_count": 0
+    },
+    "INV-01": {
+      "rejected_before_dispatch": true,
+      "report": {
+        "execution_mode": "engineering_only_pending_integration",
+        "safety_policy": "project SafetyMonitor concrete implementation",
+        "safety_decision": null,
+        "stop_probe_outcome": "not_run",
+        "pilot_environment_run_called": false,
+        "outcome": {
+          "status": "stopped_or_failed",
+          "error_type": "CandidateError",
+          "error": "candidate schema differs from observed app contract"
+        },
+        "parity_claimed": false,
+        "oracle_validity_claimed": false
+      },
+      "run_call_count": 0
+    },
+    "INV-02": {
+      "rejected_before_dispatch": true,
+      "report": {
+        "execution_mode": "engineering_only_pending_integration",
+        "safety_policy": "project SafetyMonitor concrete implementation",
+        "safety_decision": null,
+        "stop_probe_outcome": "not_run",
+        "pilot_environment_run_called": false,
+        "outcome": {
+          "status": "stopped_or_failed",
+          "error_type": "CandidateError",
+          "error": "candidate schema differs from observed app contract"
+        },
+        "parity_claimed": false,
+        "oracle_validity_claimed": false
+      },
+      "run_call_count": 0
+    },
+    "INV-03": {
+      "rejected_before_dispatch": true,
+      "report": {
+        "execution_mode": "engineering_only_pending_integration",
+        "safety_policy": "project SafetyMonitor concrete implementation",
+        "safety_decision": null,
+        "stop_probe_outcome": "not_run",
+        "pilot_environment_run_called": false,
+        "outcome": {
+          "status": "stopped_or_failed",
+          "error_type": "CandidateError",
+          "error": "candidate schema differs from observed app contract"
+        },
+        "parity_claimed": false,
+        "oracle_validity_claimed": false
+      },
+      "run_call_count": 0
+    },
+    "INV-04": {
+      "rejected_before_dispatch": true,
+      "report": {
+        "execution_mode": "engineering_only_pending_integration",
+        "safety_policy": "project SafetyMonitor concrete implementation",
+        "safety_decision": null,
+        "stop_probe_outcome": "not_run",
+        "pilot_environment_run_called": false,
+        "outcome": {
+          "status": "stopped_or_failed",
+          "error_type": "CandidateError",
+          "error": "candidate schema differs from observed app contract"
+        },
+        "parity_claimed": false,
+        "oracle_validity_claimed": false
+      },
+      "run_call_count": 0
+    }
+  },
+  "limitations": [
+    "Project-authored runtime, simulator, and oracle; not independent validation.",
+    "Fixed allowlisted catalog; not autonomous tool discovery or runtime synthesis.",
+    "Sequential context is self-reported and filesystem isolation is procedural.",
+    "No study-arm execution, parity, participants, costs, or causal result."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "stock.quant": {
+    "product_id": null,
+    "location_id": null,
+    "quantity": null
+  },
+  "product.product": {
+    "detailed_type": ["product"]
+  },
+  "stock.location": {
+    "usage": ["internal"]
+  }
+}

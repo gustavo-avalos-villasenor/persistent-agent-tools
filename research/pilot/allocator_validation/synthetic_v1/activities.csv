@@ -1,0 +1,2 @@
+activity_id,attempt_id,participant_code,role_code,artifact_version,activity_code,start_utc,stop_utc,active_minutes,interruption_reason_code,observer_or_logger,participant_confirmed_boolean,ethics_determination_id,notes_redacted
+act1,a1,p1,operator,v1,operation,2026-01-01T09:00:00Z,2026-01-01T09:05:00Z,5,,,,,

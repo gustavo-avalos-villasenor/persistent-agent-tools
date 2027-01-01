@@ -1,0 +1,10 @@
+{
+  "authorization": "synthetic task-scoped permission; no real credentials",
+  "backend": "in-process-json-simulator",
+  "model_calls": "none",
+  "network": "none",
+  "oracle_access_by_adapter": false,
+  "profile_id": "local-pipeline-smoke-v1",
+  "retry_count": 0,
+  "study_costs_or_latency_measured": false
+}

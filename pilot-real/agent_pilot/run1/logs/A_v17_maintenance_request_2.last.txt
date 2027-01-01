@@ -1,0 +1,5 @@
+I couldn’t create the request because three equipment records match **Samsung Monitor 15"**, and the request doesn’t identify which one to use. Their serial numbers are `MT/122/11112222`, `MT/125/22778837`, and `MT/127/18291018`.
+
+Which monitor should I use?
+
+{"result": null}

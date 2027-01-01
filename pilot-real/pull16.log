@@ -1,0 +1,44 @@
+16.0: Pulling from library/odoo
+456a3213e1b1: Pulling fs layer
+a59752bccf5a: Pulling fs layer
+c2d0e51c2d18: Pulling fs layer
+1868e5257880: Pulling fs layer
+7584aa22f9f7: Pulling fs layer
+c19ed431de01: Pulling fs layer
+18ab8b9bc7a9: Pulling fs layer
+422b6a98c439: Pulling fs layer
+cd352db127f3: Pulling fs layer
+1868e5257880: Waiting
+7584aa22f9f7: Waiting
+c19ed431de01: Waiting
+18ab8b9bc7a9: Waiting
+422b6a98c439: Waiting
+cd352db127f3: Waiting
+c2d0e51c2d18: Verifying Checksum
+c2d0e51c2d18: Download complete
+456a3213e1b1: Download complete
+1868e5257880: Download complete
+c19ed431de01: Verifying Checksum
+c19ed431de01: Download complete
+18ab8b9bc7a9: Verifying Checksum
+18ab8b9bc7a9: Download complete
+456a3213e1b1: Pull complete
+422b6a98c439: Verifying Checksum
+422b6a98c439: Download complete
+cd352db127f3: Verifying Checksum
+cd352db127f3: Download complete
+7584aa22f9f7: Verifying Checksum
+7584aa22f9f7: Download complete
+a59752bccf5a: Verifying Checksum
+a59752bccf5a: Download complete
+a59752bccf5a: Pull complete
+c2d0e51c2d18: Pull complete
+1868e5257880: Pull complete
+7584aa22f9f7: Pull complete
+c19ed431de01: Pull complete
+18ab8b9bc7a9: Pull complete
+422b6a98c439: Pull complete
+cd352db127f3: Pull complete
+Digest: sha256:0f36a5002a200bb1649771c2cb9403ca5392d7ac4bb23f9ad500b339df3f5a3a
+Status: Downloaded newer image for odoo:16.0
+docker.io/library/odoo:16.0

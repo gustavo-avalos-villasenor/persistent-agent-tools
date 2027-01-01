@@ -1,0 +1,51 @@
+{
+  "audit_version": "local-pilot-api-custodian-audit-1",
+  "scope": "post-freeze comparison to the project-authored task oracle; engineering only",
+  "input_sha256": {
+    "client_report.json": "674978c584d90f9ef4fd734b98bd2a39b39c5af7c79a2d95b83f8dfae2ff89b6",
+    "server_report.json": "f729979dd039ec9753ae40e7567e33721ccb46538624661b2b8756fbf524bef2",
+    "task_specs.json": "05e5a7a445f4b6e77008ff4e99d99c79fdda40e23434654613990dba0bb0f777",
+    "public_api_contracts.json": "a3772ce4b1943fd11615547f2775f54dfcea3b38cf2de8d12478d0bbe2e4a767",
+    "local_pilot_api.py": "956f921c88e44a61ff8faf18550467f83f0d068b1888cc5f424fbc21b5c5158b"
+  },
+  "valid_operation_comparisons": {
+    "CRM-04": {
+      "http_200_completed": true,
+      "result_exact_match_to_project_task_oracle": true,
+      "expected_completed_attempt_count": true,
+      "final_state_hash_matches_project_target": true,
+      "trace_valid": true,
+      "idempotent_replay_does_not_change_final_state": true
+    },
+    "INV-04": {
+      "http_200_completed": true,
+      "result_exact_match_to_project_task_oracle": true,
+      "expected_completed_attempt_count": true,
+      "final_state_hash_matches_project_target": true,
+      "trace_valid": true,
+      "idempotent_replay_does_not_change_final_state": true
+    }
+  },
+  "negative_boundary_checks": {
+    "stale_contract_rejected_with_unchanged_state": true,
+    "wrong_identifier_header_rejected_before_dispatch": true,
+    "extra_key_rejected_before_backend_dispatch": true,
+    "enum_violation_rejected_before_backend_dispatch": true,
+    "same_key_same_request_replayed_without_second_state_change": true,
+    "foreign_origin_rejected_before_attempt": true,
+    "client_report_excludes_evaluator_fields": true,
+    "server_report_claim_ineligible": true,
+    "all_server_trace_checks_empty": true,
+    "success_responses_match_published_schemas": true,
+    "error_responses_match_published_schema": true
+  },
+  "attempt_counts": {
+    "http_requests": 13,
+    "application_attempts": 7
+  },
+  "independent_oracle_review": false,
+  "study_arm_eligible": false,
+  "parity_assessed": false,
+  "passed": true,
+  "interpretation": "The synthetic JSON route and two API-channel operations match the project-authored outputs/state hashes; the same-key replay leaves state unchanged, and stale-version, malformed-payload, and Origin controls behave as specified. This is not independent validation, a B/C/D adapter, an A computer-use result, participant evidence, or parity assessment."
+}

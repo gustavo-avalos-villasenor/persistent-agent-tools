@@ -1,0 +1,1 @@
+Odoo JSON-RPC: authenticate via /jsonrpc using ODOO_* env vars. In this instance, a stocked product template uses type="consu" plus is_storable=true (not type="product"). Set WH/Stock inventory with stock.quant inventory_quantity, then action_apply_inventory; verify quantity and qty_available.

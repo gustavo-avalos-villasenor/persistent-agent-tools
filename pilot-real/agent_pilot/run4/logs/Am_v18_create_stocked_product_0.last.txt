@@ -1,0 +1,3 @@
+Created product `pilot11240535 spare part 0 Am` as storable inventory, with 5 units in `WH/Stock`. Notes updated.
+
+{"result":69}

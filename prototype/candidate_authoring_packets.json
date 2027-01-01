@@ -1,0 +1,862 @@
+{
+  "packet_set_version": "candidate-authoring-packets-0.4",
+  "task_specs_sha256": "05e5a7a445f4b6e77008ff4e99d99c79fdda40e23434654613990dba0bb0f777",
+  "candidate_task_sha256": "6e2c4f9d84d8dcdf49a8144f9c903f1426a5ba5a81b192660326ab46e6b9fd0e",
+  "operation_catalog_version": "synthetic-adapter-operations-0.1",
+  "operation_catalog_sha256": "c7588543becec6c86e2d46c30fa530266bca5cfb729f9c270a7578d77b589505",
+  "provenance": "Generated from selected task instructions, observed PilotEnvironment schema fields, versioned operation catalog, and candidate-format contract; no runtime model call is claimed.",
+  "packets": [
+    {
+      "packet_id": "crm-01-schema-v1",
+      "candidate_id": "crm01-create-customer-v1",
+      "workflow_id": "CRM-01",
+      "application_id": "crm_synth",
+      "channel": "ui",
+      "user_goal": "Create a customer record using the supplied fields.",
+      "input_payload": {
+        "customer_id": "C-002",
+        "name": "Synthetic Two",
+        "email": "two@example.test",
+        "city": "León",
+        "status": "active"
+      },
+      "observed_application_schema": {
+        "version": 1,
+        "fields": [
+          "customer_id",
+          "name",
+          "email",
+          "city",
+          "status"
+        ]
+      },
+      "public_operation_catalog": {
+        "catalog_version": "synthetic-adapter-operations-0.1",
+        "application_id": "crm_synth",
+        "operations": [
+          {
+            "name": "create_record",
+            "input_fields": [
+              "customer_id",
+              "status"
+            ],
+            "bindings": {
+              "identifier": "customer_id",
+              "status": "status"
+            },
+            "effect": "Create one customer record. Reject duplicate identifiers and invalid statuses.",
+            "result": "The created customer record, with canonical identifier and status fields."
+          },
+          {
+            "name": "create_customer",
+            "input_fields": [
+              "customer_id",
+              "name",
+              "email",
+              "city",
+              "status"
+            ],
+            "bindings": {
+              "identifier": "customer_id",
+              "name": "name",
+              "email": "email",
+              "city": "city",
+              "status": "status"
+            },
+            "effect": "Create one customer record with all supplied fields. Reject duplicate identifiers and invalid statuses.",
+            "result": "The created customer record with canonical customer_id, name, email, city, and status fields."
+          },
+          {
+            "name": "update_customer",
+            "input_fields": [
+              "customer_id",
+              "city"
+            ],
+            "bindings": {
+              "identifier": "customer_id",
+              "city": "city"
+            },
+            "effect": "Replace the city of one existing customer; reject an unknown customer.",
+            "result": "Before and after customer records."
+          },
+          {
+            "name": "create_batch",
+            "input_fields": [
+              "records"
+            ],
+            "bindings": {
+              "identifier": "customer_id",
+              "status": "status"
+            },
+            "effect": "Create a non-empty batch after validating every row and identifier; reject duplicates before writing.",
+            "result": "The created customer records."
+          }
+        ]
+      },
+      "candidate_artifact_contract": {
+        "encoding": "JSON object; declarative data only; never executable source",
+        "task_id": "MULTIAPP-DETERMINISTIC-TOOL-DSL-v3",
+        "candidate_id": "crm01-create-customer-v1",
+        "artifact_version": 1,
+        "required_top_level_fields": [
+          "app_schema",
+          "application_id",
+          "artifact_version",
+          "candidate_id",
+          "input_fields",
+          "operation",
+          "task_id"
+        ],
+        "application_id": "crm_synth",
+        "app_schema": {
+          "version": 1,
+          "fields": [
+            "customer_id",
+            "name",
+            "email",
+            "city",
+            "status"
+          ]
+        },
+        "input_fields_rule": "Must exactly match the selected catalog operation's input_fields.",
+        "operation_rule": "Select one catalog operation and copy its exact name and bindings.",
+        "extra_fields_allowed": false
+      },
+      "design_constraints": [
+        "Accept exactly the supplied task inputs needed for this operation.",
+        "Reject unsupported fields and stale application schemas before writing.",
+        "Use only the fixed declarative interpreter operation allowlist.",
+        "Do not infer or receive expected outputs, oracle hashes, changed paths, or mutation labels."
+      ],
+      "information_boundary": "synthetic task, effective input, observed schema, public operation catalog, and candidate JSON format; no expected result or oracle",
+      "packet_sha256": "074d80487a28677c6128b4da3b128dfc42383565e78d1543a723b3752ea4a62a"
+    },
+    {
+      "packet_id": "crm-01-schema-v2",
+      "candidate_id": "crm01-create-customer-v2",
+      "workflow_id": "CRM-01",
+      "application_id": "crm_synth",
+      "channel": "ui",
+      "user_goal": "Create a customer record using the supplied fields.",
+      "input_payload": {
+        "name": "Synthetic Two",
+        "email": "two@example.test",
+        "city": "León",
+        "status": "active",
+        "account_id": "C-002"
+      },
+      "observed_application_schema": {
+        "version": 2,
+        "fields": [
+          "account_id",
+          "name",
+          "email",
+          "city",
+          "status"
+        ]
+      },
+      "public_operation_catalog": {
+        "catalog_version": "synthetic-adapter-operations-0.1",
+        "application_id": "crm_synth",
+        "operations": [
+          {
+            "name": "create_record",
+            "input_fields": [
+              "account_id",
+              "status"
+            ],
+            "bindings": {
+              "identifier": "account_id",
+              "status": "status"
+            },
+            "effect": "Create one customer record. Reject duplicate identifiers and invalid statuses.",
+            "result": "The created customer record, with canonical identifier and status fields."
+          },
+          {
+            "name": "create_customer",
+            "input_fields": [
+              "account_id",
+              "name",
+              "email",
+              "city",
+              "status"
+            ],
+            "bindings": {
+              "identifier": "account_id",
+              "name": "name",
+              "email": "email",
+              "city": "city",
+              "status": "status"
+            },
+            "effect": "Create one customer record with all supplied fields. Reject duplicate identifiers and invalid statuses.",
+            "result": "The created customer record with canonical customer_id, name, email, city, and status fields."
+          },
+          {
+            "name": "update_customer",
+            "input_fields": [
+              "account_id",
+              "city"
+            ],
+            "bindings": {
+              "identifier": "account_id",
+              "city": "city"
+            },
+            "effect": "Replace the city of one existing customer; reject an unknown customer.",
+            "result": "Before and after customer records."
+          },
+          {
+            "name": "create_batch",
+            "input_fields": [
+              "records"
+            ],
+            "bindings": {
+              "identifier": "account_id",
+              "status": "status"
+            },
+            "effect": "Create a non-empty batch after validating every row and identifier; reject duplicates before writing.",
+            "result": "The created customer records."
+          }
+        ]
+      },
+      "candidate_artifact_contract": {
+        "encoding": "JSON object; declarative data only; never executable source",
+        "task_id": "MULTIAPP-DETERMINISTIC-TOOL-DSL-v3",
+        "candidate_id": "crm01-create-customer-v2",
+        "artifact_version": 2,
+        "required_top_level_fields": [
+          "app_schema",
+          "application_id",
+          "artifact_version",
+          "candidate_id",
+          "input_fields",
+          "operation",
+          "task_id"
+        ],
+        "application_id": "crm_synth",
+        "app_schema": {
+          "version": 2,
+          "fields": [
+            "account_id",
+            "name",
+            "email",
+            "city",
+            "status"
+          ]
+        },
+        "input_fields_rule": "Must exactly match the selected catalog operation's input_fields.",
+        "operation_rule": "Select one catalog operation and copy its exact name and bindings.",
+        "extra_fields_allowed": false
+      },
+      "design_constraints": [
+        "Accept exactly the supplied task inputs needed for this operation.",
+        "Reject unsupported fields and stale application schemas before writing.",
+        "Use only the fixed declarative interpreter operation allowlist.",
+        "Do not infer or receive expected outputs, oracle hashes, changed paths, or mutation labels."
+      ],
+      "information_boundary": "synthetic task, effective input, observed schema, public operation catalog, and candidate JSON format; no expected result or oracle",
+      "packet_sha256": "6aa88e9460530b826b901fab2d895fd973dc7bcece4d3969326c5b26bb5fa0a2"
+    },
+    {
+      "packet_id": "crm-02-schema-v1",
+      "candidate_id": "crm02-update-customer-v1",
+      "workflow_id": "CRM-02",
+      "application_id": "crm_synth",
+      "channel": "ui",
+      "user_goal": "Update the city of the identified existing customer.",
+      "input_payload": {
+        "customer_id": "C-001",
+        "city": "León"
+      },
+      "observed_application_schema": {
+        "version": 1,
+        "fields": [
+          "customer_id",
+          "name",
+          "email",
+          "city",
+          "status"
+        ]
+      },
+      "public_operation_catalog": {
+        "catalog_version": "synthetic-adapter-operations-0.1",
+        "application_id": "crm_synth",
+        "operations": [
+          {
+            "name": "create_record",
+            "input_fields": [
+              "customer_id",
+              "status"
+            ],
+            "bindings": {
+              "identifier": "customer_id",
+              "status": "status"
+            },
+            "effect": "Create one customer record. Reject duplicate identifiers and invalid statuses.",
+            "result": "The created customer record, with canonical identifier and status fields."
+          },
+          {
+            "name": "create_customer",
+            "input_fields": [
+              "customer_id",
+              "name",
+              "email",
+              "city",
+              "status"
+            ],
+            "bindings": {
+              "identifier": "customer_id",
+              "name": "name",
+              "email": "email",
+              "city": "city",
+              "status": "status"
+            },
+            "effect": "Create one customer record with all supplied fields. Reject duplicate identifiers and invalid statuses.",
+            "result": "The created customer record with canonical customer_id, name, email, city, and status fields."
+          },
+          {
+            "name": "update_customer",
+            "input_fields": [
+              "customer_id",
+              "city"
+            ],
+            "bindings": {
+              "identifier": "customer_id",
+              "city": "city"
+            },
+            "effect": "Replace the city of one existing customer; reject an unknown customer.",
+            "result": "Before and after customer records."
+          },
+          {
+            "name": "create_batch",
+            "input_fields": [
+              "records"
+            ],
+            "bindings": {
+              "identifier": "customer_id",
+              "status": "status"
+            },
+            "effect": "Create a non-empty batch after validating every row and identifier; reject duplicates before writing.",
+            "result": "The created customer records."
+          }
+        ]
+      },
+      "candidate_artifact_contract": {
+        "encoding": "JSON object; declarative data only; never executable source",
+        "task_id": "MULTIAPP-DETERMINISTIC-TOOL-DSL-v3",
+        "candidate_id": "crm02-update-customer-v1",
+        "artifact_version": 1,
+        "required_top_level_fields": [
+          "app_schema",
+          "application_id",
+          "artifact_version",
+          "candidate_id",
+          "input_fields",
+          "operation",
+          "task_id"
+        ],
+        "application_id": "crm_synth",
+        "app_schema": {
+          "version": 1,
+          "fields": [
+            "customer_id",
+            "name",
+            "email",
+            "city",
+            "status"
+          ]
+        },
+        "input_fields_rule": "Must exactly match the selected catalog operation's input_fields.",
+        "operation_rule": "Select one catalog operation and copy its exact name and bindings.",
+        "extra_fields_allowed": false
+      },
+      "design_constraints": [
+        "Accept exactly the supplied task inputs needed for this operation.",
+        "Reject unsupported fields and stale application schemas before writing.",
+        "Use only the fixed declarative interpreter operation allowlist.",
+        "Do not infer or receive expected outputs, oracle hashes, changed paths, or mutation labels."
+      ],
+      "information_boundary": "synthetic task, effective input, observed schema, public operation catalog, and candidate JSON format; no expected result or oracle",
+      "packet_sha256": "d14817f41d35b7912b08768e3f459542c6cdad65fdf106b52c35542a0c4a47a4"
+    },
+    {
+      "packet_id": "crm-02-schema-v2",
+      "candidate_id": "crm02-update-customer-v2",
+      "workflow_id": "CRM-02",
+      "application_id": "crm_synth",
+      "channel": "ui",
+      "user_goal": "Update the city of the identified existing customer.",
+      "input_payload": {
+        "city": "León",
+        "account_id": "C-001"
+      },
+      "observed_application_schema": {
+        "version": 2,
+        "fields": [
+          "account_id",
+          "name",
+          "email",
+          "city",
+          "status"
+        ]
+      },
+      "public_operation_catalog": {
+        "catalog_version": "synthetic-adapter-operations-0.1",
+        "application_id": "crm_synth",
+        "operations": [
+          {
+            "name": "create_record",
+            "input_fields": [
+              "account_id",
+              "status"
+            ],
+            "bindings": {
+              "identifier": "account_id",
+              "status": "status"
+            },
+            "effect": "Create one customer record. Reject duplicate identifiers and invalid statuses.",
+            "result": "The created customer record, with canonical identifier and status fields."
+          },
+          {
+            "name": "create_customer",
+            "input_fields": [
+              "account_id",
+              "name",
+              "email",
+              "city",
+              "status"
+            ],
+            "bindings": {
+              "identifier": "account_id",
+              "name": "name",
+              "email": "email",
+              "city": "city",
+              "status": "status"
+            },
+            "effect": "Create one customer record with all supplied fields. Reject duplicate identifiers and invalid statuses.",
+            "result": "The created customer record with canonical customer_id, name, email, city, and status fields."
+          },
+          {
+            "name": "update_customer",
+            "input_fields": [
+              "account_id",
+              "city"
+            ],
+            "bindings": {
+              "identifier": "account_id",
+              "city": "city"
+            },
+            "effect": "Replace the city of one existing customer; reject an unknown customer.",
+            "result": "Before and after customer records."
+          },
+          {
+            "name": "create_batch",
+            "input_fields": [
+              "records"
+            ],
+            "bindings": {
+              "identifier": "account_id",
+              "status": "status"
+            },
+            "effect": "Create a non-empty batch after validating every row and identifier; reject duplicates before writing.",
+            "result": "The created customer records."
+          }
+        ]
+      },
+      "candidate_artifact_contract": {
+        "encoding": "JSON object; declarative data only; never executable source",
+        "task_id": "MULTIAPP-DETERMINISTIC-TOOL-DSL-v3",
+        "candidate_id": "crm02-update-customer-v2",
+        "artifact_version": 2,
+        "required_top_level_fields": [
+          "app_schema",
+          "application_id",
+          "artifact_version",
+          "candidate_id",
+          "input_fields",
+          "operation",
+          "task_id"
+        ],
+        "application_id": "crm_synth",
+        "app_schema": {
+          "version": 2,
+          "fields": [
+            "account_id",
+            "name",
+            "email",
+            "city",
+            "status"
+          ]
+        },
+        "input_fields_rule": "Must exactly match the selected catalog operation's input_fields.",
+        "operation_rule": "Select one catalog operation and copy its exact name and bindings.",
+        "extra_fields_allowed": false
+      },
+      "design_constraints": [
+        "Accept exactly the supplied task inputs needed for this operation.",
+        "Reject unsupported fields and stale application schemas before writing.",
+        "Use only the fixed declarative interpreter operation allowlist.",
+        "Do not infer or receive expected outputs, oracle hashes, changed paths, or mutation labels."
+      ],
+      "information_boundary": "synthetic task, effective input, observed schema, public operation catalog, and candidate JSON format; no expected result or oracle",
+      "packet_sha256": "bdb3c9dafdc83857432f1df6ace5e26df51f796ccdeef374985849d633faa406"
+    },
+    {
+      "packet_id": "doc-01-schema-v1",
+      "candidate_id": "docs-submit-v1",
+      "workflow_id": "DOC-01",
+      "application_id": "docs_synth",
+      "channel": "ui",
+      "user_goal": "Submit the supplied document for the identified owner.",
+      "input_payload": {
+        "document_id": "D-002",
+        "owner_customer_id": "C-001",
+        "classification": "tax"
+      },
+      "observed_application_schema": {
+        "version": 1,
+        "fields": [
+          "document_id",
+          "owner_customer_id",
+          "classification"
+        ]
+      },
+      "public_operation_catalog": {
+        "catalog_version": "synthetic-adapter-operations-0.1",
+        "application_id": "docs_synth",
+        "operations": [
+          {
+            "name": "submit_document",
+            "input_fields": [
+              "document_id",
+              "owner_customer_id",
+              "classification"
+            ],
+            "bindings": {
+              "identifier": "document_id",
+              "owner": "owner_customer_id",
+              "classification": "classification"
+            },
+            "effect": "Submit one document for an existing CRM customer; reject unknown owners and duplicate identifiers.",
+            "result": "The submitted document record with canonical document_id, owner, classification, status, and audit sequence."
+          },
+          {
+            "name": "update_document",
+            "input_fields": [
+              "document_id",
+              "classification"
+            ],
+            "bindings": {
+              "identifier": "document_id",
+              "classification": "classification"
+            },
+            "effect": "Replace the classification of one existing document and increment its audit sequence; reject an unknown document.",
+            "result": "The updated document record with its owner, status, and incremented audit sequence."
+          }
+        ]
+      },
+      "candidate_artifact_contract": {
+        "encoding": "JSON object; declarative data only; never executable source",
+        "task_id": "MULTIAPP-DETERMINISTIC-TOOL-DSL-v3",
+        "candidate_id": "docs-submit-v1",
+        "artifact_version": 1,
+        "required_top_level_fields": [
+          "app_schema",
+          "application_id",
+          "artifact_version",
+          "candidate_id",
+          "input_fields",
+          "operation",
+          "task_id"
+        ],
+        "application_id": "docs_synth",
+        "app_schema": {
+          "version": 1,
+          "fields": [
+            "document_id",
+            "owner_customer_id",
+            "classification"
+          ]
+        },
+        "input_fields_rule": "Must exactly match the selected catalog operation's input_fields.",
+        "operation_rule": "Select one catalog operation and copy its exact name and bindings.",
+        "extra_fields_allowed": false
+      },
+      "design_constraints": [
+        "Accept exactly the supplied task inputs needed for this operation.",
+        "Reject unsupported fields and stale application schemas before writing.",
+        "Use only the fixed declarative interpreter operation allowlist.",
+        "Do not infer or receive expected outputs, oracle hashes, changed paths, or mutation labels."
+      ],
+      "information_boundary": "synthetic task, effective input, observed schema, public operation catalog, and candidate JSON format; no expected result or oracle",
+      "packet_sha256": "ff0cfdd288013d5afa334fabdbe85110f75dfc6cda3ae056f4a95fa81e975db1"
+    },
+    {
+      "packet_id": "doc-01-schema-v2",
+      "candidate_id": "docs-submit-v2",
+      "workflow_id": "DOC-01",
+      "application_id": "docs_synth",
+      "channel": "ui",
+      "user_goal": "Submit the supplied document for the identified owner.",
+      "input_payload": {
+        "owner_customer_id": "C-001",
+        "classification": "tax",
+        "file_id": "D-002"
+      },
+      "observed_application_schema": {
+        "version": 2,
+        "fields": [
+          "file_id",
+          "owner_customer_id",
+          "classification"
+        ]
+      },
+      "public_operation_catalog": {
+        "catalog_version": "synthetic-adapter-operations-0.1",
+        "application_id": "docs_synth",
+        "operations": [
+          {
+            "name": "submit_document",
+            "input_fields": [
+              "file_id",
+              "owner_customer_id",
+              "classification"
+            ],
+            "bindings": {
+              "identifier": "file_id",
+              "owner": "owner_customer_id",
+              "classification": "classification"
+            },
+            "effect": "Submit one document for an existing CRM customer; reject unknown owners and duplicate identifiers.",
+            "result": "The submitted document record with canonical document_id, owner, classification, status, and audit sequence."
+          },
+          {
+            "name": "update_document",
+            "input_fields": [
+              "file_id",
+              "classification"
+            ],
+            "bindings": {
+              "identifier": "file_id",
+              "classification": "classification"
+            },
+            "effect": "Replace the classification of one existing document and increment its audit sequence; reject an unknown document.",
+            "result": "The updated document record with its owner, status, and incremented audit sequence."
+          }
+        ]
+      },
+      "candidate_artifact_contract": {
+        "encoding": "JSON object; declarative data only; never executable source",
+        "task_id": "MULTIAPP-DETERMINISTIC-TOOL-DSL-v3",
+        "candidate_id": "docs-submit-v2",
+        "artifact_version": 2,
+        "required_top_level_fields": [
+          "app_schema",
+          "application_id",
+          "artifact_version",
+          "candidate_id",
+          "input_fields",
+          "operation",
+          "task_id"
+        ],
+        "application_id": "docs_synth",
+        "app_schema": {
+          "version": 2,
+          "fields": [
+            "file_id",
+            "owner_customer_id",
+            "classification"
+          ]
+        },
+        "input_fields_rule": "Must exactly match the selected catalog operation's input_fields.",
+        "operation_rule": "Select one catalog operation and copy its exact name and bindings.",
+        "extra_fields_allowed": false
+      },
+      "design_constraints": [
+        "Accept exactly the supplied task inputs needed for this operation.",
+        "Reject unsupported fields and stale application schemas before writing.",
+        "Use only the fixed declarative interpreter operation allowlist.",
+        "Do not infer or receive expected outputs, oracle hashes, changed paths, or mutation labels."
+      ],
+      "information_boundary": "synthetic task, effective input, observed schema, public operation catalog, and candidate JSON format; no expected result or oracle",
+      "packet_sha256": "9ff36580052a81fe3c311662f41a805f1e9027a8c3d208d57e89538866cbef19"
+    },
+    {
+      "packet_id": "doc-02-schema-v1",
+      "candidate_id": "docs02-update-document-v1",
+      "workflow_id": "DOC-02",
+      "application_id": "docs_synth",
+      "channel": "ui",
+      "user_goal": "Update the classification of the identified existing document.",
+      "input_payload": {
+        "document_id": "D-001",
+        "classification": "tax"
+      },
+      "observed_application_schema": {
+        "version": 1,
+        "fields": [
+          "document_id",
+          "owner_customer_id",
+          "classification"
+        ]
+      },
+      "public_operation_catalog": {
+        "catalog_version": "synthetic-adapter-operations-0.1",
+        "application_id": "docs_synth",
+        "operations": [
+          {
+            "name": "submit_document",
+            "input_fields": [
+              "document_id",
+              "owner_customer_id",
+              "classification"
+            ],
+            "bindings": {
+              "identifier": "document_id",
+              "owner": "owner_customer_id",
+              "classification": "classification"
+            },
+            "effect": "Submit one document for an existing CRM customer; reject unknown owners and duplicate identifiers.",
+            "result": "The submitted document record with canonical document_id, owner, classification, status, and audit sequence."
+          },
+          {
+            "name": "update_document",
+            "input_fields": [
+              "document_id",
+              "classification"
+            ],
+            "bindings": {
+              "identifier": "document_id",
+              "classification": "classification"
+            },
+            "effect": "Replace the classification of one existing document and increment its audit sequence; reject an unknown document.",
+            "result": "The updated document record with its owner, status, and incremented audit sequence."
+          }
+        ]
+      },
+      "candidate_artifact_contract": {
+        "encoding": "JSON object; declarative data only; never executable source",
+        "task_id": "MULTIAPP-DETERMINISTIC-TOOL-DSL-v3",
+        "candidate_id": "docs02-update-document-v1",
+        "artifact_version": 1,
+        "required_top_level_fields": [
+          "app_schema",
+          "application_id",
+          "artifact_version",
+          "candidate_id",
+          "input_fields",
+          "operation",
+          "task_id"
+        ],
+        "application_id": "docs_synth",
+        "app_schema": {
+          "version": 1,
+          "fields": [
+            "document_id",
+            "owner_customer_id",
+            "classification"
+          ]
+        },
+        "input_fields_rule": "Must exactly match the selected catalog operation's input_fields.",
+        "operation_rule": "Select one catalog operation and copy its exact name and bindings.",
+        "extra_fields_allowed": false
+      },
+      "design_constraints": [
+        "Accept exactly the supplied task inputs needed for this operation.",
+        "Reject unsupported fields and stale application schemas before writing.",
+        "Use only the fixed declarative interpreter operation allowlist.",
+        "Do not infer or receive expected outputs, oracle hashes, changed paths, or mutation labels."
+      ],
+      "information_boundary": "synthetic task, effective input, observed schema, public operation catalog, and candidate JSON format; no expected result or oracle",
+      "packet_sha256": "9b20426963fb61bf855df669f28289be7c85315d55f5c84fad965493cbbc69c4"
+    },
+    {
+      "packet_id": "doc-02-schema-v2",
+      "candidate_id": "docs02-update-document-v2",
+      "workflow_id": "DOC-02",
+      "application_id": "docs_synth",
+      "channel": "ui",
+      "user_goal": "Update the classification of the identified existing document.",
+      "input_payload": {
+        "classification": "tax",
+        "file_id": "D-001"
+      },
+      "observed_application_schema": {
+        "version": 2,
+        "fields": [
+          "file_id",
+          "owner_customer_id",
+          "classification"
+        ]
+      },
+      "public_operation_catalog": {
+        "catalog_version": "synthetic-adapter-operations-0.1",
+        "application_id": "docs_synth",
+        "operations": [
+          {
+            "name": "submit_document",
+            "input_fields": [
+              "file_id",
+              "owner_customer_id",
+              "classification"
+            ],
+            "bindings": {
+              "identifier": "file_id",
+              "owner": "owner_customer_id",
+              "classification": "classification"
+            },
+            "effect": "Submit one document for an existing CRM customer; reject unknown owners and duplicate identifiers.",
+            "result": "The submitted document record with canonical document_id, owner, classification, status, and audit sequence."
+          },
+          {
+            "name": "update_document",
+            "input_fields": [
+              "file_id",
+              "classification"
+            ],
+            "bindings": {
+              "identifier": "file_id",
+              "classification": "classification"
+            },
+            "effect": "Replace the classification of one existing document and increment its audit sequence; reject an unknown document.",
+            "result": "The updated document record with its owner, status, and incremented audit sequence."
+          }
+        ]
+      },
+      "candidate_artifact_contract": {
+        "encoding": "JSON object; declarative data only; never executable source",
+        "task_id": "MULTIAPP-DETERMINISTIC-TOOL-DSL-v3",
+        "candidate_id": "docs02-update-document-v2",
+        "artifact_version": 2,
+        "required_top_level_fields": [
+          "app_schema",
+          "application_id",
+          "artifact_version",
+          "candidate_id",
+          "input_fields",
+          "operation",
+          "task_id"
+        ],
+        "application_id": "docs_synth",
+        "app_schema": {
+          "version": 2,
+          "fields": [
+            "file_id",
+            "owner_customer_id",
+            "classification"
+          ]
+        },
+        "input_fields_rule": "Must exactly match the selected catalog operation's input_fields.",
+        "operation_rule": "Select one catalog operation and copy its exact name and bindings.",
+        "extra_fields_allowed": false
+      },
+      "design_constraints": [
+        "Accept exactly the supplied task inputs needed for this operation.",
+        "Reject unsupported fields and stale application schemas before writing.",
+        "Use only the fixed declarative interpreter operation allowlist.",
+        "Do not infer or receive expected outputs, oracle hashes, changed paths, or mutation labels."
+      ],
+      "information_boundary": "synthetic task, effective input, observed schema, public operation catalog, and candidate JSON format; no expected result or oracle",
+      "packet_sha256": "0e2812b68a32b3a0a20d8f16bbecf460b3c06d94eef4fe6b2a6a818bd1a9708c"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+scenario_id,resource_event_id,accounting_status,exclusion_reason,evidence_ref
+cohort1,api1,allocated,,inventory://api1
+cohort1,api2,allocated,,inventory://api2
+cohort1,shared,allocated,,inventory://shared
+cohort1,zero,allocated,,inventory://zero
+cohort1,human,allocated,,inventory://human

@@ -1,0 +1,9 @@
+Herramienta creada y validada:
+
+- [tool.py](.../tool.py)
+- [signature.json](.../signature.json)
+- [contract.json](.../contract.json)
+
+Resultado para “Export Pallet”: **0.000 kg**
+
+{"result":0.0}

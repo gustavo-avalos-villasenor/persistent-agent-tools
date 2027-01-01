@@ -1,0 +1,47 @@
+{
+ "version": "14",
+ "site": "diffsrc.localhost",
+ "tag": "t14b",
+ "steps": {
+  "batch_item": {
+   "ok": true,
+   "result": "SD-BATCH-t14b"
+  },
+  "batch_receipt": {
+   "ok": true,
+   "result": "MAT-STE-2026-00016"
+  },
+  "batch_issue": {
+   "ok": true,
+   "result": "MAT-STE-2026-00017"
+  },
+  "serial_item": {
+   "ok": true,
+   "result": "SD-SER-t14b"
+  },
+  "serial_receipt": {
+   "ok": true,
+   "result": "MAT-STE-2026-00018"
+  },
+  "plain_item": {
+   "ok": true,
+   "result": "SD-PLAIN-t14b"
+  },
+  "supplier": {
+   "ok": true,
+   "result": "SD Supplier t14b"
+  },
+  "customer": {
+   "ok": true,
+   "result": "SD Customer t14b"
+  },
+  "purchase_receipt": {
+   "ok": true,
+   "result": "MAT-PRE-2026-00002"
+  },
+  "delivery_note": {
+   "ok": true,
+   "result": "MAT-DN-2026-00001"
+  }
+ }
+}

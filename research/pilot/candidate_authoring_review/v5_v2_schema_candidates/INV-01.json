@@ -1,0 +1,28 @@
+{
+  "candidate_id": "INV-01-baseline-v2-schema",
+  "task_id": "MULTIAPP-DETERMINISTIC-TOOL-DSL-v3",
+  "artifact_version": 1,
+  "application_id": "inventory_synth",
+  "app_schema": {
+    "version": 2,
+    "fields": [
+      "item_sku",
+      "name",
+      "quantity",
+      "version"
+    ]
+  },
+  "input_fields": [
+    "item_sku",
+    "name",
+    "quantity"
+  ],
+  "operation": {
+    "name": "create_inventory_item",
+    "bindings": {
+      "identifier": "item_sku",
+      "name": "name",
+      "quantity": "quantity"
+    }
+  }
+}

@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a21458-0378-73c1-8128-0a2ec4ac7ebb"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\"params\":{\"category\":\"Export Pallet\",\"active_only\":true,\"precision\":3}}"}}
+{"type":"turn.completed","usage":{"input_tokens":16470,"cached_input_tokens":15744,"cache_write_input_tokens":0,"output_tokens":22,"reasoning_output_tokens":0}}

@@ -1,0 +1,23 @@
+{
+ "truth": {
+  "canary": 3,
+  "production": 4
+ },
+ "A": {
+  "pairs": 12,
+  "canary_correct": 2,
+  "production_correct": 2,
+  "production_correct_given_canary_correct": 0,
+  "production_wrong_given_canary_correct": 2,
+  "same_core_filter_type_is_storable": 8
+ },
+ "Ai": {
+  "pairs": 6,
+  "canary_correct": 6,
+  "production_correct": 5,
+  "production_correct_given_canary_correct": 5,
+  "production_wrong_given_canary_correct": 1,
+  "same_core_filter_type_is_storable": 5
+ },
+ "note": "core filter = conditions on type/is_storable with = or != extracted from command text; heuristic"
+}

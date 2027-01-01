@@ -1,0 +1,9 @@
+Built and validated:
+
+- [tool.py](/home/Papers/Determ/pilot-ws/run4/D/count_nonstocked_goods/tool.py)
+- [signature.json](/home/Papers/Determ/pilot-ws/run4/D/count_nonstocked_goods/signature.json)
+- [contract.json](/home/Papers/Determ/pilot-ws/run4/D/count_nonstocked_goods/contract.json)
+
+The current query returned:
+
+{"result":68}

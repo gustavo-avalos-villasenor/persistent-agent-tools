@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a20d8b-a1eb-7101-95c0-2a93462921ee"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\"params\":{\"active_only\":true,\"nonstocked_types\":[\"consu\"],\"excluded_types\":[\"service\"]}}"}}
+{"type":"turn.completed","usage":{"input_tokens":16293,"cached_input_tokens":15744,"cache_write_input_tokens":0,"output_tokens":27,"reasoning_output_tokens":0}}

@@ -1,0 +1,3 @@
+Created corrective maintenance request **pilot11240323 inspection 1 A** for the matching Samsung Monitor, with priority 1.
+
+{"result": 8}

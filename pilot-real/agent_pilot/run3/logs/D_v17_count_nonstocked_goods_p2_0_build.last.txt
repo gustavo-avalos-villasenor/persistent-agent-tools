@@ -1,0 +1,8 @@
+Implemented and validated:
+
+- [tool.py](/home/Papers/Determ/pilot-ws/run3/D/count_nonstocked_goods_p2/tool.py)
+- [contract.json](/home/Papers/Determ/pilot-ws/run3/D/count_nonstocked_goods_p2/contract.json)
+
+The ERP query completed successfully.
+
+{"result":3}

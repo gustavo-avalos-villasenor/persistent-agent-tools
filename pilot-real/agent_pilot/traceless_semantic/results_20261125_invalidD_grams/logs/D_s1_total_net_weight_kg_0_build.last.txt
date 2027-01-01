@@ -1,0 +1,7 @@
+He creado y validado:
+
+- [tool.py](</home/Papers/Determ/adapt-research/pilot-real/agent_pilot/traceless_semantic/results_20261125/ws/D/total_net_weight_kg/tool.py>)
+- [signature.json](</home/Papers/Determ/adapt-research/pilot-real/agent_pilot/traceless_semantic/results_20261125/ws/D/total_net_weight_kg/signature.json>)
+- [contract.json](</home/Papers/Determ/adapt-research/pilot-real/agent_pilot/traceless_semantic/results_20261125/ws/D/total_net_weight_kg/contract.json>)
+
+{"result":0.0}

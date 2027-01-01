@@ -1,0 +1,27 @@
+{
+  "app_schema": {
+    "version": 2,
+    "fields": [
+      "item_sku",
+      "name",
+      "quantity",
+      "version"
+    ]
+  },
+  "application_id": "inventory_synth",
+  "artifact_version": 1,
+  "candidate_id": "INV-04-observed-contract-v2",
+  "input_fields": [
+    "updates"
+  ],
+  "operation": {
+    "name": "update_inventory_batch",
+    "bindings": {
+      "updates": {
+        "identifier": "item_sku",
+        "quantity": "quantity"
+      }
+    }
+  },
+  "task_id": "MULTIAPP-DETERMINISTIC-TOOL-DSL-v3"
+}

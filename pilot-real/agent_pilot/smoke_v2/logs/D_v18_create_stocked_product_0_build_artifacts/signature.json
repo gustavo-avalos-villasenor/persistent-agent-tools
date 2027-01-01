@@ -1,0 +1,1 @@
+{"description":"Create a new storable inventory product and set its on-hand quantity at an internal stock location.","params":{"name":"string: product name","quantity":"number: desired on-hand quantity","location":"string: exact internal location complete name; defaults to WH/Stock"}}

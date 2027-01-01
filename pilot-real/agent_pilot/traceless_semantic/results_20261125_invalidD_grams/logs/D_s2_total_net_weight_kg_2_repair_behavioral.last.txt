@@ -1,0 +1,3 @@
+Reparé `tool.py` para aceptar las formas de invocación compatibles y validé el contrato contra Odoo. En `canary`, los pesos activos son 2.0, 3.5 y 4.5 kg; total: 10.0 kg.
+
+{"result":10.0}

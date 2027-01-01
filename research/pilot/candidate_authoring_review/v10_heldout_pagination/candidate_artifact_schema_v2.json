@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:adapt:v10:pagination-candidate:v2",
+  "title": "ADAPT v10 data-only paginated customer reader repair candidate",
+  "description": "Superseded draft: pins most behavior and only meaningfully allows response-path mapping; do not use for authoring.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "artifact_version",
+    "candidate_id",
+    "task_id",
+    "contract_id",
+    "client_operation",
+    "request_bindings",
+    "pagination",
+    "projection",
+    "sort"
+  ],
+  "properties": {
+    "artifact_version": {"const": 1},
+    "candidate_id": {"type": "string", "minLength": 1},
+    "task_id": {"const": "CRM-PG-01"},
+    "contract_id": {"const": "crm-customers-list-v2"},
+    "client_operation": {"const": "crm.customers.list"},
+    "request_bindings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "limit", "cursor"],
+      "properties": {
+        "status": {"const": "$input.status"},
+        "limit": {"const": "$input.page_size"},
+        "cursor": {"const": "$cursor"}
+      }
+    },
+    "pagination": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["records_pointer", "next_cursor_pointer", "max_requests"],
+      "properties": {
+        "records_pointer": {
+          "type": "string",
+          "pattern": "^/",
+          "minLength": 2
+        },
+        "next_cursor_pointer": {
+          "type": "string",
+          "pattern": "^/",
+          "minLength": 2
+        },
+        "max_requests": {"const": 10}
+      }
+    },
+    "projection": {
+      "type": "array",
+      "items": {"enum": ["customer_id", "name", "email"]},
+      "minItems": 3,
+      "maxItems": 3,
+      "uniqueItems": true
+    },
+    "sort": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["field", "direction"],
+      "properties": {
+        "field": {"const": "customer_id"},
+        "direction": {"const": "ascending_unicode_code_point"}
+      }
+    }
+  }
+}

@@ -1,0 +1,810 @@
+Migrating diffmig.localhost
+Executing frappe.patches.v16_0.enable_setup_complete #01-07-2025 re-run-patch in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.2s
+Executing frappe.patches.v15_0.remove_implicit_primary_key in diffmig.localhost (_0121ee04ad6a61b5)
+	Few doctypes had int PKs even though schema didn't mention them, this requires detecting it
+		at runtime which is prone to bugs and adds unnecessary overhead.
+
+		This patch converts them back to varchar.
+
+Success: Done in 0.804s
+Executing frappe.patches.v15_0.remove_event_streaming in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.215s
+Executing execute:frappe.delete_doc('Page', 'recorder', ignore_missing=True, force=True) in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.032s
+Executing erpnext.patches.v15_0.delete_taxjar_doctypes in diffmig.localhost (_0121ee04ad6a61b5)
+Taxjar Integration is moved to a separate appPlease install the app to continue using the module: https://github.com/frappe/taxjar_integration
+Success: Done in 0.054s
+Executing erpnext.patches.v15_0.delete_ecommerce_doctypes in diffmig.localhost (_0121ee04ad6a61b5)
+ECommerce is renamed and moved to a separate appPlease install the app for ECommerce features: https://github.com/frappe/webshop
+Success: Done in 0.213s
+Executing erpnext.patches.v15_0.saudi_depreciation_warning in diffmig.localhost (_0121ee04ad6a61b5)
+Region Saudi Arabia(KSA) is moved to a separate app
+Please install the app to continue using the KSA Features: https://github.com/8848digital/KSA
+Success: Done in 0.003s
+Executing erpnext.patches.v15_0.delete_saudi_doctypes in diffmig.localhost (_0121ee04ad6a61b5)
+Region Saudi Arabia(KSA) is moved to a separate appPlease install the app to continue using the module: https://github.com/8848digital/KSA
+Success: Done in 0.123s
+Executing erpnext.patches.v14_0.show_loan_management_deprecation_warning in diffmig.localhost (_0121ee04ad6a61b5)
+Loan Management module has been moved to a separate app and will be removed from ERPNext in Version 15. Please install the Lending app when upgrading to Version 15 to continue using the Loan Management module:
+https://github.com/frappe/lending
+Success: Done in 0.003s
+Executing execute:frappe.rename_doc("Report", "TDS Payable Monthly", "Tax Withholding Details", force=True) in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 1.149s
+Executing erpnext.patches.v15_0.rename_subcontracting_fields in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.005s
+Executing erpnext.patches.v15_0.unset_incorrect_additional_discount_percentage in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.003s
+Updating DocTypes for frappe        : [                                        ] 0%Updating DocTypes for frappe        : [                                        ] 0%Updating DocTypes for frappe        : [                                        ] 0%Updating DocTypes for frappe        : [                                        ] 1%Updating DocTypes for frappe        : [                                        ] 1%Updating DocTypes for frappe        : [                                        ] 1%Updating DocTypes for frappe        : [                                        ] 2%Updating DocTypes for frappe        : [                                        ] 2%Updating DocTypes for frappe        : [=                                       ] 2%Updating DocTypes for frappe        : [=                                       ] 2%Updating DocTypes for frappe        : [=                                       ] 3%Updating DocTypes for frappe        : [=                                       ] 3%Updating DocTypes for frappe        : [=                                       ] 3%Updating DocTypes for frappe        : [=                                       ] 4%Updating DocTypes for frappe        : [=                                       ] 4%Updating DocTypes for frappe        : [=                                       ] 4%Updating DocTypes for frappe        : [=                                       ] 4%Updating DocTypes for frappe        : [==                                      ] 5%Updating DocTypes for frappe        : [==                                      ] 5%Updating DocTypes for frappe        : [==                                      ] 5%Updating DocTypes for frappe        : [==                                      ] 6%Updating DocTypes for frappe        : [==                                      ] 6%Updating DocTypes for frappe        : [==                                      ] 6%Updating DocTypes for frappe        : [==                                      ] 6%Updating DocTypes for frappe        : [==                                      ] 7%Updating DocTypes for frappe        : [==                                      ] 7%Updating DocTypes for frappe        : [===                                     ] 7%Updating DocTypes for frappe        : [===                                     ] 8%Updating DocTypes for frappe        : [===                                     ] 8%Updating DocTypes for frappe        : [===                                     ] 8%Updating DocTypes for frappe        : [===                                     ] 8%Updating DocTypes for frappe        : [===                                     ] 9%Updating DocTypes for frappe        : [===                                     ] 9%Updating DocTypes for frappe        : [===                                     ] 9%Updating DocTypes for frappe        : [====                                    ] 10%Updating DocTypes for frappe        : [====                                    ] 10%Updating DocTypes for frappe        : [====                                    ] 10%Updating DocTypes for frappe        : [====                                    ] 10%Updating DocTypes for frappe        : [====                                    ] 11%Updating DocTypes for frappe        : [====                                    ] 11%Updating DocTypes for frappe        : [====                                    ] 11%Updating DocTypes for frappe        : [====                                    ] 12%Updating DocTypes for frappe        : [====                                    ] 12%Updating DocTypes for frappe        : [=====                                   ] 12%Updating DocTypes for frappe        : [=====                                   ] 12%Updating DocTypes for frappe        : [=====                                   ] 13%Updating DocTypes for frappe        : [=====                                   ] 13%Updating DocTypes for frappe        : [=====                                   ] 13%Updating DocTypes for frappe        : [=====                                   ] 14%Updating DocTypes for frappe        : [=====                                   ] 14%Updating DocTypes for frappe        : [=====                                   ] 14%Updating DocTypes for frappe        : [=====                                   ] 14%Updating DocTypes for frappe        : [======                                  ] 15%Updating DocTypes for frappe        : [======                                  ] 15%Updating DocTypes for frappe        : [======                                  ] 15%Updating DocTypes for frappe        : [======                                  ] 16%Updating DocTypes for frappe        : [======                                  ] 16%Updating DocTypes for frappe        : [======                                  ] 16%Updating DocTypes for frappe        : [======                                  ] 16%Updating DocTypes for frappe        : [======                                  ] 17%Updating DocTypes for frappe        : [======                                  ] 17%Updating DocTypes for frappe        : [=======                                 ] 17%Updating DocTypes for frappe        : [=======                                 ] 18%Updating DocTypes for frappe        : [=======                                 ] 18%Updating DocTypes for frappe        : [=======                                 ] 18%Updating DocTypes for frappe        : [=======                                 ] 18%Updating DocTypes for frappe        : [=======                                 ] 19%Updating DocTypes for frappe        : [=======                                 ] 19%Updating DocTypes for frappe        : [=======                                 ] 19%Updating DocTypes for frappe        : [========                                ] 20%Updating DocTypes for frappe        : [========                                ] 20%Updating DocTypes for frappe        : [========                                ] 20%Updating DocTypes for frappe        : [========                                ] 20%Updating DocTypes for frappe        : [========                                ] 21%Updating DocTypes for frappe        : [========                                ] 21%Updating DocTypes for frappe        : [========                                ] 21%Updating DocTypes for frappe        : [========                                ] 22%Updating DocTypes for frappe        : [========                                ] 22%Updating DocTypes for frappe        : [=========                               ] 22%Updating DocTypes for frappe        : [=========                               ] 22%Updating DocTypes for frappe        : [=========                               ] 23%Updating DocTypes for frappe        : [=========                               ] 23%Updating DocTypes for frappe        : [=========                               ] 23%Updating DocTypes for frappe        : [=========                               ] 24%Updating DocTypes for frappe        : [=========                               ] 24%Updating DocTypes for frappe        : [=========                               ] 24%Updating DocTypes for frappe        : [=========                               ] 24%Updating DocTypes for frappe        : [==========                              ] 25%Updating DocTypes for frappe        : [==========                              ] 25%Updating DocTypes for frappe        : [==========                              ] 25%Updating DocTypes for frappe        : [==========                              ] 26%Updating DocTypes for frappe        : [==========                              ] 26%Updating DocTypes for frappe        : [==========                              ] 26%Updating DocTypes for frappe        : [==========                              ] 26%Updating DocTypes for frappe        : [==========                              ] 27%Updating DocTypes for frappe        : [===========                             ] 27%Updating DocTypes for frappe        : [===========                             ] 27%Updating DocTypes for frappe        : [===========                             ] 28%Updating DocTypes for frappe        : [===========                             ] 28%Updating DocTypes for frappe        : [===========                             ] 28%Updating DocTypes for frappe        : [===========                             ] 28%Updating DocTypes for frappe        : [===========                             ] 29%Updating DocTypes for frappe        : [===========                             ] 29%Updating DocTypes for frappe        : [===========                             ] 29%Updating DocTypes for frappe        : [============                            ] 30%Updating DocTypes for frappe        : [============                            ] 30%Updating DocTypes for frappe        : [============                            ] 30%Updating DocTypes for frappe        : [============                            ] 30%Updating DocTypes for frappe        : [============                            ] 31%Updating DocTypes for frappe        : [============                            ] 31%Updating DocTypes for frappe        : [============                            ] 31%Updating DocTypes for frappe        : [============                            ] 32%Updating DocTypes for frappe        : [============                            ] 32%Updating DocTypes for frappe        : [=============                           ] 32%Updating DocTypes for frappe        : [=============                           ] 32%Updating DocTypes for frappe        : [=============                           ] 33%Updating DocTypes for frappe        : [=============                           ] 33%Updating DocTypes for frappe        : [=============                           ] 33%Updating DocTypes for frappe        : [=============                           ] 34%Updating DocTypes for frappe        : [=============                           ] 34%Updating DocTypes for frappe        : [=============                           ] 34%Updating DocTypes for frappe        : [=============                           ] 34%Updating DocTypes for frappe        : [==============                          ] 35%Updating DocTypes for frappe        : [==============                          ] 35%Updating DocTypes for frappe        : [==============                          ] 35%Updating DocTypes for frappe        : [==============                          ] 36%Updating DocTypes for frappe        : [==============                          ] 36%Updating DocTypes for frappe        : [==============                          ] 36%Updating DocTypes for frappe        : [==============                          ] 36%Updating DocTypes for frappe        : [==============                          ] 37%Updating DocTypes for frappe        : [===============                         ] 37%Updating DocTypes for frappe        : [===============                         ] 37%Updating DocTypes for frappe        : [===============                         ] 38%Updating DocTypes for frappe        : [===============                         ] 38%Updating DocTypes for frappe        : [===============                         ] 38%Updating DocTypes for frappe        : [===============                         ] 38%Updating DocTypes for frappe        : [===============                         ] 39%Updating DocTypes for frappe        : [===============                         ] 39%Updating DocTypes for frappe        : [===============                         ] 39%Updating DocTypes for frappe        : [================                        ] 40%Updating DocTypes for frappe        : [================                        ] 40%Updating DocTypes for frappe        : [================                        ] 40%Updating DocTypes for frappe        : [================                        ] 40%Updating DocTypes for frappe        : [================                        ] 41%Updating DocTypes for frappe        : [================                        ] 41%Updating DocTypes for frappe        : [================                        ] 41%Updating DocTypes for frappe        : [================                        ] 42%Updating DocTypes for frappe        : [================                        ] 42%Updating DocTypes for frappe        : [=================                       ] 42%Updating DocTypes for frappe        : [=================                       ] 42%Updating DocTypes for frappe        : [=================                       ] 43%Updating DocTypes for frappe        : [=================                       ] 43%Updating DocTypes for frappe        : [=================                       ] 43%Updating DocTypes for frappe        : [=================                       ] 44%Updating DocTypes for frappe        : [=================                       ] 44%Updating DocTypes for frappe        : [=================                       ] 44%Updating DocTypes for frappe        : [=================                       ] 44%Updating DocTypes for frappe        : [==================                      ] 45%Updating DocTypes for frappe        : [==================                      ] 45%Updating DocTypes for frappe        : [==================                      ] 45%Updating DocTypes for frappe        : [==================                      ] 46%Updating DocTypes for frappe        : [==================                      ] 46%Updating DocTypes for frappe        : [==================                      ] 46%Updating DocTypes for frappe        : [==================                      ] 46%Updating DocTypes for frappe        : [==================                      ] 47%Updating DocTypes for frappe        : [===================                     ] 47%Updating DocTypes for frappe        : [===================                     ] 47%Updating DocTypes for frappe        : [===================                     ] 48%Updating DocTypes for frappe        : [===================                     ] 48%Updating DocTypes for frappe        : [===================                     ] 48%Updating DocTypes for frappe        : [===================                     ] 48%Updating DocTypes for frappe        : [===================                     ] 49%Updating DocTypes for frappe        : [===================                     ] 49%Updating DocTypes for frappe        : [===================                     ] 49%Updating DocTypes for frappe        : [====================                    ] 50%Updating DocTypes for frappe        : [====================                    ] 50%Updating DocTypes for frappe        : [====================                    ] 50%Updating DocTypes for frappe        : [====================                    ] 51%Updating DocTypes for frappe        : [====================                    ] 51%Updating DocTypes for frappe        : [====================                    ] 51%Updating DocTypes for frappe        : [====================                    ] 51%Updating DocTypes for frappe        : [====================                    ] 52%Updating DocTypes for frappe        : [====================                    ] 52%Updating DocTypes for frappe        : [=====================                   ] 52%Updating DocTypes for frappe        : [=====================                   ] 53%Updating DocTypes for frappe        : [=====================                   ] 53%Updating DocTypes for frappe        : [=====================                   ] 53%Updating DocTypes for frappe        : [=====================                   ] 53%Updating DocTypes for frappe        : [=====================                   ] 54%Updating DocTypes for frappe        : [=====================                   ] 54%Updating DocTypes for frappe        : [=====================                   ] 54%Updating DocTypes for frappe        : [======================                  ] 55%Updating DocTypes for frappe        : [======================                  ] 55%Updating DocTypes for frappe        : [======================                  ] 55%Updating DocTypes for frappe        : [======================                  ] 55%Updating DocTypes for frappe        : [======================                  ] 56%Updating DocTypes for frappe        : [======================                  ] 56%Updating DocTypes for frappe        : [======================                  ] 56%Updating DocTypes for frappe        : [======================                  ] 57%Updating DocTypes for frappe        : [======================                  ] 57%Updating DocTypes for frappe        : [=======================                 ] 57%Updating DocTypes for frappe        : [=======================                 ] 57%Updating DocTypes for frappe        : [=======================                 ] 58%Updating DocTypes for frappe        : [=======================                 ] 58%Updating DocTypes for frappe        : [=======================                 ] 58%Updating DocTypes for frappe        : [=======================                 ] 59%Updating DocTypes for frappe        : [=======================                 ] 59%Updating DocTypes for frappe        : [=======================                 ] 59%Updating DocTypes for frappe        : [=======================                 ] 59%Updating DocTypes for frappe        : [========================                ] 60%Updating DocTypes for frappe        : [========================                ] 60%Updating DocTypes for frappe        : [========================                ] 60%Updating DocTypes for frappe        : [========================                ] 61%Updating DocTypes for frappe        : [========================                ] 61%Updating DocTypes for frappe        : [========================                ] 61%Updating DocTypes for frappe        : [========================                ] 61%Updating DocTypes for frappe        : [========================                ] 62%Updating DocTypes for frappe        : [========================                ] 62%Updating DocTypes for frappe        : [=========================               ] 62%Updating DocTypes for frappe        : [=========================               ] 63%Updating DocTypes for frappe        : [=========================               ] 63%Updating DocTypes for frappe        : [=========================               ] 63%Updating DocTypes for frappe        : [=========================               ] 63%Updating DocTypes for frappe        : [=========================               ] 64%Updating DocTypes for frappe        : [=========================               ] 64%Updating DocTypes for frappe        : [=========================               ] 64%Updating DocTypes for frappe        : [==========================              ] 65%Updating DocTypes for frappe        : [==========================              ] 65%Updating DocTypes for frappe        : [==========================              ] 65%Updating DocTypes for frappe        : [==========================              ] 65%Updating DocTypes for frappe        : [==========================              ] 66%Updating DocTypes for frappe        : [==========================              ] 66%Updating DocTypes for frappe        : [==========================              ] 66%Updating DocTypes for frappe        : [==========================              ] 67%Updating DocTypes for frappe        : [==========================              ] 67%Updating DocTypes for frappe        : [===========================             ] 67%Updating DocTypes for frappe        : [===========================             ] 67%Updating DocTypes for frappe        : [===========================             ] 68%Updating DocTypes for frappe        : [===========================             ] 68%Updating DocTypes for frappe        : [===========================             ] 68%Updating DocTypes for frappe        : [===========================             ] 69%Updating DocTypes for frappe        : [===========================             ] 69%Updating DocTypes for frappe        : [===========================             ] 69%Updating DocTypes for frappe        : [===========================             ] 69%Updating DocTypes for frappe        : [============================            ] 70%Updating DocTypes for frappe        : [============================            ] 70%Updating DocTypes for frappe        : [============================            ] 70%Updating DocTypes for frappe        : [============================            ] 71%Updating DocTypes for frappe        : [============================            ] 71%Updating DocTypes for frappe        : [============================            ] 71%Updating DocTypes for frappe        : [============================            ] 71%Updating DocTypes for frappe        : [============================            ] 72%Updating DocTypes for frappe        : [============================            ] 72%Updating DocTypes for frappe        : [=============================           ] 72%Updating DocTypes for frappe        : [=============================           ] 73%Updating DocTypes for frappe        : [=============================           ] 73%Updating DocTypes for frappe        : [=============================           ] 73%Updating DocTypes for frappe        : [=============================           ] 73%Updating DocTypes for frappe        : [=============================           ] 74%Updating DocTypes for frappe        : [=============================           ] 74%Updating DocTypes for frappe        : [=============================           ] 74%Updating DocTypes for frappe        : [==============================          ] 75%Updating DocTypes for frappe        : [==============================          ] 75%Updating DocTypes for frappe        : [==============================          ] 75%Updating DocTypes for frappe        : [==============================          ] 75%Updating DocTypes for frappe        : [==============================          ] 76%Updating DocTypes for frappe        : [==============================          ] 76%Updating DocTypes for frappe        : [==============================          ] 76%Updating DocTypes for frappe        : [==============================          ] 77%Updating DocTypes for frappe        : [==============================          ] 77%Updating DocTypes for frappe        : [===============================         ] 77%Updating DocTypes for frappe        : [===============================         ] 77%Updating DocTypes for frappe        : [===============================         ] 78%Updating DocTypes for frappe        : [===============================         ] 78%Updating DocTypes for frappe        : [===============================         ] 78%Updating DocTypes for frappe        : [===============================         ] 79%Updating DocTypes for frappe        : [===============================         ] 79%Updating DocTypes for frappe        : [===============================         ] 79%Updating DocTypes for frappe        : [===============================         ] 79%Updating DocTypes for frappe        : [================================        ] 80%Updating DocTypes for frappe        : [================================        ] 80%Updating DocTypes for frappe        : [================================        ] 80%Updating DocTypes for frappe        : [================================        ] 81%Updating DocTypes for frappe        : [================================        ] 81%Updating DocTypes for frappe        : [================================        ] 81%Updating DocTypes for frappe        : [================================        ] 81%Updating DocTypes for frappe        : [================================        ] 82%Updating DocTypes for frappe        : [=================================       ] 82%Updating DocTypes for frappe        : [=================================       ] 82%Updating DocTypes for frappe        : [=================================       ] 83%Updating DocTypes for frappe        : [=================================       ] 83%Updating DocTypes for frappe        : [=================================       ] 83%Updating DocTypes for frappe        : [=================================       ] 83%Updating DocTypes for frappe        : [=================================       ] 84%Updating DocTypes for frappe        : [=================================       ] 84%Updating DocTypes for frappe        : [=================================       ] 84%Updating DocTypes for frappe        : [==================================      ] 85%Updating DocTypes for frappe        : [==================================      ] 85%Updating DocTypes for frappe        : [==================================      ] 85%Updating DocTypes for frappe        : [==================================      ] 85%Updating DocTypes for frappe        : [==================================      ] 86%Updating DocTypes for frappe        : [==================================      ] 86%Updating DocTypes for frappe        : [==================================      ] 86%Updating DocTypes for frappe        : [==================================      ] 87%Updating DocTypes for frappe        : [==================================      ] 87%Updating DocTypes for frappe        : [===================================     ] 87%Updating DocTypes for frappe        : [===================================     ] 87%Updating DocTypes for frappe        : [===================================     ] 88%Updating DocTypes for frappe        : [===================================     ] 88%Updating DocTypes for frappe        : [===================================     ] 88%Updating DocTypes for frappe        : [===================================     ] 89%Updating DocTypes for frappe        : [===================================     ] 89%Updating DocTypes for frappe        : [===================================     ] 89%Updating DocTypes for frappe        : [===================================     ] 89%Updating DocTypes for frappe        : [====================================    ] 90%Updating DocTypes for frappe        : [====================================    ] 90%Updating DocTypes for frappe        : [====================================    ] 90%Updating DocTypes for frappe        : [====================================    ] 91%Updating DocTypes for frappe        : [====================================    ] 91%Updating DocTypes for frappe        : [====================================    ] 91%Updating DocTypes for frappe        : [====================================    ] 91%Updating DocTypes for frappe        : [====================================    ] 92%Updating DocTypes for frappe        : [=====================================   ] 92%Updating DocTypes for frappe        : [=====================================   ] 92%Updating DocTypes for frappe        : [=====================================   ] 93%Updating DocTypes for frappe        : [=====================================   ] 93%Updating DocTypes for frappe        : [=====================================   ] 93%Updating DocTypes for frappe        : [=====================================   ] 93%Updating DocTypes for frappe        : [=====================================   ] 94%Updating DocTypes for frappe        : [=====================================   ] 94%Updating DocTypes for frappe        : [=====================================   ] 94%Updating DocTypes for frappe        : [======================================  ] 95%Updating DocTypes for frappe        : [======================================  ] 95%Updating DocTypes for frappe        : [======================================  ] 95%Updating DocTypes for frappe        : [======================================  ] 95%Updating DocTypes for frappe        : [======================================  ] 96%Updating DocTypes for frappe        : [======================================  ] 96%Updating DocTypes for frappe        : [======================================  ] 96%Updating DocTypes for frappe        : [======================================  ] 97%Updating DocTypes for frappe        : [======================================  ] 97%Updating DocTypes for frappe        : [======================================= ] 97%Updating DocTypes for frappe        : [======================================= ] 97%Updating DocTypes for frappe        : [======================================= ] 98%Updating DocTypes for frappe        : [======================================= ] 98%Updating DocTypes for frappe        : [======================================= ] 98%Updating DocTypes for frappe        : [======================================= ] 99%Updating DocTypes for frappe        : [======================================= ] 99%Updating DocTypes for frappe        : [======================================= ] 99%Updating DocTypes for frappe        : [========================================] 100%
+Updating DocTypes for erpnext       : [                                        ] 0%Updating DocTypes for erpnext       : [                                        ] 0%Updating DocTypes for erpnext       : [                                        ] 0%Updating DocTypes for erpnext       : [                                        ] 0%Updating DocTypes for erpnext       : [                                        ] 0%Updating DocTypes for erpnext       : [                                        ] 0%Updating DocTypes for erpnext       : [                                        ] 0%Updating DocTypes for erpnext       : [                                        ] 0%Updating DocTypes for erpnext       : [                                        ] 1%Updating DocTypes for erpnext       : [                                        ] 1%Updating DocTypes for erpnext       : [                                        ] 1%Updating DocTypes for erpnext       : [                                        ] 1%Updating DocTypes for erpnext       : [                                        ] 1%Updating DocTypes for erpnext       : [                                        ] 1%Updating DocTypes for erpnext       : [                                        ] 1%Updating DocTypes for erpnext       : [                                        ] 1%Updating DocTypes for erpnext       : [                                        ] 2%Updating DocTypes for erpnext       : [                                        ] 2%Updating DocTypes for erpnext       : [                                        ] 2%Updating DocTypes for erpnext       : [                                        ] 2%Updating DocTypes for erpnext       : [=                                       ] 2%Updating DocTypes for erpnext       : [=                                       ] 2%Updating DocTypes for erpnext       : [=                                       ] 2%Updating DocTypes for erpnext       : [=                                       ] 2%Updating DocTypes for erpnext       : [=                                       ] 2%Updating DocTypes for erpnext       : [=                                       ] 3%Updating DocTypes for erpnext       : [=                                       ] 3%Updating DocTypes for erpnext       : [=                                       ] 3%Updating DocTypes for erpnext       : [=                                       ] 3%Updating DocTypes for erpnext       : [=                                       ] 3%Updating DocTypes for erpnext       : [=                                       ] 3%Updating DocTypes for erpnext       : [=                                       ] 3%Updating DocTypes for erpnext       : [=                                       ] 3%Updating DocTypes for erpnext       : [=                                       ] 4%Updating DocTypes for erpnext       : [=                                       ] 4%Updating DocTypes for erpnext       : [=                                       ] 4%Updating DocTypes for erpnext       : [=                                       ] 4%Updating DocTypes for erpnext       : [=                                       ] 4%Updating DocTypes for erpnext       : [=                                       ] 4%Updating DocTypes for erpnext       : [=                                       ] 4%Updating DocTypes for erpnext       : [=                                       ] 4%Updating DocTypes for erpnext       : [==                                      ] 5%Updating DocTypes for erpnext       : [==                                      ] 5%Updating DocTypes for erpnext       : [==                                      ] 5%Updating DocTypes for erpnext       : [==                                      ] 5%Updating DocTypes for erpnext       : [==                                      ] 5%Updating DocTypes for erpnext       : [==                                      ] 5%Updating DocTypes for erpnext       : [==                                      ] 5%Updating DocTypes for erpnext       : [==                                      ] 5%Updating DocTypes for erpnext       : [==                                      ] 5%Updating DocTypes for erpnext       : [==                                      ] 6%Updating DocTypes for erpnext       : [==                                      ] 6%Updating DocTypes for erpnext       : [==                                      ] 6%Updating DocTypes for erpnext       : [==                                      ] 6%Updating DocTypes for erpnext       : [==                                      ] 6%Updating DocTypes for erpnext       : [==                                      ] 6%Updating DocTypes for erpnext       : [==                                      ] 6%Updating DocTypes for erpnext       : [==                                      ] 6%Updating DocTypes for erpnext       : [==                                      ] 7%Updating DocTypes for erpnext       : [==                                      ] 7%Updating DocTypes for erpnext       : [==                                      ] 7%Updating DocTypes for erpnext       : [==                                      ] 7%Updating DocTypes for erpnext       : [===                                     ] 7%Updating DocTypes for erpnext       : [===                                     ] 7%Updating DocTypes for erpnext       : [===                                     ] 7%Updating DocTypes for erpnext       : [===                                     ] 7%Updating DocTypes for erpnext       : [===                                     ] 7%Updating DocTypes for erpnext       : [===                                     ] 8%Updating DocTypes for erpnext       : [===                                     ] 8%Updating DocTypes for erpnext       : [===                                     ] 8%Updating DocTypes for erpnext       : [===                                     ] 8%Updating DocTypes for erpnext       : [===                                     ] 8%Updating DocTypes for erpnext       : [===                                     ] 8%Updating DocTypes for erpnext       : [===                                     ] 8%Updating DocTypes for erpnext       : [===                                     ] 8%Updating DocTypes for erpnext       : [===                                     ] 9%Updating DocTypes for erpnext       : [===                                     ] 9%Updating DocTypes for erpnext       : [===                                     ] 9%Updating DocTypes for erpnext       : [===                                     ] 9%Updating DocTypes for erpnext       : [===                                     ] 9%Updating DocTypes for erpnext       : [===                                     ] 9%Updating DocTypes for erpnext       : [===                                     ] 9%Updating DocTypes for erpnext       : [===                                     ] 9%Updating DocTypes for erpnext       : [====                                    ] 10%Updating DocTypes for erpnext       : [====                                    ] 10%Updating DocTypes for erpnext       : [====                                    ] 10%Updating DocTypes for erpnext       : [====                                    ] 10%Updating DocTypes for erpnext       : [====                                    ] 10%Updating DocTypes for erpnext       : [====                                    ] 10%Updating DocTypes for erpnext       : [====                                    ] 10%Updating DocTypes for erpnext       : [====                                    ] 10%Updating DocTypes for erpnext       : [====                                    ] 10%Updating DocTypes for erpnext       : [====                                    ] 11%Updating DocTypes for erpnext       : [====                                    ] 11%Updating DocTypes for erpnext       : [====                                    ] 11%Updating DocTypes for erpnext       : [====                                    ] 11%Updating DocTypes for erpnext       : [====                                    ] 11%Updating DocTypes for erpnext       : [====                                    ] 11%Updating DocTypes for erpnext       : [====                                    ] 11%Updating DocTypes for erpnext       : [====                                    ] 11%Updating DocTypes for erpnext       : [====                                    ] 12%Updating DocTypes for erpnext       : [====                                    ] 12%Updating DocTypes for erpnext       : [====                                    ] 12%Updating DocTypes for erpnext       : [====                                    ] 12%Updating DocTypes for erpnext       : [=====                                   ] 12%Updating DocTypes for erpnext       : [=====                                   ] 12%Updating DocTypes for erpnext       : [=====                                   ] 12%Updating DocTypes for erpnext       : [=====                                   ] 12%Updating DocTypes for erpnext       : [=====                                   ] 12%Updating DocTypes for erpnext       : [=====                                   ] 13%Updating DocTypes for erpnext       : [=====                                   ] 13%Updating DocTypes for erpnext       : [=====                                   ] 13%Updating DocTypes for erpnext       : [=====                                   ] 13%Updating DocTypes for erpnext       : [=====                                   ] 13%Updating DocTypes for erpnext       : [=====                                   ] 13%Updating DocTypes for erpnext       : [=====                                   ] 13%Updating DocTypes for erpnext       : [=====                                   ] 13%Updating DocTypes for erpnext       : [=====                                   ] 14%Updating DocTypes for erpnext       : [=====                                   ] 14%Updating DocTypes for erpnext       : [=====                                   ] 14%Updating DocTypes for erpnext       : [=====                                   ] 14%Updating DocTypes for erpnext       : [=====                                   ] 14%Updating DocTypes for erpnext       : [=====                                   ] 14%Updating DocTypes for erpnext       : [=====                                   ] 14%Updating DocTypes for erpnext       : [=====                                   ] 14%Updating DocTypes for erpnext       : [======                                  ] 15%Updating DocTypes for erpnext       : [======                                  ] 15%Updating DocTypes for erpnext       : [======                                  ] 15%Updating DocTypes for erpnext       : [======                                  ] 15%Updating DocTypes for erpnext       : [======                                  ] 15%Updating DocTypes for erpnext       : [======                                  ] 15%Updating DocTypes for erpnext       : [======                                  ] 15%Updating DocTypes for erpnext       : [======                                  ] 15%Updating DocTypes for erpnext       : [======                                  ] 15%Updating DocTypes for erpnext       : [======                                  ] 16%Updating DocTypes for erpnext       : [======                                  ] 16%Updating DocTypes for erpnext       : [======                                  ] 16%Updating DocTypes for erpnext       : [======                                  ] 16%Updating DocTypes for erpnext       : [======                                  ] 16%Updating DocTypes for erpnext       : [======                                  ] 16%Updating DocTypes for erpnext       : [======                                  ] 16%Updating DocTypes for erpnext       : [======                                  ] 16%Updating DocTypes for erpnext       : [======                                  ] 17%Updating DocTypes for erpnext       : [======                                  ] 17%Updating DocTypes for erpnext       : [======                                  ] 17%Updating DocTypes for erpnext       : [======                                  ] 17%Updating DocTypes for erpnext       : [=======                                 ] 17%Updating DocTypes for erpnext       : [=======                                 ] 17%Updating DocTypes for erpnext       : [=======                                 ] 17%Updating DocTypes for erpnext       : [=======                                 ] 17%Updating DocTypes for erpnext       : [=======                                 ] 17%Updating DocTypes for erpnext       : [=======                                 ] 18%Updating DocTypes for erpnext       : [=======                                 ] 18%Updating DocTypes for erpnext       : [=======                                 ] 18%Updating DocTypes for erpnext       : [=======                                 ] 18%Updating DocTypes for erpnext       : [=======                                 ] 18%Updating DocTypes for erpnext       : [=======                                 ] 18%Updating DocTypes for erpnext       : [=======                                 ] 18%Updating DocTypes for erpnext       : [=======                                 ] 18%Updating DocTypes for erpnext       : [=======                                 ] 19%Updating DocTypes for erpnext       : [=======                                 ] 19%Updating DocTypes for erpnext       : [=======                                 ] 19%Updating DocTypes for erpnext       : [=======                                 ] 19%Updating DocTypes for erpnext       : [=======                                 ] 19%Updating DocTypes for erpnext       : [=======                                 ] 19%Updating DocTypes for erpnext       : [=======                                 ] 19%Updating DocTypes for erpnext       : [=======                                 ] 19%Updating DocTypes for erpnext       : [========                                ] 20%Updating DocTypes for erpnext       : [========                                ] 20%Updating DocTypes for erpnext       : [========                                ] 20%Updating DocTypes for erpnext       : [========                                ] 20%Updating DocTypes for erpnext       : [========                                ] 20%Updating DocTypes for erpnext       : [========                                ] 20%Updating DocTypes for erpnext       : [========                                ] 20%Updating DocTypes for erpnext       : [========                                ] 20%Updating DocTypes for erpnext       : [========                                ] 20%Updating DocTypes for erpnext       : [========                                ] 21%Updating DocTypes for erpnext       : [========                                ] 21%Updating DocTypes for erpnext       : [========                                ] 21%Updating DocTypes for erpnext       : [========                                ] 21%Updating DocTypes for erpnext       : [========                                ] 21%Updating DocTypes for erpnext       : [========                                ] 21%Updating DocTypes for erpnext       : [========                                ] 21%Updating DocTypes for erpnext       : [========                                ] 21%Updating DocTypes for erpnext       : [========                                ] 22%Updating DocTypes for erpnext       : [========                                ] 22%Updating DocTypes for erpnext       : [========                                ] 22%Updating DocTypes for erpnext       : [========                                ] 22%Updating DocTypes for erpnext       : [=========                               ] 22%Updating DocTypes for erpnext       : [=========                               ] 22%Updating DocTypes for erpnext       : [=========                               ] 22%Updating DocTypes for erpnext       : [=========                               ] 22%Updating DocTypes for erpnext       : [=========                               ] 23%Updating DocTypes for erpnext       : [=========                               ] 23%Updating DocTypes for erpnext       : [=========                               ] 23%Updating DocTypes for erpnext       : [=========                               ] 23%Updating DocTypes for erpnext       : [=========                               ] 23%Updating DocTypes for erpnext       : [=========                               ] 23%Updating DocTypes for erpnext       : [=========                               ] 23%Updating DocTypes for erpnext       : [=========                               ] 23%Updating DocTypes for erpnext       : [=========                               ] 23%Updating DocTypes for erpnext       : [=========                               ] 24%Updating DocTypes for erpnext       : [=========                               ] 24%Updating DocTypes for erpnext       : [=========                               ] 24%Updating DocTypes for erpnext       : [=========                               ] 24%Updating DocTypes for erpnext       : [=========                               ] 24%Updating DocTypes for erpnext       : [=========                               ] 24%Updating DocTypes for erpnext       : [=========                               ] 24%Updating DocTypes for erpnext       : [=========                               ] 24%Updating DocTypes for erpnext       : [==========                              ] 25%Updating DocTypes for erpnext       : [==========                              ] 25%Updating DocTypes for erpnext       : [==========                              ] 25%Updating DocTypes for erpnext       : [==========                              ] 25%Updating DocTypes for erpnext       : [==========                              ] 25%Updating DocTypes for erpnext       : [==========                              ] 25%Updating DocTypes for erpnext       : [==========                              ] 25%Updating DocTypes for erpnext       : [==========                              ] 25%Updating DocTypes for erpnext       : [==========                              ] 25%Updating DocTypes for erpnext       : [==========                              ] 26%Updating DocTypes for erpnext       : [==========                              ] 26%Updating DocTypes for erpnext       : [==========                              ] 26%Updating DocTypes for erpnext       : [==========                              ] 26%Updating DocTypes for erpnext       : [==========                              ] 26%Updating DocTypes for erpnext       : [==========                              ] 26%Updating DocTypes for erpnext       : [==========                              ] 26%Updating DocTypes for erpnext       : [==========                              ] 26%Updating DocTypes for erpnext       : [==========                              ] 27%Updating DocTypes for erpnext       : [==========                              ] 27%Updating DocTypes for erpnext       : [==========                              ] 27%Updating DocTypes for erpnext       : [==========                              ] 27%Updating DocTypes for erpnext       : [===========                             ] 27%Updating DocTypes for erpnext       : [===========                             ] 27%Updating DocTypes for erpnext       : [===========                             ] 27%Updating DocTypes for erpnext       : [===========                             ] 27%Updating DocTypes for erpnext       : [===========                             ] 28%Updating DocTypes for erpnext       : [===========                             ] 28%Updating DocTypes for erpnext       : [===========                             ] 28%Updating DocTypes for erpnext       : [===========                             ] 28%Updating DocTypes for erpnext       : [===========                             ] 28%Updating DocTypes for erpnext       : [===========                             ] 28%Updating DocTypes for erpnext       : [===========                             ] 28%Updating DocTypes for erpnext       : [===========                             ] 28%Updating DocTypes for erpnext       : [===========                             ] 28%Updating DocTypes for erpnext       : [===========                             ] 29%Updating DocTypes for erpnext       : [===========                             ] 29%Updating DocTypes for erpnext       : [===========                             ] 29%Updating DocTypes for erpnext       : [===========                             ] 29%Updating DocTypes for erpnext       : [===========                             ] 29%Updating DocTypes for erpnext       : [===========                             ] 29%Updating DocTypes for erpnext       : [===========                             ] 29%Updating DocTypes for erpnext       : [===========                             ] 29%Updating DocTypes for erpnext       : [============                            ] 30%Updating DocTypes for erpnext       : [============                            ] 30%Updating DocTypes for erpnext       : [============                            ] 30%Updating DocTypes for erpnext       : [============                            ] 30%Updating DocTypes for erpnext       : [============                            ] 30%Updating DocTypes for erpnext       : [============                            ] 30%Updating DocTypes for erpnext       : [============                            ] 30%Updating DocTypes for erpnext       : [============                            ] 30%Updating DocTypes for erpnext       : [============                            ] 30%Updating DocTypes for erpnext       : [============                            ] 31%Updating DocTypes for erpnext       : [============                            ] 31%Updating DocTypes for erpnext       : [============                            ] 31%Updating DocTypes for erpnext       : [============                            ] 31%Updating DocTypes for erpnext       : [============                            ] 31%Updating DocTypes for erpnext       : [============                            ] 31%Updating DocTypes for erpnext       : [============                            ] 31%Updating DocTypes for erpnext       : [============                            ] 31%Updating DocTypes for erpnext       : [============                            ] 32%Updating DocTypes for erpnext       : [============                            ] 32%Updating DocTypes for erpnext       : [============                            ] 32%Updating DocTypes for erpnext       : [============                            ] 32%Updating DocTypes for erpnext       : [=============                           ] 32%Updating DocTypes for erpnext       : [=============                           ] 32%Updating DocTypes for erpnext       : [=============                           ] 32%Updating DocTypes for erpnext       : [=============                           ] 32%Updating DocTypes for erpnext       : [=============                           ] 33%Updating DocTypes for erpnext       : [=============                           ] 33%Updating DocTypes for erpnext       : [=============                           ] 33%Updating DocTypes for erpnext       : [=============                           ] 33%Updating DocTypes for erpnext       : [=============                           ] 33%Updating DocTypes for erpnext       : [=============                           ] 33%Updating DocTypes for erpnext       : [=============                           ] 33%Updating DocTypes for erpnext       : [=============                           ] 33%Updating DocTypes for erpnext       : [=============                           ] 33%Updating DocTypes for erpnext       : [=============                           ] 34%Updating DocTypes for erpnext       : [=============                           ] 34%Updating DocTypes for erpnext       : [=============                           ] 34%Updating DocTypes for erpnext       : [=============                           ] 34%Updating DocTypes for erpnext       : [=============                           ] 34%Updating DocTypes for erpnext       : [=============                           ] 34%Updating DocTypes for erpnext       : [=============                           ] 34%Updating DocTypes for erpnext       : [=============                           ] 34%Updating DocTypes for erpnext       : [==============                          ] 35%Updating DocTypes for erpnext       : [==============                          ] 35%Updating DocTypes for erpnext       : [==============                          ] 35%Updating DocTypes for erpnext       : [==============                          ] 35%Updating DocTypes for erpnext       : [==============                          ] 35%Updating DocTypes for erpnext       : [==============                          ] 35%Updating DocTypes for erpnext       : [==============                          ] 35%Updating DocTypes for erpnext       : [==============                          ] 35%Updating DocTypes for erpnext       : [==============                          ] 35%Updating DocTypes for erpnext       : [==============                          ] 36%Updating DocTypes for erpnext       : [==============                          ] 36%Updating DocTypes for erpnext       : [==============                          ] 36%Updating DocTypes for erpnext       : [==============                          ] 36%Updating DocTypes for erpnext       : [==============                          ] 36%Updating DocTypes for erpnext       : [==============                          ] 36%Updating DocTypes for erpnext       : [==============                          ] 36%Updating DocTypes for erpnext       : [==============                          ] 36%Updating DocTypes for erpnext       : [==============                          ] 37%Updating DocTypes for erpnext       : [==============                          ] 37%Updating DocTypes for erpnext       : [==============                          ] 37%Updating DocTypes for erpnext       : [==============                          ] 37%Updating DocTypes for erpnext       : [===============                         ] 37%Updating DocTypes for erpnext       : [===============                         ] 37%Updating DocTypes for erpnext       : [===============                         ] 37%Updating DocTypes for erpnext       : [===============                         ] 37%Updating DocTypes for erpnext       : [===============                         ] 38%Updating DocTypes for erpnext       : [===============                         ] 38%Updating DocTypes for erpnext       : [===============                         ] 38%Updating DocTypes for erpnext       : [===============                         ] 38%Updating DocTypes for erpnext       : [===============                         ] 38%Updating DocTypes for erpnext       : [===============                         ] 38%Updating DocTypes for erpnext       : [===============                         ] 38%Updating DocTypes for erpnext       : [===============                         ] 38%Updating DocTypes for erpnext       : [===============                         ] 38%Updating DocTypes for erpnext       : [===============                         ] 39%Updating DocTypes for erpnext       : [===============                         ] 39%Updating DocTypes for erpnext       : [===============                         ] 39%Updating DocTypes for erpnext       : [===============                         ] 39%Updating DocTypes for erpnext       : [===============                         ] 39%Updating DocTypes for erpnext       : [===============                         ] 39%Updating DocTypes for erpnext       : [===============                         ] 39%Updating DocTypes for erpnext       : [===============                         ] 39%Updating DocTypes for erpnext       : [================                        ] 40%Updating DocTypes for erpnext       : [================                        ] 40%Updating DocTypes for erpnext       : [================                        ] 40%Updating DocTypes for erpnext       : [================                        ] 40%Updating DocTypes for erpnext       : [================                        ] 40%Updating DocTypes for erpnext       : [================                        ] 40%Updating DocTypes for erpnext       : [================                        ] 40%Updating DocTypes for erpnext       : [================                        ] 40%Updating DocTypes for erpnext       : [================                        ] 41%Updating DocTypes for erpnext       : [================                        ] 41%Updating DocTypes for erpnext       : [================                        ] 41%Updating DocTypes for erpnext       : [================                        ] 41%Updating DocTypes for erpnext       : [================                        ] 41%Updating DocTypes for erpnext       : [================                        ] 41%Updating DocTypes for erpnext       : [================                        ] 41%Updating DocTypes for erpnext       : [================                        ] 41%Updating DocTypes for erpnext       : [================                        ] 41%Updating DocTypes for erpnext       : [================                        ] 42%Updating DocTypes for erpnext       : [================                        ] 42%Updating DocTypes for erpnext       : [================                        ] 42%Updating DocTypes for erpnext       : [================                        ] 42%Updating DocTypes for erpnext       : [=================                       ] 42%Updating DocTypes for erpnext       : [=================                       ] 42%Updating DocTypes for erpnext       : [=================                       ] 42%Updating DocTypes for erpnext       : [=================                       ] 42%Updating DocTypes for erpnext       : [=================                       ] 43%Updating DocTypes for erpnext       : [=================                       ] 43%Updating DocTypes for erpnext       : [=================                       ] 43%Updating DocTypes for erpnext       : [=================                       ] 43%Updating DocTypes for erpnext       : [=================                       ] 43%Updating DocTypes for erpnext       : [=================                       ] 43%Updating DocTypes for erpnext       : [=================                       ] 43%Updating DocTypes for erpnext       : [=================                       ] 43%Updating DocTypes for erpnext       : [=================                       ] 43%Updating DocTypes for erpnext       : [=================                       ] 44%Updating DocTypes for erpnext       : [=================                       ] 44%Updating DocTypes for erpnext       : [=================                       ] 44%Updating DocTypes for erpnext       : [=================                       ] 44%Updating DocTypes for erpnext       : [=================                       ] 44%Updating DocTypes for erpnext       : [=================                       ] 44%Updating DocTypes for erpnext       : [=================                       ] 44%Updating DocTypes for erpnext       : [=================                       ] 44%Updating DocTypes for erpnext       : [==================                      ] 45%Updating DocTypes for erpnext       : [==================                      ] 45%Updating DocTypes for erpnext       : [==================                      ] 45%Updating DocTypes for erpnext       : [==================                      ] 45%Updating DocTypes for erpnext       : [==================                      ] 45%Updating DocTypes for erpnext       : [==================                      ] 45%Updating DocTypes for erpnext       : [==================                      ] 45%Updating DocTypes for erpnext       : [==================                      ] 45%Updating DocTypes for erpnext       : [==================                      ] 46%Updating DocTypes for erpnext       : [==================                      ] 46%Updating DocTypes for erpnext       : [==================                      ] 46%Updating DocTypes for erpnext       : [==================                      ] 46%Updating DocTypes for erpnext       : [==================                      ] 46%Updating DocTypes for erpnext       : [==================                      ] 46%Updating DocTypes for erpnext       : [==================                      ] 46%Updating DocTypes for erpnext       : [==================                      ] 46%Updating DocTypes for erpnext       : [==================                      ] 46%Updating DocTypes for erpnext       : [==================                      ] 47%Updating DocTypes for erpnext       : [==================                      ] 47%Updating DocTypes for erpnext       : [==================                      ] 47%Updating DocTypes for erpnext       : [==================                      ] 47%Updating DocTypes for erpnext       : [===================                     ] 47%Updating DocTypes for erpnext       : [===================                     ] 47%Updating DocTypes for erpnext       : [===================                     ] 47%Updating DocTypes for erpnext       : [===================                     ] 47%Updating DocTypes for erpnext       : [===================                     ] 48%Updating DocTypes for erpnext       : [===================                     ] 48%Updating DocTypes for erpnext       : [===================                     ] 48%Updating DocTypes for erpnext       : [===================                     ] 48%Updating DocTypes for erpnext       : [===================                     ] 48%Updating DocTypes for erpnext       : [===================                     ] 48%Updating DocTypes for erpnext       : [===================                     ] 48%Updating DocTypes for erpnext       : [===================                     ] 48%Updating DocTypes for erpnext       : [===================                     ] 48%Updating DocTypes for erpnext       : [===================                     ] 49%Updating DocTypes for erpnext       : [===================                     ] 49%Updating DocTypes for erpnext       : [===================                     ] 49%Updating DocTypes for erpnext       : [===================                     ] 49%Updating DocTypes for erpnext       : [===================                     ] 49%Updating DocTypes for erpnext       : [===================                     ] 49%Updating DocTypes for erpnext       : [===================                     ] 49%Updating DocTypes for erpnext       : [===================                     ] 49%Updating DocTypes for erpnext       : [====================                    ] 50%Updating DocTypes for erpnext       : [====================                    ] 50%Updating DocTypes for erpnext       : [====================                    ] 50%Updating DocTypes for erpnext       : [====================                    ] 50%Updating DocTypes for erpnext       : [====================                    ] 50%Updating DocTypes for erpnext       : [====================                    ] 50%Updating DocTypes for erpnext       : [====================                    ] 50%Updating DocTypes for erpnext       : [====================                    ] 50%Updating DocTypes for erpnext       : [====================                    ] 51%Updating DocTypes for erpnext       : [====================                    ] 51%Updating DocTypes for erpnext       : [====================                    ] 51%Updating DocTypes for erpnext       : [====================                    ] 51%Updating DocTypes for erpnext       : [====================                    ] 51%Updating DocTypes for erpnext       : [====================                    ] 51%Updating DocTypes for erpnext       : [====================                    ] 51%Updating DocTypes for erpnext       : [====================                    ] 51%Updating DocTypes for erpnext       : [====================                    ] 51%Updating DocTypes for erpnext       : [====================                    ] 52%Updating DocTypes for erpnext       : [====================                    ] 52%Updating DocTypes for erpnext       : [====================                    ] 52%Updating DocTypes for erpnext       : [====================                    ] 52%Updating DocTypes for erpnext       : [=====================                   ] 52%Updating DocTypes for erpnext       : [=====================                   ] 52%Updating DocTypes for erpnext       : [=====================                   ] 52%Updating DocTypes for erpnext       : [=====================                   ] 52%Updating DocTypes for erpnext       : [=====================                   ] 53%Updating DocTypes for erpnext       : [=====================                   ] 53%Updating DocTypes for erpnext       : [=====================                   ] 53%Updating DocTypes for erpnext       : [=====================                   ] 53%Updating DocTypes for erpnext       : [=====================                   ] 53%Updating DocTypes for erpnext       : [=====================                   ] 53%Updating DocTypes for erpnext       : [=====================                   ] 53%Updating DocTypes for erpnext       : [=====================                   ] 53%Updating DocTypes for erpnext       : [=====================                   ] 53%Updating DocTypes for erpnext       : [=====================                   ] 54%Updating DocTypes for erpnext       : [=====================                   ] 54%Updating DocTypes for erpnext       : [=====================                   ] 54%Updating DocTypes for erpnext       : [=====================                   ] 54%Updating DocTypes for erpnext       : [=====================                   ] 54%Updating DocTypes for erpnext       : [=====================                   ] 54%Updating DocTypes for erpnext       : [=====================                   ] 54%Updating DocTypes for erpnext       : [=====================                   ] 54%Updating DocTypes for erpnext       : [======================                  ] 55%Updating DocTypes for erpnext       : [======================                  ] 55%Updating DocTypes for erpnext       : [======================                  ] 55%Updating DocTypes for erpnext       : [======================                  ] 55%Updating DocTypes for erpnext       : [======================                  ] 55%Updating DocTypes for erpnext       : [======================                  ] 55%Updating DocTypes for erpnext       : [======================                  ] 55%Updating DocTypes for erpnext       : [======================                  ] 55%Updating DocTypes for erpnext       : [======================                  ] 56%Updating DocTypes for erpnext       : [======================                  ] 56%Updating DocTypes for erpnext       : [======================                  ] 56%Updating DocTypes for erpnext       : [======================                  ] 56%Updating DocTypes for erpnext       : [======================                  ] 56%Updating DocTypes for erpnext       : [======================                  ] 56%Updating DocTypes for erpnext       : [======================                  ] 56%Updating DocTypes for erpnext       : [======================                  ] 56%Updating DocTypes for erpnext       : [======================                  ] 56%Updating DocTypes for erpnext       : [======================                  ] 57%Updating DocTypes for erpnext       : [======================                  ] 57%Updating DocTypes for erpnext       : [======================                  ] 57%Updating DocTypes for erpnext       : [======================                  ] 57%Updating DocTypes for erpnext       : [=======================                 ] 57%Updating DocTypes for erpnext       : [=======================                 ] 57%Updating DocTypes for erpnext       : [=======================                 ] 57%Updating DocTypes for erpnext       : [=======================                 ] 57%Updating DocTypes for erpnext       : [=======================                 ] 58%Updating DocTypes for erpnext       : [=======================                 ] 58%Updating DocTypes for erpnext       : [=======================                 ] 58%Updating DocTypes for erpnext       : [=======================                 ] 58%Updating DocTypes for erpnext       : [=======================                 ] 58%Updating DocTypes for erpnext       : [=======================                 ] 58%Updating DocTypes for erpnext       : [=======================                 ] 58%Updating DocTypes for erpnext       : [=======================                 ] 58%Updating DocTypes for erpnext       : [=======================                 ] 58%Updating DocTypes for erpnext       : [=======================                 ] 59%Updating DocTypes for erpnext       : [=======================                 ] 59%Updating DocTypes for erpnext       : [=======================                 ] 59%Updating DocTypes for erpnext       : [=======================                 ] 59%Updating DocTypes for erpnext       : [=======================                 ] 59%Updating DocTypes for erpnext       : [=======================                 ] 59%Updating DocTypes for erpnext       : [=======================                 ] 59%Updating DocTypes for erpnext       : [=======================                 ] 59%Updating DocTypes for erpnext       : [========================                ] 60%Updating DocTypes for erpnext       : [========================                ] 60%Updating DocTypes for erpnext       : [========================                ] 60%Updating DocTypes for erpnext       : [========================                ] 60%Updating DocTypes for erpnext       : [========================                ] 60%Updating DocTypes for erpnext       : [========================                ] 60%Updating DocTypes for erpnext       : [========================                ] 60%Updating DocTypes for erpnext       : [========================                ] 60%Updating DocTypes for erpnext       : [========================                ] 61%Updating DocTypes for erpnext       : [========================                ] 61%Updating DocTypes for erpnext       : [========================                ] 61%Updating DocTypes for erpnext       : [========================                ] 61%Updating DocTypes for erpnext       : [========================                ] 61%Updating DocTypes for erpnext       : [========================                ] 61%Updating DocTypes for erpnext       : [========================                ] 61%Updating DocTypes for erpnext       : [========================                ] 61%Updating DocTypes for erpnext       : [========================                ] 61%Updating DocTypes for erpnext       : [========================                ] 62%Updating DocTypes for erpnext       : [========================                ] 62%Updating DocTypes for erpnext       : [========================                ] 62%Updating DocTypes for erpnext       : [========================                ] 62%Updating DocTypes for erpnext       : [=========================               ] 62%Updating DocTypes for erpnext       : [=========================               ] 62%Updating DocTypes for erpnext       : [=========================               ] 62%Updating DocTypes for erpnext       : [=========================               ] 62%Updating DocTypes for erpnext       : [=========================               ] 63%Updating DocTypes for erpnext       : [=========================               ] 63%Updating DocTypes for erpnext       : [=========================               ] 63%Updating DocTypes for erpnext       : [=========================               ] 63%Updating DocTypes for erpnext       : [=========================               ] 63%Updating DocTypes for erpnext       : [=========================               ] 63%Updating DocTypes for erpnext       : [=========================               ] 63%Updating DocTypes for erpnext       : [=========================               ] 63%Updating DocTypes for erpnext       : [=========================               ] 64%Updating DocTypes for erpnext       : [=========================               ] 64%Updating DocTypes for erpnext       : [=========================               ] 64%Updating DocTypes for erpnext       : [=========================               ] 64%Updating DocTypes for erpnext       : [=========================               ] 64%Updating DocTypes for erpnext       : [=========================               ] 64%Updating DocTypes for erpnext       : [=========================               ] 64%Updating DocTypes for erpnext       : [=========================               ] 64%Updating DocTypes for erpnext       : [=========================               ] 64%Updating DocTypes for erpnext       : [==========================              ] 65%Updating DocTypes for erpnext       : [==========================              ] 65%Updating DocTypes for erpnext       : [==========================              ] 65%Updating DocTypes for erpnext       : [==========================              ] 65%Updating DocTypes for erpnext       : [==========================              ] 65%Updating DocTypes for erpnext       : [==========================              ] 65%Updating DocTypes for erpnext       : [==========================              ] 65%Updating DocTypes for erpnext       : [==========================              ] 65%Updating DocTypes for erpnext       : [==========================              ] 66%Updating DocTypes for erpnext       : [==========================              ] 66%Updating DocTypes for erpnext       : [==========================              ] 66%Updating DocTypes for erpnext       : [==========================              ] 66%Updating DocTypes for erpnext       : [==========================              ] 66%Updating DocTypes for erpnext       : [==========================              ] 66%Updating DocTypes for erpnext       : [==========================              ] 66%Updating DocTypes for erpnext       : [==========================              ] 66%Updating DocTypes for erpnext       : [==========================              ] 66%Updating DocTypes for erpnext       : [==========================              ] 67%Updating DocTypes for erpnext       : [==========================              ] 67%Updating DocTypes for erpnext       : [==========================              ] 67%Updating DocTypes for erpnext       : [==========================              ] 67%Updating DocTypes for erpnext       : [===========================             ] 67%Updating DocTypes for erpnext       : [===========================             ] 67%Updating DocTypes for erpnext       : [===========================             ] 67%Updating DocTypes for erpnext       : [===========================             ] 67%Updating DocTypes for erpnext       : [===========================             ] 68%Updating DocTypes for erpnext       : [===========================             ] 68%Updating DocTypes for erpnext       : [===========================             ] 68%Updating DocTypes for erpnext       : [===========================             ] 68%Updating DocTypes for erpnext       : [===========================             ] 68%Updating DocTypes for erpnext       : [===========================             ] 68%Updating DocTypes for erpnext       : [===========================             ] 68%Updating DocTypes for erpnext       : [===========================             ] 68%Updating DocTypes for erpnext       : [===========================             ] 69%Updating DocTypes for erpnext       : [===========================             ] 69%Updating DocTypes for erpnext       : [===========================             ] 69%Updating DocTypes for erpnext       : [===========================             ] 69%Updating DocTypes for erpnext       : [===========================             ] 69%Updating DocTypes for erpnext       : [===========================             ] 69%Updating DocTypes for erpnext       : [===========================             ] 69%Updating DocTypes for erpnext       : [===========================             ] 69%Updating DocTypes for erpnext       : [===========================             ] 69%Updating DocTypes for erpnext       : [============================            ] 70%Updating DocTypes for erpnext       : [============================            ] 70%Updating DocTypes for erpnext       : [============================            ] 70%Updating DocTypes for erpnext       : [============================            ] 70%Updating DocTypes for erpnext       : [============================            ] 70%Updating DocTypes for erpnext       : [============================            ] 70%Updating DocTypes for erpnext       : [============================            ] 70%Updating DocTypes for erpnext       : [============================            ] 70%Updating DocTypes for erpnext       : [============================            ] 71%Updating DocTypes for erpnext       : [============================            ] 71%Updating DocTypes for erpnext       : [============================            ] 71%Updating DocTypes for erpnext       : [============================            ] 71%Updating DocTypes for erpnext       : [============================            ] 71%Updating DocTypes for erpnext       : [============================            ] 71%Updating DocTypes for erpnext       : [============================            ] 71%Updating DocTypes for erpnext       : [============================            ] 71%Updating DocTypes for erpnext       : [============================            ] 71%Updating DocTypes for erpnext       : [============================            ] 72%Updating DocTypes for erpnext       : [============================            ] 72%Updating DocTypes for erpnext       : [============================            ] 72%Updating DocTypes for erpnext       : [============================            ] 72%Updating DocTypes for erpnext       : [=============================           ] 72%Updating DocTypes for erpnext       : [=============================           ] 72%Updating DocTypes for erpnext       : [=============================           ] 72%Updating DocTypes for erpnext       : [=============================           ] 72%Updating DocTypes for erpnext       : [=============================           ] 73%Updating DocTypes for erpnext       : [=============================           ] 73%Updating DocTypes for erpnext       : [=============================           ] 73%Updating DocTypes for erpnext       : [=============================           ] 73%Updating DocTypes for erpnext       : [=============================           ] 73%Updating DocTypes for erpnext       : [=============================           ] 73%Updating DocTypes for erpnext       : [=============================           ] 73%Updating DocTypes for erpnext       : [=============================           ] 73%Updating DocTypes for erpnext       : [=============================           ] 74%Updating DocTypes for erpnext       : [=============================           ] 74%Updating DocTypes for erpnext       : [=============================           ] 74%Updating DocTypes for erpnext       : [=============================           ] 74%Updating DocTypes for erpnext       : [=============================           ] 74%Updating DocTypes for erpnext       : [=============================           ] 74%Updating DocTypes for erpnext       : [=============================           ] 74%Updating DocTypes for erpnext       : [=============================           ] 74%Updating DocTypes for erpnext       : [=============================           ] 74%Updating DocTypes for erpnext       : [==============================          ] 75%Updating DocTypes for erpnext       : [==============================          ] 75%Updating DocTypes for erpnext       : [==============================          ] 75%Updating DocTypes for erpnext       : [==============================          ] 75%Updating DocTypes for erpnext       : [==============================          ] 75%Updating DocTypes for erpnext       : [==============================          ] 75%Updating DocTypes for erpnext       : [==============================          ] 75%Updating DocTypes for erpnext       : [==============================          ] 75%Updating DocTypes for erpnext       : [==============================          ] 76%Updating DocTypes for erpnext       : [==============================          ] 76%Updating DocTypes for erpnext       : [==============================          ] 76%Updating DocTypes for erpnext       : [==============================          ] 76%Updating DocTypes for erpnext       : [==============================          ] 76%Updating DocTypes for erpnext       : [==============================          ] 76%Updating DocTypes for erpnext       : [==============================          ] 76%Updating DocTypes for erpnext       : [==============================          ] 76%Updating DocTypes for erpnext       : [==============================          ] 76%Updating DocTypes for erpnext       : [==============================          ] 77%Updating DocTypes for erpnext       : [==============================          ] 77%Updating DocTypes for erpnext       : [==============================          ] 77%Updating DocTypes for erpnext       : [==============================          ] 77%Updating DocTypes for erpnext       : [===============================         ] 77%Updating DocTypes for erpnext       : [===============================         ] 77%Updating DocTypes for erpnext       : [===============================         ] 77%Updating DocTypes for erpnext       : [===============================         ] 77%Updating DocTypes for erpnext       : [===============================         ] 78%Updating DocTypes for erpnext       : [===============================         ] 78%Updating DocTypes for erpnext       : [===============================         ] 78%Updating DocTypes for erpnext       : [===============================         ] 78%Updating DocTypes for erpnext       : [===============================         ] 78%Updating DocTypes for erpnext       : [===============================         ] 78%Updating DocTypes for erpnext       : [===============================         ] 78%Updating DocTypes for erpnext       : [===============================         ] 78%Updating DocTypes for erpnext       : [===============================         ] 79%Updating DocTypes for erpnext       : [===============================         ] 79%Updating DocTypes for erpnext       : [===============================         ] 79%Updating DocTypes for erpnext       : [===============================         ] 79%Updating DocTypes for erpnext       : [===============================         ] 79%Updating DocTypes for erpnext       : [===============================         ] 79%Updating DocTypes for erpnext       : [===============================         ] 79%Updating DocTypes for erpnext       : [===============================         ] 79%Updating DocTypes for erpnext       : [===============================         ] 79%Updating DocTypes for erpnext       : [================================        ] 80%Updating DocTypes for erpnext       : [================================        ] 80%Updating DocTypes for erpnext       : [================================        ] 80%Updating DocTypes for erpnext       : [================================        ] 80%Updating DocTypes for erpnext       : [================================        ] 80%Updating DocTypes for erpnext       : [================================        ] 80%Updating DocTypes for erpnext       : [================================        ] 80%Updating DocTypes for erpnext       : [================================        ] 80%Updating DocTypes for erpnext       : [================================        ] 81%Updating DocTypes for erpnext       : [================================        ] 81%Updating DocTypes for erpnext       : [================================        ] 81%Updating DocTypes for erpnext       : [================================        ] 81%Updating DocTypes for erpnext       : [================================        ] 81%Updating DocTypes for erpnext       : [================================        ] 81%Updating DocTypes for erpnext       : [================================        ] 81%Updating DocTypes for erpnext       : [================================        ] 81%Updating DocTypes for erpnext       : [================================        ] 82%Updating DocTypes for erpnext       : [================================        ] 82%Updating DocTypes for erpnext       : [================================        ] 82%Updating DocTypes for erpnext       : [================================        ] 82%Updating DocTypes for erpnext       : [================================        ] 82%Updating DocTypes for erpnext       : [=================================       ] 82%Updating DocTypes for erpnext       : [=================================       ] 82%Updating DocTypes for erpnext       : [=================================       ] 82%Updating DocTypes for erpnext       : [=================================       ] 82%Updating DocTypes for erpnext       : [=================================       ] 83%Updating DocTypes for erpnext       : [=================================       ] 83%Updating DocTypes for erpnext       : [=================================       ] 83%Updating DocTypes for erpnext       : [=================================       ] 83%Updating DocTypes for erpnext       : [=================================       ] 83%Updating DocTypes for erpnext       : [=================================       ] 83%Updating DocTypes for erpnext       : [=================================       ] 83%Updating DocTypes for erpnext       : [=================================       ] 83%Updating DocTypes for erpnext       : [=================================       ] 84%Updating DocTypes for erpnext       : [=================================       ] 84%Updating DocTypes for erpnext       : [=================================       ] 84%Updating DocTypes for erpnext       : [=================================       ] 84%Updating DocTypes for erpnext       : [=================================       ] 84%Updating DocTypes for erpnext       : [=================================       ] 84%Updating DocTypes for erpnext       : [=================================       ] 84%Updating DocTypes for erpnext       : [=================================       ] 84%Updating DocTypes for erpnext       : [=================================       ] 84%Updating DocTypes for erpnext       : [==================================      ] 85%Updating DocTypes for erpnext       : [==================================      ] 85%Updating DocTypes for erpnext       : [==================================      ] 85%Updating DocTypes for erpnext       : [==================================      ] 85%Updating DocTypes for erpnext       : [==================================      ] 85%Updating DocTypes for erpnext       : [==================================      ] 85%Updating DocTypes for erpnext       : [==================================      ] 85%Updating DocTypes for erpnext       : [==================================      ] 85%Updating DocTypes for erpnext       : [==================================      ] 86%Updating DocTypes for erpnext       : [==================================      ] 86%Updating DocTypes for erpnext       : [==================================      ] 86%Updating DocTypes for erpnext       : [==================================      ] 86%Updating DocTypes for erpnext       : [==================================      ] 86%Updating DocTypes for erpnext       : [==================================      ] 86%Updating DocTypes for erpnext       : [==================================      ] 86%Updating DocTypes for erpnext       : [==================================      ] 86%Updating DocTypes for erpnext       : [==================================      ] 87%Updating DocTypes for erpnext       : [==================================      ] 87%Updating DocTypes for erpnext       : [==================================      ] 87%Updating DocTypes for erpnext       : [==================================      ] 87%Updating DocTypes for erpnext       : [==================================      ] 87%Updating DocTypes for erpnext       : [===================================     ] 87%Updating DocTypes for erpnext       : [===================================     ] 87%Updating DocTypes for erpnext       : [===================================     ] 87%Updating DocTypes for erpnext       : [===================================     ] 87%Updating DocTypes for erpnext       : [===================================     ] 88%Updating DocTypes for erpnext       : [===================================     ] 88%Updating DocTypes for erpnext       : [===================================     ] 88%Updating DocTypes for erpnext       : [===================================     ] 88%Updating DocTypes for erpnext       : [===================================     ] 88%Updating DocTypes for erpnext       : [===================================     ] 88%Updating DocTypes for erpnext       : [===================================     ] 88%Updating DocTypes for erpnext       : [===================================     ] 88%Updating DocTypes for erpnext       : [===================================     ] 89%Updating DocTypes for erpnext       : [===================================     ] 89%Updating DocTypes for erpnext       : [===================================     ] 89%Updating DocTypes for erpnext       : [===================================     ] 89%Updating DocTypes for erpnext       : [===================================     ] 89%Updating DocTypes for erpnext       : [===================================     ] 89%Updating DocTypes for erpnext       : [===================================     ] 89%Updating DocTypes for erpnext       : [===================================     ] 89%Updating DocTypes for erpnext       : [===================================     ] 89%Updating DocTypes for erpnext       : [====================================    ] 90%Updating DocTypes for erpnext       : [====================================    ] 90%Updating DocTypes for erpnext       : [====================================    ] 90%Updating DocTypes for erpnext       : [====================================    ] 90%Updating DocTypes for erpnext       : [====================================    ] 90%Updating DocTypes for erpnext       : [====================================    ] 90%Updating DocTypes for erpnext       : [====================================    ] 90%Updating DocTypes for erpnext       : [====================================    ] 90%Updating DocTypes for erpnext       : [====================================    ] 91%Updating DocTypes for erpnext       : [====================================    ] 91%Updating DocTypes for erpnext       : [====================================    ] 91%Updating DocTypes for erpnext       : [====================================    ] 91%Updating DocTypes for erpnext       : [====================================    ] 91%Updating DocTypes for erpnext       : [====================================    ] 91%Updating DocTypes for erpnext       : [====================================    ] 91%Updating DocTypes for erpnext       : [====================================    ] 91%Updating DocTypes for erpnext       : [====================================    ] 92%Updating DocTypes for erpnext       : [====================================    ] 92%Updating DocTypes for erpnext       : [====================================    ] 92%Updating DocTypes for erpnext       : [====================================    ] 92%Updating DocTypes for erpnext       : [====================================    ] 92%Updating DocTypes for erpnext       : [=====================================   ] 92%Updating DocTypes for erpnext       : [=====================================   ] 92%Updating DocTypes for erpnext       : [=====================================   ] 92%Updating DocTypes for erpnext       : [=====================================   ] 92%Updating DocTypes for erpnext       : [=====================================   ] 93%Updating DocTypes for erpnext       : [=====================================   ] 93%Updating DocTypes for erpnext       : [=====================================   ] 93%Updating DocTypes for erpnext       : [=====================================   ] 93%Updating DocTypes for erpnext       : [=====================================   ] 93%Updating DocTypes for erpnext       : [=====================================   ] 93%Updating DocTypes for erpnext       : [=====================================   ] 93%Updating DocTypes for erpnext       : [=====================================   ] 93%Updating DocTypes for erpnext       : [=====================================   ] 94%Updating DocTypes for erpnext       : [=====================================   ] 94%Updating DocTypes for erpnext       : [=====================================   ] 94%Updating DocTypes for erpnext       : [=====================================   ] 94%Updating DocTypes for erpnext       : [=====================================   ] 94%Updating DocTypes for erpnext       : [=====================================   ] 94%Updating DocTypes for erpnext       : [=====================================   ] 94%Updating DocTypes for erpnext       : [=====================================   ] 94%Updating DocTypes for erpnext       : [=====================================   ] 94%Updating DocTypes for erpnext       : [======================================  ] 95%Updating DocTypes for erpnext       : [======================================  ] 95%Updating DocTypes for erpnext       : [======================================  ] 95%Updating DocTypes for erpnext       : [======================================  ] 95%Updating DocTypes for erpnext       : [======================================  ] 95%Updating DocTypes for erpnext       : [======================================  ] 95%Updating DocTypes for erpnext       : [======================================  ] 95%Updating DocTypes for erpnext       : [======================================  ] 95%Updating DocTypes for erpnext       : [======================================  ] 96%Updating DocTypes for erpnext       : [======================================  ] 96%Updating DocTypes for erpnext       : [======================================  ] 96%Updating DocTypes for erpnext       : [======================================  ] 96%Updating DocTypes for erpnext       : [======================================  ] 96%Updating DocTypes for erpnext       : [======================================  ] 96%Updating DocTypes for erpnext       : [======================================  ] 96%Updating DocTypes for erpnext       : [======================================  ] 96%Updating DocTypes for erpnext       : [======================================  ] 97%Updating DocTypes for erpnext       : [======================================  ] 97%Updating DocTypes for erpnext       : [======================================  ] 97%Updating DocTypes for erpnext       : [======================================  ] 97%Updating DocTypes for erpnext       : [======================================  ] 97%Updating DocTypes for erpnext       : [======================================= ] 97%Updating DocTypes for erpnext       : [======================================= ] 97%Updating DocTypes for erpnext       : [======================================= ] 97%Updating DocTypes for erpnext       : [======================================= ] 97%Updating DocTypes for erpnext       : [======================================= ] 98%Updating DocTypes for erpnext       : [======================================= ] 98%Updating DocTypes for erpnext       : [======================================= ] 98%Updating DocTypes for erpnext       : [======================================= ] 98%Updating DocTypes for erpnext       : [======================================= ] 98%Updating DocTypes for erpnext       : [======================================= ] 98%Updating DocTypes for erpnext       : [======================================= ] 98%Updating DocTypes for erpnext       : [======================================= ] 98%Updating DocTypes for erpnext       : [======================================= ] 99%Updating DocTypes for erpnext       : [======================================= ] 99%Updating DocTypes for erpnext       : [======================================= ] 99%Updating DocTypes for erpnext       : [======================================= ] 99%Updating DocTypes for erpnext       : [======================================= ] 99%Updating DocTypes for erpnext       : [======================================= ] 99%Updating DocTypes for erpnext       : [======================================= ] 99%Updating DocTypes for erpnext       : [======================================= ] 99%Updating DocTypes for erpnext       : [========================================] 100%
+Executing execute:frappe.delete_doc('Page', 'background_jobs', ignore_missing=True, force=True) in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.12s
+Executing frappe.patches.v15_0.drop_modified_index in diffmig.localhost (_0121ee04ad6a61b5)
+✓ dropped modified index from tabAsset Capitalization Asset Item
+✓ dropped modified index from tabDepreciation Schedule
+✓ dropped modified index from tabItem Barcode
+✓ dropped modified index from tabEmployee Group Table
+✓ dropped modified index from tabSales Team
+✓ dropped modified index from tabProject User
+✓ dropped modified index from tabSales Invoice Advance
+✓ dropped modified index from tabProcess Payment Reconciliation Log Allocations
+✓ dropped modified index from tabPOS Closing Entry Taxes
+✓ dropped modified index from tabPurchase Invoice Advance
+✓ dropped modified index from tabPayment Schedule
+✓ dropped modified index from tabTax Withholding Account
+✓ dropped modified index from tabWebhook Header
+✓ dropped modified index from tabWeb Form Field
+- Skipped modified index for tabSerial and Batch Entry because it doesn't exist
+✓ dropped modified index from tabDelivery Note Item
+✓ dropped modified index from tabStock Entry Detail
+✓ dropped modified index from tabSubcontracting Receipt Item
+✓ dropped modified index from tabSales Invoice Item
+✓ dropped modified index from tabJob Card Time Log
+✓ dropped modified index from tabProduction Plan Item
+- Skipped modified index for tabBOM Creator Item because it doesn't exist
+✓ dropped modified index from tabPacked Item
+✓ dropped modified index from tabPurchase Receipt Item
+✓ dropped modified index from tabPOS Invoice Item
+✓ dropped modified index from tabAsset Finance Book
+✓ dropped modified index from tabItem Reorder
+✓ dropped modified index from tabContact Email
+✓ dropped modified index from tabPayment Entry Reference
+✓ dropped modified index from tabDunning Letter Text
+✓ dropped modified index from tabTimesheet Detail
+✓ dropped modified index from tabMaintenance Team Member
+✓ dropped modified index from tabQuality Feedback Parameter
+✓ dropped modified index from tabQuality Feedback Template Parameter
+- Skipped modified index for tabDocField because it doesn't exist
+✓ dropped modified index from tabPacking Slip Item
+✓ dropped modified index from tabPOS Search Fields
+✓ dropped modified index from tabPayment Entry Deduction
+✓ dropped modified index from tabBOM Item
+✓ dropped modified index from tabPick List Item
+✓ dropped modified index from tabQuotation Item
+✓ dropped modified index from tabSales Order Item
+✓ dropped modified index from tabPurchase Order Item
+✓ dropped modified index from tabMaterial Request Item
+✓ dropped modified index from tabPurchase Invoice Item
+✓ dropped modified index from tabUOM Conversion Detail
+✓ dropped modified index from tabSupplier Quotation Item
+✓ dropped modified index from tabSubcontracting Order Item
+✓ dropped modified index from tabMaterial Request Plan Item
+✓ dropped modified index from tabRequest for Quotation Item
+✓ dropped modified index from tabPurchase Receipt Item Supplied
+✓ dropped modified index from tabSubcontracting Order Supplied Item
+✓ dropped modified index from tabSubcontracting Receipt Supplied Item
+✓ dropped modified index from tabRepost Accounting Ledger Items
+✓ dropped modified index from tabItem Default
+✓ dropped modified index from tabProduction Plan Material Request
+✓ dropped modified index from tabCustomize Form Field
+✓ dropped modified index from tabOpening Invoice Creation Tool Item
+✓ dropped modified index from tabJob Card Item
+- Skipped modified index for tabFrappe CRM Allowed User because it doesn't exist
+- Skipped modified index for tabDoctype To Sync because it doesn't exist
+- Skipped modified index for tabNotification Type Preference because it doesn't exist
+- Skipped modified index for tabDuckDB Sync Item because it doesn't exist
+✓ dropped modified index from tabWork Order Operation
+✓ dropped modified index from tabBOM Operation
+✓ dropped modified index from tabLanded Cost Taxes and Charges
+✓ dropped modified index from tabWork Order Item
+✓ dropped modified index from tabAdvance Taxes and Charges
+✓ dropped modified index from tabPurchase Taxes and Charges
+✓ dropped modified index from tabSales Taxes and Charges
+✓ dropped modified index from tabItem Tax Template Detail
+- Skipped modified index for tabSecurity Settings Language because it doesn't exist
+- Skipped modified index for tabSecurity Settings Contact because it doesn't exist
+✓ dropped modified index from tabSub Operation
+✓ dropped modified index from tabSales Invoice Timesheet
+✓ dropped modified index from tabShipment Parcel
+✓ dropped modified index from tabAssignment Rule User
+✓ dropped modified index from tabFiscal Year Company
+✓ dropped modified index from tabJournal Entry Account
+✓ dropped modified index from tabPricing Rule Brand
+✓ dropped modified index from tabPricing Rule Item Group
+✓ dropped modified index from tabProduction Plan Sub Assembly Item
+✓ dropped modified index from tabSales Invoice Payment
+✓ dropped modified index from tabRequest for Quotation Supplier
+✓ dropped modified index from tabShare Balance
+✓ dropped modified index from tabStock Reconciliation Item
+✓ dropped modified index from tabCommunication Link
+- Skipped modified index for tabProcess Period Closing Voucher Detail because it doesn't exist
+✓ dropped modified index from tabEvent Participants
+- Skipped modified index for tabEvent Notifications because it doesn't exist
+✓ dropped modified index from tabWeb Form List Column
+✓ dropped modified index from tabBOM Scrap Item
+✓ dropped modified index from tabJob Card Scrap Item
+- Skipped modified index for tabUser Role because it doesn't exist
+✓ dropped modified index from tabAsset Repair Consumed Item
+- Skipped modified index for tabPegged Currency Details because it doesn't exist
+✓ dropped modified index from tabInstalled Application
+✓ dropped modified index from tabWorkflow Document State
+✓ dropped modified index from tabWorkspace Shortcut
+✓ dropped modified index from tabWorkflow Transition
+✓ dropped modified index from tabSMS Parameter
+✓ dropped modified index from tabAsset Capitalization Stock Item
+✓ dropped modified index from tabTax Withheld Vouchers
+- Skipped modified index for tabProcess Statement Of Accounts CC because it doesn't exist
+✓ dropped modified index from tabSubcontracting Order Service Item
+✓ dropped modified index from tabItem Variant Attribute
+✓ dropped modified index from tabNavbar Item
+✓ dropped modified index from tabWorkspace Link
+✓ dropped modified index from tabPromotional Scheme Price Discount
+✓ dropped modified index from tabPromotional Scheme Product Discount
+✓ dropped modified index from tabUser Document Type
+✓ dropped modified index from tabPSOA Cost Center
+✓ dropped modified index from tabOAuth Client Role
+✓ dropped modified index from tabLedger Health Monitor Company
+✓ dropped modified index from tabAsset Capitalization Service Item
+✓ dropped modified index from tabBudget Account
+✓ dropped modified index from tabLanded Cost Purchase Receipt
+✓ dropped modified index from tabBlanket Order Item
+✓ dropped modified index from tabTransaction Deletion Record Details
+✓ dropped modified index from tabTransaction Deletion Record Item
+✓ dropped modified index from tabTop Bar Item
+✓ dropped modified index from tabMaintenance Visit Purpose
+✓ dropped modified index from tabAllowed To Transact With
+✓ dropped modified index from tabBOM Explosion Item
+✓ dropped modified index from tabWebsite Route Redirect
+✓ dropped modified index from tabReview Level
+✓ dropped modified index from tabOpportunity Item
+✓ dropped modified index from tabRepost Allowed Types
+✓ dropped modified index from tabWorkstation Working Hour
+✓ dropped modified index from tabTask Depends On
+✓ dropped modified index from tabDelivery Stop
+✓ dropped modified index from tabUnreconcile Payment Entries
+✓ dropped modified index from tabQuality Review Objective
+✓ dropped modified index from tabQuality Goal Objective
+- Skipped modified index for tabPortal User because it doesn't exist
+✓ dropped modified index from tabExchange Rate Revaluation Account
+- Skipped modified index for tabAmended Document Naming Settings because it doesn't exist
+✓ dropped modified index from tabReport Filter
+- Skipped modified index for tabJob Card Scheduled Time because it doesn't exist
+✓ dropped modified index from tabParty Account
+✓ dropped modified index from tabForm Tour Step
+✓ dropped modified index from tabWorkspace Custom Block
+✓ dropped modified index from tabProcess Statement Of Accounts Customer
+✓ dropped modified index from tabNote Seen By
+✓ dropped modified index from tabProduction Plan Item Reference
+✓ dropped modified index from tabAsset Maintenance Task
+✓ dropped modified index from tabMaintenance Schedule Item
+✓ dropped modified index from tabInstallation Note Item
+- Skipped modified index for tabDocPerm because it doesn't exist
+✓ dropped modified index from tabWorkspace Number Card
+✓ dropped modified index from tabCustomer Credit Limit
+✓ dropped modified index from tabRepost Payment Ledger Items
+✓ dropped modified index from tabItem Supplier
+✓ dropped modified index from tabEmail Queue Recipient
+- Skipped modified index for tabDefaultValue because it doesn't exist
+✓ dropped modified index from tabHas Role
+✓ dropped modified index from tabUser Social Login
+✓ dropped modified index from tabHas Domain
+✓ dropped modified index from tabBlock Module
+✓ dropped modified index from tabWebhook Data
+✓ dropped modified index from tabCompany History
+✓ dropped modified index from tabAbout Us Team Member
+✓ dropped modified index from tabPortal Menu Item
+✓ dropped modified index from tabWebsite Sidebar Item
+✓ dropped modified index from tabWebsite Meta Tag
+✓ dropped modified index from tabLDAP Group Mapping
+✓ dropped modified index from tabDriving License Category
+✓ dropped modified index from tabProduct Bundle Item
+✓ dropped modified index from tabWeb Page Block
+✓ dropped modified index from tabLogs To Clear
+✓ dropped modified index from tabBOM Update Batch
+✓ dropped modified index from tabCRM Note
+✓ dropped modified index from tabUser Email
+✓ dropped modified index from tabWorkspace Quick List
+✓ dropped modified index from tabProspect Lead
+✓ dropped modified index from tabProspect Opportunity
+✓ dropped modified index from tabWebsite Filter Field
+✓ dropped modified index from tabVariant Field
+✓ dropped modified index from tabPOS Invoice Reference
+✓ dropped modified index from tabWorkflow Action Permitted Role
+✓ dropped modified index from tabCash Flow Mapping Template Details
+✓ dropped modified index from tabCost Center Allocation Percentage
+✓ dropped modified index from tabTax Withholding Rate
+✓ dropped modified index from tabDocType State
+✓ dropped modified index from tabKanban Board Column
+✓ dropped modified index from tabLedger Merge Accounts
+✓ dropped modified index from tabNewsletter Email Group
+✓ dropped modified index from tabNewsletter Attachment
+✓ dropped modified index from tabAdvance Tax
+✓ dropped modified index from tabCurrency Exchange Settings Details
+✓ dropped modified index from tabCurrency Exchange Settings Result
+✓ dropped modified index from tabCompetitor Detail
+- Skipped modified index for tabOverdue Payment because it doesn't exist
+✓ dropped modified index from tabIMAP Folder
+✓ dropped modified index from tabMaintenance Schedule Detail
+✓ dropped modified index from tabItem Quality Inspection Parameter
+✓ dropped modified index from tabDocType Link
+✓ dropped modified index from tabSouth Africa VAT Account
+✓ dropped modified index from tabService Level Priority
+✓ dropped modified index from tabPurchase Order Item Supplied
+✓ dropped modified index from tabItem Tax
+✓ dropped modified index from tabSLA Fulfilled On Status
+✓ dropped modified index from tabPOS Closing Entry Detail
+✓ dropped modified index from tabDocType Layout Field
+✓ dropped modified index from tabSupplier Item
+✓ dropped modified index from tabSupplier Group Item
+✓ dropped modified index from tabCampaign Item
+✓ dropped modified index from tabSales Partner Item
+✓ dropped modified index from tabTerritory Item
+✓ dropped modified index from tabCustomer Group Item
+✓ dropped modified index from tabCustomer Item
+✓ dropped modified index from tabPersonal Data Deletion Step
+✓ dropped modified index from tabUser Group Member
+✓ dropped modified index from tabJob Card Operation
+✓ dropped modified index from tabProject Template Task
+✓ dropped modified index from tabPayment Terms Template Detail
+✓ dropped modified index from tabWebsite Attribute
+✓ dropped modified index from tabHomepage Featured Product
+✓ dropped modified index from tabSubscription Invoice
+✓ dropped modified index from tabQuality Inspection Reading
+✓ dropped modified index from tabLanded Cost Item
+✓ dropped modified index from tabUser Type Module
+✓ dropped modified index from tabUser Select Document Type
+✓ dropped modified index from tabPledge
+✓ dropped modified index from tabUnpledge
+✓ dropped modified index from tabProposed Pledge
+✓ dropped modified index from tabWorkspace Chart
+✓ dropped modified index from tabShipment Delivery Note
+✓ dropped modified index from tabAllowed Dimension
+✓ dropped modified index from tabApplicable On Account
+✓ dropped modified index from tabIncoming Call Handling Schedule
+✓ dropped modified index from tabQuery Parameters
+✓ dropped modified index from tabAuto Repeat Day
+✓ dropped modified index from tabQuality Procedure Process
+✓ dropped modified index from tabWeb Template Field
+✓ dropped modified index from tabProduction Plan Material Request Warehouse
+✓ dropped modified index from tabLoan Repayment Detail
+✓ dropped modified index from tabQuality Action Resolution
+✓ dropped modified index from tabPOS Payment Method
+✓ dropped modified index from tabLog Setting User
+✓ dropped modified index from tabUAE VAT Account
+✓ dropped modified index from tabDocType Action
+✓ dropped modified index from tabWebsite Theme Ignore App
+✓ dropped modified index from tabDependent Task
+✓ dropped modified index from tabWebsite Slideshow Item
+✓ dropped modified index from tabDocument Naming Rule Condition
+✓ dropped modified index from tabPayment Order Reference
+✓ dropped modified index from tabReport Column
+✓ dropped modified index from tabNotification Recipient
+✓ dropped modified index from tabEmail Digest Recipient
+✓ dropped modified index from tabPSOA Project
+✓ dropped modified index from tabQuotation Lost Reason Detail
+✓ dropped modified index from tabOpportunity Lost Reason Detail
+✓ dropped modified index from tabOAuth Scope
+✓ dropped modified index from tabService Day
+✓ dropped modified index from tabSubscription Plan Detail
+✓ dropped modified index from tabPause SLA On Status
+✓ dropped modified index from tabPOS Opening Entry Detail
+✓ dropped modified index from tabPOS Profile User
+✓ dropped modified index from tabSocial Link Settings
+✓ dropped modified index from tabOnboarding Permission
+✓ dropped modified index from tabOnboarding Step Map
+✓ dropped modified index from tabJournal Entry Template Account
+✓ dropped modified index from tabNumber Card Link
+✓ dropped modified index from tabHoliday
+✓ dropped modified index from tabContact Phone
+✓ dropped modified index from tabDashboard Chart Link
+✓ dropped modified index from tabDashboard Chart Field
+✓ dropped modified index from tabDiscounted Invoice
+✓ dropped modified index from tabBank Transaction Payments
+✓ dropped modified index from tabAppointment Booking Slots
+✓ dropped modified index from tabDynamic Link
+✓ dropped modified index from tabNotification Subscribed Document
+✓ dropped modified index from tabAsset Movement Item
+✓ dropped modified index from tabAssignment Rule Day
+✓ dropped modified index from tabGlobal Search DocType
+✓ dropped modified index from tabRepayment Schedule
+✓ dropped modified index from tabAvailability Of Slots
+✓ dropped modified index from tabPOS Field
+✓ dropped modified index from tabAccounting Dimension Detail
+✓ dropped modified index from tabSession Default
+✓ dropped modified index from tabCampaign Email Schedule
+✓ dropped modified index from tabCommunication Medium Timeslot
+✓ dropped modified index from tabQuality Meeting Minutes
+✓ dropped modified index from tabQuality Meeting Agenda
+✓ dropped modified index from tabPricing Rule Item Code
+✓ dropped modified index from tabTarget Detail
+✓ dropped modified index from tabPricing Rule Detail
+✓ dropped modified index from tabCashier Closing Payments
+✓ dropped modified index from tabHomepage Section Card
+✓ dropped modified index from tabSupplier Scorecard Scoring Criteria
+✓ dropped modified index from tabSupplier Scorecard Scoring Variable
+✓ dropped modified index from tabSupplier Scorecard Scoring Standing
+✓ dropped modified index from tabBank Clearance Detail
+✓ dropped modified index from tabLost Reason Detail
+✓ dropped modified index from tabBank Transaction Mapping
+✓ dropped modified index from tabLinked Location
+✓ dropped modified index from tabSupport Search Source
+✓ dropped modified index from tabAsset Category Account
+✓ dropped modified index from tabContract Fulfilment Checklist
+✓ dropped modified index from tabContract Template Fulfilment Terms
+✓ dropped modified index from tabClosed Document
+✓ dropped modified index from tabLoyalty Point Entry Redemption
+✓ dropped modified index from tabItem Customer Detail
+✓ dropped modified index from tabMode of Payment Account
+✓ dropped modified index from tabCash Flow Mapping Accounts
+✓ dropped modified index from tabLoyalty Program Collection
+✓ dropped modified index from tabProduction Plan Sales Order
+✓ dropped modified index from tabBOM Website Operation
+✓ dropped modified index from tabBOM Website Item
+✓ dropped modified index from tabPOS Item Group
+✓ dropped modified index from tabPOS Customer Group
+✓ dropped modified index from tabWebsite Item Group
+✓ dropped modified index from tabShipping Rule Country
+✓ dropped modified index from tabShipping Rule Condition
+✓ dropped modified index from tabPrice List Country
+✓ dropped modified index from tabMonthly Distribution Percentage
+✓ dropped modified index from tabItem Website Specification
+✓ dropped modified index from tabItem Variant
+✓ dropped modified index from tabItem Attribute Value
+✓ dropped modified index from tabEmployee Internal Work History
+✓ dropped modified index from tabEmployee External Work History
+✓ dropped modified index from tabEmployee Education
+Success: Done in 5.405s
+Executing frappe.patches.v14_0.update_attachment_comment in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.052s
+Executing frappe.patches.v15_0.set_contact_full_name in diffmig.localhost (_0121ee04ad6a61b5)
+	Set full name for all contacts
+Setting full name for contacts      : [========================================] 100%Success: Done in 0.03s
+Executing execute:frappe.delete_doc("Page", "activity", force=1) in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.017s
+Executing frappe.patches.v15_0.copy_disable_prepared_report_to_prepared_report in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.004s
+Executing frappe.patches.v15_0.remove_background_jobs_from_dropdown in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.003s
+Executing execute:frappe.db.set_single_value("Document Naming Settings", "default_amend_naming", "Amend Counter") in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.004s
+Executing frappe.patches.v15_0.move_event_cancelled_to_status in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.003s
+Executing frappe.patches.v15_0.validate_newsletter_recipients in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.015s
+Executing frappe.patches.v15_0.skip_gravatar_deletion_prompt_if_no_urls in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.099s
+Executing frappe.custom.doctype.property_setter.patches.remove_invalid_fetch_from_expressions in diffmig.localhost (_0121ee04ad6a61b5)
+	Remove invalid fetch from expressions
+Success: Done in 0.037s
+Executing frappe.patches.v16_0.add_app_launcher_in_navbar_settings in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.079s
+Executing frappe.patches.v15_0.remove_workspace_settings_navbar_items in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.027s
+Executing execute:frappe.core.doctype.system_settings.system_settings.sync_system_settings in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.003s
+Executing frappe.printing.doctype.print_format.patches.sets_wkhtmltopdf_as_default_for_pdf_generator_field in diffmig.localhost (_0121ee04ad6a61b5)
+	sets "wkhtmltopdf" as default for pdf_generator field
+Success: Done in 0.032s
+Executing frappe.patches.v16_0.social_eps_deprecation_warning in diffmig.localhost (_0121ee04ad6a61b5)
+Social Module/Energy Points System is moving to a new app and will removed from the framework in version-16.
+Please install the app to continue using the integration: https://github.com/frappe/eps
+Success: Done in 0.005s
+Executing frappe.core.doctype.communication_link.patches.copy_communication_date_to_link in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.005s
+Executing frappe.core.doctype.communication.patches.drop_ref_dt_dn_index in diffmig.localhost (_0121ee04ad6a61b5)
+✓ dropped reference_doctype_reference_name_index index from tabCommunication
+Success: Done in 0.02s
+Executing execute:frappe.db.set_single_value("Contact Us Settings", "send_acknowledgement_email", 1) in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.005s
+Executing execute:from frappe.desk.doctype.notification_type.notification_type import install_notification_types; install_notification_types() in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.034s
+Executing frappe.patches.v16_0.backfill_notification_log_title_description in diffmig.localhost (_0121ee04ad6a61b5)
+	Backfill Notification Log so Title/Description and the email Subject/Email Content
+		are mirrored on existing rows (matches NotificationLog.before_insert).
+
+		Older rows only have Subject/Email Content; rows created by the new System Notification
+		path only have Title/Description (Subject is now optional). Fill each side from the other
+		so both bells render and the email path never sees a null subject.
+
+Success: Done in 0.006s
+Executing frappe.patches.v16_0.backfill_notification_email_type_preferences in diffmig.localhost (_0121ee04ad6a61b5)
+	Seed each user's `email_notification_types` table (opt-out model).
+
+		A user is emailed for every enabled, non-skip Notification Type, except those they had
+		explicitly disabled via the old `enable_email_*` checkboxes.
+
+		The rows are written with `bulk_insert` rather than `doc.save()`: a save per user costs
+		~9 writes (parent update, child table churn, Version row) and a large site would blow
+		past `MAX_WRITES_PER_TRANSACTION` before the patch finished.
+
+Success: Done in 0.031s
+Executing frappe.patches.v15_0.disable_default_website_signups in diffmig.localhost (_0121ee04ad6a61b5)
+	Disable signups on sites that have them enabled only from the old default.
+Success: Done in 0.018s
+Executing frappe.patches.v16_0.backfill_notification_log_app in diffmig.localhost (_0121ee04ad6a61b5)
+	Backfill Notification Log.app from the reference document's owning app.
+
+		The `app` column scopes app-specific notification panels. New rows get it set in
+		NotificationLog.before_insert; this seeds existing rows. Rows whose document_type has no
+		resolvable app (or no document_type at all) are left empty on purpose — they remain
+		global-only, matching the pre-`app` behaviour.
+
+Success: Done in 0.014s
+Executing frappe.patches.v16_0.seed_sms_settings_allowed_roles in diffmig.localhost (_0121ee04ad6a61b5)
+	Seed SMS Settings.allowed_roles with System Manager on existing sites.
+Success: Done in 0.054s
+Executing frappe.patches.v15_0.set_snapshot_report_frequency_to_weekly in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.006s
+Executing frappe.patches.v16_0.encrypt_indexing_refresh_token in diffmig.localhost (_0121ee04ad6a61b5)
+	Move the Google indexing refresh token from the plain Data field into the Password field.
+Success: Done in 0.003s
+Executing erpnext.patches.v15_0.create_asset_depreciation_schedules_from_assets in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.004s
+Executing erpnext.patches.v15_0.update_asset_value_for_manual_depr_entries in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.004s
+Executing erpnext.patches.v15_0.update_gpa_and_ndb_for_assdeprsch in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.003s
+Executing erpnext.patches.v14_0.set_period_start_end_date_in_pcv in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.003s
+Executing erpnext.patches.v14_0.update_closing_balances #20-12-2024 in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.042s
+Executing erpnext.patches.v14_0.update_subscription_details # 23-07-2025 in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.043s
+Executing execute:frappe.delete_doc("Report", "Tax Detail", force=True) in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.068s
+Executing erpnext.patches.v15_0.enable_all_leads in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.003s
+Executing execute:frappe.delete_doc('DocType', 'Cash Flow Mapping Template Details', ignore_missing=True) in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.014s
+Executing execute:frappe.delete_doc('DocType', 'Cash Flow Mapping', ignore_missing=True) in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.023s
+Executing execute:frappe.delete_doc('DocType', 'Cash Flow Mapper', ignore_missing=True) in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.015s
+Executing execute:frappe.delete_doc('DocType', 'Cash Flow Mapping Template', ignore_missing=True) in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.014s
+Executing execute:frappe.delete_doc('DocType', 'Cash Flow Mapping Accounts', ignore_missing=True) in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.013s
+Executing erpnext.patches.v15_0.remove_loan_management_module #2023-07-03 in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.738s
+Executing erpnext.buying.doctype.supplier.patches.migrate_supplier_portal_users in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.004s
+Executing erpnext.patches.v15_0.remove_exotel_integration in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.028s
+Executing erpnext.patches.v14_0.single_to_multi_dunning in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.039s
+Executing erpnext.patches.v15_0.correct_asset_value_if_je_with_workflow in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.003s
+Executing erpnext.patches.v15_0.delete_woocommerce_settings_doctype in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.019s
+Executing erpnext.patches.v14_0.update_invoicing_period_in_subscription in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.003s
+Executing execute:frappe.delete_doc("Page", "welcome-to-erpnext") in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.062s
+Executing erpnext.patches.v15_0.delete_payment_gateway_doctypes in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.041s
+Executing erpnext.patches.v15_0.update_sre_from_voucher_details in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.004s
+Executing erpnext.patches.v15_0.rename_daily_depreciation_to_depreciation_amount_based_on_num_days_in_month in diffmig.localhost (_0121ee04ad6a61b5)
+rename_field: depreciation_amount_based_on_num_days_in_month not found in Asset Finance Book
+rename_field: depreciation_amount_based_on_num_days_in_month not found in Asset Depreciation Schedule
+Success: Done in 0.02s
+Executing erpnext.patches.v15_0.rename_depreciation_amount_based_on_num_days_in_month_to_daily_prorata_based in diffmig.localhost (_0121ee04ad6a61b5)
+rename_field: depreciation_amount_based_on_num_days_in_month not found in table for: Asset Finance Book
+rename_field: depreciation_amount_based_on_num_days_in_month not found in table for: Asset Depreciation Schedule
+Success: Done in 0.022s
+Executing erpnext.patches.v15_0.set_reserved_stock_in_bin in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.004s
+Executing erpnext.patches.v15_0.allow_on_submit_dimensions_for_repostable_doctypes #2025-06-19 in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.015s
+Executing erpnext.patches.v15_0.create_accounting_dimensions_in_payment_request in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.015s
+Executing erpnext.patches.v15_0.create_advance_payment_ledger_records #2025-07-08 in diffmig.localhost (_0121ee04ad6a61b5)
+
+	Description:
+	Create Advance Payment Ledger Entry for all Payments made against Sales / Purchase Orders
+
+Success: Done in 0.019s
+Executing erpnext.patches.v15_0.delete_orphaned_asset_movement_item_records in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.006s
+Executing erpnext.patches.v15_0.fix_debit_credit_in_transaction_currency in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.003s
+Executing erpnext.patches.v15_0.rename_purchase_receipt_amount_to_purchase_amount in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.021s
+Executing erpnext.patches.v15_0.rename_number_of_depreciations_booked_to_opening_booked_depreciations in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.019s
+Executing erpnext.patches.v15_0.update_warehouse_field_in_asset_repair_consumed_item_doctype in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.004s
+Executing erpnext.patches.v15_0.update_asset_repair_field_in_stock_entry in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.003s
+Executing erpnext.patches.v15_0.update_total_number_of_booked_depreciations in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.004s
+Executing erpnext.patches.v15_0.do_not_use_batchwise_valuation in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.018s
+Executing erpnext.patches.v15_0.update_invoice_remarks in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.005s
+Executing erpnext.patches.v14_0.update_reports_with_range in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.009s
+Executing erpnext.patches.v15_0.drop_index_posting_datetime_from_sle in diffmig.localhost (_0121ee04ad6a61b5)
+✓ dropped posting_datetime_creation_index index from tabStock Ledger Entry
+Success: Done in 0.017s
+Executing erpnext.patches.v15_0.add_disassembly_order_stock_entry_type #1 in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.014s
+Executing erpnext.patches.v15_0.set_standard_stock_entry_type in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.011s
+Executing erpnext.patches.v15_0.link_purchase_item_to_asset_doc in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.005s
+Executing erpnext.patches.v15_0.update_task_assignee_email_field_in_asset_maintenance_log in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.005s
+Executing erpnext.patches.v15_0.update_sub_voucher_type_in_gl_entries in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.067s
+Executing erpnext.patches.v15_0.set_is_exchange_gain_loss_in_payment_entry_deductions in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.027s
+Executing erpnext.patches.v15_0.enable_allow_existing_serial_no in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.004s
+Executing erpnext.patches.v15_0.update_cc_in_process_statement_of_accounts in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.003s
+Executing erpnext.patches.v15_0.update_asset_status_to_work_in_progress in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.003s
+Executing erpnext.patches.v15_0.rename_manufacturing_settings_field in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.014s
+Executing erpnext.patches.v15_0.sync_auto_reconcile_config #2025-08-26 in diffmig.localhost (_0121ee04ad6a61b5)
+
+	Set default Cron Interval and Queue size
+
+Success: Done in 0.14s
+Executing erpnext.patches.v15_0.set_difference_amount_in_asset_value_adjustment in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.003s
+Executing erpnext.patches.v15_0.update_query_report in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.004s
+Executing erpnext.patches.v15_0.rename_field_from_rate_difference_to_amount_difference in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.032s
+Executing erpnext.patches.v15_0.recalculate_amount_difference_field #2025-03-18 in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.017s
+Executing erpnext.patches.v15_0.rename_sla_fields #2025-03-12 in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.041s
+Executing erpnext.patches.v15_0.set_purchase_receipt_row_item_to_capitalization_stock_item in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.003s
+Executing erpnext.patches.v15_0.update_payment_schedule_fields_in_invoices in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.004s
+Executing erpnext.patches.v15_0.rename_group_by_to_categorize_by in diffmig.localhost (_0121ee04ad6a61b5)
+rename_field: group_by not found in table for: Process Statement Of Accounts
+Success: Done in 0.018s
+Executing erpnext.patches.v15_0.add_bank_transaction_as_journal_entry_reference in diffmig.localhost (_0121ee04ad6a61b5)
+	Append Bank Transaction in custom reference_type options.
+Success: Done in 0.005s
+Executing erpnext.patches.v15_0.set_cancelled_status_to_cancelled_pos_invoice in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.003s
+Executing erpnext.patches.v15_0.rename_group_by_to_categorize_by_in_custom_reports in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.004s
+Executing erpnext.patches.v15_0.drop_sle_indexes in diffmig.localhost (_0121ee04ad6a61b5)
+✓ dropped item_warehouse index from tabStock Ledger Entry
+Success: Done in 0.017s
+Executing erpnext.patches.v15_0.update_pick_list_fields in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.004s
+Executing erpnext.patches.v15_0.update_pegged_currencies in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.08s
+Executing erpnext.patches.v15_0.set_company_on_pos_inv_merge_log in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.017s
+Executing erpnext.patches.v15_0.update_payment_ledger_entries_against_advance_doctypes in diffmig.localhost (_0121ee04ad6a61b5)
+
+	Description:
+	Set against_voucher as entry for Payment Ledger Entry against advance vouchers.
+
+Success: Done in 0.003s
+Executing erpnext.patches.v15_0.rename_price_list_to_buying_price_list in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.003s
+Executing erpnext.patches.v15_0.patch_missing_buying_price_list_in_material_request in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.016s
+Executing erpnext.patches.v15_0.remove_sales_partner_from_consolidated_sales_invoice in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.003s
+Executing erpnext.patches.v15_0.repost_gl_entries_with_no_account_subcontracting #2025-08-04 in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.02s
+Executing execute:frappe.db.set_single_value("Accounts Settings", "fetch_valuation_rate_for_internal_transaction", 1) in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.004s
+Executing erpnext.patches.v15_0.add_company_payment_gateway_account in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.016s
+Executing erpnext.patches.v15_0.update_uae_zero_rated_fetch in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.003s
+Executing erpnext.patches.v15_0.update_fieldname_in_accounting_dimension_filter in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.004s
+Executing erpnext.patches.v16_0.create_company_custom_fields in diffmig.localhost (_0121ee04ad6a61b5)
+	Add link fields to Company in Email Account and Communication.
+Success: Done in 0.162s
+Executing erpnext.patches.v15_0.set_asset_status_if_not_already_set in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.005s
+Executing erpnext.patches.v15_0.toggle_legacy_controller_for_period_closing in diffmig.localhost (_0121ee04ad6a61b5)
+
+	Description:
+	Enable Legacy controller for Period Closing Voucher
+
+Success: Done in 0.004s
+Executing execute:frappe.db.set_single_value("Accounts Settings", "show_party_balance", 1) in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.004s
+Executing execute:frappe.db.set_single_value("Accounts Settings", "show_account_balance", 1) in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.005s
+Executing erpnext.patches.v15_0.create_accounting_dimensions_in_advance_taxes_and_charges in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.003s
+Executing erpnext.patches.v16_0.set_ordered_qty_in_quotation_item in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.025s
+Executing erpnext.patches.v15_0.replace_http_with_https_in_sales_partner in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.003s
+Executing erpnext.patches.v16_0.add_portal_redirects in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.264s
+Executing erpnext.patches.v16_0.update_order_qty_and_requested_qty_based_on_mr_and_po in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.004s
+Executing erpnext.patches.v16_0.depends_on_inv_dimensions in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.005s
+Executing erpnext.patches.v16_0.clear_procedures_from_receivable_report in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.024s
+Executing erpnext.patches.v16_0.migrate_address_contact_custom_fields in diffmig.localhost (_0121ee04ad6a61b5)
+	Replace fixture-based custom fields on Address and Contact with programmatic ones.
+Success: Done in 0.247s
+Executing erpnext.patches.v15_0.set_main_item_code_in_material_request_plan_item in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.017s
+Executing erpnext.patches.v16_0.set_posting_datetime_for_sabb_and_drop_indexes in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.004s
+Executing execute:frappe.db.set_single_value("Accounts Settings", "pcv_job_timeout", 3600) in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.004s
+Executing erpnext.patches.v15_0.backfill_sla_link_filters_on_custom_field in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.005s
+Executing erpnext.patches.v15_0.backfill_sla_link_filters_on_docfield in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.012s
+Executing erpnext.patches.v16_0.crm_settings_handle_allowed_users_for_frappe_crm in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.003s
+Executing erpnext.patches.v16_0.backfill_pick_list_transferred_qty in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.003s
+Executing erpnext.patches.v16_0.access_control_for_project_users in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.003s
+Executing erpnext.patches.v16_0.rename_ar_ap_ageing_filter in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.048s
+Executing erpnext.patches.v15_0.fix_titles in diffmig.localhost (_0121ee04ad6a61b5)
+
+	These doctypes point `title_field` at the party name field, so their `title`
+	default was never rendered and got stored as the literal template string.
+
+Success: Done in 0.005s
+Executing erpnext.patches.v16_0.backfill_repost_accounting_ledger_status in diffmig.localhost (_0121ee04ad6a61b5)
+	Backfill the statuses of documents reposted before those fields existed.
+
+		Without it they show up as drafts and are offered a `Start Reposting` button that would
+		repost vouchers which are already reposted.
+
+Success: Done in 0.004s
+Executing erpnext.patches.v16_0.merge_seeded_item_group_root in diffmig.localhost (_0121ee04ad6a61b5)
+	Collapse the "All Item Groups" node seeded under a pre-existing root.
+
+		Setup seeding always inserted "All Item Groups" as a parentless group. On a
+		site where another app had already created the root (under a translated
+		name), it was re-parented instead, leaving a second group-root holding the
+		standard Item Groups.
+
+Success: Done in 0.003s
+Executing erpnext.patches.v16_0.remove_frappe_crm_custom_fields in diffmig.localhost (_0121ee04ad6a61b5)
+	Delete the `crm_deal` fields on Quotation and Customer if Frappe CRM Data Synchronization is disabled and there's no data on those fields.
+Success: Done in 0.02s
+Executing erpnext.patches.v16_0.append_fieldname_to_pos_search_fields in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.016s
+Executing erpnext.patches.v16_0.add_transaction_roles_to_sms_settings in diffmig.localhost (_0121ee04ad6a61b5)
+	Seed SMS Settings.allowed_roles with ERPNext's standard transaction roles.
+Success: Done in 0.059s
+Executing erpnext.patches.v16_0.recalculate_returned_delivery_note_billing_status in diffmig.localhost (_0121ee04ad6a61b5)
+	Recalculate billing status of Delivery Notes left open by a return.
+
+		Returning the uninvoiced qty of a Delivery Note did not recalculate the original
+		Delivery Note, so it stayed "To Bill" / "Partially Billed" with nothing left to invoice.
+
+Success: Done in 0.003s
+Executing erpnext.patches.v16_0.set_not_applicable_on_german_item_tax_templates in diffmig.localhost (_0121ee04ad6a61b5)
+	Backfill `not_applicable` on Item Tax Template Details for German companies.
+
+		Before the `not_applicable` flag existed, German default templates used
+		`tax_rate: 0` to mean "this tax does not apply to the item" (as opposed to
+		an explicit 0% rate). For each German company, this patch looks up the
+		historical defaults for its Chart of Accounts and sets
+		`not_applicable = 1` on detail rows that still match those defaults
+		(same template title, same zero-rate tax account identifier set, flag still unset),
+		leaving any user-customised rows untouched.
+
+Success: Done in 0.022s
+Executing erpnext.patches.v15_0.mirror_select_perms_to_custom_docperm_two_way in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.039s
+Executing erpnext.patches.v16_0.disable_add_total_row_in_trends_reports in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.004s
+Executing erpnext.patches.v16_0.mirror_release_perms_to_custom_docperm #2026-10-05 in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.016s
+Executing erpnext.patches.v15_0.mirror_warehouse_stock_manager_perms in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.003s
+Executing erpnext.patches.v16_0.remove_all_role_from_payment_terms_template in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.003s
+Executing execute:from erpnext.setup.install import grant_address_read_to_accounts_manager; grant_address_read_to_accounts_manager() in diffmig.localhost (_0121ee04ad6a61b5)
+Address / Accounts Manager: added read
+Success: Done in 0.374s
+Executing erpnext.patches.v16_0.remove_invalid_fetch_from_italy_payment_schedule_swift_number in diffmig.localhost (_0121ee04ad6a61b5)
+	Italy: `Payment Schedule.bank_account_swift_number` fetched `bank_account.swift_number`,
+		a field that does not exist on Bank Account, so saving any document with a Payment Schedule
+		bank account failed with "Unknown column 'swift_number'". The value is now set in
+		`erpnext.regional.italy.utils.set_payment_schedule_swift_number`.
+Success: Done in 0.011s
+Executing erpnext.patches.v16_0.set_user_on_timesheets in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.004s
+Executing erpnext.patches.v16_0.scope_voice_call_settings_to_desk_users in diffmig.localhost (_0121ee04ad6a61b5)
+	Keep each user's Voice Call Settings to that user and move customised sites to `Desk User`.
+Success: Done in 0.015s
+Executing erpnext.patches.v16_0.restore_in_words_print_defaults in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.015s
+Executing execute:frappe.db.set_value("Dunning", {"docstatus": 0}, "status", "Draft", update_modified=False) in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.003s
+Executing execute:frappe.db.set_value("Dunning", {"docstatus": 2}, "status", "Cancelled", update_modified=False) in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.003s
+Executing execute:frappe.get_attr("erpnext.accounts.doctype.cheque_print_template.cheque_print_template.update_existing_cheque_print_formats")() in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.018s
+Executing execute:frappe.get_attr("erpnext.accounts.doctype.dunning.dunning.update_superseded_dunnings")() in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.018s
+Executing erpnext.patches.v16_0.set_outstanding_for_zero_portion_payment_terms in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.005s
+Executing erpnext.patches.v16_0.update_operation_status_for_upstream_process_loss in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.034s
+Executing erpnext.patches.v15_0.share_assigned_appointments_with_agents in diffmig.localhost (_0121ee04ad6a61b5)
+	Share assigned appointments with agents who could read them only before Employee access became owner-only.
+Success: Done in 0.037s
+Executing erpnext.patches.v15_0.set_lost_on_in_opportunity in diffmig.localhost (_0121ee04ad6a61b5)
+	Fill Lost On for lost opportunities from their latest status change, when it is a move to Lost.
+
+		Status changes come from the Version log and from the status label comments. If the latest one is
+		not a move to Lost (or there is none), fall back to the last modification date.
+Success: Done in 0.007s
+Executing erpnext.patches.v15_0.set_value_adjustment_amount_on_asset in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.007s
+Executing erpnext.patches.v16_0.remove_invalid_fields_from_copy_fields_to_variants in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.113s
+Executing erpnext.patches.v16_0.disable_add_to_transit_on_standard_stock_entry_types in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.003s
+Executing erpnext.patches.v16_0.unhide_item_barcode_fields in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.722s
+Executing erpnext.patches.v16_0.set_default_mins_between_operations in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.016s
+Executing erpnext.patches.v16_0.rebuild_production_plan_requested_qty in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.003s
+Executing erpnext.patches.v16_0.round_open_job_card_required_qty in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.014s
+Executing erpnext.patches.v16_0.restrict_company_address_flag in diffmig.localhost (_0121ee04ad6a61b5)
+	Move the company address flag to permlevel 1 and grant it to the managing roles.
+Address / Accounts Manager: kept, the site already has a rule
+Success: Done in 0.606s
+Executing erpnext.patches.v15_0.mirror_hr_user_task_project_select in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.038s
+Executing erpnext.patches.v16_0.recalculate_bins_for_production_plan_items in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.019s
+Executing erpnext.patches.v16_0.packed_item_inv_dimen in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.017s
+Executing erpnext.patches.v16_0.set_stock_uom_on_plan_rows_without_conversion in diffmig.localhost (_0121ee04ad6a61b5)
+	Plan rows saved before #60628 hold a stock UOM qty under the purchase UOM at conversion factor 1.
+Success: Done in 0.004s
+Executing erpnext.patches.v16_0.recalculate_ordered_qty_of_material_requests_ordered_in_parts in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.019s
+Executing erpnext.patches.v16_0.recalculate_received_qty_of_material_requests_received_in_parts in diffmig.localhost (_0121ee04ad6a61b5)
+Success: Done in 0.019s
+Executing erpnext.patches.v16_0.update_serial_batch_entries #11-01-2026 10:00:00 in diffmig.localhost (_0121ee04ad6a61b5)
+Serial and Batch Entry: 0 rows of ~0 (0 rows/sec)
+Success: Done in 0.004s
+Executing erpnext.patches.v16_0.drop_item_code_warehouse_posting_datetime_index_from_sabb in diffmig.localhost (_0121ee04ad6a61b5)
+- Skipped item_code_warehouse_posting_datetime_creation_index index for tabSerial and Batch Bundle because it doesn't exist
+Success: Done in 0.003s
+Updating Dashboard for frappe
+Updating Dashboard for erpnext
+Orphaned DocType(s) found: Error Snapshot, Social Media Post, LinkedIn Settings, Twitter Settings, Homepage Featured Product, Tally Migration, QuickBooks Migrator, Exotel Settings
+Deleting orphaned DocTypes          : [=====                                   ] 12%Deleting orphaned DocTypes          : [==========                              ] 25%Deleting orphaned DocTypes          : [===============                         ] 37%Deleting orphaned DocTypes          : [====================                    ] 50%Deleting orphaned DocTypes          : [=========================               ] 62%Deleting orphaned DocTypes          : [==============================          ] 75%Deleting orphaned DocTypes          : [===================================     ] 87%Deleting orphaned DocTypes          : [========================================] 100%
+Executing `after_migrate` hooks...
+
+Queued rebuilding of search index for diffmig.localhost
+

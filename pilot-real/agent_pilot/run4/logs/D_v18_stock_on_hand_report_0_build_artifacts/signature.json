@@ -1,0 +1,1 @@
+{"description":"Return the total on-hand quantity of products of the requested type in locations of the requested usage.","params":{"location_usage":"string: Odoo stock.location usage value to include; defaults to internal","product_type":"string: Odoo product.product type value to include; defaults to product"}}

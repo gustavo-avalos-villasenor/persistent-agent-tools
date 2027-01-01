@@ -1,0 +1,1 @@
+{"description":"Count active product templates by Odoo product type that are not tracked in inventory.","params":{"active":"boolean: whether the product template is active (default true)","product_type":"string enum: Odoo product type, one of consu or service (default consu)"}}

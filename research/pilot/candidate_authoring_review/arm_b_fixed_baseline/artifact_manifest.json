@@ -1,0 +1,47 @@
+{
+  "artifact": "isolated fixed-baseline B packet adapter engineering package",
+  "authoring_context_ids": [
+    "01a20683-aab3-7fc2-a622-570dd0d8d484",
+    "01a20686-9fa3-75c2-ad2d-1829bd3e5be0",
+    "01a20688-ee3b-7281-ba07-4c22794b24b7",
+    "01a2068b-8996-7840-b283-81ed47143986",
+    "01a2068e-6e52-7233-8f3b-992b43a1406c"
+  ],
+  "claims": {
+    "author_negative_no_write_checks": "12/12 passed",
+    "baseline_author_runs": "12/12 successful, one operation trace each",
+    "custodian_project_oracle_comparison": "12/12 exact result/state/path match",
+    "functional_rename_failure": "CRM-04 failed closed with unchanged state",
+    "parity_claimed": false,
+    "participant_data": false,
+    "study_arm_claimed": false
+  },
+  "files": {
+    "README.md": "51643b8f57889a48d433d7d2d7f841014a2a3ad4ab959c6d693d4234deb6bf12",
+    "authoring_prompts/review-feedback-v3.md": "0feb3c8f6eabbf3216d32a3eeed61db969cd31018673c3061d821654bfc640f5",
+    "authoring_prompts/review-feedback-v4.md": "9e800e5c0447dd0476e5bb408597f2d2abcff5d5bf34b2b20df327e48f1c5208",
+    "authoring_prompts/review-feedback-v5.md": "7e08a86e8778154981f24298ec5b31207851d32e13ed56f06938f75067aaf1b5",
+    "authoring_prompts/review-feedback.md": "c16af68f106211410b1cd8f10ee91a24c1a6869f946b1a711d6d9fd9e1dec3e1",
+    "authoring_prompts/worker-final.md": "2926b677adbfdaea8f910b6f9523637c00013c9edddf91c39f942c21af744ac3",
+    "authoring_prompts/worker-v2-final.md": "e301262c95d5bcb979af73562d6d5f337ff23a2757af2855fb225dceca5565a8",
+    "authoring_prompts/worker-v3-final.md": "18fcd47b27bfd8499bb75f7767fa346aba19f9585a3334d6221af900166b623e",
+    "authoring_prompts/worker-v4-final.md": "6892b0977bf9c91c1911180076b1bf600845fa99e7ff0572d8ae38c0d2a8f9a6",
+    "authoring_prompts/worker-v5-final.md": "2807fa2b396bf4438048eb9963cbd60b2430cfe1362bbeea5d6224a6a8cbfd7f",
+    "custodian_oracle_replay.py": "3ecdd9b3c42df29cb3d9987b3b120a41b7895ef5cfef12b81cda2ca647fe2d84",
+    "custodian_oracle_review.json": "b50112bd4d130ac09c5833ed3e0409b01ab8e5d09ecff5744dcd89d58d22fe31",
+    "public_inputs/B_task_packets.jsonl": "d924b08fa7e9b60b7f5f40e6b07856370afd8e0a19f2057fa8dc6007a7219b7a",
+    "public_inputs/prototype/pilot_environment.py": "8dbcd31d9260c432876d398080d1298d0d9defb3d74dc6a31e04327e4121d0ed",
+    "public_inputs/research/pilot/fixtures/crm_synth_v1.json": "3ee98e70d168dd987d84e11e5f28101313d2dcf705807803b845916cca47b185",
+    "public_inputs/research/pilot/fixtures/docs_synth_v1.json": "8fc09b22ff799fca3983f5fa309087c58527d8bb0b82c8c0c28709b43d875544",
+    "public_inputs/research/pilot/fixtures/inventory_synth_v1.json": "c98b1902efeca095fff3d823f154cce006d09c401b789040bed8e7297b282b1c",
+    "public_inputs/research/pilot/workflow_catalog.csv": "8c9fb3ea966c653faedcd883e4daecc977ed302658e9bdfb71cb61eb187f00ce",
+    "workspace/AUTHORING_BRIEF.md": "757d56a81aaa3adb43c8755e5d12b25b905bebda7d47f2dd057a372631995f1a",
+    "workspace/implementation/DESIGN.md": "62d7702b0f447810aff7a40f81a82f8a3037a83889fb4c7a3a07255ef629fb74",
+    "workspace/implementation/adapter.py": "3bc7f95ec49673badf682acb717dd21357abb22d7099644c85dfba96b0a5402b",
+    "workspace/implementation/fixed_b_v1_run.jsonl": "1c5b8b9739a4215d342fdb732b0178c0d6107921af86b288f3644a3709cac691",
+    "workspace/implementation/negative_no_write_report.json": "2dfd5db4f1e2a8a6d0c587b4d753cf0caa8d809789932a9e79ce5cad81f79bc6",
+    "workspace/implementation/synthetic_field_rename_failure.json": "ffeaf745dca06a1e93a7180f6f4139dc3fc878bb22231b688f8e1966c6833530",
+    "workspace/implementation/verify_and_run.py": "41f7a3ef77d2fdf1ee76095ff6259a4cd01ae94031aa35af731b0f8c714026fe"
+  },
+  "status": "test-double engineering only; not a study arm or parity evidence"
+}

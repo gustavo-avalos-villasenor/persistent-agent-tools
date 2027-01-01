@@ -1,0 +1,3 @@
+Created and verified the corrective maintenance request for “CNC Mill M-610” with priority 1.
+
+{"result": 21}

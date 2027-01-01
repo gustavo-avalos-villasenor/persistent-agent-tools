@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a20eab-786b-7f40-83d2-38bb8e1600ea"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\"params\":{\"title\":\"pilot11241113 inspection 3 D\",\"equipment\":\"Coolant Pump P-412\",\"priority\":3}}"}}
+{"type":"turn.completed","usage":{"input_tokens":16281,"cached_input_tokens":10112,"cache_write_input_tokens":0,"output_tokens":31,"reasoning_output_tokens":0}}

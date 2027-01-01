@@ -1,0 +1,529 @@
+ Container adaptpilot-db15-1  Running
+2026-11-24 14:30:48,330 1 INFO ? odoo: Odoo version 15.0-20240924 
+2026-11-24 14:30:48,330 1 INFO ? odoo: Using configuration file at /etc/odoo/odoo.conf 
+2026-11-24 14:30:48,330 1 INFO ? odoo: addons paths: ['/usr/lib/python3/dist-packages/odoo/addons', '/var/lib/odoo/addons/15.0', '/mnt/extra-addons'] 
+2026-11-24 14:30:48,330 1 INFO ? odoo: database: odoo@db15:5432 
+2026-11-24 14:30:48,450 1 INFO ? odoo.addons.base.models.ir_actions_report: Will use the Wkhtmltopdf binary at /usr/local/bin/wkhtmltopdf 
+2026-11-24 14:30:48,575 1 INFO ? odoo.modules.loading: init db 
+2026-11-24 14:30:49,472 1 INFO pilot odoo.modules.loading: loading 1 modules... 
+2026-11-24 14:30:49,472 1 INFO pilot odoo.modules.loading: Loading module base (1/1) 
+2026-11-24 14:30:49,488 1 INFO pilot odoo.modules.registry: module base: creating or updating database tables 
+2026-11-24 14:30:51,207 1 INFO pilot odoo.models: Storing computed values of ir.module.module.menus_by_module 
+2026-11-24 14:30:51,207 1 INFO pilot odoo.models: Storing computed values of ir.module.module.reports_by_module 
+2026-11-24 14:30:51,207 1 INFO pilot odoo.models: Storing computed values of ir.module.module.views_by_module 
+2026-11-24 14:30:51,208 1 INFO pilot odoo.models: Storing computed values of res.partner.display_name 
+2026-11-24 14:30:51,208 1 INFO pilot odoo.models: Storing computed values of res.partner.partner_share 
+2026-11-24 14:30:51,208 1 INFO pilot odoo.models: Storing computed values of res.partner.commercial_partner_id 
+2026-11-24 14:30:51,208 1 INFO pilot odoo.models: Storing computed values of res.partner.commercial_company_name 
+2026-11-24 14:30:51,208 1 INFO pilot odoo.models: Storing computed values of res.currency.decimal_places 
+2026-11-24 14:30:51,210 1 INFO pilot odoo.models: Storing computed values of res.company.logo_web 
+2026-11-24 14:30:51,210 1 INFO pilot odoo.models: Storing computed values of res.company.company_registry 
+2026-11-24 14:30:51,212 1 INFO pilot odoo.models: Storing computed values of res.users.share 
+2026-11-24 14:30:52,249 1 INFO pilot odoo.modules.loading: loading base/data/res_bank.xml 
+2026-11-24 14:30:52,252 1 INFO pilot odoo.modules.loading: loading base/data/res.lang.csv 
+2026-11-24 14:30:52,286 1 INFO pilot odoo.modules.loading: loading base/data/res_lang_data.xml 
+2026-11-24 14:30:52,298 1 INFO pilot odoo.modules.loading: loading base/data/res_partner_data.xml 
+2026-11-24 14:30:52,334 1 INFO pilot odoo.modules.loading: loading base/data/res_currency_data.xml 
+2026-11-24 14:30:52,563 1 INFO pilot odoo.modules.loading: loading base/data/res_company_data.xml 
+2026-11-24 14:30:52,570 1 INFO pilot odoo.modules.loading: loading base/data/res_users_data.xml 
+2026-11-24 14:30:53,284 1 INFO pilot odoo.modules.loading: loading base/data/report_paperformat_data.xml 
+2026-11-24 14:30:53,288 1 INFO pilot odoo.modules.loading: loading base/data/res_country_data.xml 
+2026-11-24 14:30:53,553 1 INFO pilot odoo.modules.loading: loading base/data/ir_demo_data.xml 
+2026-11-24 14:30:53,560 1 INFO pilot odoo.modules.loading: loading base/data/ir_config_parameter_data.xml 
+2026-11-24 14:30:53,564 1 INFO pilot odoo.modules.loading: loading base/security/base_groups.xml 
+2026-11-24 14:30:53,678 1 INFO pilot odoo.modules.loading: loading base/security/base_security.xml 
+2026-11-24 14:30:53,801 1 INFO pilot odoo.modules.loading: loading base/views/base_menus.xml 
+2026-11-24 14:30:53,848 1 INFO pilot odoo.modules.loading: loading base/views/decimal_precision_views.xml 
+2026-11-24 14:30:53,858 1 INFO pilot odoo.modules.loading: loading base/views/res_config_views.xml 
+2026-11-24 14:30:53,863 1 INFO pilot odoo.modules.loading: loading base/data/res.country.state.csv 
+2026-11-24 14:30:54,349 1 INFO pilot odoo.modules.loading: loading base/views/ir_actions_views.xml 
+2026-11-24 14:30:54,410 1 INFO pilot odoo.modules.loading: loading base/views/ir_asset_views.xml 
+2026-11-24 14:30:54,422 1 INFO pilot odoo.modules.loading: loading base/views/ir_config_parameter_views.xml 
+2026-11-24 14:30:54,432 1 INFO pilot odoo.modules.loading: loading base/views/ir_cron_views.xml 
+2026-11-24 14:30:54,447 1 INFO pilot odoo.modules.loading: loading base/views/ir_cron_trigger_views.xml 
+2026-11-24 14:30:54,458 1 INFO pilot odoo.modules.loading: loading base/views/ir_filters_views.xml 
+2026-11-24 14:30:54,470 1 INFO pilot odoo.modules.loading: loading base/views/ir_mail_server_views.xml 
+2026-11-24 14:30:54,481 1 INFO pilot odoo.modules.loading: loading base/views/ir_model_views.xml 
+2026-11-24 14:30:54,561 1 INFO pilot odoo.modules.loading: loading base/views/ir_attachment_views.xml 
+2026-11-24 14:30:54,574 1 INFO pilot odoo.modules.loading: loading base/views/ir_rule_views.xml 
+2026-11-24 14:30:54,588 1 INFO pilot odoo.modules.loading: loading base/views/ir_sequence_views.xml 
+2026-11-24 14:30:54,600 1 INFO pilot odoo.modules.loading: loading base/views/ir_translation_views.xml 
+2026-11-24 14:30:54,618 1 INFO pilot odoo.modules.loading: loading base/views/ir_ui_menu_views.xml 
+2026-11-24 14:30:54,630 1 INFO pilot odoo.modules.loading: loading base/views/ir_ui_view_views.xml 
+2026-11-24 14:30:54,657 1 INFO pilot odoo.modules.loading: loading base/views/ir_default_views.xml 
+2026-11-24 14:30:54,668 1 INFO pilot odoo.modules.loading: loading base/data/ir_cron_data.xml 
+2026-11-24 14:30:54,671 1 INFO pilot odoo.modules.loading: loading base/report/ir_model_report.xml 
+2026-11-24 14:30:54,674 1 INFO pilot odoo.modules.loading: loading base/report/ir_model_templates.xml 
+2026-11-24 14:30:54,677 1 INFO pilot odoo.modules.loading: loading base/views/ir_logging_views.xml 
+2026-11-24 14:30:54,688 1 INFO pilot odoo.modules.loading: loading base/views/ir_qweb_widget_templates.xml 
+2026-11-24 14:30:54,693 1 INFO pilot odoo.modules.loading: loading base/views/ir_module_views.xml 
+2026-11-24 14:30:54,731 1 INFO pilot odoo.modules.loading: loading base/data/ir_module_category_data.xml 
+2026-11-24 14:30:54,771 1 INFO pilot odoo.modules.loading: loading base/data/ir_module_module.xml 
+2026-11-24 14:30:54,809 1 INFO pilot odoo.modules.loading: loading base/report/ir_module_reports.xml 
+2026-11-24 14:30:54,811 1 INFO pilot odoo.modules.loading: loading base/report/ir_module_report_templates.xml 
+2026-11-24 14:30:54,814 1 INFO pilot odoo.modules.loading: loading base/wizard/base_module_update_views.xml 
+2026-11-24 14:30:54,820 1 INFO pilot odoo.modules.loading: loading base/wizard/base_language_install_views.xml 
+2026-11-24 14:30:54,824 1 INFO pilot odoo.modules.loading: loading base/wizard/base_import_language_views.xml 
+2026-11-24 14:30:54,830 1 INFO pilot odoo.modules.loading: loading base/wizard/base_module_upgrade_views.xml 
+2026-11-24 14:30:54,840 1 INFO pilot odoo.modules.loading: loading base/wizard/base_module_uninstall_views.xml 
+2026-11-24 14:30:54,843 1 INFO pilot odoo.modules.loading: loading base/wizard/base_export_language_views.xml 
+2026-11-24 14:30:54,850 1 INFO pilot odoo.modules.loading: loading base/wizard/base_update_translations_views.xml 
+2026-11-24 14:30:54,856 1 INFO pilot odoo.modules.loading: loading base/wizard/base_partner_merge_views.xml 
+2026-11-24 14:30:54,863 1 INFO pilot odoo.modules.loading: loading base/data/ir_actions_data.xml 
+2026-11-24 14:30:54,865 1 INFO pilot odoo.modules.loading: loading base/data/ir_demo_failure_data.xml 
+2026-11-24 14:30:54,871 1 INFO pilot odoo.modules.loading: loading base/views/ir_profile_views.xml 
+2026-11-24 14:30:54,884 1 INFO pilot odoo.modules.loading: loading base/views/res_company_views.xml 
+2026-11-24 14:30:54,896 1 INFO pilot odoo.modules.loading: loading base/views/res_lang_views.xml 
+2026-11-24 14:30:54,908 1 INFO pilot odoo.modules.loading: loading base/views/res_partner_views.xml 
+2026-11-24 14:30:54,970 1 INFO pilot odoo.modules.loading: loading base/views/res_bank_views.xml 
+2026-11-24 14:30:54,989 1 INFO pilot odoo.modules.loading: loading base/views/res_country_views.xml 
+2026-11-24 14:30:55,010 1 INFO pilot odoo.modules.loading: loading base/views/res_currency_views.xml 
+2026-11-24 14:30:55,030 1 INFO pilot odoo.modules.loading: loading base/views/res_users_views.xml 
+2026-11-24 14:30:55,088 1 INFO pilot odoo.modules.loading: loading base/views/ir_property_views.xml 
+2026-11-24 14:30:55,101 1 INFO pilot odoo.modules.loading: loading base/views/res_config_settings_views.xml 
+2026-11-24 14:30:55,106 1 INFO pilot odoo.modules.loading: loading base/views/report_paperformat_views.xml 
+2026-11-24 14:30:55,121 1 INFO pilot odoo.modules.loading: loading base/views/onboarding_views.xml 
+2026-11-24 14:30:55,135 1 INFO pilot odoo.modules.loading: loading base/security/ir.model.access.csv 
+2026-11-24 14:30:55,229 1 INFO pilot odoo.modules.loading: Module base: loading demo 
+2026-11-24 14:30:55,229 1 INFO pilot odoo.modules.loading: loading base/data/res_company_demo.xml 
+2026-11-24 14:30:55,236 1 INFO pilot odoo.modules.loading: loading base/data/res_users_demo.xml 
+2026-11-24 14:30:55,966 1 INFO pilot odoo.modules.loading: loading base/data/res_partner_bank_demo.xml 
+2026-11-24 14:30:55,970 1 INFO pilot odoo.modules.loading: loading base/data/res_currency_rate_demo.xml 
+2026-11-24 14:30:56,178 1 INFO pilot odoo.modules.loading: loading base/data/res_bank_demo.xml 
+2026-11-24 14:30:56,181 1 INFO pilot odoo.modules.loading: loading base/data/res_partner_demo.xml 
+2026-11-24 14:30:56,316 1 INFO pilot odoo.modules.loading: loading base/data/res_partner_image_demo.xml 
+2026-11-24 14:30:56,670 1 INFO pilot odoo.modules.loading: Module base loaded in 7.20s, 11016 queries 
+2026-11-24 14:30:56,670 1 INFO pilot odoo.modules.loading: 1 modules loaded in 7.20s, 11016 queries (+0 extra) 
+2026-11-24 14:30:56,693 1 INFO pilot odoo.modules.loading: updating modules list 
+2026-11-24 14:30:56,694 1 INFO pilot odoo.addons.base.models.ir_module: ALLOW access to module.update_list on [] to user __system__ #1 via n/a 
+2026-11-24 14:30:57,113 1 INFO pilot odoo.addons.base.models.ir_module: ALLOW access to module.button_install on ['Inventory', 'Manufacturing', 'Maintenance'] to user __system__ #1 via n/a 
+2026-11-24 14:30:57,190 1 INFO pilot odoo.modules.loading: loading 33 modules... 
+2026-11-24 14:30:57,190 1 INFO pilot odoo.modules.loading: Loading module uom (2/33) 
+2026-11-24 14:30:57,210 1 INFO pilot odoo.modules.registry: module uom: creating or updating database tables 
+2026-11-24 14:30:57,266 1 INFO pilot odoo.modules.loading: loading uom/data/uom_data.xml 
+2026-11-24 14:30:57,306 1 INFO pilot odoo.modules.loading: loading uom/security/uom_security.xml 
+2026-11-24 14:30:57,316 1 INFO pilot odoo.modules.loading: loading uom/security/ir.model.access.csv 
+2026-11-24 14:30:57,324 1 INFO pilot odoo.modules.loading: loading uom/views/uom_uom_views.xml 
+2026-11-24 14:30:57,344 1 INFO pilot odoo.modules.loading: Module uom: loading demo 
+2026-11-24 14:30:57,355 1 INFO pilot odoo.modules.loading: Module uom loaded in 0.17s, 295 queries 
+2026-11-24 14:30:57,355 1 INFO pilot odoo.modules.loading: Loading module web (3/33) 
+2026-11-24 14:30:57,378 1 INFO pilot odoo.modules.registry: module web: creating or updating database tables 
+2026-11-24 14:30:57,647 1 INFO pilot odoo.modules.loading: loading web/security/ir.model.access.csv 
+2026-11-24 14:30:57,653 1 INFO pilot odoo.modules.loading: loading web/views/webclient_templates.xml 
+2026-11-24 14:30:57,682 1 INFO pilot odoo.modules.loading: loading web/views/report_templates.xml 
+2026-11-24 14:30:57,726 1 INFO pilot odoo.modules.loading: loading web/views/base_document_layout_views.xml 
+2026-11-24 14:30:57,731 1 INFO pilot odoo.modules.loading: loading web/views/speedscope_template.xml 
+2026-11-24 14:30:57,734 1 INFO pilot odoo.modules.loading: loading web/views/lazy_assets.xml 
+2026-11-24 14:30:57,738 1 INFO pilot odoo.modules.loading: loading web/data/report_layout.xml 
+2026-11-24 14:30:57,757 1 INFO pilot odoo.modules.loading: Module web: loading demo 
+2026-11-24 14:30:57,767 1 INFO pilot odoo.modules.loading: Module web loaded in 0.41s, 907 queries 
+2026-11-24 14:30:57,768 1 INFO pilot odoo.modules.loading: Loading module auth_totp (4/33) 
+2026-11-24 14:30:57,795 1 INFO pilot odoo.modules.registry: module auth_totp: creating or updating database tables 
+2026-11-24 14:30:57,853 1 INFO pilot odoo.modules.loading: loading auth_totp/security/security.xml 
+2026-11-24 14:30:57,873 1 INFO pilot odoo.modules.loading: loading auth_totp/security/ir.model.access.csv 
+2026-11-24 14:30:57,880 1 INFO pilot odoo.modules.loading: loading auth_totp/data/ir_action_data.xml 
+2026-11-24 14:30:57,884 1 INFO pilot odoo.modules.loading: loading auth_totp/views/res_users_views.xml 
+2026-11-24 14:30:57,900 1 INFO pilot odoo.modules.loading: loading auth_totp/views/templates.xml 
+2026-11-24 14:30:57,903 1 INFO pilot odoo.modules.loading: loading auth_totp/wizard/auth_totp_wizard_views.xml 
+2026-11-24 14:30:57,907 1 INFO pilot odoo.modules.loading: Module auth_totp: loading demo 
+2026-11-24 14:30:57,917 1 INFO pilot odoo.modules.loading: Module auth_totp loaded in 0.15s, 192 queries 
+2026-11-24 14:30:57,918 1 INFO pilot odoo.modules.loading: Loading module barcodes (5/33) 
+2026-11-24 14:30:57,942 1 INFO pilot odoo.modules.registry: module barcodes: creating or updating database tables 
+2026-11-24 14:30:58,077 1 INFO pilot odoo.modules.loading: loading barcodes/data/barcodes_data.xml 
+2026-11-24 14:30:58,085 1 INFO pilot odoo.modules.loading: loading barcodes/views/barcodes_view.xml 
+2026-11-24 14:30:58,102 1 INFO pilot odoo.modules.loading: loading barcodes/security/ir.model.access.csv 
+2026-11-24 14:30:58,116 1 INFO pilot odoo.modules.loading: Module barcodes: loading demo 
+2026-11-24 14:30:58,133 1 INFO pilot odoo.modules.loading: Module barcodes loaded in 0.22s, 154 queries 
+2026-11-24 14:30:58,133 1 INFO pilot odoo.modules.loading: Loading module base_import (6/33) 
+2026-11-24 14:30:58,173 1 INFO pilot odoo.modules.registry: module base_import: creating or updating database tables 
+2026-11-24 14:30:58,753 1 INFO pilot odoo.modules.loading: loading base_import/security/ir.model.access.csv 
+2026-11-24 14:30:58,771 1 INFO pilot odoo.modules.loading: Module base_import: loading demo 
+2026-11-24 14:30:58,790 1 INFO pilot odoo.modules.loading: Module base_import loaded in 0.66s, 949 queries 
+2026-11-24 14:30:58,790 1 INFO pilot odoo.modules.loading: Loading module base_setup (7/33) 
+2026-11-24 14:30:58,839 1 INFO pilot odoo.modules.registry: module base_setup: creating or updating database tables 
+2026-11-24 14:30:58,875 1 INFO pilot odoo.modules.loading: loading base_setup/data/base_setup_data.xml 
+2026-11-24 14:30:58,878 1 INFO pilot odoo.modules.loading: loading base_setup/views/res_config_settings_views.xml 
+2026-11-24 14:30:58,898 1 INFO pilot odoo.modules.loading: loading base_setup/views/res_partner_views.xml 
+2026-11-24 14:30:58,902 1 INFO pilot odoo.modules.loading: Module base_setup: loading demo 
+2026-11-24 14:30:58,910 1 INFO pilot odoo.modules.loading: Module base_setup loaded in 0.12s, 171 queries 
+2026-11-24 14:30:58,910 1 INFO pilot odoo.modules.loading: Loading module bus (8/33) 
+2026-11-24 14:30:58,936 1 INFO pilot odoo.modules.registry: module bus: creating or updating database tables 
+2026-11-24 14:30:59,019 1 INFO pilot odoo.modules.loading: loading bus/security/ir.model.access.csv 
+2026-11-24 14:30:59,026 1 INFO pilot odoo.modules.loading: Module bus: loading demo 
+2026-11-24 14:30:59,033 1 INFO pilot odoo.modules.loading: Module bus loaded in 0.12s, 108 queries 
+2026-11-24 14:30:59,033 1 INFO pilot odoo.modules.loading: Loading module http_routing (9/33) 
+2026-11-24 14:30:59,062 1 INFO pilot odoo.modules.registry: module http_routing: creating or updating database tables 
+2026-11-24 14:30:59,076 1 INFO pilot odoo.modules.loading: loading http_routing/views/http_routing_template.xml 
+2026-11-24 14:30:59,103 1 INFO pilot odoo.modules.loading: loading http_routing/views/res_lang_views.xml 
+2026-11-24 14:30:59,111 1 INFO pilot odoo.modules.loading: Module http_routing: loading demo 
+2026-11-24 14:30:59,119 1 INFO pilot odoo.modules.loading: Module http_routing loaded in 0.09s, 106 queries 
+2026-11-24 14:30:59,119 1 INFO pilot odoo.modules.loading: Loading module resource (10/33) 
+2026-11-24 14:30:59,149 1 INFO pilot odoo.modules.registry: module resource: creating or updating database tables 
+2026-11-24 14:30:59,362 1 INFO pilot odoo.modules.loading: loading resource/data/resource_data.xml 
+2026-11-24 14:30:59,384 1 INFO pilot odoo.modules.loading: loading resource/security/ir.model.access.csv 
+2026-11-24 14:30:59,395 1 INFO pilot odoo.modules.loading: loading resource/security/resource_security.xml 
+2026-11-24 14:30:59,411 1 INFO pilot odoo.modules.loading: loading resource/views/resource_views.xml 
+2026-11-24 14:30:59,464 1 INFO pilot odoo.modules.loading: Module resource: loading demo 
+2026-11-24 14:30:59,474 1 INFO pilot odoo.modules.loading: Module resource loaded in 0.36s, 520 queries 
+2026-11-24 14:30:59,474 1 INFO pilot odoo.modules.loading: Loading module web_editor (11/33) 
+2026-11-24 14:30:59,508 1 INFO pilot odoo.modules.registry: module web_editor: creating or updating database tables 
+2026-11-24 14:30:59,646 1 INFO pilot odoo.modules.loading: loading web_editor/security/ir.model.access.csv 
+2026-11-24 14:30:59,651 1 INFO pilot odoo.modules.loading: loading web_editor/data/editor_assets.xml 
+2026-11-24 14:30:59,654 1 INFO pilot odoo.modules.loading: loading web_editor/views/editor.xml 
+2026-11-24 14:30:59,665 1 INFO pilot odoo.modules.loading: loading web_editor/views/snippets.xml 
+2026-11-24 14:30:59,679 1 INFO pilot odoo.modules.loading: Module web_editor: loading demo 
+2026-11-24 14:30:59,687 1 INFO pilot odoo.modules.loading: Module web_editor loaded in 0.21s, 246 queries 
+2026-11-24 14:30:59,687 1 INFO pilot odoo.modules.loading: Loading module web_kanban_gauge (12/33) 
+2026-11-24 14:30:59,715 1 INFO pilot odoo.modules.loading: Module web_kanban_gauge: loading demo 
+2026-11-24 14:30:59,726 1 INFO pilot odoo.modules.loading: Module web_kanban_gauge loaded in 0.04s, 20 queries 
+2026-11-24 14:30:59,726 1 INFO pilot odoo.modules.loading: Loading module web_tour (13/33) 
+2026-11-24 14:30:59,752 1 INFO pilot odoo.modules.registry: module web_tour: creating or updating database tables 
+2026-11-24 14:30:59,778 1 INFO pilot odoo.modules.loading: loading web_tour/security/ir.model.access.csv 
+2026-11-24 14:30:59,784 1 INFO pilot odoo.modules.loading: loading web_tour/security/ir.rule.csv 
+2026-11-24 14:30:59,790 1 INFO pilot odoo.modules.loading: loading web_tour/views/tour_views.xml 
+2026-11-24 14:30:59,798 1 INFO pilot odoo.modules.loading: Module web_tour: loading demo 
+2026-11-24 14:30:59,806 1 INFO pilot odoo.modules.loading: Module web_tour loaded in 0.08s, 118 queries 
+2026-11-24 14:30:59,806 1 INFO pilot odoo.modules.loading: Loading module iap (14/33) 
+2026-11-24 14:30:59,833 1 INFO pilot odoo.modules.registry: module iap: creating or updating database tables 
+2026-11-24 14:30:59,874 1 INFO pilot odoo.modules.loading: loading iap/security/ir.model.access.csv 
+2026-11-24 14:30:59,881 1 INFO pilot odoo.modules.loading: loading iap/security/ir_rule.xml 
+2026-11-24 14:30:59,885 1 INFO pilot odoo.modules.loading: loading iap/views/iap_views.xml 
+2026-11-24 14:30:59,895 1 INFO pilot odoo.modules.loading: loading iap/views/res_config_settings.xml 
+2026-11-24 14:30:59,902 1 INFO pilot odoo.modules.loading: Module iap: loading demo 
+2026-11-24 14:30:59,911 1 INFO pilot odoo.modules.loading: Module iap loaded in 0.10s, 162 queries 
+2026-11-24 14:30:59,911 1 INFO pilot odoo.modules.loading: Loading module mail (15/33) 
+2026-11-24 14:30:59,975 1 INFO pilot odoo.modules.registry: module mail: creating or updating database tables 
+2026-11-24 14:31:00,752 1 INFO pilot odoo.models: Storing computed values of res.partner.email_normalized 
+2026-11-24 14:31:01,378 1 INFO pilot odoo.modules.loading: loading mail/data/mail_groups.xml 
+2026-11-24 14:31:01,409 1 INFO pilot odoo.modules.loading: loading mail/wizard/mail_blacklist_remove_views.xml 
+2026-11-24 14:31:01,412 1 INFO pilot odoo.modules.loading: loading mail/wizard/mail_compose_message_views.xml 
+2026-11-24 14:31:01,420 1 INFO pilot odoo.modules.loading: loading mail/wizard/mail_resend_cancel_views.xml 
+2026-11-24 14:31:01,425 1 INFO pilot odoo.modules.loading: loading mail/wizard/mail_resend_message_views.xml 
+2026-11-24 14:31:01,430 1 INFO pilot odoo.modules.loading: loading mail/wizard/mail_template_preview_views.xml 
+2026-11-24 14:31:01,435 1 INFO pilot odoo.modules.loading: loading mail/wizard/mail_wizard_invite_views.xml 
+2026-11-24 14:31:01,438 1 INFO pilot odoo.modules.loading: loading mail/views/mail_message_subtype_views.xml 
+2026-11-24 14:31:01,445 1 INFO pilot odoo.modules.loading: loading mail/views/mail_tracking_views.xml 
+2026-11-24 14:31:01,451 1 INFO pilot odoo.modules.loading: loading mail/views/mail_notification_views.xml 
+2026-11-24 14:31:01,458 1 INFO pilot odoo.modules.loading: loading mail/views/mail_message_views.xml 
+2026-11-24 14:31:01,473 1 INFO pilot odoo.modules.loading: loading mail/views/mail_mail_views.xml 
+2026-11-24 14:31:01,485 1 INFO pilot odoo.modules.loading: loading mail/views/mail_followers_views.xml 
+2026-11-24 14:31:01,491 1 INFO pilot odoo.modules.loading: loading mail/views/mail_ice_server_views.xml 
+2026-11-24 14:31:01,497 1 INFO pilot odoo.modules.loading: loading mail/views/mail_channel_partner_views.xml 
+2026-11-24 14:31:01,503 1 INFO pilot odoo.modules.loading: loading mail/views/mail_channel_rtc_session_views.xml 
+2026-11-24 14:31:01,512 1 INFO pilot odoo.modules.loading: loading mail/views/mail_channel_views.xml 
+2026-11-24 14:31:01,526 1 INFO pilot odoo.modules.loading: loading mail/views/mail_shortcode_views.xml 
+2026-11-24 14:31:01,534 1 INFO pilot odoo.modules.loading: loading mail/views/mail_activity_views.xml 
+2026-11-24 14:31:01,564 1 INFO pilot odoo.modules.loading: loading mail/views/res_config_settings_views.xml 
+2026-11-24 14:31:01,577 1 INFO pilot odoo.modules.loading: loading mail/data/res_partner_data.xml 
+2026-11-24 14:31:01,589 1 INFO pilot odoo.modules.loading: loading mail/data/mail_message_subtype_data.xml 
+2026-11-24 14:31:01,594 1 INFO pilot odoo.modules.loading: loading mail/data/mail_templates.xml 
+2026-11-24 14:31:01,616 1 INFO pilot odoo.modules.loading: loading mail/data/mail_channel_data.xml 
+2026-11-24 14:31:01,632 1 INFO pilot odoo.modules.loading: loading mail/data/mail_activity_data.xml 
+2026-11-24 14:31:01,642 1 INFO pilot odoo.modules.loading: loading mail/data/ir_cron_data.xml 
+2026-11-24 14:31:01,654 1 INFO pilot odoo.modules.loading: loading mail/security/mail_security.xml 
+2026-11-24 14:31:01,712 1 INFO pilot odoo.modules.loading: loading mail/security/ir.model.access.csv 
+2026-11-24 14:31:01,756 1 INFO pilot odoo.modules.loading: loading mail/views/discuss_public_templates.xml 
+2026-11-24 14:31:01,761 1 INFO pilot odoo.modules.loading: loading mail/views/mail_alias_views.xml 
+2026-11-24 14:31:01,770 1 INFO pilot odoo.modules.loading: loading mail/views/mail_guest_views.xml 
+2026-11-24 14:31:01,774 1 INFO pilot odoo.modules.loading: loading mail/views/mail_message_reaction_views.xml 
+2026-11-24 14:31:01,779 1 INFO pilot odoo.modules.loading: loading mail/views/res_users_views.xml 
+2026-11-24 14:31:01,788 1 INFO pilot odoo.modules.loading: loading mail/views/res_users_settings_views.xml 
+2026-11-24 14:31:01,795 1 INFO pilot odoo.modules.loading: loading mail/views/mail_template_views.xml 
+2026-11-24 14:31:01,806 1 INFO pilot odoo.modules.loading: loading mail/views/ir_actions_server_views.xml 
+2026-11-24 14:31:01,812 1 INFO pilot odoo.modules.loading: loading mail/views/ir_model_views.xml 
+2026-11-24 14:31:01,824 1 INFO pilot odoo.modules.loading: loading mail/views/res_partner_views.xml 
+2026-11-24 14:31:01,852 1 INFO pilot odoo.modules.loading: loading mail/views/mail_blacklist_views.xml 
+2026-11-24 14:31:01,861 1 INFO pilot odoo.modules.loading: loading mail/views/mail_menus.xml 
+2026-11-24 14:31:01,910 1 INFO pilot odoo.modules.loading: Module mail: loading demo 
+2026-11-24 14:31:01,910 1 INFO pilot odoo.modules.loading: loading mail/data/mail_channel_demo.xml 
+2026-11-24 14:31:01,963 1 INFO pilot odoo.modules.loading: Module mail loaded in 2.05s, 3398 queries 
+2026-11-24 14:31:01,963 1 INFO pilot odoo.modules.loading: Loading module web_unsplash (16/33) 
+2026-11-24 14:31:02,007 1 INFO pilot odoo.modules.registry: module web_unsplash: creating or updating database tables 
+2026-11-24 14:31:02,042 1 INFO pilot odoo.modules.loading: loading web_unsplash/views/res_config_settings_view.xml 
+2026-11-24 14:31:02,056 1 INFO pilot odoo.modules.loading: Module web_unsplash: loading demo 
+2026-11-24 14:31:02,065 1 INFO pilot odoo.modules.loading: Module web_unsplash loaded in 0.10s, 91 queries 
+2026-11-24 14:31:02,065 1 INFO pilot odoo.modules.loading: Loading module auth_signup (17/33) 
+2026-11-24 14:31:02,110 1 INFO pilot odoo.modules.registry: module auth_signup: creating or updating database tables 
+2026-11-24 14:31:02,157 1 INFO pilot odoo.modules.loading: loading auth_signup/data/ir_config_parameter_data.xml 
+2026-11-24 14:31:02,160 1 INFO pilot odoo.modules.loading: loading auth_signup/data/ir_cron_data.xml 
+2026-11-24 14:31:02,166 1 INFO pilot odoo.modules.loading: loading auth_signup/data/mail_template_data.xml 
+2026-11-24 14:31:02,175 1 INFO pilot odoo.modules.loading: loading auth_signup/views/res_config_settings_views.xml 
+2026-11-24 14:31:02,183 1 INFO pilot odoo.modules.loading: loading auth_signup/views/res_users_views.xml 
+2026-11-24 14:31:02,196 1 INFO pilot odoo.modules.loading: loading auth_signup/views/auth_signup_login_templates.xml 
+2026-11-24 14:31:02,207 1 INFO pilot odoo.modules.loading: Module auth_signup: loading demo 
+2026-11-24 14:31:02,218 1 INFO pilot odoo.modules.loading: Module auth_signup loaded in 0.15s, 193 queries 
+2026-11-24 14:31:02,218 1 INFO pilot odoo.modules.loading: Loading module auth_totp_mail (18/33) 
+2026-11-24 14:31:02,263 1 INFO pilot odoo.modules.registry: module auth_totp_mail: creating or updating database tables 
+2026-11-24 14:31:02,280 1 INFO pilot odoo.modules.loading: loading auth_totp_mail/data/ir_action_data.xml 
+2026-11-24 14:31:02,295 1 INFO pilot odoo.modules.loading: loading auth_totp_mail/data/mail_template_data.xml 
+2026-11-24 14:31:02,298 1 INFO pilot odoo.modules.loading: loading auth_totp_mail/views/res_users_views.xml 
+2026-11-24 14:31:02,310 1 INFO pilot odoo.modules.loading: Module auth_totp_mail: loading demo 
+2026-11-24 14:31:02,319 1 INFO pilot odoo.modules.loading: Module auth_totp_mail loaded in 0.10s, 97 queries 
+2026-11-24 14:31:02,319 1 INFO pilot odoo.modules.loading: Loading module fetchmail (19/33) 
+2026-11-24 14:31:02,364 1 INFO pilot odoo.modules.registry: module fetchmail: creating or updating database tables 
+2026-11-24 14:31:02,475 1 INFO pilot odoo.modules.loading: loading fetchmail/data/fetchmail_data.xml 
+2026-11-24 14:31:02,486 1 INFO pilot odoo.modules.loading: loading fetchmail/security/ir.model.access.csv 
+2026-11-24 14:31:02,498 1 INFO pilot odoo.modules.loading: loading fetchmail/views/fetchmail_views.xml 
+2026-11-24 14:31:02,514 1 INFO pilot odoo.modules.loading: loading fetchmail/views/mail_mail_views.xml 
+2026-11-24 14:31:02,521 1 INFO pilot odoo.modules.loading: loading fetchmail/views/res_config_settings_views.xml 
+2026-11-24 14:31:02,531 1 INFO pilot odoo.modules.loading: Module fetchmail: loading demo 
+2026-11-24 14:31:02,542 1 INFO pilot odoo.modules.loading: Module fetchmail loaded in 0.22s, 192 queries 
+2026-11-24 14:31:02,542 1 INFO pilot odoo.modules.loading: Loading module iap_mail (20/33) 
+2026-11-24 14:31:02,587 1 INFO pilot odoo.modules.loading: loading iap_mail/data/mail_templates.xml 
+2026-11-24 14:31:02,628 1 INFO pilot odoo.modules.loading: Module iap_mail: loading demo 
+2026-11-24 14:31:02,636 1 INFO pilot odoo.modules.loading: Module iap_mail loaded in 0.09s, 29 queries 
+2026-11-24 14:31:02,636 1 INFO pilot odoo.modules.loading: Loading module mail_bot (21/33) 
+2026-11-24 14:31:02,679 1 INFO pilot odoo.modules.registry: module mail_bot: creating or updating database tables 
+2026-11-24 14:31:02,727 1 INFO pilot odoo.modules.loading: loading mail_bot/views/res_users_views.xml 
+2026-11-24 14:31:02,739 1 INFO pilot odoo.modules.loading: loading mail_bot/data/mailbot_data.xml 
+2026-11-24 14:31:02,742 1 INFO pilot odoo.modules.loading: Module mail_bot: loading demo 
+2026-11-24 14:31:02,742 1 INFO pilot odoo.modules.loading: loading mail_bot/data/mailbot_demo.xml 
+2026-11-24 14:31:02,752 1 INFO pilot odoo.modules.loading: Module mail_bot loaded in 0.12s, 143 queries 
+2026-11-24 14:31:02,752 1 INFO pilot odoo.modules.loading: Loading module maintenance (22/33) 
+2026-11-24 14:31:02,798 1 INFO pilot odoo.modules.registry: module maintenance: creating or updating database tables 
+2026-11-24 14:31:03,069 1 INFO pilot odoo.modules.loading: loading maintenance/security/maintenance.xml 
+2026-11-24 14:31:03,107 1 INFO pilot odoo.modules.loading: loading maintenance/security/ir.model.access.csv 
+2026-11-24 14:31:03,125 1 INFO pilot odoo.modules.loading: loading maintenance/data/maintenance_data.xml 
+2026-11-24 14:31:03,130 1 INFO pilot odoo.modules.loading: loading maintenance/data/mail_data.xml 
+2026-11-24 14:31:03,144 1 INFO pilot odoo.modules.loading: loading maintenance/views/maintenance_views.xml 
+2026-11-24 14:31:03,262 1 INFO pilot odoo.modules.loading: loading maintenance/views/mail_activity_views.xml 
+2026-11-24 14:31:03,266 1 INFO pilot odoo.modules.loading: loading maintenance/data/maintenance_cron.xml 
+2026-11-24 14:31:03,270 1 INFO pilot odoo.modules.loading: Module maintenance: loading demo 
+2026-11-24 14:31:03,271 1 INFO pilot odoo.modules.loading: loading maintenance/data/maintenance_demo.xml 
+2026-11-24 14:31:03,422 1 INFO pilot odoo.modules.loading: Module maintenance loaded in 0.67s, 1108 queries 
+2026-11-24 14:31:03,422 1 INFO pilot odoo.modules.loading: Loading module phone_validation (23/33) 
+2026-11-24 14:31:03,485 1 INFO pilot odoo.modules.registry: module phone_validation: creating or updating database tables 
+2026-11-24 14:31:03,608 1 INFO pilot odoo.modules.loading: loading phone_validation/security/ir.model.access.csv 
+2026-11-24 14:31:03,619 1 INFO pilot odoo.modules.loading: loading phone_validation/views/phone_blacklist_views.xml 
+2026-11-24 14:31:03,640 1 INFO pilot odoo.modules.loading: loading phone_validation/wizard/phone_blacklist_remove_view.xml 
+2026-11-24 14:31:03,644 1 INFO pilot odoo.modules.loading: Module phone_validation: loading demo 
+2026-11-24 14:31:03,657 1 INFO pilot odoo.modules.loading: Module phone_validation loaded in 0.23s, 188 queries 
+2026-11-24 14:31:03,657 1 INFO pilot odoo.modules.loading: Loading module product (24/33) 
+2026-11-24 14:31:03,746 1 INFO pilot odoo.modules.registry: module product: creating or updating database tables 
+2026-11-24 14:31:04,506 1 INFO pilot odoo.modules.loading: loading product/data/product_data.xml 
+2026-11-24 14:31:04,520 1 INFO pilot odoo.modules.loading: loading product/security/product_security.xml 
+2026-11-24 14:31:04,548 1 INFO pilot odoo.modules.loading: loading product/security/ir.model.access.csv 
+2026-11-24 14:31:04,570 1 INFO pilot odoo.modules.loading: loading product/wizard/product_label_layout_views.xml 
+2026-11-24 14:31:04,574 1 INFO pilot odoo.modules.loading: loading product/views/res_config_settings_views.xml 
+2026-11-24 14:31:04,589 1 INFO pilot odoo.modules.loading: loading product/views/product_attribute_views.xml 
+2026-11-24 14:31:04,606 1 INFO pilot odoo.modules.loading: loading product/views/product_views.xml 
+2026-11-24 14:31:04,685 1 INFO pilot odoo.modules.loading: loading product/views/product_template_views.xml 
+2026-11-24 14:31:04,705 1 INFO pilot odoo.modules.loading: loading product/views/product_pricelist_views.xml 
+2026-11-24 14:31:04,740 1 INFO pilot odoo.modules.loading: loading product/views/res_partner_views.xml 
+2026-11-24 14:31:04,746 1 INFO pilot odoo.modules.loading: loading product/report/product_reports.xml 
+2026-11-24 14:31:04,756 1 INFO pilot odoo.modules.loading: loading product/report/product_product_templates.xml 
+2026-11-24 14:31:04,771 1 INFO pilot odoo.modules.loading: loading product/report/product_template_templates.xml 
+2026-11-24 14:31:04,775 1 INFO pilot odoo.modules.loading: loading product/report/product_packaging.xml 
+2026-11-24 14:31:04,778 1 INFO pilot odoo.modules.loading: loading product/report/product_pricelist_report_templates.xml 
+2026-11-24 14:31:04,784 1 INFO pilot odoo.modules.loading: Module product: loading demo 
+2026-11-24 14:31:04,784 1 INFO pilot odoo.modules.loading: loading product/data/product_demo.xml 
+2026-11-24 14:31:05,038 1 INFO pilot odoo.models.unlink: User #1 deleted mail.message records with IDs: [45] 
+2026-11-24 14:31:05,045 1 INFO pilot odoo.models.unlink: User #1 deleted ir.property records with IDs: [9] 
+2026-11-24 14:31:05,046 1 INFO pilot odoo.models.unlink: User #1 deleted product.product records with IDs: [9] 
+2026-11-24 14:31:05,049 1 INFO pilot odoo.models.unlink: User #1 deleted mail.followers records with IDs: [50] 
+2026-11-24 14:31:05,092 1 INFO pilot odoo.models.unlink: User #1 deleted mail.message records with IDs: [47, 46] 
+2026-11-24 14:31:05,098 1 INFO pilot odoo.models.unlink: User #1 deleted product.product records with IDs: [11, 10] 
+2026-11-24 14:31:05,101 1 INFO pilot odoo.models.unlink: User #1 deleted mail.followers records with IDs: [51, 52] 
+2026-11-24 14:31:05,457 1 INFO pilot odoo.models.unlink: User #1 deleted mail.message records with IDs: [65] 
+2026-11-24 14:31:05,463 1 INFO pilot odoo.models.unlink: User #1 deleted ir.property records with IDs: [19] 
+2026-11-24 14:31:05,464 1 INFO pilot odoo.models.unlink: User #1 deleted product.product records with IDs: [22] 
+2026-11-24 14:31:05,467 1 INFO pilot odoo.models.unlink: User #1 deleted mail.followers records with IDs: [70] 
+2026-11-24 14:31:05,904 1 INFO pilot odoo.modules.loading: Module product loaded in 2.25s, 3318 queries 
+2026-11-24 14:31:05,904 1 INFO pilot odoo.modules.loading: Loading module partner_autocomplete (25/33) 
+2026-11-24 14:31:05,959 1 INFO pilot odoo.modules.registry: module partner_autocomplete: creating or updating database tables 
+2026-11-24 14:31:06,024 1 INFO pilot odoo.modules.loading: loading partner_autocomplete/security/ir.model.access.csv 
+2026-11-24 14:31:06,034 1 INFO pilot odoo.modules.loading: loading partner_autocomplete/views/res_partner_views.xml 
+2026-11-24 14:31:06,046 1 INFO pilot odoo.modules.loading: loading partner_autocomplete/views/res_company_views.xml 
+2026-11-24 14:31:06,051 1 INFO pilot odoo.modules.loading: loading partner_autocomplete/views/res_config_settings_views.xml 
+2026-11-24 14:31:06,060 1 INFO pilot odoo.modules.loading: loading partner_autocomplete/data/cron.xml 
+2026-11-24 14:31:06,064 1 INFO pilot odoo.modules.loading: Module partner_autocomplete: loading demo 
+2026-11-24 14:31:06,075 1 INFO pilot odoo.modules.loading: Module partner_autocomplete loaded in 0.17s, 197 queries 
+2026-11-24 14:31:06,075 1 INFO pilot odoo.modules.loading: Loading module portal (26/33) 
+2026-11-24 14:31:06,138 1 INFO pilot odoo.modules.registry: module portal: creating or updating database tables 
+2026-11-24 14:31:06,353 1 INFO pilot odoo.modules.loading: loading portal/security/ir.model.access.csv 
+2026-11-24 14:31:06,362 1 INFO pilot odoo.modules.loading: loading portal/data/mail_template_data.xml 
+2026-11-24 14:31:06,365 1 INFO pilot odoo.modules.loading: loading portal/data/mail_templates.xml 
+2026-11-24 14:31:06,369 1 INFO pilot odoo.modules.loading: loading portal/views/portal_templates.xml 
+2026-11-24 14:31:06,432 1 INFO pilot odoo.modules.loading: loading portal/views/res_config_settings_views.xml 
+2026-11-24 14:31:06,442 1 INFO pilot odoo.modules.loading: loading portal/wizard/portal_share_views.xml 
+2026-11-24 14:31:06,449 1 INFO pilot odoo.modules.loading: loading portal/wizard/portal_wizard_views.xml 
+2026-11-24 14:31:06,457 1 INFO pilot odoo.modules.loading: Module portal: loading demo 
+2026-11-24 14:31:06,470 1 INFO pilot odoo.modules.loading: Module portal loaded in 0.39s, 471 queries 
+2026-11-24 14:31:06,470 1 INFO pilot odoo.modules.loading: Loading module sms (27/33) 
+2026-11-24 14:31:06,535 1 INFO pilot odoo.modules.registry: module sms: creating or updating database tables 
+2026-11-24 14:31:06,722 1 INFO pilot odoo.models: Storing computed values of res.partner.phone_sanitized 
+2026-11-24 14:31:06,872 1 INFO pilot odoo.modules.loading: loading sms/data/ir_cron_data.xml 
+2026-11-24 14:31:06,877 1 INFO pilot odoo.modules.loading: loading sms/wizard/sms_cancel_views.xml 
+2026-11-24 14:31:06,884 1 INFO pilot odoo.modules.loading: loading sms/wizard/sms_composer_views.xml 
+2026-11-24 14:31:06,890 1 INFO pilot odoo.modules.loading: loading sms/wizard/sms_template_preview_views.xml 
+2026-11-24 14:31:06,894 1 INFO pilot odoo.modules.loading: loading sms/wizard/sms_resend_views.xml 
+2026-11-24 14:31:06,900 1 INFO pilot odoo.modules.loading: loading sms/views/ir_actions_views.xml 
+2026-11-24 14:31:06,905 1 INFO pilot odoo.modules.loading: loading sms/views/mail_notification_views.xml 
+2026-11-24 14:31:06,913 1 INFO pilot odoo.modules.loading: loading sms/views/res_config_settings_views.xml 
+2026-11-24 14:31:06,921 1 INFO pilot odoo.modules.loading: loading sms/views/res_partner_views.xml 
+2026-11-24 14:31:06,938 1 INFO pilot odoo.modules.loading: loading sms/views/sms_sms_views.xml 
+2026-11-24 14:31:06,952 1 INFO pilot odoo.modules.loading: loading sms/views/sms_template_views.xml 
+2026-11-24 14:31:06,964 1 INFO pilot odoo.modules.loading: loading sms/security/ir.model.access.csv 
+2026-11-24 14:31:06,979 1 INFO pilot odoo.modules.loading: loading sms/security/sms_security.xml 
+2026-11-24 14:31:06,985 1 INFO pilot odoo.modules.loading: Module sms: loading demo 
+2026-11-24 14:31:06,985 1 INFO pilot odoo.modules.loading: loading sms/data/sms_demo.xml 
+2026-11-24 14:31:06,988 1 INFO pilot odoo.modules.loading: loading sms/data/mail_demo.xml 
+2026-11-24 14:31:07,069 1 INFO pilot odoo.modules.loading: Module sms loaded in 0.60s, 700 queries 
+2026-11-24 14:31:07,069 1 INFO pilot odoo.modules.loading: Loading module snailmail (28/33) 
+2026-11-24 14:31:07,152 1 INFO pilot odoo.modules.registry: module snailmail: creating or updating database tables 
+2026-11-24 14:31:07,311 1 INFO pilot odoo.modules.loading: loading snailmail/data/snailmail_data.xml 
+2026-11-24 14:31:07,316 1 INFO pilot odoo.modules.loading: loading snailmail/views/report_assets.xml 
+2026-11-24 14:31:07,325 1 INFO pilot odoo.modules.loading: loading snailmail/views/snailmail_views.xml 
+2026-11-24 14:31:07,337 1 INFO pilot odoo.modules.loading: loading snailmail/wizard/snailmail_confirm_views.xml 
+2026-11-24 14:31:07,340 1 INFO pilot odoo.modules.loading: loading snailmail/wizard/snailmail_letter_cancel_views.xml 
+2026-11-24 14:31:07,345 1 INFO pilot odoo.modules.loading: loading snailmail/wizard/snailmail_letter_format_error_views.xml 
+2026-11-24 14:31:07,351 1 INFO pilot odoo.modules.loading: loading snailmail/wizard/snailmail_letter_missing_required_fields_views.xml 
+2026-11-24 14:31:07,356 1 INFO pilot odoo.modules.loading: loading snailmail/security/ir.model.access.csv 
+2026-11-24 14:31:07,371 1 INFO pilot odoo.modules.loading: Module snailmail: loading demo 
+2026-11-24 14:31:07,384 1 INFO pilot odoo.modules.loading: Module snailmail loaded in 0.31s, 381 queries 
+2026-11-24 14:31:07,384 1 INFO pilot odoo.modules.loading: Loading module auth_totp_portal (29/33) 
+2026-11-24 14:31:07,454 1 INFO pilot odoo.modules.registry: module auth_totp_portal: creating or updating database tables 
+2026-11-24 14:31:07,472 1 INFO pilot odoo.modules.loading: loading auth_totp_portal/security/security.xml 
+2026-11-24 14:31:07,489 1 INFO pilot odoo.modules.loading: loading auth_totp_portal/views/templates.xml 
+2026-11-24 14:31:07,494 1 INFO pilot odoo.modules.loading: Module auth_totp_portal: loading demo 
+2026-11-24 14:31:07,502 1 INFO pilot odoo.modules.loading: Module auth_totp_portal loaded in 0.12s, 66 queries 
+2026-11-24 14:31:07,502 1 INFO pilot odoo.modules.loading: Loading module digest (30/33) 
+2026-11-24 14:31:07,567 1 INFO pilot odoo.modules.registry: module digest: creating or updating database tables 
+2026-11-24 14:31:07,665 1 INFO pilot odoo.modules.loading: loading digest/security/ir.model.access.csv 
+2026-11-24 14:31:07,674 1 INFO pilot odoo.modules.loading: loading digest/data/digest_data.xml 
+2026-11-24 14:31:07,685 1 INFO pilot odoo.modules.loading: loading digest/data/digest_tips_data.xml 
+2026-11-24 14:31:07,694 1 INFO pilot odoo.modules.loading: loading digest/data/ir_cron_data.xml 
+2026-11-24 14:31:07,699 1 INFO pilot odoo.modules.loading: loading digest/data/res_config_settings_data.xml 
+2026-11-24 14:31:07,703 1 INFO pilot odoo.modules.loading: loading digest/views/digest_views.xml 
+2026-11-24 14:31:07,728 1 INFO pilot odoo.modules.loading: loading digest/views/digest_templates.xml 
+2026-11-24 14:31:07,731 1 INFO pilot odoo.modules.loading: loading digest/views/res_config_settings_views.xml 
+2026-11-24 14:31:07,741 1 INFO pilot odoo.modules.loading: Module digest: loading demo 
+2026-11-24 14:31:07,752 1 INFO pilot odoo.modules.loading: Module digest loaded in 0.25s, 315 queries 
+2026-11-24 14:31:07,753 1 INFO pilot odoo.modules.loading: Loading module stock (31/33) 
+2026-11-24 14:31:07,825 1 INFO pilot odoo.modules.registry: module stock: creating or updating database tables 
+2026-11-24 14:31:08,821 1 INFO pilot odoo.models: Storing computed values of product.template.tracking 
+2026-11-24 14:31:09,755 1 INFO pilot odoo.modules.loading: loading stock/security/stock_security.xml 
+2026-11-24 14:31:09,865 1 INFO pilot odoo.modules.loading: loading stock/security/ir.model.access.csv 
+2026-11-24 14:31:09,930 1 INFO pilot odoo.modules.loading: loading stock/data/digest_data.xml 
+2026-11-24 14:31:09,932 1 INFO pilot odoo.modules.loading: loading stock/data/mail_templates.xml 
+2026-11-24 14:31:09,938 1 INFO pilot odoo.modules.loading: loading stock/data/default_barcode_patterns.xml 
+2026-11-24 14:31:09,944 1 INFO pilot odoo.modules.loading: loading stock/data/stock_data.xml 
+2026-11-24 14:31:10,062 1 INFO pilot odoo.modules.loading: loading stock/data/stock_sequence_data.xml 
+2026-11-24 14:31:10,072 1 INFO pilot odoo.modules.loading: loading stock/data/stock_traceability_report_data.xml 
+2026-11-24 14:31:10,075 1 INFO pilot odoo.modules.loading: loading stock/report/report_stock_forecasted.xml 
+2026-11-24 14:31:10,088 1 INFO pilot odoo.modules.loading: loading stock/report/report_stock_quantity.xml 
+2026-11-24 14:31:10,097 1 INFO pilot odoo.modules.loading: loading stock/report/report_stock_reception.xml 
+2026-11-24 14:31:10,107 1 INFO pilot odoo.modules.loading: loading stock/report/stock_report_views.xml 
+2026-11-24 14:31:10,127 1 INFO pilot odoo.modules.loading: loading stock/report/report_package_barcode.xml 
+2026-11-24 14:31:10,133 1 INFO pilot odoo.modules.loading: loading stock/report/report_lot_barcode.xml 
+2026-11-24 14:31:10,137 1 INFO pilot odoo.modules.loading: loading stock/report/report_location_barcode.xml 
+2026-11-24 14:31:10,143 1 INFO pilot odoo.modules.loading: loading stock/report/report_stockpicking_operations.xml 
+2026-11-24 14:31:10,150 1 INFO pilot odoo.modules.loading: loading stock/report/report_deliveryslip.xml 
+2026-11-24 14:31:10,167 1 INFO pilot odoo.modules.loading: loading stock/report/report_stockinventory.xml 
+2026-11-24 14:31:10,171 1 INFO pilot odoo.modules.loading: loading stock/report/report_stock_rule.xml 
+2026-11-24 14:31:10,186 1 INFO pilot odoo.modules.loading: loading stock/report/package_templates.xml 
+2026-11-24 14:31:10,189 1 INFO pilot odoo.modules.loading: loading stock/report/picking_templates.xml 
+2026-11-24 14:31:10,197 1 INFO pilot odoo.modules.loading: loading stock/report/product_templates.xml 
+2026-11-24 14:31:10,202 1 INFO pilot odoo.modules.loading: loading stock/report/product_packaging.xml 
+2026-11-24 14:31:10,205 1 INFO pilot odoo.modules.loading: loading stock/data/mail_template_data.xml 
+2026-11-24 14:31:10,209 1 INFO pilot odoo.modules.loading: loading stock/views/stock_menu_views.xml 
+2026-11-24 14:31:10,242 1 INFO pilot odoo.modules.loading: loading stock/wizard/stock_assign_serial_views.xml 
+2026-11-24 14:31:10,246 1 INFO pilot odoo.modules.loading: loading stock/wizard/stock_change_product_qty_views.xml 
+2026-11-24 14:31:10,251 1 INFO pilot odoo.modules.loading: loading stock/wizard/stock_picking_return_views.xml 
+2026-11-24 14:31:10,256 1 INFO pilot odoo.modules.loading: loading stock/wizard/stock_scheduler_compute_views.xml 
+2026-11-24 14:31:10,263 1 INFO pilot odoo.modules.loading: loading stock/wizard/stock_immediate_transfer_views.xml 
+2026-11-24 14:31:10,267 1 INFO pilot odoo.modules.loading: loading stock/wizard/stock_inventory_conflict.xml 
+2026-11-24 14:31:10,272 1 INFO pilot odoo.modules.loading: loading stock/wizard/stock_backorder_confirmation_views.xml 
+2026-11-24 14:31:10,275 1 INFO pilot odoo.modules.loading: loading stock/wizard/stock_quantity_history.xml 
+2026-11-24 14:31:10,278 1 INFO pilot odoo.modules.loading: loading stock/wizard/stock_request_count.xml 
+2026-11-24 14:31:10,283 1 INFO pilot odoo.modules.loading: loading stock/wizard/stock_replenishment_info.xml 
+2026-11-24 14:31:10,287 1 INFO pilot odoo.modules.loading: loading stock/wizard/stock_rules_report_views.xml 
+2026-11-24 14:31:10,292 1 INFO pilot odoo.modules.loading: loading stock/wizard/stock_warn_insufficient_qty_views.xml 
+2026-11-24 14:31:10,299 1 INFO pilot odoo.modules.loading: loading stock/wizard/product_replenish_views.xml 
+2026-11-24 14:31:10,304 1 INFO pilot odoo.modules.loading: loading stock/wizard/product_label_layout_views.xml 
+2026-11-24 14:31:10,309 1 INFO pilot odoo.modules.loading: loading stock/wizard/stock_track_confirmation_views.xml 
+2026-11-24 14:31:10,312 1 INFO pilot odoo.modules.loading: loading stock/wizard/stock_orderpoint_snooze_views.xml 
+2026-11-24 14:31:10,317 1 INFO pilot odoo.modules.loading: loading stock/wizard/stock_package_destination_views.xml 
+2026-11-24 14:31:10,320 1 INFO pilot odoo.modules.loading: loading stock/wizard/stock_inventory_adjustment_name.xml 
+2026-11-24 14:31:10,325 1 INFO pilot odoo.modules.loading: loading stock/wizard/stock_inventory_warning.xml 
+2026-11-24 14:31:10,331 1 INFO pilot odoo.modules.loading: loading stock/views/res_partner_views.xml 
+2026-11-24 14:31:10,345 1 INFO pilot odoo.modules.loading: loading stock/views/product_strategy_views.xml 
+2026-11-24 14:31:10,361 1 INFO pilot odoo.modules.loading: loading stock/views/product_views.xml 
+2026-11-24 14:31:10,441 1 INFO pilot odoo.modules.loading: loading stock/views/stock_production_lot_views.xml 
+2026-11-24 14:31:10,456 1 INFO pilot odoo.modules.loading: loading stock/views/stock_scrap_views.xml 
+2026-11-24 14:31:10,478 1 INFO pilot odoo.modules.loading: loading stock/views/stock_quant_views.xml 
+2026-11-24 14:31:10,573 1 INFO pilot odoo.modules.loading: loading stock/views/stock_location_views.xml 
+2026-11-24 14:31:10,612 1 INFO pilot odoo.modules.loading: loading stock/views/stock_warehouse_views.xml 
+2026-11-24 14:31:10,626 1 INFO pilot odoo.modules.loading: loading stock/views/stock_move_line_views.xml 
+2026-11-24 14:31:10,650 1 INFO pilot odoo.modules.loading: loading stock/views/stock_picking_views.xml 
+2026-11-24 14:31:10,723 1 INFO pilot odoo.modules.loading: loading stock/views/stock_move_views.xml 
+2026-11-24 14:31:10,777 1 INFO pilot odoo.modules.loading: loading stock/views/stock_orderpoint_views.xml 
+2026-11-24 14:31:10,812 1 INFO pilot odoo.modules.loading: loading stock/views/stock_storage_category_views.xml 
+2026-11-24 14:31:10,830 1 INFO pilot odoo.modules.loading: loading stock/views/res_config_settings_views.xml 
+2026-11-24 14:31:10,852 1 INFO pilot odoo.modules.loading: loading stock/views/report_stock_traceability.xml 
+2026-11-24 14:31:10,862 1 INFO pilot odoo.modules.loading: loading stock/views/stock_template.xml 
+2026-11-24 14:31:10,867 1 INFO pilot odoo.modules.loading: loading stock/views/stock_rule_views.xml 
+2026-11-24 14:31:10,888 1 INFO pilot odoo.modules.loading: loading stock/views/stock_package_level_views.xml 
+2026-11-24 14:31:10,899 1 INFO pilot odoo.modules.loading: loading stock/views/stock_package_type_view.xml 
+2026-11-24 14:31:10,912 1 INFO pilot odoo.modules.loading: Module stock: loading demo 
+2026-11-24 14:31:10,912 1 INFO pilot odoo.modules.loading: loading stock/data/stock_demo_pre.xml 
+2026-11-24 14:31:11,097 1 INFO pilot odoo.modules.loading: loading stock/data/stock_demo.xml 
+2026-11-24 14:31:11,582 1 INFO pilot odoo.modules.loading: loading stock/data/stock_demo2.xml 
+2026-11-24 14:31:12,320 1 INFO pilot odoo.modules.loading: loading stock/data/stock_orderpoint_demo.xml 
+2026-11-24 14:31:12,336 1 INFO pilot odoo.modules.loading: loading stock/data/stock_storage_category_demo.xml 
+2026-11-24 14:31:12,383 1 INFO pilot odoo.modules.loading: Module stock loaded in 4.63s, 7883 queries 
+2026-11-24 14:31:12,383 1 INFO pilot odoo.modules.loading: Loading module mrp (32/33) 
+2026-11-24 14:31:12,491 1 INFO pilot odoo.modules.registry: module mrp: creating or updating database tables 
+2026-11-24 14:31:13,531 1 INFO pilot odoo.modules.loading: loading mrp/security/mrp_security.xml 
+2026-11-24 14:31:13,610 1 INFO pilot odoo.modules.loading: loading mrp/security/ir.model.access.csv 
+2026-11-24 14:31:13,661 1 INFO pilot odoo.modules.loading: loading mrp/data/digest_data.xml 
+2026-11-24 14:31:13,664 1 INFO pilot odoo.modules.loading: loading mrp/data/mail_templates.xml 
+2026-11-24 14:31:13,672 1 INFO pilot odoo.modules.loading: loading mrp/data/mrp_data.xml 
+2026-11-24 14:31:13,792 1 INFO pilot odoo.modules.loading: loading mrp/wizard/change_production_qty_views.xml 
+2026-11-24 14:31:13,798 1 INFO pilot odoo.modules.loading: loading mrp/wizard/mrp_workcenter_block_view.xml 
+2026-11-24 14:31:13,804 1 INFO pilot odoo.modules.loading: loading mrp/wizard/stock_warn_insufficient_qty_views.xml 
+2026-11-24 14:31:13,809 1 INFO pilot odoo.modules.loading: loading mrp/wizard/mrp_production_backorder.xml 
+2026-11-24 14:31:13,814 1 INFO pilot odoo.modules.loading: loading mrp/wizard/mrp_consumption_warning_views.xml 
+2026-11-24 14:31:13,820 1 INFO pilot odoo.modules.loading: loading mrp/wizard/mrp_immediate_production_views.xml 
+2026-11-24 14:31:13,823 1 INFO pilot odoo.modules.loading: loading mrp/wizard/stock_assign_serial_numbers.xml 
+2026-11-24 14:31:13,828 1 INFO pilot odoo.modules.loading: loading mrp/views/mrp_views_menus.xml 
+2026-11-24 14:31:13,842 1 INFO pilot odoo.modules.loading: loading mrp/views/stock_move_views.xml 
+2026-11-24 14:31:13,867 1 INFO pilot odoo.modules.loading: loading mrp/views/mrp_workorder_views.xml 
+2026-11-24 14:31:13,921 1 INFO pilot odoo.modules.loading: loading mrp/views/mrp_workcenter_views.xml 
+2026-11-24 14:31:13,982 1 INFO pilot odoo.modules.loading: loading mrp/views/mrp_bom_views.xml 
+2026-11-24 14:31:14,012 1 INFO pilot odoo.modules.loading: loading mrp/views/mrp_production_views.xml 
+2026-11-24 14:31:14,070 1 INFO pilot odoo.modules.loading: loading mrp/views/mrp_routing_views.xml 
+2026-11-24 14:31:14,091 1 INFO pilot odoo.modules.loading: loading mrp/views/product_views.xml 
+2026-11-24 14:31:14,128 1 INFO pilot odoo.modules.loading: loading mrp/views/stock_orderpoint_views.xml 
+2026-11-24 14:31:14,134 1 INFO pilot odoo.modules.loading: loading mrp/views/stock_warehouse_views.xml 
+2026-11-24 14:31:14,140 1 INFO pilot odoo.modules.loading: loading mrp/views/stock_picking_views.xml 
+2026-11-24 14:31:14,159 1 INFO pilot odoo.modules.loading: loading mrp/views/mrp_unbuild_views.xml 
+2026-11-24 14:31:14,182 1 INFO pilot odoo.modules.loading: loading mrp/views/ir_attachment_view.xml 
+2026-11-24 14:31:14,188 1 INFO pilot odoo.modules.loading: loading mrp/views/res_config_settings_views.xml 
+2026-11-24 14:31:14,205 1 INFO pilot odoo.modules.loading: loading mrp/views/stock_scrap_views.xml 
+2026-11-24 14:31:14,217 1 INFO pilot odoo.modules.loading: loading mrp/report/report_deliveryslip.xml 
+2026-11-24 14:31:14,227 1 INFO pilot odoo.modules.loading: loading mrp/report/mrp_report_views_main.xml 
+2026-11-24 14:31:14,236 1 INFO pilot odoo.modules.loading: loading mrp/report/mrp_report_bom_structure.xml 
+2026-11-24 14:31:14,254 1 INFO pilot odoo.modules.loading: loading mrp/report/mrp_production_templates.xml 
+2026-11-24 14:31:14,260 1 INFO pilot odoo.modules.loading: loading mrp/report/report_stock_forecasted.xml 
+2026-11-24 14:31:14,265 1 INFO pilot odoo.modules.loading: loading mrp/report/report_stock_reception.xml 
+2026-11-24 14:31:14,268 1 INFO pilot odoo.modules.loading: loading mrp/report/report_stock_rule.xml 
+2026-11-24 14:31:14,273 1 INFO pilot odoo.modules.loading: loading mrp/report/mrp_zebra_production_templates.xml 
+2026-11-24 14:31:14,276 1 INFO pilot odoo.modules.loading: Module mrp: loading demo 
+2026-11-24 14:31:14,276 1 INFO pilot odoo.modules.loading: loading mrp/data/mrp_demo.xml 
+2026-11-24 14:31:15,881 1 INFO pilot odoo.modules.loading: Module mrp loaded in 3.50s, 5957 queries (+2 other) 
+2026-11-24 14:31:15,881 1 INFO pilot odoo.modules.loading: Loading module stock_sms (33/33) 
+2026-11-24 14:31:15,972 1 INFO pilot odoo.modules.registry: module stock_sms: creating or updating database tables 
+2026-11-24 14:31:16,097 1 INFO pilot odoo.modules.loading: loading stock_sms/data/sms_data.xml 
+2026-11-24 14:31:16,100 1 INFO pilot odoo.modules.loading: loading stock_sms/views/res_config_settings_views.xml 
+2026-11-24 14:31:16,125 1 INFO pilot odoo.modules.loading: loading stock_sms/wizard/confirm_stock_sms_views.xml 
+2026-11-24 14:31:16,129 1 INFO pilot odoo.modules.loading: loading stock_sms/security/ir.model.access.csv 
+2026-11-24 14:31:16,139 1 INFO pilot odoo.modules.loading: loading stock_sms/security/sms_security.xml 
+2026-11-24 14:31:16,145 1 INFO pilot odoo.modules.loading: Module stock_sms: loading demo 
+2026-11-24 14:31:16,157 1 INFO pilot odoo.modules.loading: Module stock_sms loaded in 0.28s, 197 queries 
+2026-11-24 14:31:16,157 1 INFO pilot odoo.modules.loading: 33 modules loaded in 18.97s, 28872 queries (+2 extra) 
+2026-11-24 14:31:16,472 1 INFO pilot odoo.modules.loading: Modules loaded. 
+2026-11-24 14:31:16,475 1 INFO pilot odoo.modules.registry: Registry loaded in 27.912s 
+2026-11-24 14:31:16,475 1 INFO pilot odoo.service.server: Initiating shutdown 
+2026-11-24 14:31:16,475 1 INFO pilot odoo.service.server: Hit CTRL-C again or send a second signal to force the shutdown. 
+2026-11-24 14:31:16,476 1 INFO pilot odoo.sql_db: ConnectionPool(used=0/count=0/max=64): Closed 1 connections  

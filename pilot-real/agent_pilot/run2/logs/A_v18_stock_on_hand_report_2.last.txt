@@ -1,0 +1,3 @@
+The total on-hand quantity is **1644.0**.
+
+{"result": 1644.0}

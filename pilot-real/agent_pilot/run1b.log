@@ -1,0 +1,12 @@
+v17 maintenance_request      r0 A cold            success            21.1s result=11
+v17 maintenance_request      r0 D build           success            49.9s result=12
+v17 maintenance_request      r1 A cold            success            29.5s result=13
+v17 maintenance_request      r1 D tool            success             0.5s result=14
+v17 maintenance_request      r2 A cold            success            36.6s result=15
+v17 maintenance_request      r2 D tool            success             0.5s result=16
+v18 maintenance_request      r0 A cold            success            32.6s result=11
+v18 maintenance_request      r0 D tool            success             0.5s result=12
+v18 maintenance_request      r1 A cold            success            25.2s result=13
+v18 maintenance_request      r1 D tool            success             0.5s result=14
+v18 maintenance_request      r2 A cold            success            24.0s result=15
+v18 maintenance_request      r2 D tool            success             0.5s result=16

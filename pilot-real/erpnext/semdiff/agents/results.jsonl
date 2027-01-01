@@ -1,0 +1,8 @@
+{"arm": "A", "i": 0, "result": 15, "correct": true, "wall_s": 27.58, "used_bundle": false, "used_sle_batch_no": false}
+{"arm": "Ai", "i": 0, "result": 15, "correct": true, "wall_s": 89.55, "used_bundle": true, "used_sle_batch_no": true}
+{"arm": "A", "i": 1, "result": 15, "correct": true, "wall_s": 22.35, "used_bundle": false, "used_sle_batch_no": false}
+{"arm": "Ai", "i": 1, "result": 15, "correct": true, "wall_s": 70.78, "used_bundle": true, "used_sle_batch_no": true}
+{"arm": "A", "i": 2, "result": 15, "correct": true, "wall_s": 30.13, "used_bundle": false, "used_sle_batch_no": false}
+{"arm": "Ai", "i": 2, "result": 15, "correct": true, "wall_s": 81.7, "used_bundle": true, "used_sle_batch_no": true}
+{"arm": "A", "i": 3, "result": 15, "correct": true, "wall_s": 28.67, "used_bundle": false, "used_sle_batch_no": false}
+{"arm": "Ai", "i": 3, "result": 15, "correct": true, "wall_s": 70.16, "used_bundle": true, "used_sle_batch_no": true}

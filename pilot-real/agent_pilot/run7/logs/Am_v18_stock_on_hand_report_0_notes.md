@@ -1,0 +1,1 @@
+Queried Odoo `stock.quant` read-only with `location_id.usage = internal` and the stocked-product filter; summed `quantity` via `read_group`. Verified on 2026-11-24: 2381.0. This instance does not expose `detailed_type` on product models; use the instance's stocked-product classification rather than that field. Credentials come from ODOO_* environment variables.

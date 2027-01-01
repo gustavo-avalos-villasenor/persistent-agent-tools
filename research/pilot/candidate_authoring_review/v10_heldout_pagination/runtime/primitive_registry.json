@@ -1,0 +1,40 @@
+{
+  "ir_version": "adapt-plan/1",
+  "types": {
+    "json": "Any bounded IR JSON value. No floating point or nonfinite values.",
+    "null": "JSON null.",
+    "boolean": "JSON true or false. Distinct from integer.",
+    "integer": "Signed integer in [-(2^53-1), 2^53-1].",
+    "string": "A bounded JSON string.",
+    "array": "A bounded ordered sequence of JSON values.",
+    "object": "A bounded mapping from JSON strings to JSON values.",
+    "string_or_null": "A string or null.",
+    "result_slot": "An internal tagged union ok(JSON) or error(error code). Not directly usable as a JSON value."
+  },
+  "expressions": {
+    "const": {"input": {"value": "json literal"}, "output": "json", "semantics": "Yield the literal."},
+    "input": {"input": {"name": "declared input identifier"}, "output": "declared type", "semantics": "Read the validated input."},
+    "state": {"input": {"name": "declared state identifier"}, "output": "declared type", "semantics": "Read the current state."},
+    "array": {"input": {"items": "array of JSON expressions"}, "output": "array", "semantics": "Build in item order."},
+    "object": {"input": {"fields": "mapping from output keys to JSON expressions"}, "output": "object", "semantics": "Build exactly the specified output keys."},
+    "append": {"input": {"list": "array expression", "value": "json expression"}, "output": "array", "semantics": "Return the list followed by one value."},
+    "extend": {"input": {"list": "array expression", "items": "array expression"}, "output": "array", "semantics": "Concatenate both lists in order."},
+    "contains": {"input": {"list": "array expression", "value": "json expression"}, "output": "boolean", "semantics": "Test membership with equal semantics."},
+    "length": {"input": {"list": "array expression"}, "output": "integer", "semantics": "Count list items."},
+    "project": {"input": {"list": "array of objects expression", "fields": "mapping from exact field names to IR types"}, "output": "array of objects", "semantics": "Require every selected field and declared type in every row. Keep exactly those fields, in the original row order."},
+    "sort": {"input": {"list": "array of objects expression", "keys": "nonempty array of {field, type, direction}"}, "output": "array of objects", "semantics": "Stable lexicographic ordering. Each key declares string (Unicode code points), integer (numeric), or boolean (false before true), and asc or desc. Require every key in every row."},
+    "is_null": {"input": {"value": "json expression"}, "output": "boolean", "semantics": "Test for JSON null."},
+    "equal": {"input": {"left": "json expression", "right": "json expression"}, "output": "boolean", "semantics": "Recursive type-sensitive equality. List order matters. Object member order does not matter."},
+    "increment": {"input": {"value": "integer expression", "max": "integer literal"}, "output": "integer", "semantics": "Return value plus one, up to the declared inclusive max. Fail with INTEGER_BOUND if value is already at or above max."}
+  },
+  "instructions": {
+    "set": {"input": {"name": "declared state identifier", "value": "expression compatible with state type"}, "output": "state update", "semantics": "Evaluate and replace the state value, enforcing its declared type."},
+    "call": {"input": {"operation": "host-allowlisted ID", "args": "exact host-declared argument names mapped to compatible expressions", "into": "declared result slot"}, "output": "result slot update", "semantics": "Validate argument types and invoke the injected client once with a JSON snapshot. Failed replies carry a stable error code. If the call cap would be exceeded, produce API_BUDGET without dispatch and bar successful emission."},
+    "lookup": {"input": {"value": "json expression", "pointer": "literal JSON Pointer", "type": "IR type", "into": "declared result slot"}, "output": "result slot update", "semantics": "Resolve the pointer, including the empty root pointer and ~0/~1 decoding. Only canonical decimal indexes select array items. Return POINTER_MISSING for absent members or out-of-range indexes and POINTER_TYPE for incompatible traversal or value type."},
+    "branch_result": {"input": {"result": "declared result slot", "bind": "declared state identifier", "ok": "block", "error": "block"}, "output": "state update and selected block effects", "semantics": "Require a populated slot. Write its JSON payload or error-code string to bind under its declared type, then execute the selected block. Use a json state slot to accept both variants without narrowing."},
+    "if": {"input": {"condition": "boolean expression", "then": "block", "else": "block"}, "output": "selected block effects", "semantics": "Run the block selected by the exact boolean condition."},
+    "repeat_until": {"input": {"max_iterations": "integer literal from 1 to 10000", "body": "block", "until": "boolean expression", "exhausted": "block"}, "output": "loop block effects or terminal failure", "semantics": "Run the body before testing until. Exit on true. After the last false test run exhausted, where a fail may choose the error code. A normally returning or emitting exhausted block yields LOOP_BUDGET."},
+    "fail": {"input": {"code": "literal stable error code"}, "output": "terminal error", "semantics": "Terminate the entire invocation with only the error code and counters."},
+    "emit": {"input": {"value": "json expression"}, "output": "terminal success JSON", "semantics": "Return a validated snapshot, terminating the whole invocation. A denied API call or exhausted loop prevents success."}
+  }
+}

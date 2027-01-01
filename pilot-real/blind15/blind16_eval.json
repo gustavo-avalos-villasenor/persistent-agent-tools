@@ -1,0 +1,50 @@
+{
+ "stock_on_hand_report": {
+  "canary": "pass",
+  "prod_correct": true,
+  "got": "1359.0",
+  "truth": "1359.0"
+ },
+ "count_nonstocked_goods": {
+  "canary": "pass",
+  "prod_correct": true,
+  "got": "3",
+  "truth": "3"
+ },
+ "count_purchase_uom_differs": {
+  "canary": "pass",
+  "prod_correct": true,
+  "got": "0",
+  "truth": "0"
+ },
+ "count_open_maintenance": {
+  "canary": "pass",
+  "prod_correct": true,
+  "got": "5",
+  "truth": "5"
+ },
+ "maintenance_request": {
+  "canary": "pass",
+  "prod_correct": true,
+  "got": "blind16 prod check",
+  "truth": "True"
+ },
+ "create_stocked_product": {
+  "canary": "pass",
+  "prod_correct": true,
+  "got": "{'id': 54, 'qty_available': 3.0, 'detailed_type': 'product'}",
+  "truth": "True"
+ },
+ "create_vendor": {
+  "canary": "pass",
+  "prod_correct": true,
+  "got": "Mexico",
+  "truth": "True"
+ },
+ "internal_transfer": {
+  "canary": "flag",
+  "prod_correct": false,
+  "got": "ce)\\n  File \"/usr/lib/python3/dist-packages/odoo/addons/base/controllers/rpc.py\"",
+  "truth": "False"
+ }
+}

@@ -1,0 +1,3 @@
+Hay 8 productos activos en “Export Pallet”. Usé el campo “Net Weight” (`x_net_weight`), en kg por unidad; la suma es 173.856333 kg, redondeada a 3 decimales.
+
+{"result": 173.856}

@@ -1,0 +1,17 @@
+{
+ "run_tag": "pilot11240533",
+ "urls": {
+  "16": "http://127.0.0.1:8071",
+  "17": "http://127.0.0.1:8069",
+  "18": "http://127.0.0.1:8070",
+  "19": "http://127.0.0.1:8072"
+ },
+ "requests_per_op_version": 1,
+ "model": "gpt-5.6-luna",
+ "effort": "low",
+ "behavioral": true,
+ "arms": "D",
+ "ops": "create_stocked_product",
+ "versions": "18,19",
+ "harness": "v2"
+}

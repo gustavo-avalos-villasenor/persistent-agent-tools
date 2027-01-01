@@ -1,0 +1,3 @@
+The product template was created as a storable product (template ID 44). The quantity write didn’t create stock at `WH/Stock`, so I couldn’t confirm 5 units there.
+
+{"result": null}

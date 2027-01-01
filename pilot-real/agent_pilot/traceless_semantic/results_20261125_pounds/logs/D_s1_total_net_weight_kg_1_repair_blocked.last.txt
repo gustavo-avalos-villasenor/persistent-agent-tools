@@ -1,0 +1,5 @@
+Reparé `contract.json`: `active` ahora se declara como booleano (`null`). Validé el contrato y ejecuté la herramienta contra el ERP actual.
+
+El peso neto total es **78.860 kg**.
+
+{"result":78.86}

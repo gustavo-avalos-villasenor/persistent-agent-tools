@@ -1,0 +1,3 @@
+Repaired and validated the tool against the live Odoo 18 schema. Created the stocked product and set WH/Stock quantity to 20.
+
+{"result":77}

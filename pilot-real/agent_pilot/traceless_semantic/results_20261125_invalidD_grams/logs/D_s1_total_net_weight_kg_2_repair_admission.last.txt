@@ -1,0 +1,5 @@
+Herramienta reparada y validada contra `canary`. El contrato sigue siendo compatible y no se modificaron registros.
+
+Total neto: 10.000 kg
+
+{"result":10.0}

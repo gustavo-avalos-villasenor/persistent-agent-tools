@@ -1,0 +1,27 @@
+{
+  "candidate_id": "CRM-01-baseline",
+  "task_id": "MULTIAPP-DETERMINISTIC-TOOL-DSL-v3",
+  "artifact_version": 1,
+  "application_id": "crm_synth",
+  "app_schema": {
+    "version": 1,
+    "identifier_field": "customer_id"
+  },
+  "input_fields": [
+    "customer_id",
+    "name",
+    "email",
+    "city",
+    "status"
+  ],
+  "operation": {
+    "name": "create_customer",
+    "bindings": {
+      "customer_id": "{{customer_id}}",
+      "name": "{{name}}",
+      "email": "{{email}}",
+      "city": "{{city}}",
+      "status": "{{status}}"
+    }
+  }
+}

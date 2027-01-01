@@ -1,0 +1,104 @@
+{
+  "audit_version": "arm-packet-readiness-1",
+  "scope": "structural field coverage and equal-context checks; no arm execution or parity judgment",
+  "packet_file": "arm_task_packets.jsonl",
+  "packet_file_sha256": "1a717b41a988f03d68a5e72fb7abd310c9a7fdbb996f37007b6ef449a51c0df9",
+  "packet_count": 60,
+  "workflow_count": 12,
+  "arm_counts": {
+    "A": 12,
+    "B": 12,
+    "C": 12,
+    "D": 12,
+    "M": 12
+  },
+  "duplicate_attempt_ids": 0,
+  "packet_structure_valid": true,
+  "workflow_groups": {
+    "CRM-01": {
+      "packet_count": 5,
+      "exactly_one_per_arm": true,
+      "same_context_object": true,
+      "same_context_hash": true
+    },
+    "CRM-02": {
+      "packet_count": 5,
+      "exactly_one_per_arm": true,
+      "same_context_object": true,
+      "same_context_hash": true
+    },
+    "CRM-03": {
+      "packet_count": 5,
+      "exactly_one_per_arm": true,
+      "same_context_object": true,
+      "same_context_hash": true
+    },
+    "CRM-04": {
+      "packet_count": 5,
+      "exactly_one_per_arm": true,
+      "same_context_object": true,
+      "same_context_hash": true
+    },
+    "DOC-01": {
+      "packet_count": 5,
+      "exactly_one_per_arm": true,
+      "same_context_object": true,
+      "same_context_hash": true
+    },
+    "DOC-02": {
+      "packet_count": 5,
+      "exactly_one_per_arm": true,
+      "same_context_object": true,
+      "same_context_hash": true
+    },
+    "DOC-03": {
+      "packet_count": 5,
+      "exactly_one_per_arm": true,
+      "same_context_object": true,
+      "same_context_hash": true
+    },
+    "DOC-04": {
+      "packet_count": 5,
+      "exactly_one_per_arm": true,
+      "same_context_object": true,
+      "same_context_hash": true
+    },
+    "INV-01": {
+      "packet_count": 5,
+      "exactly_one_per_arm": true,
+      "same_context_object": true,
+      "same_context_hash": true
+    },
+    "INV-02": {
+      "packet_count": 5,
+      "exactly_one_per_arm": true,
+      "same_context_object": true,
+      "same_context_hash": true
+    },
+    "INV-03": {
+      "packet_count": 5,
+      "exactly_one_per_arm": true,
+      "same_context_object": true,
+      "same_context_hash": true
+    },
+    "INV-04": {
+      "packet_count": 5,
+      "exactly_one_per_arm": true,
+      "same_context_object": true,
+      "same_context_hash": true
+    }
+  },
+  "coverage_counts_out_of_60": {
+    "adapter_id_absent": 60,
+    "baseline_api_observations_missing": 60,
+    "baseline_ui_observations_missing": 60,
+    "budget_configuration_incomplete": 60,
+    "execution_artifact_absent": 60,
+    "preparation_only": 60,
+    "public_documents_empty": 60
+  },
+  "all_workflow_contexts_match_across_arms": true,
+  "arm_execution_ready": false,
+  "parity_assessed_workflows": 0,
+  "interpretation": "Packets are equal over the fields currently populated, but contain no baseline UI/API observations, no public documents, null run budgets, and no arm adapter or execution artifact reference. They are not executable and cannot support parity assessment."
+}

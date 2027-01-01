@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a20d6d-5e19-79c1-af84-8b146298f825"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\"params\":{\"title\":\"pilot11240535 inspection 2 D\",\"equipment_name\":\"Air Compressor K-310\",\"priority\":2}}"}}
+{"type":"turn.completed","usage":{"input_tokens":16287,"cached_input_tokens":10112,"cache_write_input_tokens":0,"output_tokens":31,"reasoning_output_tokens":0}}

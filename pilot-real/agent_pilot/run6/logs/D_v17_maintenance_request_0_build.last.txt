@@ -1,0 +1,5 @@
+Created the reusable tool and registered the corrective maintenance request.
+
+Files: [tool.py](/home/Papers/Determ/pilot-ws/run6/D/maintenance_request/tool.py), [signature.json](/home/Papers/Determ/pilot-ws/run6/D/maintenance_request/signature.json), [contract.json](/home/Papers/Determ/pilot-ws/run6/D/maintenance_request/contract.json)
+
+{"result":47}

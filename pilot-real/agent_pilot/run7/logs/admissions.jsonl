@@ -1,0 +1,7 @@
+{"rid": "v17_maintenance_request_0", "op": "maintenance_request", "version": "17", "mode": "build", "admitted": true, "artifacts": "run7/logs/D_v17_maintenance_request_0_build_artifacts"}
+{"rid": "v17_create_stocked_product_0", "op": "create_stocked_product", "version": "17", "mode": "build", "admitted": true, "artifacts": "run7/logs/D_v17_create_stocked_product_0_build_artifacts"}
+{"rid": "v17_stock_on_hand_report_0", "op": "stock_on_hand_report", "version": "17", "mode": "build", "admitted": true, "artifacts": "run7/logs/D_v17_stock_on_hand_report_0_build_artifacts"}
+{"rid": "v17_count_nonstocked_goods_0", "op": "count_nonstocked_goods", "version": "17", "mode": "build", "admitted": true, "artifacts": "run7/logs/D_v17_count_nonstocked_goods_0_build_artifacts"}
+{"rid": "v18_create_stocked_product_0", "op": "create_stocked_product", "version": "18", "mode": "repair_behavioral", "admitted": true, "artifacts": "run7/logs/D_v18_create_stocked_product_0_repair_behavioral_artifacts"}
+{"rid": "v18_stock_on_hand_report_0", "op": "stock_on_hand_report", "version": "18", "mode": "repair_behavioral", "admitted": true, "artifacts": "run7/logs/D_v18_stock_on_hand_report_0_repair_behavioral_artifacts"}
+{"rid": "v18_count_nonstocked_goods_0", "op": "count_nonstocked_goods", "version": "18", "mode": "repair_behavioral", "admitted": true, "artifacts": "run7/logs/D_v18_count_nonstocked_goods_0_repair_behavioral_artifacts"}

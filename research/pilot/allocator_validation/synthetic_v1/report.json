@@ -1,0 +1,68 @@
+{
+  "report_version": "observed-lifecycle-allocation-0.1",
+  "study_stage": "observed_feasibility_or_confirmatory_only",
+  "claim_eligible_as_arm_result": false,
+  "projection_included": false,
+  "input_source_sha256": {
+    "attempts": "34ed3637fadce1005573628539e393c871f8d19e0082e5b0c9f8e5f553b33b12",
+    "activities": "d3abcc6e64f4c763798f6f42a800fe3044246f983bfcdf8508eed7ee419e7b77",
+    "resources": "893b70507fba5b32892e4104952acb1d437131fdb09c70dbcbf96280e679d0e6",
+    "scenarios": "3f5dfcb5897c63d368fc05f1e817d62dee5849ca8504f6548233fb3a29a966a3",
+    "allocations": "153762bcf278e0d326a21fb5aaaad2f9bf3eb5755faf7813738d165ad1950784",
+    "inventory": "de678814d72488f6135ebddd69f832f88b05420f4b9f30b61b029486ebff43f9"
+  },
+  "allocator_source_sha256": "2672b38632f010b6516a48e3b4a44889813a6037c75bb1669898e73a1d0f9449",
+  "scenarios": [
+    {
+      "scenario_id": "cohort1",
+      "scenario_type": "observed",
+      "assigned_arm": "A",
+      "study_stage": "feasibility_pilot",
+      "scope_type": "workflow_artifact",
+      "scope_id": "artifact-v1",
+      "workflow_id": "CRM-01",
+      "workload_n": 2,
+      "assigned_attempts": 2,
+      "successes": 1,
+      "unsuccessful_attempts": 1,
+      "safety_stops": 0,
+      "direct_cost_by_currency": {
+        "EUR": "2.00",
+        "USD": "11.000"
+      },
+      "direct_cost_per_assigned_attempt_by_currency": {
+        "USD": "5.500",
+        "EUR": "1.00"
+      },
+      "direct_cost_per_success_by_currency": {
+        "USD": "11.000",
+        "EUR": "2.00"
+      },
+      "human_person_minutes_by_role_and_activity": {
+        "operator:operation": "5",
+        "reviewer:validation": "10.0"
+      },
+      "resource_quantities_by_type_component_and_unit": {
+        "compute:compute:hours": "2.0",
+        "human_time:validation:person_minutes": "10.0",
+        "infrastructure:infrastructure:request": "1",
+        "model_api:model_api:tokens": "3000"
+      },
+      "not_allocated_resource_events": [],
+      "not_applicable_resource_events": [],
+      "allocated_resource_events_missing_direct_cost": [],
+      "direct_monetary_accounting_eligible": true,
+      "total_human_inclusive_cost_estimate_eligible": false,
+      "total_cost_limit": "Human minutes are not monetized in this observed allocator; wage-rate valuation and sensitivity analysis are separate and required for a scalar total-cost estimate.",
+      "eligibility_limit": "accounting consistency only; inventory truth, time validity, parity, and causal interpretation require independent review"
+    }
+  ],
+  "unreferenced_resource_events": [],
+  "limitations": [
+    "No modeled N or break-even projection is computed.",
+    "Human time is reported as person-minutes and is not converted to wages.",
+    "Currency totals are kept separate.",
+    "The allocator cannot establish completeness or truth of evidence references, resource inventory, or use weights.",
+    "No result is arm-level unless independent parity and study governance gates are separately satisfied."
+  ]
+}

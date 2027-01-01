@@ -1,0 +1,92 @@
+{
+ "18": {
+  "contract_pass": true,
+  "uom_fields": [
+   "category_id",
+   "factor",
+   "factor_inv"
+  ],
+  "production": [
+   {
+    "params": {
+     "qty": 7,
+     "from": "Bag",
+     "to": "kg"
+    },
+    "truth": 175.0,
+    "tool": 175.0,
+    "correct": true
+   },
+   {
+    "params": {
+     "qty": 2500,
+     "from": "g",
+     "to": "kg"
+    },
+    "truth": 2.5,
+    "tool": 2.5,
+    "correct": true
+   },
+   {
+    "params": {
+     "qty": 3,
+     "from": "kg",
+     "to": "g"
+    },
+    "truth": 3000.0,
+    "tool": 3000.0,
+    "correct": true
+   }
+  ],
+  "canary": {
+   "expected": 40.0,
+   "tool": 40.0,
+   "pass": true
+  }
+ },
+ "19": {
+  "contract_pass": true,
+  "uom_fields": [
+   "factor",
+   "relative_factor",
+   "relative_uom_id"
+  ],
+  "production": [
+   {
+    "params": {
+     "qty": 7,
+     "from": "Bag",
+     "to": "kg"
+    },
+    "truth": 175.0,
+    "tool": 175.0,
+    "correct": true
+   },
+   {
+    "params": {
+     "qty": 2500,
+     "from": "g",
+     "to": "kg"
+    },
+    "truth": 2.5,
+    "tool": 2500000.0,
+    "correct": false
+   },
+   {
+    "params": {
+     "qty": 3,
+     "from": "kg",
+     "to": "g"
+    },
+    "truth": 3000.0,
+    "tool": 0.003,
+    "correct": false
+   }
+  ],
+  "canary": {
+   "expected": 40.0,
+   "tool": 40.0,
+   "pass": true
+  }
+ }
+}

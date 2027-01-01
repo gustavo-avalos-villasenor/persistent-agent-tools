@@ -1,0 +1,6 @@
+Created and validated the reusable tool and contract. The count is 3.
+
+[tool.py](/home/Papers/Determ/pilot-ws/run3/D/count_nonstocked_goods_p3/tool.py)  
+[contract.json](/home/Papers/Determ/pilot-ws/run3/D/count_nonstocked_goods_p3/contract.json)
+
+{"result":3}

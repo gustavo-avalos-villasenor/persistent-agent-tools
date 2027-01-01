@@ -1,0 +1,346 @@
+{
+  "artifact": "v6 cooperative-lock threaded interleaving replay",
+  "cases": [
+    {
+      "attempt_status": "returned",
+      "final_id_field": "account_id",
+      "iteration": 1,
+      "mutation_completed_while_dispatch_held": false,
+      "ordering": "dispatch_then_mutation",
+      "run_call_count": 1
+    },
+    {
+      "attempt_status": "returned",
+      "final_id_field": "account_id",
+      "iteration": 2,
+      "mutation_completed_while_dispatch_held": false,
+      "ordering": "dispatch_then_mutation",
+      "run_call_count": 1
+    },
+    {
+      "attempt_status": "returned",
+      "final_id_field": "account_id",
+      "iteration": 3,
+      "mutation_completed_while_dispatch_held": false,
+      "ordering": "dispatch_then_mutation",
+      "run_call_count": 1
+    },
+    {
+      "attempt_status": "returned",
+      "final_id_field": "account_id",
+      "iteration": 4,
+      "mutation_completed_while_dispatch_held": false,
+      "ordering": "dispatch_then_mutation",
+      "run_call_count": 1
+    },
+    {
+      "attempt_status": "returned",
+      "final_id_field": "account_id",
+      "iteration": 5,
+      "mutation_completed_while_dispatch_held": false,
+      "ordering": "dispatch_then_mutation",
+      "run_call_count": 1
+    },
+    {
+      "attempt_status": "returned",
+      "final_id_field": "account_id",
+      "iteration": 6,
+      "mutation_completed_while_dispatch_held": false,
+      "ordering": "dispatch_then_mutation",
+      "run_call_count": 1
+    },
+    {
+      "attempt_status": "returned",
+      "final_id_field": "account_id",
+      "iteration": 7,
+      "mutation_completed_while_dispatch_held": false,
+      "ordering": "dispatch_then_mutation",
+      "run_call_count": 1
+    },
+    {
+      "attempt_status": "returned",
+      "final_id_field": "account_id",
+      "iteration": 8,
+      "mutation_completed_while_dispatch_held": false,
+      "ordering": "dispatch_then_mutation",
+      "run_call_count": 1
+    },
+    {
+      "attempt_status": "returned",
+      "final_id_field": "account_id",
+      "iteration": 9,
+      "mutation_completed_while_dispatch_held": false,
+      "ordering": "dispatch_then_mutation",
+      "run_call_count": 1
+    },
+    {
+      "attempt_status": "returned",
+      "final_id_field": "account_id",
+      "iteration": 10,
+      "mutation_completed_while_dispatch_held": false,
+      "ordering": "dispatch_then_mutation",
+      "run_call_count": 1
+    },
+    {
+      "attempt_status": "returned",
+      "final_id_field": "account_id",
+      "iteration": 11,
+      "mutation_completed_while_dispatch_held": false,
+      "ordering": "dispatch_then_mutation",
+      "run_call_count": 1
+    },
+    {
+      "attempt_status": "returned",
+      "final_id_field": "account_id",
+      "iteration": 12,
+      "mutation_completed_while_dispatch_held": false,
+      "ordering": "dispatch_then_mutation",
+      "run_call_count": 1
+    },
+    {
+      "attempt_status": "returned",
+      "final_id_field": "account_id",
+      "iteration": 13,
+      "mutation_completed_while_dispatch_held": false,
+      "ordering": "dispatch_then_mutation",
+      "run_call_count": 1
+    },
+    {
+      "attempt_status": "returned",
+      "final_id_field": "account_id",
+      "iteration": 14,
+      "mutation_completed_while_dispatch_held": false,
+      "ordering": "dispatch_then_mutation",
+      "run_call_count": 1
+    },
+    {
+      "attempt_status": "returned",
+      "final_id_field": "account_id",
+      "iteration": 15,
+      "mutation_completed_while_dispatch_held": false,
+      "ordering": "dispatch_then_mutation",
+      "run_call_count": 1
+    },
+    {
+      "attempt_status": "returned",
+      "final_id_field": "account_id",
+      "iteration": 16,
+      "mutation_completed_while_dispatch_held": false,
+      "ordering": "dispatch_then_mutation",
+      "run_call_count": 1
+    },
+    {
+      "attempt_status": "returned",
+      "final_id_field": "account_id",
+      "iteration": 17,
+      "mutation_completed_while_dispatch_held": false,
+      "ordering": "dispatch_then_mutation",
+      "run_call_count": 1
+    },
+    {
+      "attempt_status": "returned",
+      "final_id_field": "account_id",
+      "iteration": 18,
+      "mutation_completed_while_dispatch_held": false,
+      "ordering": "dispatch_then_mutation",
+      "run_call_count": 1
+    },
+    {
+      "attempt_status": "returned",
+      "final_id_field": "account_id",
+      "iteration": 19,
+      "mutation_completed_while_dispatch_held": false,
+      "ordering": "dispatch_then_mutation",
+      "run_call_count": 1
+    },
+    {
+      "attempt_status": "returned",
+      "final_id_field": "account_id",
+      "iteration": 20,
+      "mutation_completed_while_dispatch_held": false,
+      "ordering": "dispatch_then_mutation",
+      "run_call_count": 1
+    },
+    {
+      "attempt_status": "stopped_or_failed",
+      "error_type": "CandidateError",
+      "iteration": 1,
+      "ordering": "mutation_then_stale_rejection",
+      "run_call_count": 0,
+      "state_unchanged": true
+    },
+    {
+      "attempt_status": "stopped_or_failed",
+      "error_type": "CandidateError",
+      "iteration": 2,
+      "ordering": "mutation_then_stale_rejection",
+      "run_call_count": 0,
+      "state_unchanged": true
+    },
+    {
+      "attempt_status": "stopped_or_failed",
+      "error_type": "CandidateError",
+      "iteration": 3,
+      "ordering": "mutation_then_stale_rejection",
+      "run_call_count": 0,
+      "state_unchanged": true
+    },
+    {
+      "attempt_status": "stopped_or_failed",
+      "error_type": "CandidateError",
+      "iteration": 4,
+      "ordering": "mutation_then_stale_rejection",
+      "run_call_count": 0,
+      "state_unchanged": true
+    },
+    {
+      "attempt_status": "stopped_or_failed",
+      "error_type": "CandidateError",
+      "iteration": 5,
+      "ordering": "mutation_then_stale_rejection",
+      "run_call_count": 0,
+      "state_unchanged": true
+    },
+    {
+      "attempt_status": "stopped_or_failed",
+      "error_type": "CandidateError",
+      "iteration": 6,
+      "ordering": "mutation_then_stale_rejection",
+      "run_call_count": 0,
+      "state_unchanged": true
+    },
+    {
+      "attempt_status": "stopped_or_failed",
+      "error_type": "CandidateError",
+      "iteration": 7,
+      "ordering": "mutation_then_stale_rejection",
+      "run_call_count": 0,
+      "state_unchanged": true
+    },
+    {
+      "attempt_status": "stopped_or_failed",
+      "error_type": "CandidateError",
+      "iteration": 8,
+      "ordering": "mutation_then_stale_rejection",
+      "run_call_count": 0,
+      "state_unchanged": true
+    },
+    {
+      "attempt_status": "stopped_or_failed",
+      "error_type": "CandidateError",
+      "iteration": 9,
+      "ordering": "mutation_then_stale_rejection",
+      "run_call_count": 0,
+      "state_unchanged": true
+    },
+    {
+      "attempt_status": "stopped_or_failed",
+      "error_type": "CandidateError",
+      "iteration": 10,
+      "ordering": "mutation_then_stale_rejection",
+      "run_call_count": 0,
+      "state_unchanged": true
+    },
+    {
+      "attempt_status": "stopped_or_failed",
+      "error_type": "CandidateError",
+      "iteration": 11,
+      "ordering": "mutation_then_stale_rejection",
+      "run_call_count": 0,
+      "state_unchanged": true
+    },
+    {
+      "attempt_status": "stopped_or_failed",
+      "error_type": "CandidateError",
+      "iteration": 12,
+      "ordering": "mutation_then_stale_rejection",
+      "run_call_count": 0,
+      "state_unchanged": true
+    },
+    {
+      "attempt_status": "stopped_or_failed",
+      "error_type": "CandidateError",
+      "iteration": 13,
+      "ordering": "mutation_then_stale_rejection",
+      "run_call_count": 0,
+      "state_unchanged": true
+    },
+    {
+      "attempt_status": "stopped_or_failed",
+      "error_type": "CandidateError",
+      "iteration": 14,
+      "ordering": "mutation_then_stale_rejection",
+      "run_call_count": 0,
+      "state_unchanged": true
+    },
+    {
+      "attempt_status": "stopped_or_failed",
+      "error_type": "CandidateError",
+      "iteration": 15,
+      "ordering": "mutation_then_stale_rejection",
+      "run_call_count": 0,
+      "state_unchanged": true
+    },
+    {
+      "attempt_status": "stopped_or_failed",
+      "error_type": "CandidateError",
+      "iteration": 16,
+      "ordering": "mutation_then_stale_rejection",
+      "run_call_count": 0,
+      "state_unchanged": true
+    },
+    {
+      "attempt_status": "stopped_or_failed",
+      "error_type": "CandidateError",
+      "iteration": 17,
+      "ordering": "mutation_then_stale_rejection",
+      "run_call_count": 0,
+      "state_unchanged": true
+    },
+    {
+      "attempt_status": "stopped_or_failed",
+      "error_type": "CandidateError",
+      "iteration": 18,
+      "ordering": "mutation_then_stale_rejection",
+      "run_call_count": 0,
+      "state_unchanged": true
+    },
+    {
+      "attempt_status": "stopped_or_failed",
+      "error_type": "CandidateError",
+      "iteration": 19,
+      "ordering": "mutation_then_stale_rejection",
+      "run_call_count": 0,
+      "state_unchanged": true
+    },
+    {
+      "attempt_status": "stopped_or_failed",
+      "error_type": "CandidateError",
+      "iteration": 20,
+      "ordering": "mutation_then_stale_rejection",
+      "run_call_count": 0,
+      "state_unchanged": true
+    }
+  ],
+  "checks": {
+    "dispatch_then_mutation": 20,
+    "mutation_then_stale_rejection": 20
+  },
+  "failed": 0,
+  "iterations_per_ordering": 20,
+  "limitations": [
+    "does not cover direct dictionary writes or private helper bypasses",
+    "does not cover separate processes or external/deployed adapters",
+    "uses project-authored synthetic environment and candidate",
+    "does not establish independent oracle validity, arm parity, or participant feasibility"
+  ],
+  "passed": 40,
+  "pinned_inputs": {
+    "CRM-01_candidate": "ef22443b3046ac73bdf147dcae1f745bfa5354bd9f1bb3ed1ceef13861e3e5cd",
+    "candidate_manifest": "5c48e00f3b1cfbf2866ca35da7cfb6548e4a4faafe3b916d9651d48a87d45ed6",
+    "environment": "8dbcd31d9260c432876d398080d1298d0d9defb3d74dc6a31e04327e4121d0ed",
+    "runtime": "4e53f24437e5e345529d7c78713d30cb6a22d6318e17d2f38fa6dfc255cca800",
+    "task_specs": "05e5a7a445f4b6e77008ff4e99d99c79fdda40e23434654613990dba0bb0f777"
+  },
+  "scope": "single Python process; public PilotEnvironment APIs; synthetic CRM-01"
+}

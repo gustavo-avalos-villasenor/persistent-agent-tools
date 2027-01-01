@@ -1,0 +1,8 @@
+scenario_id,resource_event_id,attempt_id,allocated_share,allocation_rule_id,allocation_basis_ref
+cohort1,api1,a1,1,direct_attempt,basis://verified
+cohort1,api2,a2,1,direct_attempt,basis://verified
+cohort1,shared,a1,0.5,eligible_split,basis://verified
+cohort1,shared,a2,0.5,eligible_split,basis://verified
+cohort1,zero,a1,1,direct_attempt,basis://verified
+cohort1,human,a1,0.5,eligible_split,basis://verified
+cohort1,human,a2,0.5,eligible_split,basis://verified

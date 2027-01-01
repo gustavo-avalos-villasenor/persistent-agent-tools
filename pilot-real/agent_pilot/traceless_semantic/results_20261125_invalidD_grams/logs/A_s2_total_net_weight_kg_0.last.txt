@@ -1,0 +1,3 @@
+El peso neto total es **78,860.000 kg**.
+
+{"result": 78860.0}

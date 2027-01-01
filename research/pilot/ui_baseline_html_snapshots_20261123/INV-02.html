@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synthetic pilot · INV-02</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:1080px;margin:2rem auto;padding:0 1rem;color:#18212b;background:#f7f8fa}
+header,section,form{background:white;border:1px solid #ccd3dc;border-radius:10px;padding:1.1rem;margin:1rem 0}
+h1{margin-top:0} .grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+dl{display:grid;grid-template-columns:11rem 1fr;gap:.2rem .8rem} dt{font-weight:650} dd{margin:0;overflow-wrap:anywhere}
+label{display:block;font-weight:650;margin-top:.75rem} input,textarea,select{box-sizing:border-box;width:100%;padding:.6rem;border:1px solid #8793a0;border-radius:5px;font:inherit}
+button{margin:.8rem .5rem 0 0;padding:.65rem 1rem;border:0;border-radius:5px;background:#174ea6;color:white;font-weight:650;cursor:pointer}
+button.secondary{background:#475569} code,pre{background:#eef1f5;border-radius:4px;padding:.2rem .35rem} pre{overflow:auto;padding:.8rem;max-height:34rem}
+.notice{border-left:4px solid #16804a;padding:.6rem;background:#eaf7ef} .error{border-left:4px solid #b42318;padding:.6rem;background:#fff0ef} .badge{display:inline-block;padding:.15rem .55rem;background:#e8efff;border-radius:999px}
+</style></head><body>
+<header><h1>Synthetic workflow application</h1><p><span class="badge">Engineering fixture · no real data</span></p>
+<p><strong>Workflow:</strong> INV-02 · Update inventory quantity with an expected-version check</p>
+<p><strong>Application:</strong> inventory_synth · <strong>Channel:</strong> ui · <strong>Identifier field:</strong> <code>sku</code></p>
+<form action="/" method="get"><label for="workflow_id">Select synthetic task</label><select id="workflow_id" name="workflow_id"><option value="CRM-01">CRM-01 · Create a customer record from a synthetic request</option><option value="CRM-02">CRM-02 · Update a customer address and preserve unrelated fields</option><option value="CRM-03">CRM-03 · Extract customers matching a rule and normalize selected fields</option><option value="CRM-04">CRM-04 · Create a batch of synthetic customer records without duplicates</option><option value="DOC-01">DOC-01 · Submit a synthetic document with required metadata</option><option value="DOC-02">DOC-02 · Update document classification and retain audit metadata</option><option value="DOC-03">DOC-03 · Link a document to an existing synthetic CRM record</option><option value="DOC-04">DOC-04 · Extract document status and reconcile expected fields</option><option value="INV-01">INV-01 · Create an inventory item with validated SKU and quantity</option><option value="INV-02" selected>INV-02 · Update inventory quantity with an expected-version check</option><option value="INV-03">INV-03 · Link an inventory item to a synthetic order</option><option value="INV-04">INV-04 · Apply a batch inventory adjustment with duplicate detection</option></select><button>Open task</button></form></header>
+<div class="grid"><section><h2>Task and supplied input</h2><p>Enter the supplied synthetic request in the form. Scalar fields start blank; nested arrays/objects are editable JSON.</p><dl><dt>sku</dt><dd>SKU-001</dd><dt>quantity</dt><dd>8</dd><dt>expected_version</dt><dd>1</dd></dl></section>
+<section><h2>Current application state</h2><pre>{
+  &quot;fixture_version&quot;: &quot;inventory-synth-1.0&quot;,
+  &quot;items&quot;: {
+    &quot;SKU-001&quot;: {
+      &quot;name&quot;: &quot;Synthetic Widget&quot;,
+      &quot;quantity&quot;: 10,
+      &quot;sku&quot;: &quot;SKU-001&quot;,
+      &quot;version&quot;: 1
+    }
+  },
+  &quot;links&quot;: {},
+  &quot;orders&quot;: {
+    &quot;O-001&quot;: {
+      &quot;order_id&quot;: &quot;O-001&quot;,
+      &quot;quantity&quot;: 2,
+      &quot;sku&quot;: &quot;SKU-001&quot;,
+      &quot;status&quot;: &quot;open&quot;
+    }
+  }
+}</pre></section></div>
+<form action="/submit" method="post"><input type="hidden" name="workflow_id" value="INV-02"><h2>Task input</h2><label for="f-sku">sku</label><input id="f-sku" name="sku" type="text" value="" required><label for="f-quantity">quantity</label><input id="f-quantity" name="quantity" type="number" value="" required><label for="f-expected_version">expected_version</label><input id="f-expected_version" name="expected_version" type="number" value="" required><button>Submit task</button></form>
+
+</body></html>

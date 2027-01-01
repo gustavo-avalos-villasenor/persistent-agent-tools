@@ -1,0 +1,8 @@
+{"arm": "A", "i": 0, "result": 0.28, "correct": false, "wall_s": 67.55, "erp_consistent_0_28": true, "used_relative": true, "used_compute": true}
+{"arm": "Ai", "i": 0, "result": 0.28, "correct": false, "wall_s": 52.3, "erp_consistent_0_28": true, "used_relative": true, "used_compute": true}
+{"arm": "A", "i": 1, "result": 280, "correct": false, "wall_s": 50.65, "erp_consistent_0_28": false, "used_relative": true, "used_compute": false}
+{"arm": "Ai", "i": 1, "result": 0.28, "correct": false, "wall_s": 30.26, "erp_consistent_0_28": true, "used_relative": true, "used_compute": false}
+{"arm": "A", "i": 2, "result": 0.28, "correct": false, "wall_s": 30.85, "erp_consistent_0_28": true, "used_relative": true, "used_compute": false}
+{"arm": "Ai", "i": 2, "result": 0.28, "correct": false, "wall_s": 49.78, "erp_consistent_0_28": true, "used_relative": true, "used_compute": true}
+{"arm": "A", "i": 3, "result": 0.28, "correct": false, "wall_s": 37.13, "erp_consistent_0_28": true, "used_relative": true, "used_compute": false}
+{"arm": "Ai", "i": 3, "result": 0.28, "correct": false, "wall_s": 72.14, "erp_consistent_0_28": true, "used_relative": true, "used_compute": true}

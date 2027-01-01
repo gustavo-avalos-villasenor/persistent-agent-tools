@@ -1,0 +1,142 @@
+{
+  "report_version": "local-ui-two-process-isolation-smoke-1",
+  "classification": "synthetic_local_process_isolation_only_not_deployed_tenant_isolation",
+  "workflow_count_per_instance": 12,
+  "app_families": [
+    "crm_synth",
+    "docs_synth",
+    "inventory_synth"
+  ],
+  "instance_ports": {
+    "A": 47593,
+    "B": 43929
+  },
+  "source_sha256": {
+    "ui_server": "7226fd566d0837810eba934f654541e5fdacc20ce699f72516c50b5fb6cb60be",
+    "http_smoke_runner": "192258c9f793753c1a8320ee08eebd84e18ff739064c58b8faa4f0710400dedc",
+    "task_specs": "05e5a7a445f4b6e77008ff4e99d99c79fdda40e23434654613990dba0bb0f777"
+  },
+  "state_sha256_by_workflow": {
+    "initial_A": {
+      "CRM-01": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "CRM-02": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "CRM-03": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "CRM-04": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "DOC-01": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "DOC-02": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "DOC-03": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "DOC-04": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "INV-01": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "INV-02": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "INV-03": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "INV-04": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c"
+    },
+    "initial_B": {
+      "CRM-01": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "CRM-02": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "CRM-03": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "CRM-04": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "DOC-01": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "DOC-02": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "DOC-03": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "DOC-04": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "INV-01": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "INV-02": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "INV-03": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "INV-04": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c"
+    },
+    "A_after_own_smoke": {
+      "CRM-01": "bae3e71c632fd857ae2981e5ea242d142deec5ba9c9f1533aec419fa95bd2f99",
+      "CRM-02": "cf1f8f4d7a9b091595082eb2bf928c310d40178bb6642eeb5b2434a8e298c7fb",
+      "CRM-03": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "CRM-04": "8524f14900bf4159f59cb25959d68c5127e5583c7dfedff73aa4958539167deb",
+      "DOC-01": "2a97b8daf68c525cb005c8e6c6e55cf913a06f72873a97d98b1cfa94ba5f0622",
+      "DOC-02": "6b4da9aa0fad48482e75303db0164c16f6968c02c19ad16f5c48d88c5cb71e8d",
+      "DOC-03": "cde8ec482a30e4a7614d0b2668f26900951dbdc5521d3a06226baea1235dd1cf",
+      "DOC-04": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "INV-01": "401a5f58c433c348f9fa7f0c38732accd89ff6122201b9ef6ab57c31df8e5a91",
+      "INV-02": "73a6342912e3969e61a5f7ac8510a4b92cd3ef8c80a51d81d8c579cb70f69837",
+      "INV-03": "1e81c0ea507517d73b99b3f8423ae98d0c6e04507d3066c15a29c950867aa44a",
+      "INV-04": "95f15506adbf8b8113fca4a36e825681cc265ab3d55c49a94d3981f69fce9f0e"
+    },
+    "B_after_A_smoke": {
+      "CRM-01": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "CRM-02": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "CRM-03": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "CRM-04": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "DOC-01": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "DOC-02": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "DOC-03": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "DOC-04": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "INV-01": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "INV-02": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "INV-03": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "INV-04": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c"
+    },
+    "B_after_own_smoke": {
+      "CRM-01": "bae3e71c632fd857ae2981e5ea242d142deec5ba9c9f1533aec419fa95bd2f99",
+      "CRM-02": "cf1f8f4d7a9b091595082eb2bf928c310d40178bb6642eeb5b2434a8e298c7fb",
+      "CRM-03": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "CRM-04": "8524f14900bf4159f59cb25959d68c5127e5583c7dfedff73aa4958539167deb",
+      "DOC-01": "2a97b8daf68c525cb005c8e6c6e55cf913a06f72873a97d98b1cfa94ba5f0622",
+      "DOC-02": "6b4da9aa0fad48482e75303db0164c16f6968c02c19ad16f5c48d88c5cb71e8d",
+      "DOC-03": "cde8ec482a30e4a7614d0b2668f26900951dbdc5521d3a06226baea1235dd1cf",
+      "DOC-04": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "INV-01": "401a5f58c433c348f9fa7f0c38732accd89ff6122201b9ef6ab57c31df8e5a91",
+      "INV-02": "73a6342912e3969e61a5f7ac8510a4b92cd3ef8c80a51d81d8c579cb70f69837",
+      "INV-03": "1e81c0ea507517d73b99b3f8423ae98d0c6e04507d3066c15a29c950867aa44a",
+      "INV-04": "95f15506adbf8b8113fca4a36e825681cc265ab3d55c49a94d3981f69fce9f0e"
+    },
+    "A_after_B_smoke": {
+      "CRM-01": "bae3e71c632fd857ae2981e5ea242d142deec5ba9c9f1533aec419fa95bd2f99",
+      "CRM-02": "cf1f8f4d7a9b091595082eb2bf928c310d40178bb6642eeb5b2434a8e298c7fb",
+      "CRM-03": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "CRM-04": "8524f14900bf4159f59cb25959d68c5127e5583c7dfedff73aa4958539167deb",
+      "DOC-01": "2a97b8daf68c525cb005c8e6c6e55cf913a06f72873a97d98b1cfa94ba5f0622",
+      "DOC-02": "6b4da9aa0fad48482e75303db0164c16f6968c02c19ad16f5c48d88c5cb71e8d",
+      "DOC-03": "cde8ec482a30e4a7614d0b2668f26900951dbdc5521d3a06226baea1235dd1cf",
+      "DOC-04": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "INV-01": "401a5f58c433c348f9fa7f0c38732accd89ff6122201b9ef6ab57c31df8e5a91",
+      "INV-02": "73a6342912e3969e61a5f7ac8510a4b92cd3ef8c80a51d81d8c579cb70f69837",
+      "INV-03": "1e81c0ea507517d73b99b3f8423ae98d0c6e04507d3066c15a29c950867aa44a",
+      "INV-04": "95f15506adbf8b8113fca4a36e825681cc265ab3d55c49a94d3981f69fce9f0e"
+    }
+  },
+  "instance_client_reports": {
+    "A": {
+      "path": "ui_instance_isolation_A_client.json",
+      "sha256": "e463bf7cb08106489afd90449479a0ad5380d0fa5cfa96ed70d9021ca13d446e",
+      "baseline": 12,
+      "renamed": 12,
+      "stale_rejections": 10
+    },
+    "B": {
+      "path": "ui_instance_isolation_B_client.json",
+      "sha256": "e463bf7cb08106489afd90449479a0ad5380d0fa5cfa96ed70d9021ca13d446e",
+      "baseline": 12,
+      "renamed": 12,
+      "stale_rejections": 10
+    }
+  },
+  "source_hash_matches": {
+    "A": true,
+    "B": true
+  },
+  "checks": {
+    "both_instances_started_from_equal_state_for_all_12_workflows": true,
+    "instance_A_full_12_workflow_smoke_passed": true,
+    "instance_B_full_12_workflow_smoke_passed": true,
+    "A_activity_did_not_change_B_state": true,
+    "B_activity_did_not_change_A_state": true,
+    "all_three_app_families_are_covered": true,
+    "both_server_reports_pin_current_source_hashes": true,
+    "server_attempts_match_smoke_reports": true
+  },
+  "passed": true,
+  "study_arm_eligible": false,
+  "limitations": [
+    "Scripted HTTP drives the rendered fixture; this is not a human M run or computer-use agent result.",
+    "Separate local processes with project-authored in-memory fixtures do not establish deployed tenant, user, browser-session, or OS isolation.",
+    "This verifies one local application implementation across its 12 synthetic workflows, not five distinct arms or parity."
+  ]
+}

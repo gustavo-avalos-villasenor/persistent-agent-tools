@@ -1,0 +1,3 @@
+Herramienta reparada y validada contra `canary`; convierte gramos a kg y conserva el contrato compatible. La base configurada devuelve un total de **78.860 kg**.
+
+{"result":78.86}

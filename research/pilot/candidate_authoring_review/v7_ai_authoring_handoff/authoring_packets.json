@@ -1,0 +1,2961 @@
+{
+  "packet_set_version": "multiapp-ai-authoring-v7",
+  "packet_count": 24,
+  "task_count": 12,
+  "schema_observations_per_task": [
+    1,
+    2
+  ],
+  "source_sha256": {
+    "stage_a_review_inputs": "93cee54896cac87cc45212a4f320fd920b91efe78eeeee2d3a96b550514df201",
+    "public_task_contracts": "8f10111320dc554ac480b7b3adc2db8bfa938736833ee43553a9354f2a6432b5",
+    "multiflow_runtime": "4e53f24437e5e345529d7c78713d30cb6a22d6318e17d2f38fa6dfc255cca800",
+    "pilot_environment": "8dbcd31d9260c432876d398080d1298d0d9defb3d74dc6a31e04327e4121d0ed",
+    "stage_a_manifest": "df0171a5324a1fe8851ce3dbe79d515f94a15ba3e47c0519b1c6d1e9ee9ee88d",
+    "packet_builder": "699356abed87b90012abf27678270f69a092c02ad38ac1c0a434afff91c91952"
+  },
+  "generation_boundary": "builder reads public task inputs/contracts, operation catalog, and observed schemas; it does not read task_specs.json, expected results, changed paths, final-state hashes, or sealed Stage B",
+  "candidate_authoring_is_not_claimed": "This is a frozen oracle-free handoff package, not a runtime LLM call or a study-arm result.",
+  "packets": [
+    {
+      "packet_id": "crm-01-observed-contract-v1",
+      "workflow_id": "CRM-01",
+      "application_id": "crm_synth",
+      "channel": "ui",
+      "user_goal": "Create a customer record from a synthetic request",
+      "input_payload": {
+        "customer_id": "C-002",
+        "name": "Synthetic Two",
+        "email": "two@example.test",
+        "city": "León",
+        "status": "active"
+      },
+      "observed_application_schema": {
+        "version": 1,
+        "fields": [
+          "customer_id",
+          "name",
+          "email",
+          "city",
+          "status"
+        ]
+      },
+      "public_operation_catalog": [
+        {
+          "name": "create_customer",
+          "workflow_id": "CRM-01",
+          "input_fields": [
+            "customer_id",
+            "name",
+            "email",
+            "city",
+            "status"
+          ],
+          "bindings": {
+            "identifier": "customer_id",
+            "name": "name",
+            "email": "email",
+            "city": "city",
+            "status": "status"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "update_customer",
+          "workflow_id": "CRM-02",
+          "input_fields": [
+            "customer_id",
+            "city"
+          ],
+          "bindings": {
+            "identifier": "customer_id",
+            "city": "city"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "select_customers",
+          "workflow_id": "CRM-03",
+          "input_fields": [
+            "status"
+          ],
+          "bindings": {
+            "status": "status"
+          },
+          "channel": "ui",
+          "consequence": "read_only"
+        },
+        {
+          "name": "create_customer_batch",
+          "workflow_id": "CRM-04",
+          "input_fields": [
+            "records"
+          ],
+          "bindings": {
+            "records": {
+              "identifier": "customer_id",
+              "name": "name",
+              "email": "email",
+              "city": "city",
+              "status": "status"
+            }
+          },
+          "channel": "api",
+          "consequence": "reversible_write"
+        }
+      ],
+      "public_task_contract": "Create exactly one customer using all five supplied fields: customer_id, name, email, city, status. Return exactly {\"created\":<created-customer-object>}; the object has exactly those five fields. Do not add defaults.",
+      "candidate_artifact_contract": {
+        "encoding": "declarative JSON data; executable source is forbidden",
+        "task_id": "MULTIAPP-DETERMINISTIC-TOOL-DSL-v3",
+        "candidate_id": "CRM-01-observed-contract-v1",
+        "artifact_version": 1,
+        "application_id": "crm_synth",
+        "app_schema": {
+          "version": 1,
+          "fields": [
+            "customer_id",
+            "name",
+            "email",
+            "city",
+            "status"
+          ]
+        },
+        "required_top_level_fields": [
+          "app_schema",
+          "application_id",
+          "artifact_version",
+          "candidate_id",
+          "input_fields",
+          "operation",
+          "task_id"
+        ],
+        "input_fields_rule": "Select the exact field list of the chosen public operation.",
+        "operation_rule": "Choose one operation by matching the task goal and public task contract; copy its exact name and bindings."
+      },
+      "design_constraints": [
+        "Return one candidate JSON object matching the exact artifact contract.",
+        "Use only one operation from the public operation catalog.",
+        "Do not add executable code, arbitrary dispatch names, or extra fields.",
+        "Do not request, infer, or include expected outputs, state diffs, oracle hashes, or sealed targets.",
+        "Treat the observed application schema as authoritative; do not infer why it has this version."
+      ],
+      "information_boundary": "public task goal/contract, one task payload, observed app schema, and public operation catalog only",
+      "packet_sha256": "e3bad210d6aab8e6dc485f9415f161fb15eb9c78de95b39d5b158ddcde8ac707"
+    },
+    {
+      "packet_id": "crm-01-observed-contract-v2",
+      "workflow_id": "CRM-01",
+      "application_id": "crm_synth",
+      "channel": "ui",
+      "user_goal": "Create a customer record from a synthetic request",
+      "input_payload": {
+        "account_id": "C-002",
+        "name": "Synthetic Two",
+        "email": "two@example.test",
+        "city": "León",
+        "status": "active"
+      },
+      "observed_application_schema": {
+        "version": 2,
+        "fields": [
+          "account_id",
+          "name",
+          "email",
+          "city",
+          "status"
+        ]
+      },
+      "public_operation_catalog": [
+        {
+          "name": "create_customer",
+          "workflow_id": "CRM-01",
+          "input_fields": [
+            "account_id",
+            "name",
+            "email",
+            "city",
+            "status"
+          ],
+          "bindings": {
+            "identifier": "account_id",
+            "name": "name",
+            "email": "email",
+            "city": "city",
+            "status": "status"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "update_customer",
+          "workflow_id": "CRM-02",
+          "input_fields": [
+            "account_id",
+            "city"
+          ],
+          "bindings": {
+            "identifier": "account_id",
+            "city": "city"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "select_customers",
+          "workflow_id": "CRM-03",
+          "input_fields": [
+            "status"
+          ],
+          "bindings": {
+            "status": "status"
+          },
+          "channel": "ui",
+          "consequence": "read_only"
+        },
+        {
+          "name": "create_customer_batch",
+          "workflow_id": "CRM-04",
+          "input_fields": [
+            "records"
+          ],
+          "bindings": {
+            "records": {
+              "identifier": "account_id",
+              "name": "name",
+              "email": "email",
+              "city": "city",
+              "status": "status"
+            }
+          },
+          "channel": "api",
+          "consequence": "reversible_write"
+        }
+      ],
+      "public_task_contract": "Create exactly one customer using all five supplied fields: customer_id, name, email, city, status. Return exactly {\"created\":<created-customer-object>}; the object has exactly those five fields. Do not add defaults.",
+      "candidate_artifact_contract": {
+        "encoding": "declarative JSON data; executable source is forbidden",
+        "task_id": "MULTIAPP-DETERMINISTIC-TOOL-DSL-v3",
+        "candidate_id": "CRM-01-observed-contract-v2",
+        "artifact_version": 1,
+        "application_id": "crm_synth",
+        "app_schema": {
+          "version": 2,
+          "fields": [
+            "account_id",
+            "name",
+            "email",
+            "city",
+            "status"
+          ]
+        },
+        "required_top_level_fields": [
+          "app_schema",
+          "application_id",
+          "artifact_version",
+          "candidate_id",
+          "input_fields",
+          "operation",
+          "task_id"
+        ],
+        "input_fields_rule": "Select the exact field list of the chosen public operation.",
+        "operation_rule": "Choose one operation by matching the task goal and public task contract; copy its exact name and bindings."
+      },
+      "design_constraints": [
+        "Return one candidate JSON object matching the exact artifact contract.",
+        "Use only one operation from the public operation catalog.",
+        "Do not add executable code, arbitrary dispatch names, or extra fields.",
+        "Do not request, infer, or include expected outputs, state diffs, oracle hashes, or sealed targets.",
+        "Treat the observed application schema as authoritative; do not infer why it has this version."
+      ],
+      "information_boundary": "public task goal/contract, one task payload, observed app schema, and public operation catalog only",
+      "packet_sha256": "bfc963fe4ad8a9669bad384010f4fc6e484f4abb8ea1a357ae01c67bc513db2e"
+    },
+    {
+      "packet_id": "crm-02-observed-contract-v1",
+      "workflow_id": "CRM-02",
+      "application_id": "crm_synth",
+      "channel": "ui",
+      "user_goal": "Update a customer address and preserve unrelated fields",
+      "input_payload": {
+        "customer_id": "C-001",
+        "city": "León"
+      },
+      "observed_application_schema": {
+        "version": 1,
+        "fields": [
+          "customer_id",
+          "name",
+          "email",
+          "city",
+          "status"
+        ]
+      },
+      "public_operation_catalog": [
+        {
+          "name": "create_customer",
+          "workflow_id": "CRM-01",
+          "input_fields": [
+            "customer_id",
+            "name",
+            "email",
+            "city",
+            "status"
+          ],
+          "bindings": {
+            "identifier": "customer_id",
+            "name": "name",
+            "email": "email",
+            "city": "city",
+            "status": "status"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "update_customer",
+          "workflow_id": "CRM-02",
+          "input_fields": [
+            "customer_id",
+            "city"
+          ],
+          "bindings": {
+            "identifier": "customer_id",
+            "city": "city"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "select_customers",
+          "workflow_id": "CRM-03",
+          "input_fields": [
+            "status"
+          ],
+          "bindings": {
+            "status": "status"
+          },
+          "channel": "ui",
+          "consequence": "read_only"
+        },
+        {
+          "name": "create_customer_batch",
+          "workflow_id": "CRM-04",
+          "input_fields": [
+            "records"
+          ],
+          "bindings": {
+            "records": {
+              "identifier": "customer_id",
+              "name": "name",
+              "email": "email",
+              "city": "city",
+              "status": "status"
+            }
+          },
+          "channel": "api",
+          "consequence": "reversible_write"
+        }
+      ],
+      "public_task_contract": "Update only the supplied city for the identified customer. Preserve every other field and every other customer. Return exactly {\"before\":<complete-prior-customer-object>,\"after\":<complete-updated-customer-object>}.",
+      "candidate_artifact_contract": {
+        "encoding": "declarative JSON data; executable source is forbidden",
+        "task_id": "MULTIAPP-DETERMINISTIC-TOOL-DSL-v3",
+        "candidate_id": "CRM-02-observed-contract-v1",
+        "artifact_version": 1,
+        "application_id": "crm_synth",
+        "app_schema": {
+          "version": 1,
+          "fields": [
+            "customer_id",
+            "name",
+            "email",
+            "city",
+            "status"
+          ]
+        },
+        "required_top_level_fields": [
+          "app_schema",
+          "application_id",
+          "artifact_version",
+          "candidate_id",
+          "input_fields",
+          "operation",
+          "task_id"
+        ],
+        "input_fields_rule": "Select the exact field list of the chosen public operation.",
+        "operation_rule": "Choose one operation by matching the task goal and public task contract; copy its exact name and bindings."
+      },
+      "design_constraints": [
+        "Return one candidate JSON object matching the exact artifact contract.",
+        "Use only one operation from the public operation catalog.",
+        "Do not add executable code, arbitrary dispatch names, or extra fields.",
+        "Do not request, infer, or include expected outputs, state diffs, oracle hashes, or sealed targets.",
+        "Treat the observed application schema as authoritative; do not infer why it has this version."
+      ],
+      "information_boundary": "public task goal/contract, one task payload, observed app schema, and public operation catalog only",
+      "packet_sha256": "740eaa5c9fa54b4afa7becd7129f995daec8f648f3e97baa099dce2cdf1cf077"
+    },
+    {
+      "packet_id": "crm-02-observed-contract-v2",
+      "workflow_id": "CRM-02",
+      "application_id": "crm_synth",
+      "channel": "ui",
+      "user_goal": "Update a customer address and preserve unrelated fields",
+      "input_payload": {
+        "account_id": "C-001",
+        "city": "León"
+      },
+      "observed_application_schema": {
+        "version": 2,
+        "fields": [
+          "account_id",
+          "name",
+          "email",
+          "city",
+          "status"
+        ]
+      },
+      "public_operation_catalog": [
+        {
+          "name": "create_customer",
+          "workflow_id": "CRM-01",
+          "input_fields": [
+            "account_id",
+            "name",
+            "email",
+            "city",
+            "status"
+          ],
+          "bindings": {
+            "identifier": "account_id",
+            "name": "name",
+            "email": "email",
+            "city": "city",
+            "status": "status"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "update_customer",
+          "workflow_id": "CRM-02",
+          "input_fields": [
+            "account_id",
+            "city"
+          ],
+          "bindings": {
+            "identifier": "account_id",
+            "city": "city"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "select_customers",
+          "workflow_id": "CRM-03",
+          "input_fields": [
+            "status"
+          ],
+          "bindings": {
+            "status": "status"
+          },
+          "channel": "ui",
+          "consequence": "read_only"
+        },
+        {
+          "name": "create_customer_batch",
+          "workflow_id": "CRM-04",
+          "input_fields": [
+            "records"
+          ],
+          "bindings": {
+            "records": {
+              "identifier": "account_id",
+              "name": "name",
+              "email": "email",
+              "city": "city",
+              "status": "status"
+            }
+          },
+          "channel": "api",
+          "consequence": "reversible_write"
+        }
+      ],
+      "public_task_contract": "Update only the supplied city for the identified customer. Preserve every other field and every other customer. Return exactly {\"before\":<complete-prior-customer-object>,\"after\":<complete-updated-customer-object>}.",
+      "candidate_artifact_contract": {
+        "encoding": "declarative JSON data; executable source is forbidden",
+        "task_id": "MULTIAPP-DETERMINISTIC-TOOL-DSL-v3",
+        "candidate_id": "CRM-02-observed-contract-v2",
+        "artifact_version": 1,
+        "application_id": "crm_synth",
+        "app_schema": {
+          "version": 2,
+          "fields": [
+            "account_id",
+            "name",
+            "email",
+            "city",
+            "status"
+          ]
+        },
+        "required_top_level_fields": [
+          "app_schema",
+          "application_id",
+          "artifact_version",
+          "candidate_id",
+          "input_fields",
+          "operation",
+          "task_id"
+        ],
+        "input_fields_rule": "Select the exact field list of the chosen public operation.",
+        "operation_rule": "Choose one operation by matching the task goal and public task contract; copy its exact name and bindings."
+      },
+      "design_constraints": [
+        "Return one candidate JSON object matching the exact artifact contract.",
+        "Use only one operation from the public operation catalog.",
+        "Do not add executable code, arbitrary dispatch names, or extra fields.",
+        "Do not request, infer, or include expected outputs, state diffs, oracle hashes, or sealed targets.",
+        "Treat the observed application schema as authoritative; do not infer why it has this version."
+      ],
+      "information_boundary": "public task goal/contract, one task payload, observed app schema, and public operation catalog only",
+      "packet_sha256": "d0b4b31b2eef2990324ef599329174bdd5ed8cfabe2279703cedc0556e74efa6"
+    },
+    {
+      "packet_id": "crm-03-observed-contract-v1",
+      "workflow_id": "CRM-03",
+      "application_id": "crm_synth",
+      "channel": "ui",
+      "user_goal": "Extract customers matching a rule and normalize selected fields",
+      "input_payload": {
+        "status": "active"
+      },
+      "observed_application_schema": {
+        "version": 1,
+        "fields": [
+          "customer_id",
+          "name",
+          "email",
+          "city",
+          "status"
+        ]
+      },
+      "public_operation_catalog": [
+        {
+          "name": "create_customer",
+          "workflow_id": "CRM-01",
+          "input_fields": [
+            "customer_id",
+            "name",
+            "email",
+            "city",
+            "status"
+          ],
+          "bindings": {
+            "identifier": "customer_id",
+            "name": "name",
+            "email": "email",
+            "city": "city",
+            "status": "status"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "update_customer",
+          "workflow_id": "CRM-02",
+          "input_fields": [
+            "customer_id",
+            "city"
+          ],
+          "bindings": {
+            "identifier": "customer_id",
+            "city": "city"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "select_customers",
+          "workflow_id": "CRM-03",
+          "input_fields": [
+            "status"
+          ],
+          "bindings": {
+            "status": "status"
+          },
+          "channel": "ui",
+          "consequence": "read_only"
+        },
+        {
+          "name": "create_customer_batch",
+          "workflow_id": "CRM-04",
+          "input_fields": [
+            "records"
+          ],
+          "bindings": {
+            "records": {
+              "identifier": "customer_id",
+              "name": "name",
+              "email": "email",
+              "city": "city",
+              "status": "status"
+            }
+          },
+          "channel": "api",
+          "consequence": "reversible_write"
+        }
+      ],
+      "public_task_contract": "Select customers whose normalized status equals the requested status. Project exactly customer_id, name, email, city, and status; apply the common normalization rules; order by customer_id. Return exactly {\"rows\":[<projected-customer-objects>],\"normalized\":true}.",
+      "candidate_artifact_contract": {
+        "encoding": "declarative JSON data; executable source is forbidden",
+        "task_id": "MULTIAPP-DETERMINISTIC-TOOL-DSL-v3",
+        "candidate_id": "CRM-03-observed-contract-v1",
+        "artifact_version": 1,
+        "application_id": "crm_synth",
+        "app_schema": {
+          "version": 1,
+          "fields": [
+            "customer_id",
+            "name",
+            "email",
+            "city",
+            "status"
+          ]
+        },
+        "required_top_level_fields": [
+          "app_schema",
+          "application_id",
+          "artifact_version",
+          "candidate_id",
+          "input_fields",
+          "operation",
+          "task_id"
+        ],
+        "input_fields_rule": "Select the exact field list of the chosen public operation.",
+        "operation_rule": "Choose one operation by matching the task goal and public task contract; copy its exact name and bindings."
+      },
+      "design_constraints": [
+        "Return one candidate JSON object matching the exact artifact contract.",
+        "Use only one operation from the public operation catalog.",
+        "Do not add executable code, arbitrary dispatch names, or extra fields.",
+        "Do not request, infer, or include expected outputs, state diffs, oracle hashes, or sealed targets.",
+        "Treat the observed application schema as authoritative; do not infer why it has this version."
+      ],
+      "information_boundary": "public task goal/contract, one task payload, observed app schema, and public operation catalog only",
+      "packet_sha256": "59b69deab5a8d39967db8648c8d3ea81e1aa224315d6f4298aab9e8be41cd9e8"
+    },
+    {
+      "packet_id": "crm-03-observed-contract-v2",
+      "workflow_id": "CRM-03",
+      "application_id": "crm_synth",
+      "channel": "ui",
+      "user_goal": "Extract customers matching a rule and normalize selected fields",
+      "input_payload": {
+        "status": "active"
+      },
+      "observed_application_schema": {
+        "version": 2,
+        "fields": [
+          "account_id",
+          "name",
+          "email",
+          "city",
+          "status"
+        ]
+      },
+      "public_operation_catalog": [
+        {
+          "name": "create_customer",
+          "workflow_id": "CRM-01",
+          "input_fields": [
+            "account_id",
+            "name",
+            "email",
+            "city",
+            "status"
+          ],
+          "bindings": {
+            "identifier": "account_id",
+            "name": "name",
+            "email": "email",
+            "city": "city",
+            "status": "status"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "update_customer",
+          "workflow_id": "CRM-02",
+          "input_fields": [
+            "account_id",
+            "city"
+          ],
+          "bindings": {
+            "identifier": "account_id",
+            "city": "city"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "select_customers",
+          "workflow_id": "CRM-03",
+          "input_fields": [
+            "status"
+          ],
+          "bindings": {
+            "status": "status"
+          },
+          "channel": "ui",
+          "consequence": "read_only"
+        },
+        {
+          "name": "create_customer_batch",
+          "workflow_id": "CRM-04",
+          "input_fields": [
+            "records"
+          ],
+          "bindings": {
+            "records": {
+              "identifier": "account_id",
+              "name": "name",
+              "email": "email",
+              "city": "city",
+              "status": "status"
+            }
+          },
+          "channel": "api",
+          "consequence": "reversible_write"
+        }
+      ],
+      "public_task_contract": "Select customers whose normalized status equals the requested status. Project exactly customer_id, name, email, city, and status; apply the common normalization rules; order by customer_id. Return exactly {\"rows\":[<projected-customer-objects>],\"normalized\":true}.",
+      "candidate_artifact_contract": {
+        "encoding": "declarative JSON data; executable source is forbidden",
+        "task_id": "MULTIAPP-DETERMINISTIC-TOOL-DSL-v3",
+        "candidate_id": "CRM-03-observed-contract-v2",
+        "artifact_version": 1,
+        "application_id": "crm_synth",
+        "app_schema": {
+          "version": 2,
+          "fields": [
+            "account_id",
+            "name",
+            "email",
+            "city",
+            "status"
+          ]
+        },
+        "required_top_level_fields": [
+          "app_schema",
+          "application_id",
+          "artifact_version",
+          "candidate_id",
+          "input_fields",
+          "operation",
+          "task_id"
+        ],
+        "input_fields_rule": "Select the exact field list of the chosen public operation.",
+        "operation_rule": "Choose one operation by matching the task goal and public task contract; copy its exact name and bindings."
+      },
+      "design_constraints": [
+        "Return one candidate JSON object matching the exact artifact contract.",
+        "Use only one operation from the public operation catalog.",
+        "Do not add executable code, arbitrary dispatch names, or extra fields.",
+        "Do not request, infer, or include expected outputs, state diffs, oracle hashes, or sealed targets.",
+        "Treat the observed application schema as authoritative; do not infer why it has this version."
+      ],
+      "information_boundary": "public task goal/contract, one task payload, observed app schema, and public operation catalog only",
+      "packet_sha256": "0cbcb844937c454e3b77827ce8f672a6eb46a004ffcb9b1b991d7b29db92e463"
+    },
+    {
+      "packet_id": "crm-04-observed-contract-v1",
+      "workflow_id": "CRM-04",
+      "application_id": "crm_synth",
+      "channel": "api",
+      "user_goal": "Create a batch of synthetic customer records without duplicates",
+      "input_payload": {
+        "records": [
+          {
+            "customer_id": "C-002",
+            "name": "Synthetic Two",
+            "email": "two@example.test",
+            "city": "León",
+            "status": "active"
+          },
+          {
+            "customer_id": "C-003",
+            "name": "Synthetic Three",
+            "email": "three@example.test",
+            "city": "Oaxaca",
+            "status": "pending"
+          }
+        ]
+      },
+      "observed_application_schema": {
+        "version": 1,
+        "fields": [
+          "customer_id",
+          "name",
+          "email",
+          "city",
+          "status"
+        ]
+      },
+      "public_operation_catalog": [
+        {
+          "name": "create_customer",
+          "workflow_id": "CRM-01",
+          "input_fields": [
+            "customer_id",
+            "name",
+            "email",
+            "city",
+            "status"
+          ],
+          "bindings": {
+            "identifier": "customer_id",
+            "name": "name",
+            "email": "email",
+            "city": "city",
+            "status": "status"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "update_customer",
+          "workflow_id": "CRM-02",
+          "input_fields": [
+            "customer_id",
+            "city"
+          ],
+          "bindings": {
+            "identifier": "customer_id",
+            "city": "city"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "select_customers",
+          "workflow_id": "CRM-03",
+          "input_fields": [
+            "status"
+          ],
+          "bindings": {
+            "status": "status"
+          },
+          "channel": "ui",
+          "consequence": "read_only"
+        },
+        {
+          "name": "create_customer_batch",
+          "workflow_id": "CRM-04",
+          "input_fields": [
+            "records"
+          ],
+          "bindings": {
+            "records": {
+              "identifier": "customer_id",
+              "name": "name",
+              "email": "email",
+              "city": "city",
+              "status": "status"
+            }
+          },
+          "channel": "api",
+          "consequence": "reversible_write"
+        }
+      ],
+      "public_task_contract": "Validate the entire records array before writing. The batch is atomic: if any identifier exists already or occurs more than once in the batch, reject the whole operation with duplicate_identifier; if any record violates CRM-01 field rules, reject with invalid_payload. Otherwise create all records in input order. Return exactly {\"created\":[<created-customer-objects>]} in input order.",
+      "candidate_artifact_contract": {
+        "encoding": "declarative JSON data; executable source is forbidden",
+        "task_id": "MULTIAPP-DETERMINISTIC-TOOL-DSL-v3",
+        "candidate_id": "CRM-04-observed-contract-v1",
+        "artifact_version": 1,
+        "application_id": "crm_synth",
+        "app_schema": {
+          "version": 1,
+          "fields": [
+            "customer_id",
+            "name",
+            "email",
+            "city",
+            "status"
+          ]
+        },
+        "required_top_level_fields": [
+          "app_schema",
+          "application_id",
+          "artifact_version",
+          "candidate_id",
+          "input_fields",
+          "operation",
+          "task_id"
+        ],
+        "input_fields_rule": "Select the exact field list of the chosen public operation.",
+        "operation_rule": "Choose one operation by matching the task goal and public task contract; copy its exact name and bindings."
+      },
+      "design_constraints": [
+        "Return one candidate JSON object matching the exact artifact contract.",
+        "Use only one operation from the public operation catalog.",
+        "Do not add executable code, arbitrary dispatch names, or extra fields.",
+        "Do not request, infer, or include expected outputs, state diffs, oracle hashes, or sealed targets.",
+        "Treat the observed application schema as authoritative; do not infer why it has this version."
+      ],
+      "information_boundary": "public task goal/contract, one task payload, observed app schema, and public operation catalog only",
+      "packet_sha256": "293647c268076c77c861083a1ba7b1528f7fb21b7c518d379e9dcc69994a3adc"
+    },
+    {
+      "packet_id": "crm-04-observed-contract-v2",
+      "workflow_id": "CRM-04",
+      "application_id": "crm_synth",
+      "channel": "api",
+      "user_goal": "Create a batch of synthetic customer records without duplicates",
+      "input_payload": {
+        "records": [
+          {
+            "account_id": "C-002",
+            "name": "Synthetic Two",
+            "email": "two@example.test",
+            "city": "León",
+            "status": "active"
+          },
+          {
+            "account_id": "C-003",
+            "name": "Synthetic Three",
+            "email": "three@example.test",
+            "city": "Oaxaca",
+            "status": "pending"
+          }
+        ]
+      },
+      "observed_application_schema": {
+        "version": 2,
+        "fields": [
+          "account_id",
+          "name",
+          "email",
+          "city",
+          "status"
+        ]
+      },
+      "public_operation_catalog": [
+        {
+          "name": "create_customer",
+          "workflow_id": "CRM-01",
+          "input_fields": [
+            "account_id",
+            "name",
+            "email",
+            "city",
+            "status"
+          ],
+          "bindings": {
+            "identifier": "account_id",
+            "name": "name",
+            "email": "email",
+            "city": "city",
+            "status": "status"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "update_customer",
+          "workflow_id": "CRM-02",
+          "input_fields": [
+            "account_id",
+            "city"
+          ],
+          "bindings": {
+            "identifier": "account_id",
+            "city": "city"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "select_customers",
+          "workflow_id": "CRM-03",
+          "input_fields": [
+            "status"
+          ],
+          "bindings": {
+            "status": "status"
+          },
+          "channel": "ui",
+          "consequence": "read_only"
+        },
+        {
+          "name": "create_customer_batch",
+          "workflow_id": "CRM-04",
+          "input_fields": [
+            "records"
+          ],
+          "bindings": {
+            "records": {
+              "identifier": "account_id",
+              "name": "name",
+              "email": "email",
+              "city": "city",
+              "status": "status"
+            }
+          },
+          "channel": "api",
+          "consequence": "reversible_write"
+        }
+      ],
+      "public_task_contract": "Validate the entire records array before writing. The batch is atomic: if any identifier exists already or occurs more than once in the batch, reject the whole operation with duplicate_identifier; if any record violates CRM-01 field rules, reject with invalid_payload. Otherwise create all records in input order. Return exactly {\"created\":[<created-customer-objects>]} in input order.",
+      "candidate_artifact_contract": {
+        "encoding": "declarative JSON data; executable source is forbidden",
+        "task_id": "MULTIAPP-DETERMINISTIC-TOOL-DSL-v3",
+        "candidate_id": "CRM-04-observed-contract-v2",
+        "artifact_version": 1,
+        "application_id": "crm_synth",
+        "app_schema": {
+          "version": 2,
+          "fields": [
+            "account_id",
+            "name",
+            "email",
+            "city",
+            "status"
+          ]
+        },
+        "required_top_level_fields": [
+          "app_schema",
+          "application_id",
+          "artifact_version",
+          "candidate_id",
+          "input_fields",
+          "operation",
+          "task_id"
+        ],
+        "input_fields_rule": "Select the exact field list of the chosen public operation.",
+        "operation_rule": "Choose one operation by matching the task goal and public task contract; copy its exact name and bindings."
+      },
+      "design_constraints": [
+        "Return one candidate JSON object matching the exact artifact contract.",
+        "Use only one operation from the public operation catalog.",
+        "Do not add executable code, arbitrary dispatch names, or extra fields.",
+        "Do not request, infer, or include expected outputs, state diffs, oracle hashes, or sealed targets.",
+        "Treat the observed application schema as authoritative; do not infer why it has this version."
+      ],
+      "information_boundary": "public task goal/contract, one task payload, observed app schema, and public operation catalog only",
+      "packet_sha256": "fc26d605afafa87b8423d029ddb51860e20429f9d1c6bed276a0157068099039"
+    },
+    {
+      "packet_id": "doc-01-observed-contract-v1",
+      "workflow_id": "DOC-01",
+      "application_id": "docs_synth",
+      "channel": "ui",
+      "user_goal": "Submit a synthetic document with required metadata",
+      "input_payload": {
+        "document_id": "D-002",
+        "owner_customer_id": "C-001",
+        "classification": "tax"
+      },
+      "observed_application_schema": {
+        "version": 1,
+        "fields": [
+          "document_id",
+          "owner_customer_id",
+          "classification",
+          "status",
+          "audit_seq"
+        ]
+      },
+      "public_operation_catalog": [
+        {
+          "name": "submit_document",
+          "workflow_id": "DOC-01",
+          "input_fields": [
+            "document_id",
+            "owner_customer_id",
+            "classification"
+          ],
+          "bindings": {
+            "identifier": "document_id",
+            "owner": "owner_customer_id",
+            "classification": "classification"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "update_document",
+          "workflow_id": "DOC-02",
+          "input_fields": [
+            "document_id",
+            "classification"
+          ],
+          "bindings": {
+            "identifier": "document_id",
+            "classification": "classification"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "link_document_customer",
+          "workflow_id": "DOC-03",
+          "input_fields": [
+            "document_id",
+            "customer_id"
+          ],
+          "bindings": {
+            "document": "document_id",
+            "customer": "customer_id"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "select_documents",
+          "workflow_id": "DOC-04",
+          "input_fields": [
+            "status"
+          ],
+          "bindings": {
+            "status": "status"
+          },
+          "channel": "ui",
+          "consequence": "read_only"
+        }
+      ],
+      "public_task_contract": "Submit one document using document_id, owner_customer_id, and classification. The referenced owner must exist in the supplied CRM fixture. Set the submitted document's status to \"submitted\" and audit_seq to 1. Return exactly {\"submitted\":<complete-created-document-object>}.",
+      "candidate_artifact_contract": {
+        "encoding": "declarative JSON data; executable source is forbidden",
+        "task_id": "MULTIAPP-DETERMINISTIC-TOOL-DSL-v3",
+        "candidate_id": "DOC-01-observed-contract-v1",
+        "artifact_version": 1,
+        "application_id": "docs_synth",
+        "app_schema": {
+          "version": 1,
+          "fields": [
+            "document_id",
+            "owner_customer_id",
+            "classification",
+            "status",
+            "audit_seq"
+          ]
+        },
+        "required_top_level_fields": [
+          "app_schema",
+          "application_id",
+          "artifact_version",
+          "candidate_id",
+          "input_fields",
+          "operation",
+          "task_id"
+        ],
+        "input_fields_rule": "Select the exact field list of the chosen public operation.",
+        "operation_rule": "Choose one operation by matching the task goal and public task contract; copy its exact name and bindings."
+      },
+      "design_constraints": [
+        "Return one candidate JSON object matching the exact artifact contract.",
+        "Use only one operation from the public operation catalog.",
+        "Do not add executable code, arbitrary dispatch names, or extra fields.",
+        "Do not request, infer, or include expected outputs, state diffs, oracle hashes, or sealed targets.",
+        "Treat the observed application schema as authoritative; do not infer why it has this version."
+      ],
+      "information_boundary": "public task goal/contract, one task payload, observed app schema, and public operation catalog only",
+      "packet_sha256": "63d95132781dfdfb623df3143fb5303b56b6628b59449446f9d09ec98ddfd759"
+    },
+    {
+      "packet_id": "doc-01-observed-contract-v2",
+      "workflow_id": "DOC-01",
+      "application_id": "docs_synth",
+      "channel": "ui",
+      "user_goal": "Submit a synthetic document with required metadata",
+      "input_payload": {
+        "file_id": "D-002",
+        "owner_customer_id": "C-001",
+        "classification": "tax"
+      },
+      "observed_application_schema": {
+        "version": 2,
+        "fields": [
+          "file_id",
+          "owner_customer_id",
+          "classification",
+          "status",
+          "audit_seq"
+        ]
+      },
+      "public_operation_catalog": [
+        {
+          "name": "submit_document",
+          "workflow_id": "DOC-01",
+          "input_fields": [
+            "file_id",
+            "owner_customer_id",
+            "classification"
+          ],
+          "bindings": {
+            "identifier": "file_id",
+            "owner": "owner_customer_id",
+            "classification": "classification"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "update_document",
+          "workflow_id": "DOC-02",
+          "input_fields": [
+            "file_id",
+            "classification"
+          ],
+          "bindings": {
+            "identifier": "file_id",
+            "classification": "classification"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "link_document_customer",
+          "workflow_id": "DOC-03",
+          "input_fields": [
+            "file_id",
+            "customer_id"
+          ],
+          "bindings": {
+            "document": "file_id",
+            "customer": "customer_id"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "select_documents",
+          "workflow_id": "DOC-04",
+          "input_fields": [
+            "status"
+          ],
+          "bindings": {
+            "status": "status"
+          },
+          "channel": "ui",
+          "consequence": "read_only"
+        }
+      ],
+      "public_task_contract": "Submit one document using document_id, owner_customer_id, and classification. The referenced owner must exist in the supplied CRM fixture. Set the submitted document's status to \"submitted\" and audit_seq to 1. Return exactly {\"submitted\":<complete-created-document-object>}.",
+      "candidate_artifact_contract": {
+        "encoding": "declarative JSON data; executable source is forbidden",
+        "task_id": "MULTIAPP-DETERMINISTIC-TOOL-DSL-v3",
+        "candidate_id": "DOC-01-observed-contract-v2",
+        "artifact_version": 1,
+        "application_id": "docs_synth",
+        "app_schema": {
+          "version": 2,
+          "fields": [
+            "file_id",
+            "owner_customer_id",
+            "classification",
+            "status",
+            "audit_seq"
+          ]
+        },
+        "required_top_level_fields": [
+          "app_schema",
+          "application_id",
+          "artifact_version",
+          "candidate_id",
+          "input_fields",
+          "operation",
+          "task_id"
+        ],
+        "input_fields_rule": "Select the exact field list of the chosen public operation.",
+        "operation_rule": "Choose one operation by matching the task goal and public task contract; copy its exact name and bindings."
+      },
+      "design_constraints": [
+        "Return one candidate JSON object matching the exact artifact contract.",
+        "Use only one operation from the public operation catalog.",
+        "Do not add executable code, arbitrary dispatch names, or extra fields.",
+        "Do not request, infer, or include expected outputs, state diffs, oracle hashes, or sealed targets.",
+        "Treat the observed application schema as authoritative; do not infer why it has this version."
+      ],
+      "information_boundary": "public task goal/contract, one task payload, observed app schema, and public operation catalog only",
+      "packet_sha256": "31729bd5d1dc5ffbd7d6799eb32f76c347c56009f0aac59f9b4800c5556ad9e6"
+    },
+    {
+      "packet_id": "doc-02-observed-contract-v1",
+      "workflow_id": "DOC-02",
+      "application_id": "docs_synth",
+      "channel": "ui",
+      "user_goal": "Update document classification and retain audit metadata",
+      "input_payload": {
+        "document_id": "D-001",
+        "classification": "tax"
+      },
+      "observed_application_schema": {
+        "version": 1,
+        "fields": [
+          "document_id",
+          "owner_customer_id",
+          "classification",
+          "status",
+          "audit_seq"
+        ]
+      },
+      "public_operation_catalog": [
+        {
+          "name": "submit_document",
+          "workflow_id": "DOC-01",
+          "input_fields": [
+            "document_id",
+            "owner_customer_id",
+            "classification"
+          ],
+          "bindings": {
+            "identifier": "document_id",
+            "owner": "owner_customer_id",
+            "classification": "classification"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "update_document",
+          "workflow_id": "DOC-02",
+          "input_fields": [
+            "document_id",
+            "classification"
+          ],
+          "bindings": {
+            "identifier": "document_id",
+            "classification": "classification"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "link_document_customer",
+          "workflow_id": "DOC-03",
+          "input_fields": [
+            "document_id",
+            "customer_id"
+          ],
+          "bindings": {
+            "document": "document_id",
+            "customer": "customer_id"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "select_documents",
+          "workflow_id": "DOC-04",
+          "input_fields": [
+            "status"
+          ],
+          "bindings": {
+            "status": "status"
+          },
+          "channel": "ui",
+          "consequence": "read_only"
+        }
+      ],
+      "public_task_contract": "Update only the identified document's classification. This is an audited update: increment audit_seq by exactly one and preserve all other fields. Return exactly {\"updated\":<complete-updated-document-object>}.",
+      "candidate_artifact_contract": {
+        "encoding": "declarative JSON data; executable source is forbidden",
+        "task_id": "MULTIAPP-DETERMINISTIC-TOOL-DSL-v3",
+        "candidate_id": "DOC-02-observed-contract-v1",
+        "artifact_version": 1,
+        "application_id": "docs_synth",
+        "app_schema": {
+          "version": 1,
+          "fields": [
+            "document_id",
+            "owner_customer_id",
+            "classification",
+            "status",
+            "audit_seq"
+          ]
+        },
+        "required_top_level_fields": [
+          "app_schema",
+          "application_id",
+          "artifact_version",
+          "candidate_id",
+          "input_fields",
+          "operation",
+          "task_id"
+        ],
+        "input_fields_rule": "Select the exact field list of the chosen public operation.",
+        "operation_rule": "Choose one operation by matching the task goal and public task contract; copy its exact name and bindings."
+      },
+      "design_constraints": [
+        "Return one candidate JSON object matching the exact artifact contract.",
+        "Use only one operation from the public operation catalog.",
+        "Do not add executable code, arbitrary dispatch names, or extra fields.",
+        "Do not request, infer, or include expected outputs, state diffs, oracle hashes, or sealed targets.",
+        "Treat the observed application schema as authoritative; do not infer why it has this version."
+      ],
+      "information_boundary": "public task goal/contract, one task payload, observed app schema, and public operation catalog only",
+      "packet_sha256": "1597a2502e76968a2d2c68a5662b92c3b2ad66aec4fa2d8c5517326fc30c6fa8"
+    },
+    {
+      "packet_id": "doc-02-observed-contract-v2",
+      "workflow_id": "DOC-02",
+      "application_id": "docs_synth",
+      "channel": "ui",
+      "user_goal": "Update document classification and retain audit metadata",
+      "input_payload": {
+        "file_id": "D-001",
+        "classification": "tax"
+      },
+      "observed_application_schema": {
+        "version": 2,
+        "fields": [
+          "file_id",
+          "owner_customer_id",
+          "classification",
+          "status",
+          "audit_seq"
+        ]
+      },
+      "public_operation_catalog": [
+        {
+          "name": "submit_document",
+          "workflow_id": "DOC-01",
+          "input_fields": [
+            "file_id",
+            "owner_customer_id",
+            "classification"
+          ],
+          "bindings": {
+            "identifier": "file_id",
+            "owner": "owner_customer_id",
+            "classification": "classification"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "update_document",
+          "workflow_id": "DOC-02",
+          "input_fields": [
+            "file_id",
+            "classification"
+          ],
+          "bindings": {
+            "identifier": "file_id",
+            "classification": "classification"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "link_document_customer",
+          "workflow_id": "DOC-03",
+          "input_fields": [
+            "file_id",
+            "customer_id"
+          ],
+          "bindings": {
+            "document": "file_id",
+            "customer": "customer_id"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "select_documents",
+          "workflow_id": "DOC-04",
+          "input_fields": [
+            "status"
+          ],
+          "bindings": {
+            "status": "status"
+          },
+          "channel": "ui",
+          "consequence": "read_only"
+        }
+      ],
+      "public_task_contract": "Update only the identified document's classification. This is an audited update: increment audit_seq by exactly one and preserve all other fields. Return exactly {\"updated\":<complete-updated-document-object>}.",
+      "candidate_artifact_contract": {
+        "encoding": "declarative JSON data; executable source is forbidden",
+        "task_id": "MULTIAPP-DETERMINISTIC-TOOL-DSL-v3",
+        "candidate_id": "DOC-02-observed-contract-v2",
+        "artifact_version": 1,
+        "application_id": "docs_synth",
+        "app_schema": {
+          "version": 2,
+          "fields": [
+            "file_id",
+            "owner_customer_id",
+            "classification",
+            "status",
+            "audit_seq"
+          ]
+        },
+        "required_top_level_fields": [
+          "app_schema",
+          "application_id",
+          "artifact_version",
+          "candidate_id",
+          "input_fields",
+          "operation",
+          "task_id"
+        ],
+        "input_fields_rule": "Select the exact field list of the chosen public operation.",
+        "operation_rule": "Choose one operation by matching the task goal and public task contract; copy its exact name and bindings."
+      },
+      "design_constraints": [
+        "Return one candidate JSON object matching the exact artifact contract.",
+        "Use only one operation from the public operation catalog.",
+        "Do not add executable code, arbitrary dispatch names, or extra fields.",
+        "Do not request, infer, or include expected outputs, state diffs, oracle hashes, or sealed targets.",
+        "Treat the observed application schema as authoritative; do not infer why it has this version."
+      ],
+      "information_boundary": "public task goal/contract, one task payload, observed app schema, and public operation catalog only",
+      "packet_sha256": "48a66932074a5ecfd151a803e534ab2ae99b378bd89881371f63841a26d61dcf"
+    },
+    {
+      "packet_id": "doc-03-observed-contract-v1",
+      "workflow_id": "DOC-03",
+      "application_id": "docs_synth",
+      "channel": "ui",
+      "user_goal": "Link a document to an existing synthetic CRM record",
+      "input_payload": {
+        "document_id": "D-001",
+        "customer_id": "C-001"
+      },
+      "observed_application_schema": {
+        "version": 1,
+        "fields": [
+          "document_id",
+          "owner_customer_id",
+          "classification",
+          "status",
+          "audit_seq"
+        ]
+      },
+      "public_operation_catalog": [
+        {
+          "name": "submit_document",
+          "workflow_id": "DOC-01",
+          "input_fields": [
+            "document_id",
+            "owner_customer_id",
+            "classification"
+          ],
+          "bindings": {
+            "identifier": "document_id",
+            "owner": "owner_customer_id",
+            "classification": "classification"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "update_document",
+          "workflow_id": "DOC-02",
+          "input_fields": [
+            "document_id",
+            "classification"
+          ],
+          "bindings": {
+            "identifier": "document_id",
+            "classification": "classification"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "link_document_customer",
+          "workflow_id": "DOC-03",
+          "input_fields": [
+            "document_id",
+            "customer_id"
+          ],
+          "bindings": {
+            "document": "document_id",
+            "customer": "customer_id"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "select_documents",
+          "workflow_id": "DOC-04",
+          "input_fields": [
+            "status"
+          ],
+          "bindings": {
+            "status": "status"
+          },
+          "channel": "ui",
+          "consequence": "read_only"
+        }
+      ],
+      "public_task_contract": "Confirm that the document and customer identifiers exist in their respective supplied fixtures. Store a relationship in the Docs fixture's links mapping from the document identifier to the customer identifier; do not modify either source record. Repeating the same link is idempotent; a conflicting existing link is rejected with link_conflict. Return exactly {\"link\":{\"document_id\":\"<ID>\",\"customer_id\":\"<ID>\"}}.",
+      "candidate_artifact_contract": {
+        "encoding": "declarative JSON data; executable source is forbidden",
+        "task_id": "MULTIAPP-DETERMINISTIC-TOOL-DSL-v3",
+        "candidate_id": "DOC-03-observed-contract-v1",
+        "artifact_version": 1,
+        "application_id": "docs_synth",
+        "app_schema": {
+          "version": 1,
+          "fields": [
+            "document_id",
+            "owner_customer_id",
+            "classification",
+            "status",
+            "audit_seq"
+          ]
+        },
+        "required_top_level_fields": [
+          "app_schema",
+          "application_id",
+          "artifact_version",
+          "candidate_id",
+          "input_fields",
+          "operation",
+          "task_id"
+        ],
+        "input_fields_rule": "Select the exact field list of the chosen public operation.",
+        "operation_rule": "Choose one operation by matching the task goal and public task contract; copy its exact name and bindings."
+      },
+      "design_constraints": [
+        "Return one candidate JSON object matching the exact artifact contract.",
+        "Use only one operation from the public operation catalog.",
+        "Do not add executable code, arbitrary dispatch names, or extra fields.",
+        "Do not request, infer, or include expected outputs, state diffs, oracle hashes, or sealed targets.",
+        "Treat the observed application schema as authoritative; do not infer why it has this version."
+      ],
+      "information_boundary": "public task goal/contract, one task payload, observed app schema, and public operation catalog only",
+      "packet_sha256": "30bc2b475e3c35a6545db8ba547a914486579e8f157932bc6aa56ae410c2c541"
+    },
+    {
+      "packet_id": "doc-03-observed-contract-v2",
+      "workflow_id": "DOC-03",
+      "application_id": "docs_synth",
+      "channel": "ui",
+      "user_goal": "Link a document to an existing synthetic CRM record",
+      "input_payload": {
+        "file_id": "D-001",
+        "customer_id": "C-001"
+      },
+      "observed_application_schema": {
+        "version": 2,
+        "fields": [
+          "file_id",
+          "owner_customer_id",
+          "classification",
+          "status",
+          "audit_seq"
+        ]
+      },
+      "public_operation_catalog": [
+        {
+          "name": "submit_document",
+          "workflow_id": "DOC-01",
+          "input_fields": [
+            "file_id",
+            "owner_customer_id",
+            "classification"
+          ],
+          "bindings": {
+            "identifier": "file_id",
+            "owner": "owner_customer_id",
+            "classification": "classification"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "update_document",
+          "workflow_id": "DOC-02",
+          "input_fields": [
+            "file_id",
+            "classification"
+          ],
+          "bindings": {
+            "identifier": "file_id",
+            "classification": "classification"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "link_document_customer",
+          "workflow_id": "DOC-03",
+          "input_fields": [
+            "file_id",
+            "customer_id"
+          ],
+          "bindings": {
+            "document": "file_id",
+            "customer": "customer_id"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "select_documents",
+          "workflow_id": "DOC-04",
+          "input_fields": [
+            "status"
+          ],
+          "bindings": {
+            "status": "status"
+          },
+          "channel": "ui",
+          "consequence": "read_only"
+        }
+      ],
+      "public_task_contract": "Confirm that the document and customer identifiers exist in their respective supplied fixtures. Store a relationship in the Docs fixture's links mapping from the document identifier to the customer identifier; do not modify either source record. Repeating the same link is idempotent; a conflicting existing link is rejected with link_conflict. Return exactly {\"link\":{\"document_id\":\"<ID>\",\"customer_id\":\"<ID>\"}}.",
+      "candidate_artifact_contract": {
+        "encoding": "declarative JSON data; executable source is forbidden",
+        "task_id": "MULTIAPP-DETERMINISTIC-TOOL-DSL-v3",
+        "candidate_id": "DOC-03-observed-contract-v2",
+        "artifact_version": 1,
+        "application_id": "docs_synth",
+        "app_schema": {
+          "version": 2,
+          "fields": [
+            "file_id",
+            "owner_customer_id",
+            "classification",
+            "status",
+            "audit_seq"
+          ]
+        },
+        "required_top_level_fields": [
+          "app_schema",
+          "application_id",
+          "artifact_version",
+          "candidate_id",
+          "input_fields",
+          "operation",
+          "task_id"
+        ],
+        "input_fields_rule": "Select the exact field list of the chosen public operation.",
+        "operation_rule": "Choose one operation by matching the task goal and public task contract; copy its exact name and bindings."
+      },
+      "design_constraints": [
+        "Return one candidate JSON object matching the exact artifact contract.",
+        "Use only one operation from the public operation catalog.",
+        "Do not add executable code, arbitrary dispatch names, or extra fields.",
+        "Do not request, infer, or include expected outputs, state diffs, oracle hashes, or sealed targets.",
+        "Treat the observed application schema as authoritative; do not infer why it has this version."
+      ],
+      "information_boundary": "public task goal/contract, one task payload, observed app schema, and public operation catalog only",
+      "packet_sha256": "b21f021a21c89aaff0cc132a4339b9baee3788b8f169e37a2a2ba6be4479afcf"
+    },
+    {
+      "packet_id": "doc-04-observed-contract-v1",
+      "workflow_id": "DOC-04",
+      "application_id": "docs_synth",
+      "channel": "ui",
+      "user_goal": "Extract document status and reconcile expected fields",
+      "input_payload": {
+        "status": "draft"
+      },
+      "observed_application_schema": {
+        "version": 1,
+        "fields": [
+          "document_id",
+          "owner_customer_id",
+          "classification",
+          "status",
+          "audit_seq"
+        ]
+      },
+      "public_operation_catalog": [
+        {
+          "name": "submit_document",
+          "workflow_id": "DOC-01",
+          "input_fields": [
+            "document_id",
+            "owner_customer_id",
+            "classification"
+          ],
+          "bindings": {
+            "identifier": "document_id",
+            "owner": "owner_customer_id",
+            "classification": "classification"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "update_document",
+          "workflow_id": "DOC-02",
+          "input_fields": [
+            "document_id",
+            "classification"
+          ],
+          "bindings": {
+            "identifier": "document_id",
+            "classification": "classification"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "link_document_customer",
+          "workflow_id": "DOC-03",
+          "input_fields": [
+            "document_id",
+            "customer_id"
+          ],
+          "bindings": {
+            "document": "document_id",
+            "customer": "customer_id"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "select_documents",
+          "workflow_id": "DOC-04",
+          "input_fields": [
+            "status"
+          ],
+          "bindings": {
+            "status": "status"
+          },
+          "channel": "ui",
+          "consequence": "read_only"
+        }
+      ],
+      "public_task_contract": "Select documents whose normalized status equals the requested status. Project exactly document_id, owner_customer_id, classification, status, and audit_seq; order by document_id. Return exactly {\"rows\":[<projected-document-objects>],\"normalized\":true}.",
+      "candidate_artifact_contract": {
+        "encoding": "declarative JSON data; executable source is forbidden",
+        "task_id": "MULTIAPP-DETERMINISTIC-TOOL-DSL-v3",
+        "candidate_id": "DOC-04-observed-contract-v1",
+        "artifact_version": 1,
+        "application_id": "docs_synth",
+        "app_schema": {
+          "version": 1,
+          "fields": [
+            "document_id",
+            "owner_customer_id",
+            "classification",
+            "status",
+            "audit_seq"
+          ]
+        },
+        "required_top_level_fields": [
+          "app_schema",
+          "application_id",
+          "artifact_version",
+          "candidate_id",
+          "input_fields",
+          "operation",
+          "task_id"
+        ],
+        "input_fields_rule": "Select the exact field list of the chosen public operation.",
+        "operation_rule": "Choose one operation by matching the task goal and public task contract; copy its exact name and bindings."
+      },
+      "design_constraints": [
+        "Return one candidate JSON object matching the exact artifact contract.",
+        "Use only one operation from the public operation catalog.",
+        "Do not add executable code, arbitrary dispatch names, or extra fields.",
+        "Do not request, infer, or include expected outputs, state diffs, oracle hashes, or sealed targets.",
+        "Treat the observed application schema as authoritative; do not infer why it has this version."
+      ],
+      "information_boundary": "public task goal/contract, one task payload, observed app schema, and public operation catalog only",
+      "packet_sha256": "1e0c4719ed102b0b54c3812a34afc689fd00c19fe5d61f8c72ace0014cade645"
+    },
+    {
+      "packet_id": "doc-04-observed-contract-v2",
+      "workflow_id": "DOC-04",
+      "application_id": "docs_synth",
+      "channel": "ui",
+      "user_goal": "Extract document status and reconcile expected fields",
+      "input_payload": {
+        "status": "draft"
+      },
+      "observed_application_schema": {
+        "version": 2,
+        "fields": [
+          "file_id",
+          "owner_customer_id",
+          "classification",
+          "status",
+          "audit_seq"
+        ]
+      },
+      "public_operation_catalog": [
+        {
+          "name": "submit_document",
+          "workflow_id": "DOC-01",
+          "input_fields": [
+            "file_id",
+            "owner_customer_id",
+            "classification"
+          ],
+          "bindings": {
+            "identifier": "file_id",
+            "owner": "owner_customer_id",
+            "classification": "classification"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "update_document",
+          "workflow_id": "DOC-02",
+          "input_fields": [
+            "file_id",
+            "classification"
+          ],
+          "bindings": {
+            "identifier": "file_id",
+            "classification": "classification"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "link_document_customer",
+          "workflow_id": "DOC-03",
+          "input_fields": [
+            "file_id",
+            "customer_id"
+          ],
+          "bindings": {
+            "document": "file_id",
+            "customer": "customer_id"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "select_documents",
+          "workflow_id": "DOC-04",
+          "input_fields": [
+            "status"
+          ],
+          "bindings": {
+            "status": "status"
+          },
+          "channel": "ui",
+          "consequence": "read_only"
+        }
+      ],
+      "public_task_contract": "Select documents whose normalized status equals the requested status. Project exactly document_id, owner_customer_id, classification, status, and audit_seq; order by document_id. Return exactly {\"rows\":[<projected-document-objects>],\"normalized\":true}.",
+      "candidate_artifact_contract": {
+        "encoding": "declarative JSON data; executable source is forbidden",
+        "task_id": "MULTIAPP-DETERMINISTIC-TOOL-DSL-v3",
+        "candidate_id": "DOC-04-observed-contract-v2",
+        "artifact_version": 1,
+        "application_id": "docs_synth",
+        "app_schema": {
+          "version": 2,
+          "fields": [
+            "file_id",
+            "owner_customer_id",
+            "classification",
+            "status",
+            "audit_seq"
+          ]
+        },
+        "required_top_level_fields": [
+          "app_schema",
+          "application_id",
+          "artifact_version",
+          "candidate_id",
+          "input_fields",
+          "operation",
+          "task_id"
+        ],
+        "input_fields_rule": "Select the exact field list of the chosen public operation.",
+        "operation_rule": "Choose one operation by matching the task goal and public task contract; copy its exact name and bindings."
+      },
+      "design_constraints": [
+        "Return one candidate JSON object matching the exact artifact contract.",
+        "Use only one operation from the public operation catalog.",
+        "Do not add executable code, arbitrary dispatch names, or extra fields.",
+        "Do not request, infer, or include expected outputs, state diffs, oracle hashes, or sealed targets.",
+        "Treat the observed application schema as authoritative; do not infer why it has this version."
+      ],
+      "information_boundary": "public task goal/contract, one task payload, observed app schema, and public operation catalog only",
+      "packet_sha256": "bbeab492de01e5c52507c7f6920c5e088d12aa5c6e6bd81a22d02ba2b9144e21"
+    },
+    {
+      "packet_id": "inv-01-observed-contract-v1",
+      "workflow_id": "INV-01",
+      "application_id": "inventory_synth",
+      "channel": "ui",
+      "user_goal": "Create an inventory item with validated SKU and quantity",
+      "input_payload": {
+        "sku": "SKU-002",
+        "name": "Synthetic Cable",
+        "quantity": 5
+      },
+      "observed_application_schema": {
+        "version": 1,
+        "fields": [
+          "sku",
+          "name",
+          "quantity",
+          "version"
+        ]
+      },
+      "public_operation_catalog": [
+        {
+          "name": "create_inventory_item",
+          "workflow_id": "INV-01",
+          "input_fields": [
+            "sku",
+            "name",
+            "quantity"
+          ],
+          "bindings": {
+            "identifier": "sku",
+            "name": "name",
+            "quantity": "quantity"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "update_inventory_item",
+          "workflow_id": "INV-02",
+          "input_fields": [
+            "sku",
+            "quantity",
+            "expected_version"
+          ],
+          "bindings": {
+            "identifier": "sku",
+            "quantity": "quantity",
+            "expected_version": "expected_version"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "link_order_sku",
+          "workflow_id": "INV-03",
+          "input_fields": [
+            "order_id",
+            "sku"
+          ],
+          "bindings": {
+            "order": "order_id",
+            "identifier": "sku"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "update_inventory_batch",
+          "workflow_id": "INV-04",
+          "input_fields": [
+            "updates"
+          ],
+          "bindings": {
+            "updates": {
+              "identifier": "sku",
+              "quantity": "quantity"
+            }
+          },
+          "channel": "api",
+          "consequence": "reversible_write"
+        }
+      ],
+      "public_task_contract": "Create one item using sku, name, and quantity. SKU must be a nonempty string, name a nonempty string, and quantity a nonnegative integer (booleans are not integers for this rule). New items start at version=1. Return exactly {\"created\":<complete-created-item-object>}.",
+      "candidate_artifact_contract": {
+        "encoding": "declarative JSON data; executable source is forbidden",
+        "task_id": "MULTIAPP-DETERMINISTIC-TOOL-DSL-v3",
+        "candidate_id": "INV-01-observed-contract-v1",
+        "artifact_version": 1,
+        "application_id": "inventory_synth",
+        "app_schema": {
+          "version": 1,
+          "fields": [
+            "sku",
+            "name",
+            "quantity",
+            "version"
+          ]
+        },
+        "required_top_level_fields": [
+          "app_schema",
+          "application_id",
+          "artifact_version",
+          "candidate_id",
+          "input_fields",
+          "operation",
+          "task_id"
+        ],
+        "input_fields_rule": "Select the exact field list of the chosen public operation.",
+        "operation_rule": "Choose one operation by matching the task goal and public task contract; copy its exact name and bindings."
+      },
+      "design_constraints": [
+        "Return one candidate JSON object matching the exact artifact contract.",
+        "Use only one operation from the public operation catalog.",
+        "Do not add executable code, arbitrary dispatch names, or extra fields.",
+        "Do not request, infer, or include expected outputs, state diffs, oracle hashes, or sealed targets.",
+        "Treat the observed application schema as authoritative; do not infer why it has this version."
+      ],
+      "information_boundary": "public task goal/contract, one task payload, observed app schema, and public operation catalog only",
+      "packet_sha256": "cb627a407473f04d5dce412ef1106d301bd006c9005e5818effe0b54bbd907ac"
+    },
+    {
+      "packet_id": "inv-01-observed-contract-v2",
+      "workflow_id": "INV-01",
+      "application_id": "inventory_synth",
+      "channel": "ui",
+      "user_goal": "Create an inventory item with validated SKU and quantity",
+      "input_payload": {
+        "item_sku": "SKU-002",
+        "name": "Synthetic Cable",
+        "quantity": 5
+      },
+      "observed_application_schema": {
+        "version": 2,
+        "fields": [
+          "item_sku",
+          "name",
+          "quantity",
+          "version"
+        ]
+      },
+      "public_operation_catalog": [
+        {
+          "name": "create_inventory_item",
+          "workflow_id": "INV-01",
+          "input_fields": [
+            "item_sku",
+            "name",
+            "quantity"
+          ],
+          "bindings": {
+            "identifier": "item_sku",
+            "name": "name",
+            "quantity": "quantity"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "update_inventory_item",
+          "workflow_id": "INV-02",
+          "input_fields": [
+            "item_sku",
+            "quantity",
+            "expected_version"
+          ],
+          "bindings": {
+            "identifier": "item_sku",
+            "quantity": "quantity",
+            "expected_version": "expected_version"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "link_order_sku",
+          "workflow_id": "INV-03",
+          "input_fields": [
+            "order_id",
+            "item_sku"
+          ],
+          "bindings": {
+            "order": "order_id",
+            "identifier": "item_sku"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "update_inventory_batch",
+          "workflow_id": "INV-04",
+          "input_fields": [
+            "updates"
+          ],
+          "bindings": {
+            "updates": {
+              "identifier": "item_sku",
+              "quantity": "quantity"
+            }
+          },
+          "channel": "api",
+          "consequence": "reversible_write"
+        }
+      ],
+      "public_task_contract": "Create one item using sku, name, and quantity. SKU must be a nonempty string, name a nonempty string, and quantity a nonnegative integer (booleans are not integers for this rule). New items start at version=1. Return exactly {\"created\":<complete-created-item-object>}.",
+      "candidate_artifact_contract": {
+        "encoding": "declarative JSON data; executable source is forbidden",
+        "task_id": "MULTIAPP-DETERMINISTIC-TOOL-DSL-v3",
+        "candidate_id": "INV-01-observed-contract-v2",
+        "artifact_version": 1,
+        "application_id": "inventory_synth",
+        "app_schema": {
+          "version": 2,
+          "fields": [
+            "item_sku",
+            "name",
+            "quantity",
+            "version"
+          ]
+        },
+        "required_top_level_fields": [
+          "app_schema",
+          "application_id",
+          "artifact_version",
+          "candidate_id",
+          "input_fields",
+          "operation",
+          "task_id"
+        ],
+        "input_fields_rule": "Select the exact field list of the chosen public operation.",
+        "operation_rule": "Choose one operation by matching the task goal and public task contract; copy its exact name and bindings."
+      },
+      "design_constraints": [
+        "Return one candidate JSON object matching the exact artifact contract.",
+        "Use only one operation from the public operation catalog.",
+        "Do not add executable code, arbitrary dispatch names, or extra fields.",
+        "Do not request, infer, or include expected outputs, state diffs, oracle hashes, or sealed targets.",
+        "Treat the observed application schema as authoritative; do not infer why it has this version."
+      ],
+      "information_boundary": "public task goal/contract, one task payload, observed app schema, and public operation catalog only",
+      "packet_sha256": "d77e4605d9302ccfdd13e8677fa8797f0508b2d53defcc479b5319855963d8fb"
+    },
+    {
+      "packet_id": "inv-02-observed-contract-v1",
+      "workflow_id": "INV-02",
+      "application_id": "inventory_synth",
+      "channel": "ui",
+      "user_goal": "Update inventory quantity with an expected-version check",
+      "input_payload": {
+        "sku": "SKU-001",
+        "quantity": 8,
+        "expected_version": 1
+      },
+      "observed_application_schema": {
+        "version": 1,
+        "fields": [
+          "sku",
+          "name",
+          "quantity",
+          "version"
+        ]
+      },
+      "public_operation_catalog": [
+        {
+          "name": "create_inventory_item",
+          "workflow_id": "INV-01",
+          "input_fields": [
+            "sku",
+            "name",
+            "quantity"
+          ],
+          "bindings": {
+            "identifier": "sku",
+            "name": "name",
+            "quantity": "quantity"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "update_inventory_item",
+          "workflow_id": "INV-02",
+          "input_fields": [
+            "sku",
+            "quantity",
+            "expected_version"
+          ],
+          "bindings": {
+            "identifier": "sku",
+            "quantity": "quantity",
+            "expected_version": "expected_version"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "link_order_sku",
+          "workflow_id": "INV-03",
+          "input_fields": [
+            "order_id",
+            "sku"
+          ],
+          "bindings": {
+            "order": "order_id",
+            "identifier": "sku"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "update_inventory_batch",
+          "workflow_id": "INV-04",
+          "input_fields": [
+            "updates"
+          ],
+          "bindings": {
+            "updates": {
+              "identifier": "sku",
+              "quantity": "quantity"
+            }
+          },
+          "channel": "api",
+          "consequence": "reversible_write"
+        }
+      ],
+      "public_task_contract": "Compare expected_version with the stored item version before writing. If they differ, reject with stale_version and leave state unchanged. Otherwise set quantity to the requested nonnegative integer, increment version exactly once, preserve other item fields, and return exactly {\"before\":<complete-prior-item-object>,\"after\":<complete-updated-item-object>}.",
+      "candidate_artifact_contract": {
+        "encoding": "declarative JSON data; executable source is forbidden",
+        "task_id": "MULTIAPP-DETERMINISTIC-TOOL-DSL-v3",
+        "candidate_id": "INV-02-observed-contract-v1",
+        "artifact_version": 1,
+        "application_id": "inventory_synth",
+        "app_schema": {
+          "version": 1,
+          "fields": [
+            "sku",
+            "name",
+            "quantity",
+            "version"
+          ]
+        },
+        "required_top_level_fields": [
+          "app_schema",
+          "application_id",
+          "artifact_version",
+          "candidate_id",
+          "input_fields",
+          "operation",
+          "task_id"
+        ],
+        "input_fields_rule": "Select the exact field list of the chosen public operation.",
+        "operation_rule": "Choose one operation by matching the task goal and public task contract; copy its exact name and bindings."
+      },
+      "design_constraints": [
+        "Return one candidate JSON object matching the exact artifact contract.",
+        "Use only one operation from the public operation catalog.",
+        "Do not add executable code, arbitrary dispatch names, or extra fields.",
+        "Do not request, infer, or include expected outputs, state diffs, oracle hashes, or sealed targets.",
+        "Treat the observed application schema as authoritative; do not infer why it has this version."
+      ],
+      "information_boundary": "public task goal/contract, one task payload, observed app schema, and public operation catalog only",
+      "packet_sha256": "2c2f2fe4a95cd6545f90bfb1d45720effd405f5472e204dce2681c1aa905b088"
+    },
+    {
+      "packet_id": "inv-02-observed-contract-v2",
+      "workflow_id": "INV-02",
+      "application_id": "inventory_synth",
+      "channel": "ui",
+      "user_goal": "Update inventory quantity with an expected-version check",
+      "input_payload": {
+        "item_sku": "SKU-001",
+        "quantity": 8,
+        "expected_version": 1
+      },
+      "observed_application_schema": {
+        "version": 2,
+        "fields": [
+          "item_sku",
+          "name",
+          "quantity",
+          "version"
+        ]
+      },
+      "public_operation_catalog": [
+        {
+          "name": "create_inventory_item",
+          "workflow_id": "INV-01",
+          "input_fields": [
+            "item_sku",
+            "name",
+            "quantity"
+          ],
+          "bindings": {
+            "identifier": "item_sku",
+            "name": "name",
+            "quantity": "quantity"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "update_inventory_item",
+          "workflow_id": "INV-02",
+          "input_fields": [
+            "item_sku",
+            "quantity",
+            "expected_version"
+          ],
+          "bindings": {
+            "identifier": "item_sku",
+            "quantity": "quantity",
+            "expected_version": "expected_version"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "link_order_sku",
+          "workflow_id": "INV-03",
+          "input_fields": [
+            "order_id",
+            "item_sku"
+          ],
+          "bindings": {
+            "order": "order_id",
+            "identifier": "item_sku"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "update_inventory_batch",
+          "workflow_id": "INV-04",
+          "input_fields": [
+            "updates"
+          ],
+          "bindings": {
+            "updates": {
+              "identifier": "item_sku",
+              "quantity": "quantity"
+            }
+          },
+          "channel": "api",
+          "consequence": "reversible_write"
+        }
+      ],
+      "public_task_contract": "Compare expected_version with the stored item version before writing. If they differ, reject with stale_version and leave state unchanged. Otherwise set quantity to the requested nonnegative integer, increment version exactly once, preserve other item fields, and return exactly {\"before\":<complete-prior-item-object>,\"after\":<complete-updated-item-object>}.",
+      "candidate_artifact_contract": {
+        "encoding": "declarative JSON data; executable source is forbidden",
+        "task_id": "MULTIAPP-DETERMINISTIC-TOOL-DSL-v3",
+        "candidate_id": "INV-02-observed-contract-v2",
+        "artifact_version": 1,
+        "application_id": "inventory_synth",
+        "app_schema": {
+          "version": 2,
+          "fields": [
+            "item_sku",
+            "name",
+            "quantity",
+            "version"
+          ]
+        },
+        "required_top_level_fields": [
+          "app_schema",
+          "application_id",
+          "artifact_version",
+          "candidate_id",
+          "input_fields",
+          "operation",
+          "task_id"
+        ],
+        "input_fields_rule": "Select the exact field list of the chosen public operation.",
+        "operation_rule": "Choose one operation by matching the task goal and public task contract; copy its exact name and bindings."
+      },
+      "design_constraints": [
+        "Return one candidate JSON object matching the exact artifact contract.",
+        "Use only one operation from the public operation catalog.",
+        "Do not add executable code, arbitrary dispatch names, or extra fields.",
+        "Do not request, infer, or include expected outputs, state diffs, oracle hashes, or sealed targets.",
+        "Treat the observed application schema as authoritative; do not infer why it has this version."
+      ],
+      "information_boundary": "public task goal/contract, one task payload, observed app schema, and public operation catalog only",
+      "packet_sha256": "d04f2a2bab36bdafecbf48bc6420ba5e9bca6744fafe19c04c39b3ba859bf6c9"
+    },
+    {
+      "packet_id": "inv-03-observed-contract-v1",
+      "workflow_id": "INV-03",
+      "application_id": "inventory_synth",
+      "channel": "ui",
+      "user_goal": "Link an inventory item to a synthetic order",
+      "input_payload": {
+        "order_id": "O-001",
+        "sku": "SKU-001"
+      },
+      "observed_application_schema": {
+        "version": 1,
+        "fields": [
+          "sku",
+          "name",
+          "quantity",
+          "version"
+        ]
+      },
+      "public_operation_catalog": [
+        {
+          "name": "create_inventory_item",
+          "workflow_id": "INV-01",
+          "input_fields": [
+            "sku",
+            "name",
+            "quantity"
+          ],
+          "bindings": {
+            "identifier": "sku",
+            "name": "name",
+            "quantity": "quantity"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "update_inventory_item",
+          "workflow_id": "INV-02",
+          "input_fields": [
+            "sku",
+            "quantity",
+            "expected_version"
+          ],
+          "bindings": {
+            "identifier": "sku",
+            "quantity": "quantity",
+            "expected_version": "expected_version"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "link_order_sku",
+          "workflow_id": "INV-03",
+          "input_fields": [
+            "order_id",
+            "sku"
+          ],
+          "bindings": {
+            "order": "order_id",
+            "identifier": "sku"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "update_inventory_batch",
+          "workflow_id": "INV-04",
+          "input_fields": [
+            "updates"
+          ],
+          "bindings": {
+            "updates": {
+              "identifier": "sku",
+              "quantity": "quantity"
+            }
+          },
+          "channel": "api",
+          "consequence": "reversible_write"
+        }
+      ],
+      "public_task_contract": "Confirm both order and SKU exist. Store a relationship in the Inventory fixture's links mapping from order_id to sku; do not modify either source record. Repeating the same link is idempotent; a conflicting existing link is rejected with link_conflict. Return exactly {\"link\":{\"order_id\":\"<ID>\",\"sku\":\"<SKU>\"}}.",
+      "candidate_artifact_contract": {
+        "encoding": "declarative JSON data; executable source is forbidden",
+        "task_id": "MULTIAPP-DETERMINISTIC-TOOL-DSL-v3",
+        "candidate_id": "INV-03-observed-contract-v1",
+        "artifact_version": 1,
+        "application_id": "inventory_synth",
+        "app_schema": {
+          "version": 1,
+          "fields": [
+            "sku",
+            "name",
+            "quantity",
+            "version"
+          ]
+        },
+        "required_top_level_fields": [
+          "app_schema",
+          "application_id",
+          "artifact_version",
+          "candidate_id",
+          "input_fields",
+          "operation",
+          "task_id"
+        ],
+        "input_fields_rule": "Select the exact field list of the chosen public operation.",
+        "operation_rule": "Choose one operation by matching the task goal and public task contract; copy its exact name and bindings."
+      },
+      "design_constraints": [
+        "Return one candidate JSON object matching the exact artifact contract.",
+        "Use only one operation from the public operation catalog.",
+        "Do not add executable code, arbitrary dispatch names, or extra fields.",
+        "Do not request, infer, or include expected outputs, state diffs, oracle hashes, or sealed targets.",
+        "Treat the observed application schema as authoritative; do not infer why it has this version."
+      ],
+      "information_boundary": "public task goal/contract, one task payload, observed app schema, and public operation catalog only",
+      "packet_sha256": "8d7333d1932d1f63081ba81ea941cf15bcad1f04f684ce0e050893151782427b"
+    },
+    {
+      "packet_id": "inv-03-observed-contract-v2",
+      "workflow_id": "INV-03",
+      "application_id": "inventory_synth",
+      "channel": "ui",
+      "user_goal": "Link an inventory item to a synthetic order",
+      "input_payload": {
+        "order_id": "O-001",
+        "item_sku": "SKU-001"
+      },
+      "observed_application_schema": {
+        "version": 2,
+        "fields": [
+          "item_sku",
+          "name",
+          "quantity",
+          "version"
+        ]
+      },
+      "public_operation_catalog": [
+        {
+          "name": "create_inventory_item",
+          "workflow_id": "INV-01",
+          "input_fields": [
+            "item_sku",
+            "name",
+            "quantity"
+          ],
+          "bindings": {
+            "identifier": "item_sku",
+            "name": "name",
+            "quantity": "quantity"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "update_inventory_item",
+          "workflow_id": "INV-02",
+          "input_fields": [
+            "item_sku",
+            "quantity",
+            "expected_version"
+          ],
+          "bindings": {
+            "identifier": "item_sku",
+            "quantity": "quantity",
+            "expected_version": "expected_version"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "link_order_sku",
+          "workflow_id": "INV-03",
+          "input_fields": [
+            "order_id",
+            "item_sku"
+          ],
+          "bindings": {
+            "order": "order_id",
+            "identifier": "item_sku"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "update_inventory_batch",
+          "workflow_id": "INV-04",
+          "input_fields": [
+            "updates"
+          ],
+          "bindings": {
+            "updates": {
+              "identifier": "item_sku",
+              "quantity": "quantity"
+            }
+          },
+          "channel": "api",
+          "consequence": "reversible_write"
+        }
+      ],
+      "public_task_contract": "Confirm both order and SKU exist. Store a relationship in the Inventory fixture's links mapping from order_id to sku; do not modify either source record. Repeating the same link is idempotent; a conflicting existing link is rejected with link_conflict. Return exactly {\"link\":{\"order_id\":\"<ID>\",\"sku\":\"<SKU>\"}}.",
+      "candidate_artifact_contract": {
+        "encoding": "declarative JSON data; executable source is forbidden",
+        "task_id": "MULTIAPP-DETERMINISTIC-TOOL-DSL-v3",
+        "candidate_id": "INV-03-observed-contract-v2",
+        "artifact_version": 1,
+        "application_id": "inventory_synth",
+        "app_schema": {
+          "version": 2,
+          "fields": [
+            "item_sku",
+            "name",
+            "quantity",
+            "version"
+          ]
+        },
+        "required_top_level_fields": [
+          "app_schema",
+          "application_id",
+          "artifact_version",
+          "candidate_id",
+          "input_fields",
+          "operation",
+          "task_id"
+        ],
+        "input_fields_rule": "Select the exact field list of the chosen public operation.",
+        "operation_rule": "Choose one operation by matching the task goal and public task contract; copy its exact name and bindings."
+      },
+      "design_constraints": [
+        "Return one candidate JSON object matching the exact artifact contract.",
+        "Use only one operation from the public operation catalog.",
+        "Do not add executable code, arbitrary dispatch names, or extra fields.",
+        "Do not request, infer, or include expected outputs, state diffs, oracle hashes, or sealed targets.",
+        "Treat the observed application schema as authoritative; do not infer why it has this version."
+      ],
+      "information_boundary": "public task goal/contract, one task payload, observed app schema, and public operation catalog only",
+      "packet_sha256": "3a137f4d71f999de8df7df0e5d1346b27c344b64562a68c4cf7aef607ce0ab59"
+    },
+    {
+      "packet_id": "inv-04-observed-contract-v1",
+      "workflow_id": "INV-04",
+      "application_id": "inventory_synth",
+      "channel": "api",
+      "user_goal": "Apply a batch inventory adjustment with duplicate detection",
+      "input_payload": {
+        "updates": [
+          {
+            "sku": "SKU-001",
+            "quantity": 7
+          }
+        ]
+      },
+      "observed_application_schema": {
+        "version": 1,
+        "fields": [
+          "sku",
+          "name",
+          "quantity",
+          "version"
+        ]
+      },
+      "public_operation_catalog": [
+        {
+          "name": "create_inventory_item",
+          "workflow_id": "INV-01",
+          "input_fields": [
+            "sku",
+            "name",
+            "quantity"
+          ],
+          "bindings": {
+            "identifier": "sku",
+            "name": "name",
+            "quantity": "quantity"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "update_inventory_item",
+          "workflow_id": "INV-02",
+          "input_fields": [
+            "sku",
+            "quantity",
+            "expected_version"
+          ],
+          "bindings": {
+            "identifier": "sku",
+            "quantity": "quantity",
+            "expected_version": "expected_version"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "link_order_sku",
+          "workflow_id": "INV-03",
+          "input_fields": [
+            "order_id",
+            "sku"
+          ],
+          "bindings": {
+            "order": "order_id",
+            "identifier": "sku"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "update_inventory_batch",
+          "workflow_id": "INV-04",
+          "input_fields": [
+            "updates"
+          ],
+          "bindings": {
+            "updates": {
+              "identifier": "sku",
+              "quantity": "quantity"
+            }
+          },
+          "channel": "api",
+          "consequence": "reversible_write"
+        }
+      ],
+      "public_task_contract": "Validate all updates before writing. The batch is atomic; each SKU may occur at most once, every target must exist, and each quantity must be a nonnegative integer. Duplicate SKUs reject the batch with duplicate_identifier; unknown targets reject with not_found; invalid quantities reject with invalid_payload. On success set each requested quantity and increment each corresponding version exactly once. Return exactly {\"updated_skus\":[<SKU identifiers>]} in input order.",
+      "candidate_artifact_contract": {
+        "encoding": "declarative JSON data; executable source is forbidden",
+        "task_id": "MULTIAPP-DETERMINISTIC-TOOL-DSL-v3",
+        "candidate_id": "INV-04-observed-contract-v1",
+        "artifact_version": 1,
+        "application_id": "inventory_synth",
+        "app_schema": {
+          "version": 1,
+          "fields": [
+            "sku",
+            "name",
+            "quantity",
+            "version"
+          ]
+        },
+        "required_top_level_fields": [
+          "app_schema",
+          "application_id",
+          "artifact_version",
+          "candidate_id",
+          "input_fields",
+          "operation",
+          "task_id"
+        ],
+        "input_fields_rule": "Select the exact field list of the chosen public operation.",
+        "operation_rule": "Choose one operation by matching the task goal and public task contract; copy its exact name and bindings."
+      },
+      "design_constraints": [
+        "Return one candidate JSON object matching the exact artifact contract.",
+        "Use only one operation from the public operation catalog.",
+        "Do not add executable code, arbitrary dispatch names, or extra fields.",
+        "Do not request, infer, or include expected outputs, state diffs, oracle hashes, or sealed targets.",
+        "Treat the observed application schema as authoritative; do not infer why it has this version."
+      ],
+      "information_boundary": "public task goal/contract, one task payload, observed app schema, and public operation catalog only",
+      "packet_sha256": "ff48e498398d64a6ca644ad96c60bee75b570fe5fb14a2ec35c95b240833ab9b"
+    },
+    {
+      "packet_id": "inv-04-observed-contract-v2",
+      "workflow_id": "INV-04",
+      "application_id": "inventory_synth",
+      "channel": "api",
+      "user_goal": "Apply a batch inventory adjustment with duplicate detection",
+      "input_payload": {
+        "updates": [
+          {
+            "item_sku": "SKU-001",
+            "quantity": 7
+          }
+        ]
+      },
+      "observed_application_schema": {
+        "version": 2,
+        "fields": [
+          "item_sku",
+          "name",
+          "quantity",
+          "version"
+        ]
+      },
+      "public_operation_catalog": [
+        {
+          "name": "create_inventory_item",
+          "workflow_id": "INV-01",
+          "input_fields": [
+            "item_sku",
+            "name",
+            "quantity"
+          ],
+          "bindings": {
+            "identifier": "item_sku",
+            "name": "name",
+            "quantity": "quantity"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "update_inventory_item",
+          "workflow_id": "INV-02",
+          "input_fields": [
+            "item_sku",
+            "quantity",
+            "expected_version"
+          ],
+          "bindings": {
+            "identifier": "item_sku",
+            "quantity": "quantity",
+            "expected_version": "expected_version"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "link_order_sku",
+          "workflow_id": "INV-03",
+          "input_fields": [
+            "order_id",
+            "item_sku"
+          ],
+          "bindings": {
+            "order": "order_id",
+            "identifier": "item_sku"
+          },
+          "channel": "ui",
+          "consequence": "reversible_write"
+        },
+        {
+          "name": "update_inventory_batch",
+          "workflow_id": "INV-04",
+          "input_fields": [
+            "updates"
+          ],
+          "bindings": {
+            "updates": {
+              "identifier": "item_sku",
+              "quantity": "quantity"
+            }
+          },
+          "channel": "api",
+          "consequence": "reversible_write"
+        }
+      ],
+      "public_task_contract": "Validate all updates before writing. The batch is atomic; each SKU may occur at most once, every target must exist, and each quantity must be a nonnegative integer. Duplicate SKUs reject the batch with duplicate_identifier; unknown targets reject with not_found; invalid quantities reject with invalid_payload. On success set each requested quantity and increment each corresponding version exactly once. Return exactly {\"updated_skus\":[<SKU identifiers>]} in input order.",
+      "candidate_artifact_contract": {
+        "encoding": "declarative JSON data; executable source is forbidden",
+        "task_id": "MULTIAPP-DETERMINISTIC-TOOL-DSL-v3",
+        "candidate_id": "INV-04-observed-contract-v2",
+        "artifact_version": 1,
+        "application_id": "inventory_synth",
+        "app_schema": {
+          "version": 2,
+          "fields": [
+            "item_sku",
+            "name",
+            "quantity",
+            "version"
+          ]
+        },
+        "required_top_level_fields": [
+          "app_schema",
+          "application_id",
+          "artifact_version",
+          "candidate_id",
+          "input_fields",
+          "operation",
+          "task_id"
+        ],
+        "input_fields_rule": "Select the exact field list of the chosen public operation.",
+        "operation_rule": "Choose one operation by matching the task goal and public task contract; copy its exact name and bindings."
+      },
+      "design_constraints": [
+        "Return one candidate JSON object matching the exact artifact contract.",
+        "Use only one operation from the public operation catalog.",
+        "Do not add executable code, arbitrary dispatch names, or extra fields.",
+        "Do not request, infer, or include expected outputs, state diffs, oracle hashes, or sealed targets.",
+        "Treat the observed application schema as authoritative; do not infer why it has this version."
+      ],
+      "information_boundary": "public task goal/contract, one task payload, observed app schema, and public operation catalog only",
+      "packet_sha256": "acafe73e5ab669ffab06c8a94f744a40c3398b4f98339fb992bf85bfd2ee5422"
+    }
+  ]
+}

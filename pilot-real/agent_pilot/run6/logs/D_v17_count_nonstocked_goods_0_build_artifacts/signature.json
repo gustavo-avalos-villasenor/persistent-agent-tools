@@ -1,0 +1,1 @@
+{"description":"Count product templates in Odoo matching active status and product type selections.","params":{"active_only":"boolean: whether to include only active product templates (default true)","product_types":"array of strings: Odoo product.template type selection values to count (default [consu])"}}

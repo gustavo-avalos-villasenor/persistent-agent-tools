@@ -1,0 +1,16 @@
+{
+  "manifest_version": "v7-custodian-evaluation-freeze-1",
+  "status": "frozen_before_candidate_outputs",
+  "files_sha256": {
+    "custodian_protocol": "1ad01c4d9056c6d7bc35286d5ab5f2c694a3dc115918355876c86a549f1ead26",
+    "custodian_readme": "c8446f752242f679edb8bf80e03cb3281f6e58c08135b758b1aee0f57844a3b1",
+    "evaluator": "4195c693e8ce67c75f8c7b409d80b30f9c33c9114b81d9e0e4b989e06b71384b",
+    "author_packet_manifest": "a14f4ba14dc5ae16c05aba4fb9c64ca52af80019d0b476efe8d1517ecdea47e1",
+    "author_packets": "8de0253bfed8536dec9772e139064f92d2a68dd9ddb59b5cb3c6f96a254074bd",
+    "author_brief": "684cad88e871d5e4d9d5aae5cb740255dc9cb0b369afd73ccf36c84b08ed3345",
+    "handoff_readme": "632bfad3835928434bab5024b635612c46c21846f00bf863694a20df6142c368",
+    "task_specs": "05e5a7a445f4b6e77008ff4e99d99c79fdda40e23434654613990dba0bb0f777",
+    "runtime": "4e53f24437e5e345529d7c78713d30cb6a22d6318e17d2f38fa6dfc255cca800",
+    "pilot_environment": "8dbcd31d9260c432876d398080d1298d0d9defb3d74dc6a31e04327e4121d0ed"
+  }
+}

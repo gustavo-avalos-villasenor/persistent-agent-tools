@@ -1,0 +1,3 @@
+Created and verified the corrective maintenance request for “Coolant Pump P-412” with priority 3.
+
+{"result": 60}

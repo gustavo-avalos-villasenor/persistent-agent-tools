@@ -1,0 +1,117 @@
+{
+ "version": "14",
+ "site": "diffsrc.localhost",
+ "tag": "x14",
+ "steps": {
+  "item_rma": {
+   "ok": true,
+   "doctype": "Item",
+   "result": "X-RMA-x14"
+  },
+  "item_rmb": {
+   "ok": true,
+   "doctype": "Item",
+   "result": "X-RMB-x14"
+  },
+  "item_fg": {
+   "ok": true,
+   "doctype": "Item",
+   "result": "X-FG-x14"
+  },
+  "item_svc": {
+   "ok": true,
+   "doctype": "Item",
+   "result": "X-SVC-x14"
+  },
+  "receipt_rm": {
+   "ok": true,
+   "doctype": "Stock Entry",
+   "result": "MAT-STE-2026-00020"
+  },
+  "bom": {
+   "ok": true,
+   "doctype": "BOM",
+   "result": "BOM-X-FG-x14-001"
+  },
+  "work_order": {
+   "ok": true,
+   "doctype": "Work Order",
+   "result": "MFG-WO-2026-00002"
+  },
+  "transfer_for_manufacture": {
+   "ok": true,
+   "doctype": "Stock Entry",
+   "result": "MAT-STE-2026-00021"
+  },
+  "manufacture": {
+   "ok": true,
+   "doctype": "Stock Entry",
+   "result": "MAT-STE-2026-00022"
+  },
+  "material_transfer": {
+   "ok": true,
+   "doctype": "Stock Entry",
+   "result": "MAT-STE-2026-00023"
+  },
+  "stock_reconciliation": {
+   "ok": true,
+   "doctype": "Stock Reconciliation",
+   "result": "MAT-RECO-2026-00001"
+  },
+  "customer": {
+   "ok": true,
+   "doctype": "Customer",
+   "result": "X Customer x14"
+  },
+  "supplier": {
+   "ok": true,
+   "doctype": "Supplier",
+   "result": "X Supplier x14"
+  },
+  "sales_order": {
+   "ok": true,
+   "doctype": "Sales Order",
+   "result": "SAL-ORD-2026-00001"
+  },
+  "delivery_note": {
+   "ok": true,
+   "doctype": "Delivery Note",
+   "result": "MAT-DN-2026-00002"
+  },
+  "sales_invoice": {
+   "ok": true,
+   "doctype": "Sales Invoice",
+   "result": "ACC-SINV-2026-00001"
+  },
+  "payment_received": {
+   "ok": true,
+   "doctype": "Payment Entry",
+   "result": "ACC-PAY-2026-00001"
+  },
+  "purchase_order": {
+   "ok": true,
+   "doctype": "Purchase Order",
+   "result": "PUR-ORD-2026-00001"
+  },
+  "purchase_receipt": {
+   "ok": true,
+   "doctype": "Purchase Receipt",
+   "result": "MAT-PRE-2026-00003"
+  },
+  "purchase_invoice": {
+   "ok": true,
+   "doctype": "Purchase Invoice",
+   "result": "ACC-PINV-2026-00001"
+  },
+  "payment_made": {
+   "ok": true,
+   "doctype": "Payment Entry",
+   "result": "ACC-PAY-2026-00002"
+  },
+  "journal_entry": {
+   "ok": true,
+   "doctype": "Journal Entry",
+   "result": "ACC-JV-2026-00001"
+  }
+ }
+}

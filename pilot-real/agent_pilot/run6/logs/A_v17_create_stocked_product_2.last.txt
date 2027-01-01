@@ -1,0 +1,3 @@
+Created the storable product and set `WH/Stock` on-hand quantity to 15 units. Verified successfully.
+
+{"result":107}

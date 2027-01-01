@@ -1,0 +1,9 @@
+Herramienta creada y validada:
+
+- `tool.py`
+- `signature.json`
+- `contract.json`
+
+La consulta se ejecutó correctamente para productos activos de `Export Pallet`.
+
+{"result":0.0}

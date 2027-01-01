@@ -1,0 +1,21 @@
+{
+  "candidate_id": "crm01-create-customer-v1",
+  "task_id": "MULTIAPP-DETERMINISTIC-TOOL-DSL-v3",
+  "artifact_version": 1,
+  "application_id": "crm_synth",
+  "app_schema": {
+    "version": 1,
+    "fields": ["customer_id", "name", "email", "city", "status"]
+  },
+  "input_fields": ["customer_id", "name", "email", "city", "status"],
+  "operation": {
+    "name": "create_customer",
+    "bindings": {
+      "identifier": "customer_id",
+      "name": "name",
+      "email": "email",
+      "city": "city",
+      "status": "status"
+    }
+  }
+}

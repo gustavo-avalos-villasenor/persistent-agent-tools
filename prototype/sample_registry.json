@@ -1,0 +1,46 @@
+{
+  "active": 1,
+  "audit": [
+    {
+      "event": "register",
+      "method_version": "adapt-synthetic-method-1.1",
+      "version": 1
+    },
+    {
+      "event": "controlled_update",
+      "method_version": "adapt-synthetic-method-1.1",
+      "version": 2
+    },
+    {
+      "event": "rollback",
+      "from": 2,
+      "method_version": "adapt-synthetic-method-1.1",
+      "to": 1
+    }
+  ],
+  "registry_version": 1,
+  "versions": [
+    {
+      "builder": "manually supplied specification",
+      "expected_schema_version": 1,
+      "method_version": "adapt-synthetic-method-1.1",
+      "required_fields": [
+        "customer_id",
+        "status"
+      ],
+      "tool_name": "create_customer_record",
+      "version": 1
+    },
+    {
+      "builder": "manually supplied specification",
+      "expected_schema_version": 2,
+      "method_version": "adapt-synthetic-method-1.1",
+      "required_fields": [
+        "account_id",
+        "status"
+      ],
+      "tool_name": "create_customer_record",
+      "version": 2
+    }
+  ]
+}

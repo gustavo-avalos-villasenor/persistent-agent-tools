@@ -1,0 +1,3 @@
+La suma de los pesos netos es **78.860 kg**. Los valores parecen estar registrados en gramos y son plausibles para los productos consultados.
+
+{"result": 78.86}

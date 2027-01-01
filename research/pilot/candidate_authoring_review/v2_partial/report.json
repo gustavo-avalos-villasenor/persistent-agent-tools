@@ -1,0 +1,45 @@
+{
+  "task_id": "MULTIAPP-DETERMINISTIC-TOOL-DSL-v3",
+  "scope": "Structural authoring against the public deterministic runtime operation catalog; no execution and no expected outputs consulted.",
+  "candidate_files": [
+    "CRM-01.json",
+    "CRM-02.json",
+    "DOC-01.json",
+    "DOC-02.json"
+  ],
+  "impossible_or_not_equivalent": [
+    {
+      "task_id": "CRM-03",
+      "reason": "No customer selection/read operation is present in the CRM operation catalog."
+    },
+    {
+      "task_id": "CRM-04",
+      "reason": "Catalog create_batch accepts only identifier and status fields per row; it cannot represent the Stage A five-field customer records contract."
+    },
+    {
+      "task_id": "DOC-03",
+      "reason": "No document/customer linking operation is present in the Docs operation catalog."
+    },
+    {
+      "task_id": "DOC-04",
+      "reason": "No document selection/read operation is present in the Docs operation catalog."
+    },
+    {
+      "task_id": "INV-01",
+      "reason": "The inventory application is unsupported by the deterministic runtime and has no operation catalog."
+    },
+    {
+      "task_id": "INV-02",
+      "reason": "The inventory application is unsupported by the deterministic runtime and has no operation catalog."
+    },
+    {
+      "task_id": "INV-03",
+      "reason": "The inventory application is unsupported by the deterministic runtime and has no operation catalog."
+    },
+    {
+      "task_id": "INV-04",
+      "reason": "The inventory application is unsupported by the deterministic runtime and has no operation catalog."
+    }
+  ],
+  "caveat": "CRM-01 and CRM-02 and DOC-01 and DOC-02 match allowlisted operation contracts structurally. This does not establish execution validity or consistency between catalog intent and runtime implementation."
+}

@@ -1,0 +1,17 @@
+{
+  "classification": "engineering_execution_limits_not_study_budgets",
+  "network": "127.0.0.1 loopback only",
+  "http_timeout_seconds_per_request": 5,
+  "application_retries": 0,
+  "caller_model_calls": 0,
+  "human_time_or_compute_cost_measured": false,
+  "study_budget_fields": {
+    "model_family_version": null,
+    "inference_settings": null,
+    "compute_budget": null,
+    "human_build_and_maintenance_time": null,
+    "study_wall_time_budget": null
+  },
+  "maximum_distinct_task_operations_per_workflow": 1,
+  "maximum_same_key_idempotent_replays_per_workflow": 1
+}

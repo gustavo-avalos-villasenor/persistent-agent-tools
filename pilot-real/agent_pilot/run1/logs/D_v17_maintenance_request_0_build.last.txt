@@ -1,0 +1,3 @@
+The CLI compiled and its contract matched the live schema, but it did not create the request: Odoo has three equipment records named `Samsung Monitor 15"`, so the tool stopped rather than attach the request to an arbitrary one. Please identify which equipment record to use; the current params don’t distinguish them.
+
+{"result": null}

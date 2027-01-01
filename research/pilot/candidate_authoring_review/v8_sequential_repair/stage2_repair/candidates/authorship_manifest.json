@@ -1,0 +1,26 @@
+{
+  "manifest_version": "v8-stage-candidate-freeze-1",
+  "stage": "repair_v2",
+  "packet_set_sha256": "2c3332a43b234f2ff237aa1ccb39c3dd9f2096856b53073c8f58a901d3dca1c0",
+  "author_brief_sha256": "63e803e39f03cac357c5693cbe45ae04f650e5ec3c6c64fd51b92c36951e3183",
+  "freezer_sha256": "7460f2fbbfa4a200c982b48f5e801da7f3e9c6c900ff0a4c18c13f5849b3ad6f",
+  "author_report_sha256": "0c8ca96c1ba866be3a523368fda8a7fc7a26c579f6d444e1d55422cbcf571d06",
+  "candidate_count": 12,
+  "candidate_file_sha256": {
+    "crm-01-observed-contract-v2.json": "399eb051bc5ed399ee11cdf5138f8e590e27f363d18b5874c0f41e550603416a",
+    "crm-02-observed-contract-v2.json": "e9b9554aaec7b1fe3691c46813bcf2fd8931244024ae8fc10af84e0dcf6d99f0",
+    "crm-03-observed-contract-v2.json": "9989679fe1f4205c6b6f61bca9ad72363e680e6443aeff65d999f45dbda89348",
+    "crm-04-observed-contract-v2.json": "f2b802c2b9ee13b084227ee80312bad30e2769aaa3ef8d39c249b6d7be888306",
+    "doc-01-observed-contract-v2.json": "b46a52801b7291e51070b8e91c38a6015f11dd8fe940c8d090239ecb9a0eaa6b",
+    "doc-02-observed-contract-v2.json": "88a5eed3afdb8c0d8cc8b1598ad5294d30795af27f627e49dc26fd56c1c353db",
+    "doc-03-observed-contract-v2.json": "ddf1f1cb3fabf7e4c106905a8b2e97f94e5971f7166ae8f5620df413a00e75b5",
+    "doc-04-observed-contract-v2.json": "7ea34cc39a2eae5a17285de435dfcf0e0d2e999fbff17ac314903a3843848fa0",
+    "inv-01-observed-contract-v2.json": "db2a67a727600c293581121573df91130804a1fdefe8d54fa22ac929105a99ce",
+    "inv-02-observed-contract-v2.json": "2c7056bfddd4387c79d3ba8d723c5af7f09526540147e5bd153f9fed2b998434",
+    "inv-03-observed-contract-v2.json": "3e6d2f7a75233ab925b2444a2d1f0df597707b27eb888d477d273dbdf930439a",
+    "inv-04-observed-contract-v2.json": "454c72aae6def47907135378f544f72e89ba1e5748284bff82aa665476410026"
+  },
+  "candidate_execution_performed": false,
+  "oracle_comparison_performed": false,
+  "claim_eligible_as_arm_result": false
+}

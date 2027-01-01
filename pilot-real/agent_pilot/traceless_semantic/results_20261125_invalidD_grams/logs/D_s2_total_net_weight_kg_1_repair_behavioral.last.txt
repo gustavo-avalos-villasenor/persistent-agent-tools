@@ -1,0 +1,3 @@
+Validé el tool, el contrato y el esquema actual de Odoo. La suma de pesos netos de los productos activos en “Export Pallet” es 78.86 kg.
+
+{"result":78.86}

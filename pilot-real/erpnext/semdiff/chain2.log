@@ -1,0 +1,49 @@
+f4bdd1fd3e1a50d8fe257f5508ce1189b6414bfc29ec62b273c925a082655337  src2_v14.sql
+751ce73d5a08eed4a94a466cd17cd453c2316bc8c741c899d57844215fdf7306  mig2_v15.sql
+751ce73d5a08eed4a94a466cd17cd453c2316bc8c741c899d57844215fdf7306  mig2_v15.sql
+9df439b711c11d49c6762fb975dd72aa8a4ecd04197a8ffb7ea23b02c6e7bcc6  mig2_v16.sql
+item_rma                   ok  X-RMA-x15
+item_rmb                   ok  X-RMB-x15
+item_fg                    ok  X-FG-x15
+item_svc                   ok  X-SVC-x15
+receipt_rm                 ok  MAT-STE-2026-00024
+bom                        ok  BOM-X-FG-x15-001
+work_order                 ok  MFG-WO-2026-00003
+transfer_for_manufacture   ok  MAT-STE-2026-00025
+manufacture                ok  MAT-STE-2026-00026
+material_transfer          ok  MAT-STE-2026-00027
+stock_reconciliation       ok  MAT-RECO-2026-00002
+customer                   ok  X Customer x15
+supplier                   ok  X Supplier x15
+sales_order                ok  SAL-ORD-2026-00002
+delivery_note              ok  MAT-DN-2026-00003
+sales_invoice              ok  ACC-SINV-2026-00002
+payment_received           ok  ACC-PAY-2026-00003
+purchase_order             ok  PUR-ORD-2026-00002
+purchase_receipt           ok  MAT-PRE-2026-00004
+purchase_invoice           ok  ACC-PINV-2026-00002
+payment_made               ok  ACC-PAY-2026-00004
+journal_entry              ok  ACC-JV-2026-00002
+item_rma                   ok  X-RMA-x16
+item_rmb                   ok  X-RMB-x16
+item_fg                    ok  X-FG-x16
+item_svc                   ok  X-SVC-x16
+receipt_rm                 ok  MAT-STE-2026-00024
+bom                        ok  BOM-X-FG-x16-001
+work_order                 ok  MFG-WO-2026-00003
+transfer_for_manufacture   ok  MAT-STE-2026-00025
+manufacture                ok  MAT-STE-2026-00026
+material_transfer          ok  MAT-STE-2026-00027
+stock_reconciliation       ok  MAT-RECO-2026-00002
+customer                   ok  X Customer x16
+supplier                   ok  X Supplier x16
+sales_order                ok  SAL-ORD-2026-00002
+delivery_note              ok  MAT-DN-2026-00003
+sales_invoice              ok  ACC-SINV-2026-00002
+payment_received           ok  ACC-PAY-2026-00003
+purchase_order             ok  PUR-ORD-2026-00002
+purchase_receipt           ok  MAT-PRE-2026-00004
+purchase_invoice           ok  ACC-PINV-2026-00002
+payment_made               ok  ACC-PAY-2026-00004
+journal_entry              ok  ACC-JV-2026-00002
+EXIT 0

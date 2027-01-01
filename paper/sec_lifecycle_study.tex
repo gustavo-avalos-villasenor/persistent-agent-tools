@@ -1,0 +1,64 @@
+\subsection{Sixteen tools across four releases}
+\label{sec:lifecycle-study}
+The agent pilot covers few operations. To observe the lifecycle at a larger
+scale without spending model calls, we wrote sixteen deterministic tools
+against Odoo~15---reads (stock on hand, stock in a location, low-stock count,
+non-stocked goods, open maintenance requests, confirmed manufacturing orders,
+products bought in another unit) and writes (stocked product, internal
+transfer, vendor, maintenance request, bill of materials, manufacturing order,
+lot, reordering rule, scrap)---and followed them through every release to
+Odoo~19, acting as the maintenance engineer. At each upgrade the current tools
+first ran unchanged; each was checked on a canary instance seeded with the
+version's semantics, run on the version's production database with fresh
+fixtures, and judged by a version-aware reference oracle that recomputes the
+answer through an independent path (per-product available quantities and raw
+record reads, never the tool's own query). Broken tools were then repaired and
+re-checked before the next upgrade. Only the eight tools of the blind test
+were frozen before their transition was inspected; the rest of this study is
+not blind.
+
+\begin{table}[!htbp]
+\centering\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Upgrade & Tools & Broken & Of which silent & Canary flagged & Lines changed in repairs \\
+\midrule
+15\,$\to$\,16 & 16 & 2 & 0 & 2 & 2, 4 \\
+16\,$\to$\,17 & 16 & 1 & 0 & 1 & 4 \\
+17\,$\to$\,18 & 16 & 5 & 0 & 5 & 2, 2, 2, 2, 2 \\
+18\,$\to$\,19 & 16 & 2\rlap{$^{a}$} & 0 & 2 & 2 \\
+\midrule
+Total & 64 & 10 & 0 & 10 & 9 repairs, 2--4 lines each \\
+\bottomrule
+\end{tabular}
+\caption{Lifecycle of sixteen hand-written tools across four Odoo releases.
+Every tool was correct on Odoo~15 and again after each round of repairs.
+$^{a}$One break is a retired capability: Odoo~19 removed the purchase unit of
+measure that one report relied on, so the tool was retired rather than
+repaired.}
+\label{tab:lifecycle-study}
+\end{table}
+
+Table~\ref{tab:lifecycle-study} summarizes the 64 tool--release encounters.
+Fifty-four (84\%) required nothing: the tool kept working unchanged. Ten broke,
+and the canary verdict agreed with production in all 64 encounters---ten true
+positives, 54 true negatives, no false alarm, no miss. One tool, the internal
+transfer, broke at three of the four upgrades, each time because the
+warehouse-move API changed shape; the 17\,$\to$\,18 upgrade broke five tools at
+once by removing the field that most of them used to recognize stocked
+products. Every repair was small (two to four changed lines) once the cause
+was known. Two repair attempts were wrong, and the canary rejected both
+before they reached production: a hurried repair of the non-stocked count
+that replaced the removed field with the surviving type code---exactly the
+semantic trap of Section~\ref{sec:odoo-probe}---returned 10 instead of 3 on the
+canary, and a first repair of the transfer for Odoo~19 still used a field
+that 19 had removed.
+
+Two observations temper these numbers. First, none of the ten breaks was
+silent, unlike the agent-built tools of the pilot. These tools happened to
+depend on a field (\texttt{detailed\_type}) whose removal made them fail
+loudly, whereas the agent's tools had depended on a value
+(\texttt{type='consu'}) whose meaning changed; whether a break is loud or
+silent depends on which part of the interface a tool binds to, not only on
+the release. Second, the human effort here is the engineer's diagnosis and
+review, not the small size of the edits, and we did not time it.

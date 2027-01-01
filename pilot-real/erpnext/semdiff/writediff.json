@@ -1,0 +1,127 @@
+{
+ "14->15": [
+  {
+   "step": "batch_receipt",
+   "table": "Stock Ledger Entry",
+   "column": "batch_no",
+   "old": [
+    "Bt14b-0001"
+   ],
+   "new": [
+    "NULL"
+   ]
+  },
+  {
+   "step": "batch_issue",
+   "table": "Stock Ledger Entry",
+   "column": "batch_no",
+   "old": [
+    "Bt14b-0001"
+   ],
+   "new": [
+    "NULL"
+   ]
+  },
+  {
+   "step": "serial_receipt",
+   "table": "Stock Ledger Entry",
+   "column": "serial_no",
+   "old": [
+    "St14b-0001\\nSt14b-0002\\nSt14b-0003"
+   ],
+   "new": [
+    "NULL"
+   ]
+  },
+  {
+   "step": "delivery_note",
+   "table": "Stock Ledger Entry",
+   "column": "incoming_rate",
+   "old": [
+    "50.000000000"
+   ],
+   "new": [
+    "0.000000000"
+   ]
+  }
+ ],
+ "15->16": [
+  {
+   "step": "batch_receipt",
+   "table": "Stock Entry Detail",
+   "column": "description",
+   "old": [
+    "SD-BATCH-t15"
+   ],
+   "new": [
+    "NULL"
+   ]
+  },
+  {
+   "step": "batch_issue",
+   "table": "Stock Entry Detail",
+   "column": "description",
+   "old": [
+    "SD-BATCH-t15"
+   ],
+   "new": [
+    "NULL"
+   ]
+  },
+  {
+   "step": "serial_receipt",
+   "table": "Stock Entry Detail",
+   "column": "description",
+   "old": [
+    "SD-SER-t15"
+   ],
+   "new": [
+    "NULL"
+   ]
+  },
+  {
+   "step": "purchase_receipt",
+   "table": "Purchase Receipt",
+   "column": "base_tax_withholding_net_total",
+   "old": [
+    "500.000000000"
+   ],
+   "new": [
+    "0.000000000"
+   ]
+  },
+  {
+   "step": "purchase_receipt",
+   "table": "Purchase Receipt",
+   "column": "tax_withholding_net_total",
+   "old": [
+    "500.000000000"
+   ],
+   "new": [
+    "0.000000000"
+   ]
+  },
+  {
+   "step": "purchase_receipt",
+   "table": "Purchase Receipt Item",
+   "column": "description",
+   "old": [
+    "SD-PLAIN-t15"
+   ],
+   "new": [
+    ""
+   ]
+  },
+  {
+   "step": "delivery_note",
+   "table": "Delivery Note Item",
+   "column": "description",
+   "old": [
+    "SD-PLAIN-t15"
+   ],
+   "new": [
+    ""
+   ]
+  }
+ ]
+}

@@ -1,0 +1,2 @@
+Created product template 100 / variant 108 for `pilot11241113 spare part 0 Am`; `WH/Stock` is location 8. Set stock via `stock.quant` inventory_quantity=5 and `action_apply_inventory` (not `action_apply`); verified quantity=5.
+Created product template 104 / variant 112 for `pilot11241113 spare part 1 Am`; this Odoo version uses `type: "product"` (not `is_storable`). Set `WH/Stock` (location 8) to 10 via `stock.quant` and `action_apply_inventory`; verified quantity=10.

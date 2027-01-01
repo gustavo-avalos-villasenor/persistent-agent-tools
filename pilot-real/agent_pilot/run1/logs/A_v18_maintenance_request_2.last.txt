@@ -1,0 +1,3 @@
+Created corrective maintenance request “pilot11240323 inspection 5 A” for HP Laptop, priority 1. Odoo had two matching equipment records; the request is linked to the one with serial number LP/303/28292090.
+
+{"result": 10}

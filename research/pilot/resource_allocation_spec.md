@@ -1,0 +1,39 @@
+# Lifecycle resource allocation and cost aggregation
+
+**Status:** design specification plus an observed-cohort allocator draft. One synthetic CSV fixture and selected fail-closed probes have exercised the CLI/code paths, but it has not been reviewed independently or exercised against populated study records. No participant or study resource data exist.
+
+## Purpose
+
+The attempt log supplies assigned-attempt outcomes and their denominator. The lifecycle resource log records observed human time and direct monetary resources at their natural scope. This allocation table links each resource event to a workload scenario without copying the event itself or pretending that a projected use occurred.
+
+## Allocation record
+
+`workload_scenarios_template.csv` declares an observed scenario with one row per cohort attempt. `scenario_type` must be `observed` for the observed allocator; `workload_n` must equal the number of distinct attempt rows. Every scenario also needs an explicit resource inventory in `scenario_resource_inventory_template.csv`: each candidate resource event is `allocated`, `not_allocated`, or `not_applicable`, with a reason/evidence where excluded. The rows in `resource_allocation_template.csv` map each `allocated` `(scenario_id, resource_event_id)` to an attempt in that cohort. `allocated_share` is a fraction in `[0,1]`. For every resource event included in a scenario, shares across its allocated uses must sum to 1 within a declared numeric tolerance. A task-specific nonhuman expense maps only to its true `related_attempt_id` at share 1. A shared event may be split only among eligible uses listed in the scenario and only under a named, evidenced allocation rule. The scope and arm in each allocation must agree with the source resource event and task attempt.
+
+`scope_type` uses this controlled vocabulary: `task_attempt`, `workflow_artifact`, `registry_release`, `change_event`, or `study_shared`. The allocator enforces the task-attempt and workflow-artifact ID relationships it can check from the schema. For registry-release, change-event, and study-shared events, allocation eligibility still depends on the frozen, evidence-backed inventory and allocation-basis references; the allocator cannot establish that those references describe the true eligible-use population.
+
+For shared human-time events, `interruption_reason_code=other` requires a short non-identifying `notes_redacted` explanation, consistent with the time-capture SOP. Run `validate_logs.py` successfully on the attempt/activity logs before allocation; the allocator's own reconciliation is not a substitute for the full shared log validation.
+
+An event marked `not_allocated` is reported separately and excluded from pooled cost-per-success and break-even calculations. Missing allocation evidence must not be replaced by equal shares by default. `allocation_basis_ref` points to the frozen eligible-use cohort or external allocation rationale; the rule must explain why its weights represent actual/planned use. Attempt-specific human time remains in `human_activity_log_template.csv`; shared human time is recorded as a resource event. A given human segment must appear in exactly one of those logs.
+
+The attempt log's `api_cost_currency`, `compute_cost_currency`, and `infrastructure_cost_currency` fields must remain blank when those charges are represented by resource events. These fields and ledger events must never both be summed for the same charge.
+
+## Observed versus modeled workload
+
+An `observed` scenario contains actual attempt IDs in the attempt log; its `workload_n` must equal the number of eligible distinct attempts in the declared cohort. The outcome denominator is the number of those attempts that pass the frozen semantic oracle. Failures and safety stops remain in total cost and the assigned-attempt denominator. Report total direct monetary cost by currency, cost per assigned attempt, number of successes, cost per success, and raw person-minutes by role/component. Monetary values stay separated by currency; do not silently convert or sum unlike currencies. Attempt-level human-activity minutes are included once; shared human-time events are included only through their allocation rows. `participant_code` in the activity log and `person_or_resource_code` for human-time resource events use the same pseudonymous person-code namespace. A person's timed segments must not overlap across the two logs; an overlapping interval is a double-counting or time-capture error that requires reconciliation before aggregation.
+
+A `modeled` scenario is a projection, not a measured workload. It must be generated from a versioned analysis model using observed per-use costs, failure/repair/reuse rates, and a declared workload/mutation distribution. Preserve model inputs, assumptions, uncertainty propagation, and sensitivity ranges separately from the observed allocation CSV. Label every projected cost and break-even point as modeled. If those inputs are unavailable, report the one-time shared resources separately and withhold break-even claims.
+
+For one-time shared resources, include each event once per scenario, distribute its cost only according to the scenario's evidenced eligible-use weights, and confirm that the shares sum to one. Do not divide construction effort across all task attempts globally unless they are all eligible uses of that artifact. Do not include the same resource both as a direct attempt cost and as a lifecycle event.
+
+## Allocator implementation status
+
+`allocate_lifecycle_costs.py` implements only observed-cohort accounting. It rejects engineering-smoke and modeled rows, requires oracle evidence references, reconciles attempt-level human minutes with activity segments, checks for overlapping timed segments for the same pseudonymous person across both human-time logs, validates resource inventories and allocation sums, and reports direct monetary amounts by currency separately from raw person-minutes. It requires attempt-log monetary fields to remain blank when the same charges are represented as resource events. It deliberately marks a scalar human-inclusive cost estimate ineligible because it applies no wage-rate valuation. No modeled N or break-even curve is computed. One synthetic CLI fixture and selected negative probes have run; no populated study records or independent review exist.
+
+## Minimum allocator checks before use
+
+An eventual allocator must reject duplicate event IDs, orphan attempts/resources, arm/workflow/scope mismatches, invalid or negative quantities/shares, shares that fail to sum to one, inconsistent `workload_n`, direct-attempt events linked to a different attempt, scenario mixing between observed and modeled data, and double-counting of the same event. It must retain unallocated events in a separate reconciliation section and refuse a primary cost estimate if a required event lacks an allocation rule, evidence reference, or explicit direct monetary amount/currency. Different currencies must be reported separately. Its output must preserve the exact source hashes and list assigned-attempt/success/failure denominators.
+
+For direct-monetary accounting eligibility, every allocated non-human resource event must carry an explicit direct-cost amount and currency. If an amount is genuinely zero, record zero with its currency; an empty amount means unpriced/incomplete and the scenario must not be presented as a complete direct-cost estimate. Different currencies are reported separately, never summed or converted implicitly. The generated report records hashes for every input CSV and for the allocator source itself.
+
+These checks establish accounting consistency only. They do not validate the truth or completeness of evidence references, time capture, wage rates, assignment weights, model assumptions, arm parity, or economic causality.

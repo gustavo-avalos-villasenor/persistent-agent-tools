@@ -1,0 +1,302 @@
+{
+  "crm-create-v1": [
+    {
+      "candidate_id": "crm-create-v1",
+      "schema_version": 1,
+      "input": {
+        "customer_id": "HOLDOUT-7Q4",
+        "status": "pending"
+      },
+      "expected_result": {
+        "customer_id": "HOLDOUT-7Q4",
+        "status": "pending"
+      },
+      "expected_state": {
+        "HOLDOUT-7Q4": {
+          "customer_id": "HOLDOUT-7Q4",
+          "status": "pending"
+        }
+      },
+      "application_id": "crm_synth"
+    },
+    {
+      "candidate_id": "crm-create-v1",
+      "schema_version": 1,
+      "input": {
+        "customer_id": "HOLDOUT-2M9",
+        "status": "active"
+      },
+      "expected_result": {
+        "customer_id": "HOLDOUT-2M9",
+        "status": "active"
+      },
+      "expected_state": {
+        "HOLDOUT-2M9": {
+          "customer_id": "HOLDOUT-2M9",
+          "status": "active"
+        }
+      },
+      "application_id": "crm_synth"
+    }
+  ],
+  "crm-create-v2": [
+    {
+      "candidate_id": "crm-create-v2",
+      "schema_version": 2,
+      "input": {
+        "account_id": "HOLDOUT-8P1",
+        "status": "closed"
+      },
+      "expected_result": {
+        "account_id": "HOLDOUT-8P1",
+        "status": "closed"
+      },
+      "expected_state": {
+        "HOLDOUT-8P1": {
+          "account_id": "HOLDOUT-8P1",
+          "status": "closed"
+        }
+      },
+      "application_id": "crm_synth"
+    },
+    {
+      "candidate_id": "crm-create-v2",
+      "schema_version": 2,
+      "input": {
+        "account_id": "HOLDOUT-3R6",
+        "status": "pending"
+      },
+      "expected_result": {
+        "account_id": "HOLDOUT-3R6",
+        "status": "pending"
+      },
+      "expected_state": {
+        "HOLDOUT-3R6": {
+          "account_id": "HOLDOUT-3R6",
+          "status": "pending"
+        }
+      },
+      "application_id": "crm_synth"
+    }
+  ],
+  "crm-batch-v1": [
+    {
+      "candidate_id": "crm-batch-v1",
+      "schema_version": 1,
+      "input": {
+        "records": [
+          {
+            "customer_id": "BATCH-V1-A",
+            "status": "pending"
+          },
+          {
+            "customer_id": "BATCH-V1-B",
+            "status": "active"
+          }
+        ]
+      },
+      "expected_result": [
+        {
+          "customer_id": "BATCH-V1-A",
+          "status": "pending"
+        },
+        {
+          "customer_id": "BATCH-V1-B",
+          "status": "active"
+        }
+      ],
+      "expected_state": {
+        "BATCH-V1-A": {
+          "customer_id": "BATCH-V1-A",
+          "status": "pending"
+        },
+        "BATCH-V1-B": {
+          "customer_id": "BATCH-V1-B",
+          "status": "active"
+        }
+      },
+      "application_id": "crm_synth"
+    },
+    {
+      "candidate_id": "crm-batch-v1",
+      "schema_version": 1,
+      "input": {
+        "records": [
+          {
+            "customer_id": "BATCH-1-C",
+            "status": "closed"
+          }
+        ]
+      },
+      "expected_result": [
+        {
+          "customer_id": "BATCH-1-C",
+          "status": "closed"
+        }
+      ],
+      "expected_state": {
+        "BATCH-1-C": {
+          "customer_id": "BATCH-1-C",
+          "status": "closed"
+        }
+      },
+      "application_id": "crm_synth"
+    }
+  ],
+  "crm-batch-v2": [
+    {
+      "candidate_id": "crm-batch-v2",
+      "schema_version": 2,
+      "input": {
+        "records": [
+          {
+            "account_id": "BATCH-V2-A",
+            "status": "pending"
+          },
+          {
+            "account_id": "BATCH-V2-B",
+            "status": "active"
+          }
+        ]
+      },
+      "expected_result": [
+        {
+          "account_id": "BATCH-V2-A",
+          "status": "pending"
+        },
+        {
+          "account_id": "BATCH-V2-B",
+          "status": "active"
+        }
+      ],
+      "expected_state": {
+        "BATCH-V2-A": {
+          "account_id": "BATCH-V2-A",
+          "status": "pending"
+        },
+        "BATCH-V2-B": {
+          "account_id": "BATCH-V2-B",
+          "status": "active"
+        }
+      },
+      "application_id": "crm_synth"
+    },
+    {
+      "candidate_id": "crm-batch-v2",
+      "schema_version": 2,
+      "input": {
+        "records": [
+          {
+            "account_id": "BATCH-2-C",
+            "status": "closed"
+          }
+        ]
+      },
+      "expected_result": [
+        {
+          "account_id": "BATCH-2-C",
+          "status": "closed"
+        }
+      ],
+      "expected_state": {
+        "BATCH-2-C": {
+          "account_id": "BATCH-2-C",
+          "status": "closed"
+        }
+      },
+      "application_id": "crm_synth"
+    }
+  ],
+  "docs-submit-v1": [
+    {
+      "candidate_id": "docs-submit-v1",
+      "application_id": "docs_synth",
+      "schema_version": 1,
+      "input": {
+        "document_id": "DOC-REG-V1-A",
+        "owner_customer_id": "C-001",
+        "classification": "tax"
+      },
+      "expected_result": {
+        "document_id": "DOC-REG-V1-A",
+        "owner_customer_id": "C-001",
+        "classification": "tax"
+      },
+      "expected_state": {
+        "DOC-REG-V1-A": {
+          "document_id": "DOC-REG-V1-A",
+          "owner_customer_id": "C-001",
+          "classification": "tax"
+        }
+      }
+    },
+    {
+      "candidate_id": "docs-submit-v1",
+      "application_id": "docs_synth",
+      "schema_version": 1,
+      "input": {
+        "document_id": "DOC-REG-V1-B",
+        "owner_customer_id": "C-001",
+        "classification": "invoice"
+      },
+      "expected_result": {
+        "document_id": "DOC-REG-V1-B",
+        "owner_customer_id": "C-001",
+        "classification": "invoice"
+      },
+      "expected_state": {
+        "DOC-REG-V1-B": {
+          "document_id": "DOC-REG-V1-B",
+          "owner_customer_id": "C-001",
+          "classification": "invoice"
+        }
+      }
+    }
+  ],
+  "docs-submit-v2": [
+    {
+      "candidate_id": "docs-submit-v2",
+      "application_id": "docs_synth",
+      "schema_version": 2,
+      "input": {
+        "file_id": "DOC-REG-V2-A",
+        "owner_customer_id": "C-001",
+        "classification": "tax"
+      },
+      "expected_result": {
+        "file_id": "DOC-REG-V2-A",
+        "owner_customer_id": "C-001",
+        "classification": "tax"
+      },
+      "expected_state": {
+        "DOC-REG-V2-A": {
+          "file_id": "DOC-REG-V2-A",
+          "owner_customer_id": "C-001",
+          "classification": "tax"
+        }
+      }
+    },
+    {
+      "candidate_id": "docs-submit-v2",
+      "application_id": "docs_synth",
+      "schema_version": 2,
+      "input": {
+        "file_id": "DOC-REG-V2-B",
+        "owner_customer_id": "C-001",
+        "classification": "invoice"
+      },
+      "expected_result": {
+        "file_id": "DOC-REG-V2-B",
+        "owner_customer_id": "C-001",
+        "classification": "invoice"
+      },
+      "expected_state": {
+        "DOC-REG-V2-B": {
+          "file_id": "DOC-REG-V2-B",
+          "owner_customer_id": "C-001",
+          "classification": "invoice"
+        }
+      }
+    }
+  ]
+}

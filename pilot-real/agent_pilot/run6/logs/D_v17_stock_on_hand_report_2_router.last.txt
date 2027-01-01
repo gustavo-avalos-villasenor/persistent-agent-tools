@@ -1,0 +1,1 @@
+{"params":{"product_types":["product"],"location_usages":["internal"]}}

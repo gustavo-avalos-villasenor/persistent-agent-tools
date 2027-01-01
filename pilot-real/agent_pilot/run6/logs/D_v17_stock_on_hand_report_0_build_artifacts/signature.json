@@ -1,0 +1,1 @@
+{"description":"Sum on-hand quantities from stock quants for products and stock locations matching the requested Odoo selection values.","params":{"product_types":"array of Odoo product.product type selection values to include; defaults to [\"product\"]","location_usages":"array of Odoo stock.location usage selection values to include; defaults to [\"internal\"]"}}

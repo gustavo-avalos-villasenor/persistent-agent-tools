@@ -1,0 +1,3 @@
+El peso neto total es **78.860 kg** para una unidad de cada uno de los 8 productos activos. Los valores son plausibles y están expresados en kg.
+
+{"result": 78.86}

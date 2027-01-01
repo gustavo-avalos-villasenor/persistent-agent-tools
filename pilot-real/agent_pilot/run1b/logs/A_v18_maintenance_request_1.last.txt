@@ -1,0 +1,3 @@
+Created corrective maintenance request **pilot11240347 inspection 4 A** for **Steam Boiler B-501**, with priority 0. Request ID: 13.
+
+{"result": 13}

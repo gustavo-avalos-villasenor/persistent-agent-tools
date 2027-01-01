@@ -1,0 +1,1 @@
+Use Odoo JSON-RPC with environment credentials. Stocked products are `product.template.is_storable = true`; sum `stock.quant.quantity` via `read_group` on `stock.quant` with `location_id.usage = internal`. Latest result: 125.0 across 9 product/location groups.

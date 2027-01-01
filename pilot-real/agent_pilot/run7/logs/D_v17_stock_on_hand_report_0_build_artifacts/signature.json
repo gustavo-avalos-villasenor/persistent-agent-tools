@@ -1,0 +1,7 @@
+{
+  "description": "Return the total on-hand quantity of products of the requested type in locations of the requested usage.",
+  "params": {
+    "product_type": "string: Odoo product type to include; defaults to 'product' (storable)",
+    "location_usage": "string: Odoo stock location usage to include; defaults to 'internal'"
+  }
+}

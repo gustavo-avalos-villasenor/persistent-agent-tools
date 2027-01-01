@@ -1,0 +1,1 @@
+{"description":"Count product templates matching active status and Odoo product type.","params":{"active":"boolean: whether the product template is active (default true)","product_type":"string: Odoo product type, one of consu (consumable/non-stocked physical good), product (stocked physical good), or service (default consu for this tool)"}}

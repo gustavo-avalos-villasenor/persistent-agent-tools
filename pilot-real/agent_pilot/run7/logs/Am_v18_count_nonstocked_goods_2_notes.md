@@ -1,0 +1,1 @@
+Used Odoo XML-RPC with environment credentials. Count active `product.template` records where `active = true` and `type = consu` (consumables/non-stocked physical goods; services excluded). Latest verified live count: 120 (rechecked 2026-11-24).

@@ -1,0 +1,38 @@
+{
+  "artifact_id": "supplied-api-tool-v1",
+  "classification": "synthetic_supplied_tool_fixture_not_independently_authored",
+  "contracts": {
+    "CRM-04": {
+      "api_version": 2,
+      "identifier_field": "account_id"
+    },
+    "INV-04": {
+      "api_version": 2,
+      "identifier_field": "item_sku"
+    }
+  },
+  "history": [
+    {
+      "workflow_id": "CRM-04",
+      "from": {
+        "api_version": 1,
+        "identifier_field": "customer_id"
+      },
+      "to": {
+        "api_version": 2,
+        "identifier_field": "account_id"
+      }
+    },
+    {
+      "workflow_id": "INV-04",
+      "from": {
+        "api_version": 1,
+        "identifier_field": "sku"
+      },
+      "to": {
+        "api_version": 2,
+        "identifier_field": "item_sku"
+      }
+    }
+  ]
+}

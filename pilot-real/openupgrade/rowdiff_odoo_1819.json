@@ -1,0 +1,487 @@
+{
+ "changed_values": [
+  {
+   "table": "decimal_precision",
+   "column": "name",
+   "rows_changed": 1,
+   "matched_rows": 5,
+   "examples": [
+    [
+     "5",
+     "Product Unit of Measure",
+     "Product Unit"
+    ]
+   ],
+   "top_transitions": [
+    [
+     "Product Unit of Measure",
+     "Product Unit",
+     "1"
+    ]
+   ]
+  },
+  {
+   "table": "mrp_workorder",
+   "column": "state",
+   "rows_changed": 2,
+   "matched_rows": 3,
+   "examples": [
+    [
+     "2",
+     "waiting",
+     "blocked"
+    ],
+    [
+     "1",
+     "waiting",
+     "blocked"
+    ]
+   ],
+   "top_transitions": [
+    [
+     "waiting",
+     "blocked",
+     "2"
+    ]
+   ]
+  },
+  {
+   "table": "res_partner",
+   "column": "partner_share",
+   "rows_changed": 1,
+   "matched_rows": 14,
+   "examples": [
+    [
+     "5",
+     "false",
+     "true"
+    ]
+   ],
+   "top_transitions": [
+    [
+     "false",
+     "true",
+     "1"
+    ]
+   ]
+  },
+  {
+   "table": "stock_location",
+   "column": "complete_name",
+   "rows_changed": 3,
+   "matched_rows": 36,
+   "examples": [
+    [
+     "5",
+     "Partners/Customers",
+     "Customers"
+    ],
+    [
+     "6",
+     "Virtual Locations/Inter-company transit",
+     "Inter-company transit"
+    ],
+    [
+     "4",
+     "Partners/Vendors",
+     "Vendors"
+    ]
+   ],
+   "top_transitions": [
+    [
+     "Virtual Locations/Inter-company transit",
+     "Inter-company transit",
+     "1"
+    ],
+    [
+     "Partners/Customers",
+     "Customers",
+     "1"
+    ],
+    [
+     "Partners/Vendors",
+     "Vendors",
+     "1"
+    ]
+   ]
+  },
+  {
+   "table": "stock_location",
+   "column": "location_id",
+   "rows_changed": 3,
+   "matched_rows": 36,
+   "examples": [
+    [
+     "5",
+     "2",
+     ""
+    ],
+    [
+     "6",
+     "3",
+     ""
+    ],
+    [
+     "4",
+     "2"
+    ]
+   ],
+   "top_transitions": [
+    [
+     "2",
+     "",
+     "2"
+    ],
+    [
+     "3",
+     "",
+     "1"
+    ]
+   ]
+  },
+  {
+   "table": "stock_location",
+   "column": "parent_path",
+   "rows_changed": 3,
+   "matched_rows": 36,
+   "examples": [
+    [
+     "5",
+     "2/5/",
+     "5/"
+    ],
+    [
+     "6",
+     "3/6/",
+     "6/"
+    ],
+    [
+     "4",
+     "2/4/",
+     "4/"
+    ]
+   ],
+   "top_transitions": [
+    [
+     "3/6/",
+     "6/",
+     "1"
+    ],
+    [
+     "2/4/",
+     "4/",
+     "1"
+    ],
+    [
+     "2/5/",
+     "5/",
+     "1"
+    ]
+   ]
+  },
+  {
+   "table": "stock_route",
+   "column": "product_categ_selectable",
+   "rows_changed": 1,
+   "matched_rows": 10,
+   "examples": [
+    [
+     "1",
+     "",
+     "true"
+    ]
+   ],
+   "top_transitions": [
+    [
+     "true",
+     "1"
+    ]
+   ]
+  },
+  {
+   "table": "uom_uom",
+   "column": "factor",
+   "rows_changed": 24,
+   "matched_rows": 28,
+   "examples": [
+    [
+     "7",
+     "1000.0",
+     "1.0"
+    ],
+    [
+     "9",
+     "100.0",
+     "10.0"
+    ],
+    [
+     "11",
+     "1.0",
+     "1000.0"
+    ]
+   ],
+   "top_transitions": [
+    [
+     "1.0",
+     "1000.0",
+     "3"
+    ],
+    [
+     "0.001",
+     "1000000.0",
+     "3"
+    ],
+    [
+     "1000.0",
+     "1.0",
+     "2"
+    ],
+    [
+     "2.20462",
+     "453.592",
+     "1"
+    ],
+    [
+     "100.0",
+     "10.0",
+     "1"
+    ]
+   ]
+  },
+  {
+   "table": "uom_uom",
+   "column": "name",
+   "rows_changed": 1,
+   "matched_rows": 28,
+   "examples": [
+    [
+     "15",
+     "{\"en_US\": \"t\"}",
+     "{\"en_US\": \"Ton\"}"
+    ]
+   ],
+   "top_transitions": [
+    [
+     "{\"en_US\": \"t\"}",
+     "{\"en_US\": \"Ton\"}",
+     "1"
+    ]
+   ]
+  }
+ ],
+ "schema_changes": [
+  {
+   "table": "maintenance_equipment",
+   "matched_rows": 14,
+   "added": [
+    "location_id"
+   ],
+   "removed": []
+  },
+  {
+   "table": "maintenance_request",
+   "matched_rows": 67,
+   "added": [
+    "schedule_end"
+   ],
+   "removed": []
+  },
+  {
+   "table": "maintenance_team",
+   "matched_rows": 3,
+   "added": [
+    "alias_id"
+   ],
+   "removed": []
+  },
+  {
+   "table": "mrp_bom",
+   "matched_rows": 16,
+   "added": [
+    "batch_size",
+    "enable_batch_size"
+   ],
+   "removed": []
+  },
+  {
+   "table": "mrp_production",
+   "matched_rows": 8,
+   "added": [
+    "production_group_id"
+   ],
+   "removed": []
+  },
+  {
+   "table": "mrp_routing_workcenter",
+   "matched_rows": 5,
+   "added": [
+    "cost_mode"
+   ],
+   "removed": []
+  },
+  {
+   "table": "mrp_workorder",
+   "matched_rows": 3,
+   "added": [
+    "cost_mode",
+    "openupgrade_legacy_19_0_state"
+   ],
+   "removed": []
+  },
+  {
+   "table": "product_product",
+   "matched_rows": 125,
+   "added": [
+    "is_favorite",
+    "is_in_selected_section_of_order"
+   ],
+   "removed": []
+  },
+  {
+   "table": "product_template",
+   "matched_rows": 122,
+   "added": [
+    "lot_sequence_id"
+   ],
+   "removed": []
+  },
+  {
+   "table": "res_company",
+   "matched_rows": 2,
+   "added": [
+    "horizon_days",
+    "stock_confirmation_type",
+    "stock_text_confirmation"
+   ],
+   "removed": []
+  },
+  {
+   "table": "res_partner",
+   "matched_rows": 14,
+   "added": [
+    "openupgrade_legacy_19_0_phone",
+    "properties"
+   ],
+   "removed": []
+  },
+  {
+   "table": "res_partner_bank",
+   "matched_rows": 1,
+   "added": [
+    "clearing_number",
+    "note"
+   ],
+   "removed": []
+  },
+  {
+   "table": "resource_calendar",
+   "matched_rows": 4,
+   "added": [
+    "duration_based",
+    "hours_per_week",
+    "schedule_type"
+   ],
+   "removed": []
+  },
+  {
+   "table": "resource_calendar_attendance",
+   "matched_rows": 60,
+   "added": [
+    "duration_hours"
+   ],
+   "removed": []
+  },
+  {
+   "table": "resource_resource",
+   "matched_rows": 3,
+   "added": [
+    "color"
+   ],
+   "removed": []
+  },
+  {
+   "table": "stock_move",
+   "matched_rows": 157,
+   "added": [
+    "description_picking_manual",
+    "inventory_name",
+    "packaging_uom_id",
+    "packaging_uom_qty",
+    "production_group_id"
+   ],
+   "removed": []
+  },
+  {
+   "table": "stock_move_line",
+   "matched_rows": 143,
+   "added": [
+    "is_entire_pack",
+    "package_history_id"
+   ],
+   "removed": [
+    "package_level_id"
+   ]
+  },
+  {
+   "table": "stock_package_type",
+   "matched_rows": 2,
+   "added": [
+    "package_use",
+    "sequence_id"
+   ],
+   "removed": []
+  },
+  {
+   "table": "stock_picking",
+   "matched_rows": 24,
+   "added": [
+    "shipping_weight"
+   ],
+   "removed": []
+  },
+  {
+   "table": "stock_picking_type",
+   "matched_rows": 22,
+   "added": [
+    "set_package_type"
+   ],
+   "removed": []
+  },
+  {
+   "table": "stock_route",
+   "matched_rows": 10,
+   "added": [
+    "package_type_selectable"
+   ],
+   "removed": [
+    "packaging_selectable"
+   ]
+  },
+  {
+   "table": "stock_warehouse_orderpoint",
+   "matched_rows": 9,
+   "added": [
+    "deadline_date",
+    "qty_to_order_computed",
+    "replenishment_uom_id"
+   ],
+   "removed": []
+  },
+  {
+   "table": "uom_uom",
+   "matched_rows": 28,
+   "added": [
+    "openupgrade_legacy_19_0_category_id",
+    "openupgrade_legacy_19_0_factor",
+    "openupgrade_legacy_19_0_rounding",
+    "openupgrade_legacy_19_0_uom_type",
+    "package_type_id",
+    "parent_path",
+    "relative_factor",
+    "relative_uom_id",
+    "sequence"
+   ],
+   "removed": []
+  }
+ ]
+}

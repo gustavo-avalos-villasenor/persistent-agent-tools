@@ -1,0 +1,1 @@
+{"params":{"title":"pilot11240616 inspection 4 D","equipment":"Steam Boiler B-501","priority":0,"maintenance_type":"corrective"}}

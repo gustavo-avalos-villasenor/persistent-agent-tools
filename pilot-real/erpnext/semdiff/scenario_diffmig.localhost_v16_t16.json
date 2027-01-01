@@ -1,0 +1,47 @@
+{
+ "version": "16",
+ "site": "diffmig.localhost",
+ "tag": "t16",
+ "steps": {
+  "batch_item": {
+   "ok": true,
+   "result": "SD-BATCH-t16"
+  },
+  "batch_receipt": {
+   "ok": true,
+   "result": "MAT-STE-2026-00019"
+  },
+  "batch_issue": {
+   "ok": true,
+   "result": "MAT-STE-2026-00020"
+  },
+  "serial_item": {
+   "ok": true,
+   "result": "SD-SER-t16"
+  },
+  "serial_receipt": {
+   "ok": true,
+   "result": "MAT-STE-2026-00021"
+  },
+  "plain_item": {
+   "ok": true,
+   "result": "SD-PLAIN-t16"
+  },
+  "supplier": {
+   "ok": true,
+   "result": "SD Supplier t16"
+  },
+  "customer": {
+   "ok": true,
+   "result": "SD Customer t16"
+  },
+  "purchase_receipt": {
+   "ok": true,
+   "result": "MAT-PRE-2026-00003"
+  },
+  "delivery_note": {
+   "ok": true,
+   "result": "MAT-DN-2026-00002"
+  }
+ }
+}

@@ -1,0 +1,482 @@
+{
+ "14->15": [
+  {
+   "step": "work_order",
+   "table": "Work Order",
+   "column": "lead_time",
+   "kind": "populated",
+   "old": [
+    "0.000000000"
+   ],
+   "new": [
+    "0.005520000"
+   ]
+  },
+  {
+   "step": "work_order",
+   "table": "Work Order Item",
+   "column": "stock_uom",
+   "kind": "populated",
+   "old": [
+    "NULL",
+    "NULL"
+   ],
+   "new": [
+    "Nos",
+    "Nos"
+   ]
+  },
+  {
+   "step": "delivery_note",
+   "table": "Stock Ledger Entry",
+   "column": "incoming_rate",
+   "kind": "populated",
+   "old": [
+    "24.000000000"
+   ],
+   "new": [
+    "0.000000000"
+   ]
+  },
+  {
+   "step": "sales_invoice",
+   "table": "Sales Invoice Item",
+   "column": "incoming_rate",
+   "kind": "populated",
+   "old": [
+    "0.000000000",
+    "24.000000000"
+   ],
+   "new": [
+    "0.000000000",
+    "0.000000000"
+   ]
+  },
+  {
+   "step": "payment_received",
+   "table": "Payment Entry",
+   "column": "paid_to_account_balance",
+   "kind": "populated",
+   "old": [
+    "0.000000000"
+   ],
+   "new": [
+    "330.000000000"
+   ]
+  },
+  {
+   "step": "payment_made",
+   "table": "Payment Entry",
+   "column": "paid_from_account_balance",
+   "kind": "numeric total",
+   "old": 450.0,
+   "new": 780.0
+  }
+ ],
+ "15->16": [
+  {
+   "step": "receipt_rm",
+   "table": "Stock Entry Detail",
+   "column": "description",
+   "kind": "populated",
+   "old": [
+    "X-RMB-x15",
+    "X-RMA-x15"
+   ],
+   "new": [
+    "NULL",
+    "NULL"
+   ]
+  },
+  {
+   "step": "bom",
+   "table": "BOM",
+   "column": "description",
+   "kind": "populated",
+   "old": [
+    "X-FG-x15"
+   ],
+   "new": [
+    "NULL"
+   ]
+  },
+  {
+   "step": "bom",
+   "table": "BOM Explosion Item",
+   "column": "description",
+   "kind": "populated",
+   "old": [
+    "X-RMB-x15",
+    "X-RMA-x15"
+   ],
+   "new": [
+    "",
+    ""
+   ]
+  },
+  {
+   "step": "bom",
+   "table": "BOM Item",
+   "column": "description",
+   "kind": "populated",
+   "old": [
+    "X-RMB-x15",
+    "X-RMA-x15"
+   ],
+   "new": [
+    "",
+    ""
+   ]
+  },
+  {
+   "step": "work_order",
+   "table": "Work Order",
+   "column": "lead_time",
+   "kind": "numeric total",
+   "old": 0.00552,
+   "new": 0.00606
+  },
+  {
+   "step": "work_order",
+   "table": "Work Order Item",
+   "column": "description",
+   "kind": "populated",
+   "old": [
+    "X-RMA-x15",
+    "X-RMB-x15"
+   ],
+   "new": [
+    "",
+    ""
+   ]
+  },
+  {
+   "step": "transfer_for_manufacture",
+   "table": "Stock Entry Detail",
+   "column": "description",
+   "kind": "populated",
+   "old": [
+    "X-RMA-x15",
+    "X-RMB-x15"
+   ],
+   "new": [
+    "NULL",
+    "NULL"
+   ]
+  },
+  {
+   "step": "manufacture",
+   "table": "Stock Entry Detail",
+   "column": "description",
+   "kind": "populated",
+   "old": [
+    "X-RMA-x15",
+    "X-FG-x15",
+    "X-RMB-x15"
+   ],
+   "new": [
+    "NULL",
+    "NULL",
+    "NULL"
+   ]
+  },
+  {
+   "step": "material_transfer",
+   "table": "Stock Entry Detail",
+   "column": "description",
+   "kind": "populated",
+   "old": [
+    "X-RMA-x15"
+   ],
+   "new": [
+    "NULL"
+   ]
+  },
+  {
+   "step": "supplier",
+   "table": "Supplier",
+   "column": "hold_type",
+   "kind": "populated",
+   "old": [
+    ""
+   ],
+   "new": [
+    "All"
+   ]
+  },
+  {
+   "step": "sales_order",
+   "table": "Sales Order Item",
+   "column": "description",
+   "kind": "populated",
+   "old": [
+    "X-SVC-x15",
+    "X-FG-x15"
+   ],
+   "new": [
+    "",
+    ""
+   ]
+  },
+  {
+   "step": "delivery_note",
+   "table": "Delivery Note Item",
+   "column": "description",
+   "kind": "populated",
+   "old": [
+    "X-SVC-x15",
+    "X-FG-x15"
+   ],
+   "new": [
+    "",
+    ""
+   ]
+  },
+  {
+   "step": "delivery_note",
+   "table": "Delivery Note Item",
+   "column": "use_serial_batch_fields",
+   "kind": "populated",
+   "old": [
+    "0",
+    "0"
+   ],
+   "new": [
+    "1",
+    "1"
+   ]
+  },
+  {
+   "step": "sales_invoice",
+   "table": "Sales Invoice Item",
+   "column": "description",
+   "kind": "populated",
+   "old": [
+    "X-SVC-x15",
+    "X-FG-x15"
+   ],
+   "new": [
+    "",
+    ""
+   ]
+  },
+  {
+   "step": "sales_invoice",
+   "table": "Sales Invoice Item",
+   "column": "use_serial_batch_fields",
+   "kind": "populated",
+   "old": [
+    "0",
+    "0"
+   ],
+   "new": [
+    "1",
+    "1"
+   ]
+  },
+  {
+   "step": "payment_received",
+   "table": "Payment Entry",
+   "column": "paid_from_account_balance",
+   "kind": "populated",
+   "old": [
+    "450.000000000"
+   ],
+   "new": [
+    "0.000000000"
+   ]
+  },
+  {
+   "step": "payment_received",
+   "table": "Payment Entry",
+   "column": "paid_to_account_balance",
+   "kind": "populated",
+   "old": [
+    "330.000000000"
+   ],
+   "new": [
+    "0.000000000"
+   ]
+  },
+  {
+   "step": "payment_received",
+   "table": "Payment Entry",
+   "column": "party_balance",
+   "kind": "populated",
+   "old": [
+    "450.000000000"
+   ],
+   "new": [
+    "0.000000000"
+   ]
+  },
+  {
+   "step": "purchase_order",
+   "table": "Purchase Order",
+   "column": "base_tax_withholding_net_total",
+   "kind": "populated",
+   "old": [
+    "120.000000000"
+   ],
+   "new": [
+    "0.000000000"
+   ]
+  },
+  {
+   "step": "purchase_order",
+   "table": "Purchase Order",
+   "column": "tax_withholding_net_total",
+   "kind": "populated",
+   "old": [
+    "120.000000000"
+   ],
+   "new": [
+    "0.000000000"
+   ]
+  },
+  {
+   "step": "purchase_order",
+   "table": "Purchase Order Item",
+   "column": "description",
+   "kind": "populated",
+   "old": [
+    "X-RMA-x15"
+   ],
+   "new": [
+    ""
+   ]
+  },
+  {
+   "step": "purchase_receipt",
+   "table": "Purchase Receipt",
+   "column": "base_tax_withholding_net_total",
+   "kind": "populated",
+   "old": [
+    "120.000000000"
+   ],
+   "new": [
+    "0.000000000"
+   ]
+  },
+  {
+   "step": "purchase_receipt",
+   "table": "Purchase Receipt",
+   "column": "tax_withholding_net_total",
+   "kind": "populated",
+   "old": [
+    "120.000000000"
+   ],
+   "new": [
+    "0.000000000"
+   ]
+  },
+  {
+   "step": "purchase_receipt",
+   "table": "Purchase Receipt Item",
+   "column": "description",
+   "kind": "populated",
+   "old": [
+    "X-RMA-x15"
+   ],
+   "new": [
+    ""
+   ]
+  },
+  {
+   "step": "purchase_receipt",
+   "table": "Purchase Receipt Item",
+   "column": "use_serial_batch_fields",
+   "kind": "populated",
+   "old": [
+    "0"
+   ],
+   "new": [
+    "1"
+   ]
+  },
+  {
+   "step": "purchase_invoice",
+   "table": "Purchase Invoice",
+   "column": "base_tax_withholding_net_total",
+   "kind": "populated",
+   "old": [
+    "120.000000000"
+   ],
+   "new": [
+    "0.000000000"
+   ]
+  },
+  {
+   "step": "purchase_invoice",
+   "table": "Purchase Invoice",
+   "column": "tax_withholding_net_total",
+   "kind": "populated",
+   "old": [
+    "120.000000000"
+   ],
+   "new": [
+    "0.000000000"
+   ]
+  },
+  {
+   "step": "purchase_invoice",
+   "table": "Purchase Invoice Item",
+   "column": "description",
+   "kind": "populated",
+   "old": [
+    "X-RMA-x15"
+   ],
+   "new": [
+    ""
+   ]
+  },
+  {
+   "step": "purchase_invoice",
+   "table": "Purchase Invoice Item",
+   "column": "use_serial_batch_fields",
+   "kind": "populated",
+   "old": [
+    "0"
+   ],
+   "new": [
+    "1"
+   ]
+  },
+  {
+   "step": "payment_made",
+   "table": "Payment Entry",
+   "column": "paid_from_account_balance",
+   "kind": "populated",
+   "old": [
+    "780.000000000"
+   ],
+   "new": [
+    "0.000000000"
+   ]
+  },
+  {
+   "step": "payment_made",
+   "table": "Payment Entry",
+   "column": "paid_to_account_balance",
+   "kind": "populated",
+   "old": [
+    "-120.000000000"
+   ],
+   "new": [
+    "0.000000000"
+   ]
+  },
+  {
+   "step": "payment_made",
+   "table": "Payment Entry",
+   "column": "party_balance",
+   "kind": "populated",
+   "old": [
+    "-120.000000000"
+   ],
+   "new": [
+    "0.000000000"
+   ]
+  }
+ ]
+}

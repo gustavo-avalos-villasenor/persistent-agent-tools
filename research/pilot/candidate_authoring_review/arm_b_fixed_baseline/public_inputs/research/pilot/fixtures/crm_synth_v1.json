@@ -1,0 +1,13 @@
+{
+  "customers": {
+    "C-001": {
+      "city": "Puebla",
+      "customer_id": "C-001",
+      "email": "one@example.test",
+      "name": "Synthetic One",
+      "status": "active"
+    }
+  },
+  "documents": {},
+  "fixture_version": "crm-synth-1.0"
+}

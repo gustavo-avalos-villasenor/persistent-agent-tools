@@ -1,0 +1,51 @@
+{
+  "protocol_version": "v7-candidate-custodian-evaluation-1",
+  "status": "frozen_before_candidate_outputs",
+  "scope": {
+    "packet_count": 24,
+    "task_count": 12,
+    "schema_versions": [
+      1,
+      2
+    ],
+    "conditions": [
+      "baseline_v1",
+      "functional_field_rename_v2"
+    ]
+  },
+  "inputs_sha256": {
+    "task_specs_sha256": "05e5a7a445f4b6e77008ff4e99d99c79fdda40e23434654613990dba0bb0f777",
+    "runtime_sha256": "4e53f24437e5e345529d7c78713d30cb6a22d6318e17d2f38fa6dfc255cca800",
+    "pilot_environment_sha256": "8dbcd31d9260c432876d398080d1298d0d9defb3d74dc6a31e04327e4121d0ed"
+  },
+  "functional_field_rename": {
+    "crm_synth": {
+      "from": "customer_id",
+      "to": "account_id"
+    },
+    "docs_synth": {
+      "from": "document_id",
+      "to": "file_id"
+    },
+    "inventory_synth": {
+      "from": "sku",
+      "to": "item_sku"
+    },
+    "source": "PilotEnvironment.mutate(\"field_rename\", \"breaking\")",
+    "state_change_expected": false
+  },
+  "evaluation_rules": [
+    "Verify the authorship manifest, author report, packet digest, all candidate hashes, and all frozen source hashes before loading task_specs.json or project oracle code.",
+    "Run each candidate once on a fresh synthetic environment matching its packet schema and packet input payload.",
+    "For schema version 2, transform expected-result identifier keys recursively using the fixed mapping above; retain task changed-path and final-state-hash targets because the mutation changes the contract, not stored state.",
+    "Compare exact result, state diff/prefixes, final state hash, and execution trace; retain every mismatch without editing the authored candidate.",
+    "Separately run each v1 candidate against the v2 renamed contract and require pre-dispatch rejection, zero simulator calls, and unchanged state.",
+    "Record candidate execution and oracle comparison as custodian actions; never label this as independent oracle validation, D-arm evidence, parity, participant data, or a causal result."
+  ],
+  "outcome_policy": {
+    "all_candidates_retained": true,
+    "semantic_failures_rewritten": false,
+    "study_arm_eligible": false,
+    "independence_claimed": false
+  }
+}

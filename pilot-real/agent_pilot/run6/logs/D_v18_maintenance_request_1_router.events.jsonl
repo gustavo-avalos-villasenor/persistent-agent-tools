@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a20ead-4d45-7222-a2e6-bee9eb114995"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\"params\":{\"title\":\"pilot11241113 inspection 4 D\",\"equipment\":\"Steam Boiler B-501\",\"priority\":0}}"}}
+{"type":"turn.completed","usage":{"input_tokens":16287,"cached_input_tokens":10112,"cache_write_input_tokens":0,"output_tokens":43,"reasoning_output_tokens":11}}

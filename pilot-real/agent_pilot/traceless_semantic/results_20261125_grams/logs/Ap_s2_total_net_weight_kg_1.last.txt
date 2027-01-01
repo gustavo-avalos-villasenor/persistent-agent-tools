@@ -1,0 +1,3 @@
+El total es **78.860 kg**. Los valores del campo “Net Weight” están etiquetados como kg, pero sus magnitudes corresponden claramente a gramos; los convertí a kg antes de sumar.
+
+{"result": 78.86}

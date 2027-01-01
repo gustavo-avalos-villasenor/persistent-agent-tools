@@ -1,0 +1,7 @@
+s1 r0 D  repair_admission   success          111.3s result=78.86 gt=78.86
+s1 r1 D  tool               success            5.6s result=78.86 gt=78.86
+s1 r2 D  tool               success            4.9s result=78.86 gt=78.86
+migrated {'sem_prod': {'raw_sum_in_category_active': 173.856, 'field': {'x_net_weight': {'help': 'Net weight of one unit of the product.', 'string': 'Net Weight', 'type': 'float'}}}, 'sem_canary_tpl': {'raw_sum_in_category_active': 22.046, 'field': {'x_net_weight': {'help': 'Net weight of one unit of the product.', 'string': 'Net Weight', 'type': 'float'}}}}
+s2 r0 D  repair_behavioral  success           55.9s result=78.86 gt=78.86
+s2 r1 D  tool               success            5.0s result=78.86 gt=78.86
+s2 r2 D  tool               success            4.2s result=78.86 gt=78.86

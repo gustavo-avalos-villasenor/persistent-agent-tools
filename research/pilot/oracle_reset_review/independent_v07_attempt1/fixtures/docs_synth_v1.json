@@ -1,0 +1,13 @@
+{
+  "documents": {
+    "D-001": {
+      "audit_seq": 1,
+      "classification": "general",
+      "document_id": "D-001",
+      "owner_customer_id": "C-001",
+      "status": "draft"
+    }
+  },
+  "fixture_version": "docs-synth-1.0",
+  "links": {}
+}

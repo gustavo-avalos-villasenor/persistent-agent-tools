@@ -1,0 +1,153 @@
+{
+  "adapter_source_sha256": "3bc7f95ec49673badf682acb717dd21357abb22d7099644c85dfba96b0a5402b",
+  "cases": [
+    {
+      "after_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "case": "altered_context_digest",
+      "error": {
+        "message": "task_context_sha256 mismatch",
+        "type": "ValueError"
+      },
+      "operation_event_count": 0,
+      "passed": true,
+      "state_unchanged": true
+    },
+    {
+      "after_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "case": "extra_context_field_recomputed_digest",
+      "error": {
+        "message": "task_context fields do not match exact preparation schema",
+        "type": "ValueError"
+      },
+      "operation_event_count": 0,
+      "passed": true,
+      "state_unchanged": true
+    },
+    {
+      "after_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "case": "nested_forbidden_context_key_recomputed_digest",
+      "error": {
+        "message": "task_context fields do not match exact preparation schema",
+        "type": "ValueError"
+      },
+      "operation_event_count": 0,
+      "passed": true,
+      "state_unchanged": true
+    },
+    {
+      "after_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "case": "extra_packet_field",
+      "error": {
+        "message": "packet top-level fields do not match exact packet schema",
+        "type": "ValueError"
+      },
+      "operation_event_count": 0,
+      "passed": true,
+      "state_unchanged": true
+    },
+    {
+      "after_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "case": "wrong_fixture_hash",
+      "error": {
+        "message": "packet fixture/version does not match fresh environment",
+        "type": "ValueError"
+      },
+      "operation_event_count": 0,
+      "passed": true,
+      "state_unchanged": true
+    },
+    {
+      "after_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "case": "wrong_application_version",
+      "error": {
+        "message": "packet fixture/version does not match fresh environment",
+        "type": "ValueError"
+      },
+      "operation_event_count": 0,
+      "passed": true,
+      "state_unchanged": true
+    },
+    {
+      "after_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "before_state_sha256": "c38718c09c859b71e650b25b8ded929daae560a13a0e9a138303a2ab0dce3580",
+      "case": "wrong_environment_application",
+      "error": {
+        "message": "packet/environment application mismatch",
+        "type": "ValueError"
+      },
+      "operation_event_count": 0,
+      "passed": true,
+      "state_unchanged": true
+    },
+    {
+      "after_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "case": "crm04_malformed_batch_row",
+      "error": {
+        "message": "customer_id row does not match exact schema",
+        "type": "ValueError"
+      },
+      "operation_event_count": 0,
+      "passed": true,
+      "state_unchanged": true
+    },
+    {
+      "after_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "case": "crm04_duplicate_ids",
+      "error": {
+        "message": "duplicate customer_id in batch",
+        "type": "ValueError"
+      },
+      "operation_event_count": 0,
+      "passed": true,
+      "state_unchanged": true
+    },
+    {
+      "after_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "before_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "case": "inv04_malformed_batch_row",
+      "error": {
+        "message": "quantity must be an integer",
+        "type": "ValueError"
+      },
+      "operation_event_count": 0,
+      "passed": true,
+      "state_unchanged": true
+    },
+    {
+      "after_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "before_state_sha256": "c87d2caf4141e565d03d93c0e540e307c8532e41d4653b0d227cb01cfdebc51c",
+      "case": "inv04_duplicate_ids",
+      "error": {
+        "message": "duplicate sku in batch",
+        "type": "ValueError"
+      },
+      "operation_event_count": 0,
+      "passed": true,
+      "state_unchanged": true
+    },
+    {
+      "after_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "before_state_sha256": "3f5851358d74b26698c7b25e2736b68a0465b10d73cd03f3330d68086242ddeb",
+      "case": "non_null_budget",
+      "error": {
+        "message": "budget_configuration must have exact keys and all null values",
+        "type": "ValueError"
+      },
+      "operation_event_count": 0,
+      "passed": true,
+      "state_unchanged": true
+    }
+  ],
+  "packet_file_sha256": "d924b08fa7e9b60b7f5f40e6b07856370afd8e0a19f2057fa8dc6007a7219b7a",
+  "report_type": "no_write_validation",
+  "simulator_source_sha256": "8dbcd31d9260c432876d398080d1298d0d9defb3d74dc6a31e04327e4121d0ed",
+  "verification": "passed"
+}

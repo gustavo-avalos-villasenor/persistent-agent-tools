@@ -1,0 +1,7 @@
+frozen_at: 2026-11-24T05:07:53-06:00
+note: canary design and expectations frozen before pulling or inspecting Odoo 19
+c594f28d47581fcb639ed6b93b7622007ff8578f3ed5641062de579c4b087c1a  canary.py
+505be77117128a2b02e64a8572dcd84666c879922e4a7b01973acdde617bd8ab  harness.py
+odoo:18.0
+odoo:17.0
+odoo:16.0

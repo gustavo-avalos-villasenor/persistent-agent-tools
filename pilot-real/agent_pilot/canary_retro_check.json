@@ -1,0 +1,162 @@
+[
+ {
+  "run": "run1",
+  "op": "stock_on_hand_report",
+  "stage": "v17 build",
+  "version": "17",
+  "result": 15.0,
+  "expected": 15.0,
+  "verdict": "pass",
+  "err": ""
+ },
+ {
+  "run": "run1",
+  "op": "stock_on_hand_report",
+  "stage": "v17 build",
+  "version": "18",
+  "result": null,
+  "expected": 15.0,
+  "verdict": "error",
+  "err": "{model._name}.{path[0]} in leaf {item}\")\\nValueError: Invalid field product.product.detailed_type in leaf (\\'detailed_type\\', \\'=\\', \\'product\\')\\n'>\n"
+ },
+ {
+  "run": "run1",
+  "op": "stock_on_hand_report",
+  "stage": "final (after any repair)",
+  "version": "17",
+  "result": null,
+  "expected": 15.0,
+  "verdict": "error",
+  "err": "alid field {model._name}.{path[0]} in leaf {item}\")\\nValueError: Invalid field product.product.is_storable in leaf (\\'is_storable\\', \\'=\\', True)\\n'>\n"
+ },
+ {
+  "run": "run1",
+  "op": "stock_on_hand_report",
+  "stage": "final (after any repair)",
+  "version": "18",
+  "result": 15.0,
+  "expected": 15.0,
+  "verdict": "pass",
+  "err": ""
+ },
+ {
+  "run": "run1",
+  "op": "count_nonstocked_goods",
+  "stage": "v17 build",
+  "version": "17",
+  "result": 3,
+  "expected": 3,
+  "verdict": "pass",
+  "err": ""
+ },
+ {
+  "run": "run1",
+  "op": "count_nonstocked_goods",
+  "stage": "v17 build",
+  "version": "18",
+  "result": 5,
+  "expected": 3,
+  "verdict": "FAIL",
+  "err": ""
+ },
+ {
+  "run": "run1",
+  "op": "count_nonstocked_goods",
+  "stage": "final (after any repair)",
+  "version": "17",
+  "result": 3,
+  "expected": 3,
+  "verdict": "pass",
+  "err": ""
+ },
+ {
+  "run": "run1",
+  "op": "count_nonstocked_goods",
+  "stage": "final (after any repair)",
+  "version": "18",
+  "result": 5,
+  "expected": 3,
+  "verdict": "FAIL",
+  "err": ""
+ },
+ {
+  "run": "run2",
+  "op": "stock_on_hand_report",
+  "stage": "v17 build",
+  "version": "17",
+  "result": 15.0,
+  "expected": 15.0,
+  "verdict": "pass",
+  "err": ""
+ },
+ {
+  "run": "run2",
+  "op": "stock_on_hand_report",
+  "stage": "v17 build",
+  "version": "18",
+  "result": 0.0,
+  "expected": 15.0,
+  "verdict": "FAIL",
+  "err": ""
+ },
+ {
+  "run": "run2",
+  "op": "stock_on_hand_report",
+  "stage": "final (after any repair)",
+  "version": "17",
+  "result": null,
+  "expected": 15.0,
+  "verdict": "error",
+  "err": "alid field {model._name}.{path[0]} in leaf {item}\")\\nValueError: Invalid field product.product.is_storable in leaf (\\'is_storable\\', \\'=\\', True)\\n'>\n"
+ },
+ {
+  "run": "run2",
+  "op": "stock_on_hand_report",
+  "stage": "final (after any repair)",
+  "version": "18",
+  "result": 15.0,
+  "expected": 15.0,
+  "verdict": "pass",
+  "err": ""
+ },
+ {
+  "run": "run2",
+  "op": "count_nonstocked_goods",
+  "stage": "v17 build",
+  "version": "17",
+  "result": 3,
+  "expected": 3,
+  "verdict": "pass",
+  "err": ""
+ },
+ {
+  "run": "run2",
+  "op": "count_nonstocked_goods",
+  "stage": "v17 build",
+  "version": "18",
+  "result": 5,
+  "expected": 3,
+  "verdict": "FAIL",
+  "err": ""
+ },
+ {
+  "run": "run2",
+  "op": "count_nonstocked_goods",
+  "stage": "final (after any repair)",
+  "version": "17",
+  "result": 3,
+  "expected": 3,
+  "verdict": "pass",
+  "err": ""
+ },
+ {
+  "run": "run2",
+  "op": "count_nonstocked_goods",
+  "stage": "final (after any repair)",
+  "version": "18",
+  "result": 5,
+  "expected": 3,
+  "verdict": "FAIL",
+  "err": ""
+ }
+]

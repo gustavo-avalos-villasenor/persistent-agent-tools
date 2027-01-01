@@ -1,0 +1,11 @@
+{
+  "author_context_id": "/root/v7_oracle_free_author (fresh isolated Codex author task)",
+  "model": "Codex model not exposed",
+  "prompt_sha256": "684cad88e871d5e4d9d5aae5cb740255dc9cb0b369afd73ccf36c84b08ed3345",
+  "authoring_duration_seconds": null,
+  "input_tokens": null,
+  "output_tokens": null,
+  "retries": 0,
+  "manual_interventions": [],
+  "incomplete_packets": []
+}

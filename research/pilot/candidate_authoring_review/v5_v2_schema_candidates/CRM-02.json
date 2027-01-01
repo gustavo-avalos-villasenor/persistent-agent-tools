@@ -1,0 +1,27 @@
+{
+  "candidate_id": "CRM-02-baseline-v2-schema",
+  "task_id": "MULTIAPP-DETERMINISTIC-TOOL-DSL-v3",
+  "artifact_version": 1,
+  "application_id": "crm_synth",
+  "app_schema": {
+    "version": 2,
+    "fields": [
+      "account_id",
+      "name",
+      "email",
+      "city",
+      "status"
+    ]
+  },
+  "input_fields": [
+    "account_id",
+    "city"
+  ],
+  "operation": {
+    "name": "update_customer",
+    "bindings": {
+      "identifier": "account_id",
+      "city": "city"
+    }
+  }
+}

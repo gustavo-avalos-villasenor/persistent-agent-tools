@@ -1,0 +1,1 @@
+Queried Odoo `product.template` via JSON-RPC: active non-stocked physical goods = `active=true`, `type='consu'`, `is_storable=false`. Latest count is 0; `detailed_type` is not a field in this database.

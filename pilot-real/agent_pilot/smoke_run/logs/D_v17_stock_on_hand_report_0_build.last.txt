@@ -1,0 +1,3 @@
+Created and validated [tool.py](/home/Papers/Determ/pilot-ws/smoke/D/stock_on_hand_report/tool.py) and [contract.json](/home/Papers/Determ/pilot-ws/smoke/D/stock_on_hand_report/contract.json). The requested total on-hand quantity is:
+
+{"result": 1544.0}

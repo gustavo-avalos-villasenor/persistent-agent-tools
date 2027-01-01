@@ -1,0 +1,5 @@
+exit 0
+NOTICE:  database "ou_canref18" does not exist, skipping
+NOTICE:  database "ou_can19" does not exist, skipping
+exit 0
+EXIT 0

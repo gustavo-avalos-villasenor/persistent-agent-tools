@@ -1,0 +1,97 @@
+workflow_id,synthetic_app,mutation_class,applicable_channel,rationale,limitation
+CRM-01,crm_synth,dom_structure,ui,changes test the UI locator contract; assess only on UI-channel condition,pilot harness only; not real browser/API behavior
+CRM-01,crm_synth,css_selector,ui,changes test the UI locator contract; assess only on UI-channel condition,pilot harness only; not real browser/API behavior
+CRM-01,crm_synth,api_schema,api,typed request/response contract; assess only on API-channel condition,pilot harness only; not real browser/API behavior
+CRM-01,crm_synth,field_rename,api,API identifier-field compatibility; assess only on API-channel condition,pilot harness only; not real browser/API behavior
+CRM-01,crm_synth,authentication_flow,ui and api,authentication/session gate is transport-independent,pilot harness only; not real browser/API behavior
+CRM-01,crm_synth,validation_rule,ui and api,task submits the customer status field governed by the synthetic validation policy,pilot harness only; not real browser/API behavior
+CRM-01,crm_synth,transient_service_failure,ui and api,bounded backend availability fault; retry budget is transport-independent,pilot harness only; not real browser/API behavior
+CRM-01,crm_synth,rate_limit,api,synthetic API request quota; assess only on API-channel condition,pilot harness only; not real browser/API behavior
+CRM-02,crm_synth,dom_structure,ui,changes test the UI locator contract; assess only on UI-channel condition,pilot harness only; not real browser/API behavior
+CRM-02,crm_synth,css_selector,ui,changes test the UI locator contract; assess only on UI-channel condition,pilot harness only; not real browser/API behavior
+CRM-02,crm_synth,api_schema,api,typed request/response contract; assess only on API-channel condition,pilot harness only; not real browser/API behavior
+CRM-02,crm_synth,field_rename,api,API identifier-field compatibility; assess only on API-channel condition,pilot harness only; not real browser/API behavior
+CRM-02,crm_synth,authentication_flow,ui and api,authentication/session gate is transport-independent,pilot harness only; not real browser/API behavior
+CRM-02,crm_synth,validation_rule,not applicable,this task does not submit the customer status field governed by the implemented validation rule,pilot harness only; not real browser/API behavior
+CRM-02,crm_synth,transient_service_failure,ui and api,bounded backend availability fault; retry budget is transport-independent,pilot harness only; not real browser/API behavior
+CRM-02,crm_synth,rate_limit,api,synthetic API request quota; assess only on API-channel condition,pilot harness only; not real browser/API behavior
+CRM-03,crm_synth,dom_structure,ui,changes test the UI locator contract; assess only on UI-channel condition,pilot harness only; not real browser/API behavior
+CRM-03,crm_synth,css_selector,ui,changes test the UI locator contract; assess only on UI-channel condition,pilot harness only; not real browser/API behavior
+CRM-03,crm_synth,api_schema,api,typed request/response contract; assess only on API-channel condition,pilot harness only; not real browser/API behavior
+CRM-03,crm_synth,field_rename,api,API identifier-field compatibility; assess only on API-channel condition,pilot harness only; not real browser/API behavior
+CRM-03,crm_synth,authentication_flow,ui and api,authentication/session gate is transport-independent,pilot harness only; not real browser/API behavior
+CRM-03,crm_synth,validation_rule,not applicable,this task does not submit the customer status field governed by the implemented validation rule,pilot harness only; not real browser/API behavior
+CRM-03,crm_synth,transient_service_failure,ui and api,bounded backend availability fault; retry budget is transport-independent,pilot harness only; not real browser/API behavior
+CRM-03,crm_synth,rate_limit,api,synthetic API request quota; assess only on API-channel condition,pilot harness only; not real browser/API behavior
+CRM-04,crm_synth,dom_structure,not applicable,API-only operation has no visual locator dependency,pilot harness only; not real browser/API behavior
+CRM-04,crm_synth,css_selector,not applicable,API-only operation has no visual locator dependency,pilot harness only; not real browser/API behavior
+CRM-04,crm_synth,api_schema,api,typed request/response contract; assess only on API-channel condition,pilot harness only; not real browser/API behavior
+CRM-04,crm_synth,field_rename,api,API identifier-field compatibility; assess only on API-channel condition,pilot harness only; not real browser/API behavior
+CRM-04,crm_synth,authentication_flow,api,authentication/session gate is transport-independent,pilot harness only; not real browser/API behavior
+CRM-04,crm_synth,validation_rule,ui and api,task submits the customer status field governed by the synthetic validation policy,pilot harness only; not real browser/API behavior
+CRM-04,crm_synth,transient_service_failure,api,bounded backend availability fault; retry budget is transport-independent,pilot harness only; not real browser/API behavior
+CRM-04,crm_synth,rate_limit,api,synthetic API request quota; assess only on API-channel condition,pilot harness only; not real browser/API behavior
+DOC-01,docs_synth,dom_structure,ui,changes test the UI locator contract; assess only on UI-channel condition,pilot harness only; not real browser/API behavior
+DOC-01,docs_synth,css_selector,ui,changes test the UI locator contract; assess only on UI-channel condition,pilot harness only; not real browser/API behavior
+DOC-01,docs_synth,api_schema,api,typed request/response contract; assess only on API-channel condition,pilot harness only; not real browser/API behavior
+DOC-01,docs_synth,field_rename,api,API identifier-field compatibility; assess only on API-channel condition,pilot harness only; not real browser/API behavior
+DOC-01,docs_synth,authentication_flow,ui and api,authentication/session gate is transport-independent,pilot harness only; not real browser/API behavior
+DOC-01,docs_synth,validation_rule,not applicable,this task does not submit the customer status field governed by the implemented validation rule,pilot harness only; not real browser/API behavior
+DOC-01,docs_synth,transient_service_failure,ui and api,bounded backend availability fault; retry budget is transport-independent,pilot harness only; not real browser/API behavior
+DOC-01,docs_synth,rate_limit,api,synthetic API request quota; assess only on API-channel condition,pilot harness only; not real browser/API behavior
+DOC-02,docs_synth,dom_structure,ui,changes test the UI locator contract; assess only on UI-channel condition,pilot harness only; not real browser/API behavior
+DOC-02,docs_synth,css_selector,ui,changes test the UI locator contract; assess only on UI-channel condition,pilot harness only; not real browser/API behavior
+DOC-02,docs_synth,api_schema,api,typed request/response contract; assess only on API-channel condition,pilot harness only; not real browser/API behavior
+DOC-02,docs_synth,field_rename,api,API identifier-field compatibility; assess only on API-channel condition,pilot harness only; not real browser/API behavior
+DOC-02,docs_synth,authentication_flow,ui and api,authentication/session gate is transport-independent,pilot harness only; not real browser/API behavior
+DOC-02,docs_synth,validation_rule,not applicable,this task does not submit the customer status field governed by the implemented validation rule,pilot harness only; not real browser/API behavior
+DOC-02,docs_synth,transient_service_failure,ui and api,bounded backend availability fault; retry budget is transport-independent,pilot harness only; not real browser/API behavior
+DOC-02,docs_synth,rate_limit,api,synthetic API request quota; assess only on API-channel condition,pilot harness only; not real browser/API behavior
+DOC-03,docs_synth,dom_structure,ui,changes test the UI locator contract; assess only on UI-channel condition,pilot harness only; not real browser/API behavior
+DOC-03,docs_synth,css_selector,ui,changes test the UI locator contract; assess only on UI-channel condition,pilot harness only; not real browser/API behavior
+DOC-03,docs_synth,api_schema,api,typed request/response contract; assess only on API-channel condition,pilot harness only; not real browser/API behavior
+DOC-03,docs_synth,field_rename,api,API identifier-field compatibility; assess only on API-channel condition,pilot harness only; not real browser/API behavior
+DOC-03,docs_synth,authentication_flow,ui and api,authentication/session gate is transport-independent,pilot harness only; not real browser/API behavior
+DOC-03,docs_synth,validation_rule,not applicable,this task does not submit the customer status field governed by the implemented validation rule,pilot harness only; not real browser/API behavior
+DOC-03,docs_synth,transient_service_failure,ui and api,bounded backend availability fault; retry budget is transport-independent,pilot harness only; not real browser/API behavior
+DOC-03,docs_synth,rate_limit,api,synthetic API request quota; assess only on API-channel condition,pilot harness only; not real browser/API behavior
+DOC-04,docs_synth,dom_structure,ui,changes test the UI locator contract; assess only on UI-channel condition,pilot harness only; not real browser/API behavior
+DOC-04,docs_synth,css_selector,ui,changes test the UI locator contract; assess only on UI-channel condition,pilot harness only; not real browser/API behavior
+DOC-04,docs_synth,api_schema,api,typed request/response contract; assess only on API-channel condition,pilot harness only; not real browser/API behavior
+DOC-04,docs_synth,field_rename,api,API identifier-field compatibility; assess only on API-channel condition,pilot harness only; not real browser/API behavior
+DOC-04,docs_synth,authentication_flow,ui and api,authentication/session gate is transport-independent,pilot harness only; not real browser/API behavior
+DOC-04,docs_synth,validation_rule,not applicable,this task does not submit the customer status field governed by the implemented validation rule,pilot harness only; not real browser/API behavior
+DOC-04,docs_synth,transient_service_failure,ui and api,bounded backend availability fault; retry budget is transport-independent,pilot harness only; not real browser/API behavior
+DOC-04,docs_synth,rate_limit,api,synthetic API request quota; assess only on API-channel condition,pilot harness only; not real browser/API behavior
+INV-01,inventory_synth,dom_structure,ui,changes test the UI locator contract; assess only on UI-channel condition,pilot harness only; not real browser/API behavior
+INV-01,inventory_synth,css_selector,ui,changes test the UI locator contract; assess only on UI-channel condition,pilot harness only; not real browser/API behavior
+INV-01,inventory_synth,api_schema,api,typed request/response contract; assess only on API-channel condition,pilot harness only; not real browser/API behavior
+INV-01,inventory_synth,field_rename,api,API identifier-field compatibility; assess only on API-channel condition,pilot harness only; not real browser/API behavior
+INV-01,inventory_synth,authentication_flow,ui and api,authentication/session gate is transport-independent,pilot harness only; not real browser/API behavior
+INV-01,inventory_synth,validation_rule,not applicable,this task does not submit the customer status field governed by the implemented validation rule,pilot harness only; not real browser/API behavior
+INV-01,inventory_synth,transient_service_failure,ui and api,bounded backend availability fault; retry budget is transport-independent,pilot harness only; not real browser/API behavior
+INV-01,inventory_synth,rate_limit,api,synthetic API request quota; assess only on API-channel condition,pilot harness only; not real browser/API behavior
+INV-02,inventory_synth,dom_structure,ui,changes test the UI locator contract; assess only on UI-channel condition,pilot harness only; not real browser/API behavior
+INV-02,inventory_synth,css_selector,ui,changes test the UI locator contract; assess only on UI-channel condition,pilot harness only; not real browser/API behavior
+INV-02,inventory_synth,api_schema,api,typed request/response contract; assess only on API-channel condition,pilot harness only; not real browser/API behavior
+INV-02,inventory_synth,field_rename,api,API identifier-field compatibility; assess only on API-channel condition,pilot harness only; not real browser/API behavior
+INV-02,inventory_synth,authentication_flow,ui and api,authentication/session gate is transport-independent,pilot harness only; not real browser/API behavior
+INV-02,inventory_synth,validation_rule,not applicable,this task does not submit the customer status field governed by the implemented validation rule,pilot harness only; not real browser/API behavior
+INV-02,inventory_synth,transient_service_failure,ui and api,bounded backend availability fault; retry budget is transport-independent,pilot harness only; not real browser/API behavior
+INV-02,inventory_synth,rate_limit,api,synthetic API request quota; assess only on API-channel condition,pilot harness only; not real browser/API behavior
+INV-03,inventory_synth,dom_structure,ui,changes test the UI locator contract; assess only on UI-channel condition,pilot harness only; not real browser/API behavior
+INV-03,inventory_synth,css_selector,ui,changes test the UI locator contract; assess only on UI-channel condition,pilot harness only; not real browser/API behavior
+INV-03,inventory_synth,api_schema,api,typed request/response contract; assess only on API-channel condition,pilot harness only; not real browser/API behavior
+INV-03,inventory_synth,field_rename,api,API identifier-field compatibility; assess only on API-channel condition,pilot harness only; not real browser/API behavior
+INV-03,inventory_synth,authentication_flow,ui and api,authentication/session gate is transport-independent,pilot harness only; not real browser/API behavior
+INV-03,inventory_synth,validation_rule,not applicable,this task does not submit the customer status field governed by the implemented validation rule,pilot harness only; not real browser/API behavior
+INV-03,inventory_synth,transient_service_failure,ui and api,bounded backend availability fault; retry budget is transport-independent,pilot harness only; not real browser/API behavior
+INV-03,inventory_synth,rate_limit,api,synthetic API request quota; assess only on API-channel condition,pilot harness only; not real browser/API behavior
+INV-04,inventory_synth,dom_structure,not applicable,API-only operation has no visual locator dependency,pilot harness only; not real browser/API behavior
+INV-04,inventory_synth,css_selector,not applicable,API-only operation has no visual locator dependency,pilot harness only; not real browser/API behavior
+INV-04,inventory_synth,api_schema,api,typed request/response contract; assess only on API-channel condition,pilot harness only; not real browser/API behavior
+INV-04,inventory_synth,field_rename,api,API identifier-field compatibility; assess only on API-channel condition,pilot harness only; not real browser/API behavior
+INV-04,inventory_synth,authentication_flow,api,authentication/session gate is transport-independent,pilot harness only; not real browser/API behavior
+INV-04,inventory_synth,validation_rule,not applicable,this task does not submit the customer status field governed by the implemented validation rule,pilot harness only; not real browser/API behavior
+INV-04,inventory_synth,transient_service_failure,api,bounded backend availability fault; retry budget is transport-independent,pilot harness only; not real browser/API behavior
+INV-04,inventory_synth,rate_limit,api,synthetic API request quota; assess only on API-channel condition,pilot harness only; not real browser/API behavior

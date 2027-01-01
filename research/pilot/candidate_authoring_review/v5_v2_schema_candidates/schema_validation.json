@@ -1,0 +1,109 @@
+{
+  "audit": "custodian v2 schema validation",
+  "v2_candidates": 12,
+  "accepted_v2": 12,
+  "stale_v1_rejected": 12,
+  "workflow_invocations": 0,
+  "task_specs_oracle_read": false,
+  "errors": [],
+  "runtime_sha256": "7281cb8f3a03487f618e9ec3de29676cfc009fc5da904551370ad0d80f862d6c",
+  "candidate_manifest_sha256": "7f2991baefb2caeee44cbae0cf110ea3f3fa479d1a2161a296969f700d82b088",
+  "candidate_checks": [
+    {
+      "task": "CRM-01.json",
+      "workflow": "CRM-01",
+      "v2_candidate": "accepted",
+      "v1_candidate_after_breaking_rename": "rejected",
+      "workflow_invoked": false,
+      "application_state_unchanged_by_validation": true
+    },
+    {
+      "task": "CRM-02.json",
+      "workflow": "CRM-02",
+      "v2_candidate": "accepted",
+      "v1_candidate_after_breaking_rename": "rejected",
+      "workflow_invoked": false,
+      "application_state_unchanged_by_validation": true
+    },
+    {
+      "task": "CRM-03.json",
+      "workflow": "CRM-03",
+      "v2_candidate": "accepted",
+      "v1_candidate_after_breaking_rename": "rejected",
+      "workflow_invoked": false,
+      "application_state_unchanged_by_validation": true
+    },
+    {
+      "task": "CRM-04.json",
+      "workflow": "CRM-04",
+      "v2_candidate": "accepted",
+      "v1_candidate_after_breaking_rename": "rejected",
+      "workflow_invoked": false,
+      "application_state_unchanged_by_validation": true
+    },
+    {
+      "task": "DOC-01.json",
+      "workflow": "DOC-01",
+      "v2_candidate": "accepted",
+      "v1_candidate_after_breaking_rename": "rejected",
+      "workflow_invoked": false,
+      "application_state_unchanged_by_validation": true
+    },
+    {
+      "task": "DOC-02.json",
+      "workflow": "DOC-02",
+      "v2_candidate": "accepted",
+      "v1_candidate_after_breaking_rename": "rejected",
+      "workflow_invoked": false,
+      "application_state_unchanged_by_validation": true
+    },
+    {
+      "task": "DOC-03.json",
+      "workflow": "DOC-03",
+      "v2_candidate": "accepted",
+      "v1_candidate_after_breaking_rename": "rejected",
+      "workflow_invoked": false,
+      "application_state_unchanged_by_validation": true
+    },
+    {
+      "task": "DOC-04.json",
+      "workflow": "DOC-04",
+      "v2_candidate": "accepted",
+      "v1_candidate_after_breaking_rename": "rejected",
+      "workflow_invoked": false,
+      "application_state_unchanged_by_validation": true
+    },
+    {
+      "task": "INV-01.json",
+      "workflow": "INV-01",
+      "v2_candidate": "accepted",
+      "v1_candidate_after_breaking_rename": "rejected",
+      "workflow_invoked": false,
+      "application_state_unchanged_by_validation": true
+    },
+    {
+      "task": "INV-02.json",
+      "workflow": "INV-02",
+      "v2_candidate": "accepted",
+      "v1_candidate_after_breaking_rename": "rejected",
+      "workflow_invoked": false,
+      "application_state_unchanged_by_validation": true
+    },
+    {
+      "task": "INV-03.json",
+      "workflow": "INV-03",
+      "v2_candidate": "accepted",
+      "v1_candidate_after_breaking_rename": "rejected",
+      "workflow_invoked": false,
+      "application_state_unchanged_by_validation": true
+    },
+    {
+      "task": "INV-04.json",
+      "workflow": "INV-04",
+      "v2_candidate": "accepted",
+      "v1_candidate_after_breaking_rename": "rejected",
+      "workflow_invoked": false,
+      "application_state_unchanged_by_validation": true
+    }
+  ]
+}

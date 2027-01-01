@@ -1,0 +1,1 @@
+Used Odoo JSON-RPC with environment credentials. In this database, stocked products are `product.template.is_storable = true`; summed `stock.quant.quantity` for those products where `location_id.usage = internal`. Last result: 1844.

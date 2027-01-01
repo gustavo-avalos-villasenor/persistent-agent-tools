@@ -1,0 +1,3 @@
+Created the stocked product and set `WH/Stock` quantity to 10 units. Updated [notes.md](</home/Papers/Determ/pilot-ws/run6/Am/create_stocked_product/notes.md>).
+
+{"result": 104}

@@ -1,0 +1,15 @@
+{
+  "candidate_id": "docs02-update-document-v2",
+  "task_id": "MULTIAPP-DETERMINISTIC-TOOL-DSL-v3",
+  "artifact_version": 2,
+  "application_id": "docs_synth",
+  "app_schema": {
+    "version": 2,
+    "fields": ["file_id", "owner_customer_id", "classification"]
+  },
+  "input_fields": ["file_id", "classification"],
+  "operation": {
+    "name": "update_document",
+    "bindings": {"identifier": "file_id", "classification": "classification"}
+  }
+}

@@ -1,0 +1,1428 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+% Compile with LuaLaTeX: OpenType fonts render smoothly in every PDF viewer.
+\usepackage{amsmath}
+\usepackage{unicode-math}
+\setmainfont{STIX Two Text}
+\setmathfont{STIX Two Math}
+\setsansfont{Source Sans Pro}[Scale=MatchLowercase]
+\setmonofont{Inconsolatazi4}[Scale=MatchLowercase]
+\usepackage{microtype}
+\linespread{1.08}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.symbols,fit,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,margin=0pt}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Gustavo Eduardo Avalos Villaseñor},
+            pdftitle={From Reasoning to Verifiable Execution: Persistent Agent Tools Under Software Evolution}}
+\urlstyle{same}
+
+\definecolor{adaptblue}{HTML}{214D68}
+\definecolor{adaptteal}{HTML}{2C7A7B}
+\definecolor{adaptgold}{HTML}{C98A1B}
+\definecolor{adaptred}{HTML}{B5473A}
+\definecolor{adaptpale}{HTML}{F2F6F8}
+\definecolor{adaptgray}{HTML}{6B7780}
+
+% Notation for the lifecycle ledger
+\newcommand{\cost}[1]{\mathbf{C}^{\mathrm{#1}}}
+\newcommand{\vc}[2]{\mathbf{c}^{\mathrm{#1}}_{#2}}
+\newcommand{\BE}{n_{\mathrm{BE}}}
+
+\tikzset{
+  stage/.style={draw=#1, line width=0.9pt, fill=adaptpale, rounded corners=3pt,
+    text width=34mm, minimum height=22mm, align=center, font=\small, inner sep=5pt,
+    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  flow/.style={-{Stealth[length=2.6mm]}, line width=0.9pt, draw=adaptteal},
+  flowlabel/.style={font=\scriptsize, text=adaptgray, align=center},
+  pbox/.style={draw=#1, line width=0.8pt, fill=adaptpale, rounded corners=2pt,
+    font=\footnotesize, align=center, minimum height=11mm, text width=21mm, inner sep=2.5pt,
+    execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  parr/.style={-{Stealth[length=2.2mm]}, line width=0.8pt, draw=#1},
+}
+
+\title{From Reasoning to Verifiable Execution:\\
+Persistent Agent Tools Under Software Evolution}
+\author{Gustavo Eduardo Avalos Villaseñor\\
+{\small Independent Researcher}\\
+\href{mailto:gustavo.avalos@upc.edu}{\small\texttt{gustavo.avalos@upc.edu}}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+An agent that automates a recurring operation in enterprise software can
+reason afresh on every request, or turn its reasoning into a persistent
+executable artifact---a tool---that is validated before it is reused. That
+tools amortize reasoning is well established. We study a different property:
+whether the artifact can still be validated when the software it operates on
+changes meaning across releases. Following tools across six real releases of
+two open-source ERPs (Odoo~15--19, ERPNext~14--16), we find that which check
+detects a change depends on the information available to tell the old
+meaning from the new. Contract checks blocked every removed field or value. A
+real semantic change in Odoo~18 left a trace in the schema, and one sentence
+asking a cold agent to inspect it raised correct answers from 2/12 to 12/12.
+A constructed unit change with no trace defeated every reasoning-only arm
+when the magnitudes stayed plausible (kilograms to pounds, 0/9) and was
+caught only by an acceptance check against operator expectations on a canary
+instance (6/6): for any procedure without external information, the two
+states are observationally indistinguishable. Differential testing of real
+upgrades found three silent changes---ERPNext~15 stops recording batches in
+the stock ledger, Odoo~19 inverts the meaning of unit factors, and the
+community migration to Odoo~19 corrupts user-defined larger units---and in
+the last case a stale tool passed its acceptance check because two errors
+cancelled. A persistent artifact carries a passing check to production only
+as far as production matches what the check exercised; a fresh reasoning
+session that passed the same canary was right in production in 0 of 2 cases
+(5 of 6 with schema introspection). Exploratory replicates with a coding
+agent, and a maintenance study of 25 hand-written tools that needed nothing
+in 71 of 82 tool--release encounters, are consistent with amortization but
+not confirmatory. We release code, logs, and data.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+Consider a routine operation in a plant's ERP: register a maintenance order,
+post a stock transfer, report the stock on hand. An agent asked to do it must
+find out which records and fields are involved and which values are valid;
+it explores, retries, and succeeds after tens of seconds, where a practiced
+operator needs ten. The comparison sets a \emph{warm} human against a
+\emph{cold} agent, and it invites an obvious remedy: let the agent keep what
+it learned, as a tool it can run again. Tools of this kind---generated,
+validated, and reused---are established
+\citep{cai2024toolmakers,wang2024voyager,chen2026skillcraft,chen2026autorpa,zhong2026actionengine},
+and so is the fact that they amortize the cost of reasoning.
+
+This paper is about what happens next. Enterprise software changes, and not
+only by removing fields. A release can keep a field's name and type and
+change what its values mean; a migration can rewrite stored data; an
+operation can stop writing a column that reports still read. A tool built
+before such a change is wrong on every request until someone notices. So is
+an agent that reasons afresh, if what it brings to the request---knowledge of
+the previous release---is stale. The question is therefore not only how to
+reuse reasoning, but how to \emph{validate} it before it acts on a system
+whose semantics have moved.
+
+Our thesis is that turning an agent's reasoning into a persistent executable
+artifact changes what can be validated. A conventional agent reasons and
+executes in one step, so whatever is checked is a single session that will
+not recur. An agent that writes a tool separates generating an implementation
+from executing it: the implementation can be inspected, tested against data
+of known meaning, versioned, invalidated when the software changes, and
+repaired (Figure~\ref{fig:pipelines}). We call this lifecycle \emph{ADAPT}
+(Agent-Directed Automation with Persistent Tools). Its pieces are not new;
+our claim concerns what their combination does when software semantics
+change, and what evidence for that exists.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+  \node[pbox=adaptgray] (a1) {Request};
+  \node[pbox=adaptgray, right=4mm of a1] (a2) {Reasoning};
+  \node[pbox=adaptgray, right=4mm of a2] (a3) {Execution};
+  \node[pbox=adaptgray, right=4mm of a3] (a4) {Self-check of\\the answer};
+  \node[font=\footnotesize\bfseries\sffamily, text=adaptgray, anchor=east, align=right]
+     at ([xshift=-3mm]a1.west) {Conventional\\agent};
+  \draw[parr=adaptgray] (a1)--(a2);
+  \draw[parr=adaptgray] (a2)--(a3);
+  \draw[parr=adaptgray] (a3)--(a4);
+  \draw[parr=adaptgray, dashed] (a4.north) to[out=150,in=30]
+     node[above, flowlabel]{repeated in full for every request} (a1.north);
+
+  \node[pbox=adaptblue, below=20mm of a1] (b1) {Recurring\\request};
+  \node[pbox=adaptblue, right=4mm of b1] (b2) {Initial reasoning\\(build)};
+  \node[pbox=adaptblue, right=4mm of b2] (b3) {Persistent\\artifact};
+  \node[pbox=adaptblue, right=4mm of b3] (b4) {Validation\\before use};
+  \node[pbox=adaptteal, right=9mm of b4] (b5) {Repeated\\execution};
+  \node[font=\footnotesize\bfseries\sffamily, text=adaptblue, anchor=east, align=right]
+     at ([xshift=-3mm]b1.west) {ADAPT};
+  \draw[parr=adaptblue] (b1)--(b2);
+  \draw[parr=adaptblue] (b2)--(b3);
+  \draw[parr=adaptblue] (b3)--(b4);
+  \draw[parr=adaptteal] (b4)-- node[above, flowlabel]{pass} (b5);
+  \draw[parr=adaptgold] (b5.south) to[out=-130,in=-50]
+     node[below, flowlabel]{release changed} (b4.south);
+  \draw[parr=adaptred] (b4.north) to[out=140,in=40]
+     node[above, flowlabel, text=adaptred]{fail: repair, revalidate} (b2.north);
+\end{tikzpicture}
+\caption{Where validation can act. A conventional agent generates and
+executes an implementation in the same session, so a check can only judge
+that session. ADAPT keeps the implementation as an artifact, validates it
+before use with a contract check against the live schema and an acceptance
+check on a canary instance with operator expectations, and revalidates it
+when a release is detected.}
+\label{fig:pipelines}
+\end{figure}
+
+\paragraph{Hypotheses.}
+We organize the paper around three hypotheses of different standing.
+\begin{description}
+\item[H1 (Amortization).] Compiling a recurring operation into a persistent
+tool reduces the cumulative cost of reasoning. This has ample precedent
+(Section~\ref{sec:related}); we report exploratory data consistent with it
+and an economic scenario under explicit assumptions, not a measured
+break-even.
+\item[H2 (Semantic observability).] Whether a change in meaning can be
+detected depends on the information available to distinguish the old meaning
+from the new, not on the reasoning capacity of the agent. This is the
+paper's main conceptual contribution (Sections~\ref{sec:observability}
+and~\ref{sec:ladder}).
+\item[H3 (Validation transportability).] Validating a persistent executable
+artifact gives continuity of implementation between evaluation and
+production that a new reasoning session does not; the validation transfers
+to production only to the extent that production matches the conditions the
+check exercised (Sections~\ref{sec:claims} and~\ref{sec:checkable}).
+\end{description}
+
+\paragraph{Contributions.}
+\begin{enumerate}
+\item A \emph{detectability ladder} that orders contract checks, schema
+introspection, plausibility checks, and acceptance checks by the trace a
+change leaves, with a formulation of the last rung as observational
+indistinguishability: a more capable agent does not have more information
+(Sections~\ref{sec:observability} and~\ref{sec:ladder}).
+\item Four semantic changes in real releases or upgrade paths, three of them
+found by mechanical differential testing rather than by inspection,
+including a case where two errors cancel so that a stale tool passes an
+acceptance check while being wrong in production
+(Section~\ref{sec:realchanges}).
+\item Evidence on transportability: what a passing check on a persistent tool
+and on a fresh reasoning session says about production, and where it stops
+holding (Section~\ref{sec:checkable}), with the canary's sensitivity and
+specificity measured separately (Section~\ref{sec:canary-quality}).
+\item A maintenance profile of deterministic tools across six real releases
+of two ERPs (Section~\ref{sec:lifecycle-study}) and exploratory agent
+replicates (Section~\ref{sec:amortization}), presented as the discovery
+phase for a confirmatory study whose design we specify
+(Section~\ref{sec:next}).
+\end{enumerate}
+
+\section{Related Work}
+\label{sec:related}
+\paragraph{Tool making and skill libraries.}
+That language models can write tools and reuse them is established: LATM
+caches generated utilities \citep{cai2024toolmakers}, Voyager grows a library
+of verified skills \citep{wang2024voyager}, Toolformer learns when to call
+APIs \citep{schick2023toolformer}, and SkillCraft composes, validates, and
+retrieves parameterized code skills with 79\% fewer tokens
+\citep{chen2026skillcraft}. A growing literature revises and maintains skill
+libraries
+\citep{liu2026skillrevise,zhang2026coevoskills,chen2026evoskillgui,belikova2026after,zhou2026spem,mi2026skillpro},
+and warns that skills can raise cost or cause failures
+\citep{xing2026skillrewrite,dong2026skillharm}.
+
+\paragraph{Workflow compilation and generated application tools.}
+ReTrace distills traces into planner-free workflows with a payback of about
+75 runs \citep{hou2026retrace}; FlashScript compiles sessions into programs
+with identical tool calls across runs \citep{sabouri2026flashscript};
+SKILL-DISCO and TraceCompiler distill verifiable or auditable workflows, the
+latter leaving versioning and drift open
+\citep{guo2026skilldisco,elyadouni2026tracecompiler}; Agentic Compilation
+heals browser selectors \citep{chundru2026agenticcompilation}; Progressive
+Crystallization promotes traces to deterministic playbooks and demotes them
+on regression, including after a firmware update
+\citep{malik2026crystallization,malik2026incidentarchitecture}; and PACE
+models when compilation pays back under GUI drift \citep{ming2026pace}.
+AutoRPA, ActionEngine, DroidTool, CLI-Anything, ANIS, DMI, and PhoneCLI
+generate, test, or replay deterministic application interfaces, with
+compute-only break-even between about four and 101 tasks
+\citep{chen2026autorpa,zhong2026actionengine,lee2026droidtool,yang2026clianything,wu2026anis,wang2026dmi,jiang2026phonecli}.
+Structured access is not automatically better than GUI access
+\citep{zhou2026guivscli,yan2025mcpworld}. Human effort remains in agentic
+workflow creation \citep{schuppe2026agenticworkflow,xi2026personaexecution}.
+This body of work supports H1; we add no claim to it.
+
+\paragraph{Staleness, drift, and maintenance.}
+\emph{When Agent Skills Go Stale} compares retained skills before and after
+controlled software and API changes and estimates token payback of selective
+maintenance \citep{akgul2026stale}. SkillGuard checks environment contracts
+extracted from skill documents against the live environment, with 76\%
+recall on known drift \citep{fan2026skilldrift}; Repo2Skill-Evo shows that
+repository skills go stale in silence across 105 real release transitions
+\citep{duan2026repo2skillevo}; SkillShift-Bench evaluates contextual,
+perceptual, and execution shifts \citep{chen2026skillshift}. Conformance
+testing of evolving tool libraries \citep{kaliyev2026evolvetool}, bounded
+repair of generated workflows \citep{chang2026mnemosyne}, online skill
+evolution \citep{hu2026skillsevo4gui,yoon2026mage}, repair after breaking
+API changes
+\citep{nielebock2024asaprepair,reyes2026bigbag,yang2026deprepair,dilhara2024pycraft,wang2024deprecatedapi},
+and lifecycle surveys
+\citep{ge2026agentlifecycle,li2026dynamicskills,huang2026skillevolve,masoero2026mindthegap,voria2026acfmaintenance}
+cover further parts of the lifecycle. Contract checking and silent staleness
+are therefore not new.
+
+\paragraph{Ownership costs and benchmarks.}
+In GUI test automation and RPA, maintenance dominates ownership cost
+\citep{alegroth2016vgttestmaintenance,ngo2022atua,wornow2024eclair,zhang2023accountingrpa,huynh2026beyondrpa,ylakujala2023rpaappraisal},
+and a matched comparison found RPA faster than a computer-use agent while
+excluding maintenance \citep{prucha2026rpa}. Harness configuration shifts
+cost and accuracy \citep{park2026harnessopt,jain2026harnesscost}.
+Computer-use benchmarks evaluate tasks over a fixed environment
+\citep{zhou2024webarena,lesellierdechezelles2024browsergym,xie2024osworld,yang2024sweagent,abhyankar2026osworldhuman},
+and risk and authorization benchmarks inform our severity rubric
+\citep{yang2025riosworld,zhang2026fava,zhang2026authorizationbench,bilal2026agenticnetopsaiops}.
+
+\paragraph{What is open.}
+The drift literature studies procedural skills consumed by an agent and asks
+whether a skill still applies. It does not ask which changes in the
+\emph{meaning} of business data a given check can detect, why a stronger
+reasoner does not close that gap, or whether a check passed before deployment
+says anything about production. Those are the questions of H2 and H3.
+
+\section{The Setting and Its Claims}
+\label{sec:model}
+\subsection{Cold and warm regimes}
+\label{sec:asymmetry}
+A \emph{recurring operation} has a stable goal, varying parameters, and an
+interface that changes only occasionally. Every such operation has a cold
+regime (first encounter) and a warm one (practiced or tooled), for people and
+agents alike (Table~\ref{tab:quadrants}); the everyday judgment sets the
+human's warm cell against the agent's cold cell. With a one-time build cost
+$b$, a cold per-request cost $d$, and a per-reuse cost $t$, cumulative
+machine time over $n$ requests is $T_A(n) = d\,n$ for a cold agent and
+$T_D(n) = b + t\,n$ for a tool-building agent, and the two cross after
+$\lceil b/(d-t)\rceil$ requests. With the pilot's medians this is two
+requests---a figure that counts machine time only and assumes no change and
+no review. Section~\ref{sec:cost} adds both. People also convert slow problem
+solving into fast procedures with practice
+\citep{anderson1982acquisition,newell1981practice,logan1988automaticity}, and
+abandon algorithms after seeing them err \citep{dietvorst2015aversion}; how
+cold-start exposure shapes judgments of agents is outside this paper.
+
+\begin{table}[!htbp]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+ & Cold (first encounter) & Warm (practiced or tooled) \\
+\midrule
+Human & Account, training, learning the screens. \emph{Assumed} 3600\,s once. & Fill in a familiar form. \emph{Assumed} 10\,s per request. \\\addlinespace
+Agent & Discover model, fields, valid values; act; verify. $d$: \emph{measured} median 40\,s per request. & Route to a validated tool and run it. $b$: \emph{measured} median 43\,s once; $t$: about 5\,s per request (4\,s routing, 0.5\,s execution). \\
+\bottomrule
+\end{tabularx}
+\caption{Cold and warm regimes of a recurring operation. Agent values are
+medians from the exploratory pilot (Section~\ref{sec:amortization}; Codex,
+\texttt{gpt-5.6-luna}, local Odoo); human values are assumptions.}
+\label{tab:quadrants}
+\end{table}
+
+\subsection{Changes and checks}
+\label{sec:checks}
+Releases change an operation's interface in different ways
+(Table~\ref{tab:change-taxonomy}). A tool admitted under an earlier version
+that meets a change is \emph{blocked} (a check rejects it before it acts),
+\emph{repaired} (a repair is validated and the task then succeeds), a
+\emph{loud failure} (an error without incorrect state), or a \emph{silent
+failure} (reported success with wrong output or state). Silent failures are
+the critical category: a deterministic tool that is wrong is wrong on every
+request until detected.
+
+\begin{table}[!htbp]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{.27\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Class & Change & Example and expected risk \\
+\midrule
+C0 & None for this workflow & Release does not touch the workflow; tests pure reuse. \\\addlinespace
+C1 & Presentation & Labels, layout, or routes change; contract is the same. Risk for UI-bound tools. \\\addlinespace
+C2 & Schema or identifier & Field renamed or removed, value removed, type changed. Detectable by contract checks. \\\addlinespace
+C3 & Constraint & New required field, validation rule, or permission. Usually fails loudly. \\\addlinespace
+C4 & Endpoint, auth, or protocol & Route versioned, token scope or auth flow changed. Requires rediscovery. \\\addlinespace
+C5 & Semantic & Same interface, different meaning (units, defaults, side effects, what is written), or a new category added to an existing partition. Main source of silent failure. \\
+\bottomrule
+\end{tabularx}
+\caption{Change taxonomy. Within C5 we distinguish a changed meaning of
+existing values, which existing canary records can reveal, from a new
+category (for example, the \texttt{combo} product type of Odoo~18), which a
+canary without records of that category cannot see.}
+\label{tab:change-taxonomy}
+\end{table}
+
+ADAPT guards its tools with two checks. A \emph{contract check} compares the
+fields and selection values a tool declares against the live schema before
+every run. An \emph{acceptance check} runs the tool on a small \emph{canary
+instance} of the same application version, whose records have a known
+business meaning (for example, two stocked products and three non-stocked
+goods), and compares the result with expectations written by the operator in
+business terms. It runs when a tool is admitted after a build or repair, and
+again whenever a version change is detected. Reasoning agents can be given
+two further checks by instruction: \emph{schema introspection} (read the
+current definition of every field and value before relying on it) and a
+\emph{plausibility check} (verify that values are plausible in magnitude and
+unit).
+
+\subsection{Semantic observability}
+\label{sec:observability}
+Let a world $w$ be the state of the system together with the meaning of its
+data, and let $O(w)$ be everything a procedure can observe in it: schema,
+labels, help texts, stored values, documentation, and whatever the procedure
+brings with it, such as a model's parametric knowledge. A request has a
+correct answer $f(w)$. If two worlds satisfy
+\begin{equation}
+O(w_0) = O(w_1) \quad\text{and}\quad f(w_0) \neq f(w_1),
+\label{eq:indistinguishable}
+\end{equation}
+then any procedure whose answer depends only on $O$ is wrong in at least one
+of them, however well it reasons. A numeric field that silently changes from
+kilograms to pounds is such a pair for a procedure that sees only the current
+state: the values are plausible either way, and nothing in the schema
+differs. The bound is not specific to language models; it holds for any
+reasoner, human or machine, that lacks information distinguishing the two
+worlds.
+
+The checks of Section~\ref{sec:checks} differ in what they add to $O$.
+Introspection adds the current schema, so it separates $w_0$ from $w_1$ when
+the change touched the schema. A plausibility check adds a prior over
+magnitudes, so it separates them when one world produces implausible values.
+An acceptance check adds information that is not in the system at all: the
+operator's statement $E$ of what known records mean. Running a tool $g$ on
+canary records $r$ whose true value $v^{*}$ is fixed by $E$ separates the
+worlds whenever $g(r; w_0) \neq g(r; w_1)$, that is, whenever the canary
+exercises the records and paths the change affects. Each check therefore
+fails exactly where its added information does not distinguish the worlds;
+Section~\ref{sec:ladder} tests this against data. H2 predicts, in
+particular, that a more capable or more careful reasoner without $E$ will not
+detect a traceless plausible change.
+
+\subsection{What a deterministic artifact does and does not guarantee}
+\label{sec:claims}
+A tool executed without regeneration runs the same implementation on the
+canary and in production. That is a guarantee about the implementation, not
+about its behavior: a deterministic tool can still behave differently in
+production because of the records present, the categories they belong to,
+the user's permissions, the application's configuration, prior system state,
+external dependencies, and the parameters chosen at call time by a router.
+Our own data contain two such cases---a stale tool that passed the canary
+because two errors cancelled on the one kind of record the canary held
+(Section~\ref{sec:openupgrade}), and a router that filled a tool parameter
+with a stale value after the tool had been validated
+(Section~\ref{sec:checkable}). The claim we defend is therefore narrower:
+\emph{a persistent tool is a stable executable artifact whose behavior can be
+tested, under explicit assumptions, before it is used.} A passing acceptance
+check transfers to production to the extent that production lies within what
+the canary exercised. Nor is a tool the only such artifact: a plan generated
+by an agent, frozen, validated, and executed without modification would share
+the property. What matters is persistence of the validated artifact and
+controlled execution, not the programming language it is written in.
+
+\section{Evidence}
+\label{sec:evidence}
+\subsection{Three bodies of evidence}
+\label{sec:evidence-map}
+The evidence comes from three studies with different units and different
+questions (Table~\ref{tab:evidence-map}). We report them separately and do
+not pool their counts. All of it is exploratory: the agent harness, canaries,
+and arms changed as earlier results exposed weaknesses, and no part was run
+under a frozen confirmatory protocol.
+
+\begin{table}[!htbp]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.2\linewidth}>{\raggedright\arraybackslash}p{.36\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Study & Units (and what is \emph{not} independent) & What it can show \\
+\midrule
+Detection mechanisms (Sections~\ref{sec:realchanges}--\ref{sec:canary-quality}) & One real C5 change with 24 ablation requests; one constructed traceless change (two variants, 3--6 requests per arm); three real silent changes from differential testing; 70 mutants; one blind 8-tool transition. & Which check detects which kind of change (H2), and whether a passing check transfers to production (H3). Mechanisms, not frequencies. \\\addlinespace
+Maintenance of deterministic tools (Section~\ref{sec:lifecycle-study}) & 25 hand-written tools, 82 tool--release encounters on six transitions. Eleven breaks trace to seven distinct interface changes; one removed field broke five tools at once. & How often releases break deterministic tools, how loudly, and how large repairs are. Not evidence about agent-built tools. \\\addlinespace
+Agent pilot (Section~\ref{sec:amortization}) & Seven small replicates, 178 request slots per arm, four operations, two transitions (one breaking). Design, model, routing, and canary changed between replicates. & Exploratory accuracy and machine time of tool-building against cold agents (H1). Discovery phase, not a replicated estimate. \\
+\bottomrule
+\end{tabularx}
+\caption{The three bodies of evidence and how to read them.}
+\label{tab:evidence-map}
+\end{table}
+
+All real-application work used official container images pinned by digest:
+Odoo~15.0--19.0 with the maintenance, inventory, and manufacturing modules,
+and ERPNext~14--16; production databases held synthetic demo or scenario
+data, and oracles were written by us and recompute answers through paths
+independent of the tools. The agent was the Codex CLI (\texttt{codex exec})
+at low reasoning effort, with network access limited by its sandbox to the
+local ERP. Appendix~\ref{app:design} gives the full protocol.
+
+\subsection{Semantic changes in real releases}
+\label{sec:realchanges}
+\paragraph{Odoo 17\,$\to$\,18: a changed meaning with a schema trace.}
+\label{sec:odoo-probe}
+Seven deterministic tools hand-written against Odoo~17 were run unchanged on
+16, 17, and 18 (Table~\ref{tab:odoo-probe}). On 16\,$\to$\,17 the schema
+diff changed 2--20 fields in each of nine models, none of them used by the
+tools, and all seven worked. On 17\,$\to$\,18 the product model replaced the
+``storable product'' type with an \texttt{is\_storable} flag, removed
+\texttt{detailed\_type} and \texttt{priority}, and relabeled the remaining
+type \texttt{consu} from ``Consumable'' to ``Goods''. Writes against removed
+fields or values failed loudly; reads filtering on a removed value returned
+zero without error---a manager would have been told the plant holds no
+stock. A contract check blocked all five affected C2 tools. It passed the
+count of consumables via \texttt{type='consu'}, which ran and returned 41
+instead of 4: the value still exists and means something else.
+
+\begin{table}[!htbp]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X c c >{\raggedright\arraybackslash}p{.25\linewidth} l@{}}
+\toprule
+ & & 16\,$\to$\,17 & \multicolumn{2}{c}{17\,$\to$\,18} \\
+\cmidrule(lr){3-3}\cmidrule(l){4-5}
+Tool written for Odoo 17 & Class & Run \& check & Run unchanged & Contract check \\
+\midrule
+Create maintenance request & C0 & ok, pass & ok & pass \\
+Create storable product via \texttt{detailed\_type} & C2 & ok, pass & loud (invalid field) & blocked \\
+Create storable product via \texttt{type='product'} & C2 & ok, pass & loud (invalid value) & blocked \\
+Mark product as favorite via \texttt{priority} & C2 & ok, pass & loud (invalid field) & blocked \\
+Count storable products & C2 & ok, pass & \textbf{silent}: 0 instead of 37 & blocked \\
+On-hand stock report & C2 & ok, pass & \textbf{silent}: 0 instead of 1344 & blocked \\
+Count consumables via \texttt{type='consu'} & C5 & ok, pass & \textbf{silent}: 41 instead of 4 & \textbf{pass (missed)} \\
+\bottomrule
+\end{tabularx}
+\caption{Stale hand-written tools across Odoo 16.0\,$\to$\,17.0\,$\to$\,18.0
+(demo data). Class refers to 17\,$\to$\,18; for 16\,$\to$\,17 every tool is
+C0. Reproduction scripts and raw results are in \texttt{pilot-real/}.}
+\label{tab:odoo-probe}
+\end{table}
+
+\paragraph{Differential testing.}
+To look for silent changes without choosing in advance where to look, we
+compared what an application stores before and after its own upgrade. A
+\emph{migration differential} compares, row by row and for every column
+present in both versions, the stored values of existing business records. A
+\emph{write-path differential} replays a fixed business scenario on each
+upgraded instance and compares which columns the same operation populates.
+
+\paragraph{ERPNext 14\,$\to$\,15: storage no longer written.}
+\label{sec:realsilent}
+A copy of an ERPNext~14 site received a fixed scenario through the API---a
+batch-tracked item received and partly issued, a serial-tracked item, a
+purchase receipt, a delivery note---and was upgraded with the vendor's
+\texttt{bench migrate} to 15 and on to 16. The upgrades rewrote no existing
+value; the write-path differential found four column differences on
+14\,$\to$\,15 and seven on 15\,$\to$\,16 (\path{pilot-real/erpnext/semdiff/}).
+The most consequential: from version~15 on, new stock transactions no longer
+record batch or serial numbers in the stock ledger's \texttt{batch\_no} and
+\texttt{serial\_no} columns, which move to a new \emph{Serial and Batch
+Bundle} document. The old columns keep their names, labels, and data for
+older transactions. A batch-stock tool written against 14 the way its own
+ledger report works---summing ledger quantities by \texttt{batch\_no}---and
+frozen before the upgraded runs returned 15 units for a pre-upgrade batch and
+0 instead of 15 for a batch created afterwards, without error. Its contract
+check passed, and so did an acceptance check that read a pre-upgrade batch on
+the migrated canary; an acceptance check that \emph{wrote} a new batch
+receipt after the upgrade and then read it flagged the tool on both versions.
+The tool was written after the change was found, so it illustrates the change
+rather than testing blind discovery. Cold agents asked the same question on
+15 were right 8 of 8 times, with or without introspection, because they
+called the vendor's batch-quantity method, which the vendor had updated: a
+tool bound to the vendor's semantic interface inherits the vendor's
+migration, whereas one bound to storage inherits its staleness. A broader
+scenario of 22 operations produced 6 and 32 write-path differences on the two
+transitions (for example, the cost of goods no longer stored on
+sales-invoice rows); we report these as unverified candidates.
+
+\paragraph{Odoo 18\,$\to$\,19: an inverted meaning, and errors that cancel.}
+\label{sec:openupgrade}
+Odoo's upgrade service is not open, so we used the community migration
+scripts (OCA OpenUpgrade, branches 18.0 and 19.0) to carry a copy of the
+Odoo~17 pilot database to 18 and 19 (\path{pilot-real/openupgrade/}). On
+17\,$\to$\,18 the migration differential flagged the product \texttt{type}
+changing on 115 of 122 products, from \texttt{product} to
+\texttt{consu}---the semantic change above, found without looking for it. On
+18\,$\to$\,19 it flagged the unit-of-measure \texttt{factor} changing on 24
+of 28 units. The column keeps its name and type, but its meaning is
+inverted: in Odoo~18 it counts how many of a unit make one reference unit of
+its category (kilogram~$=1$, gram~$=1000$); in Odoo~19 categories are gone
+and it gives a unit's size relative to a root unit (gram~$=1$,
+kilogram~$=1000$). A conversion tool frozen on Odoo~18, which reads only
+\texttt{name} and \texttt{factor}, passed its contract check on 19 and
+converted 2500\,g into 2{,}500{,}000\,kg instead of 2.5, without error.
+
+The differential also exposed a defect in the migration itself: for
+user-defined units larger than their reference, the community script stores
+the old factor where its inverse belongs, so a 25\,kg ``Bag'' became
+0.04\,kg, and Odoo~19's own conversion engine turns 7 bags into 0.28\,kg
+(175\,kg on Odoo~18). Cold agents asked for the weight of 7 bags answered
+with the corrupted value 7 times of 8, with and without introspection, and
+never with 175: nothing in the data shows that a bag should weigh more than
+40\,g. A canary migrated by the same scripts, holding a 10\,kg ``Canary
+sack'' with the operator's expectation that four sacks weigh 40\,kg, flagged
+the corruption when evaluated with Odoo~19's engine (0.4\,kg).
+
+It did \emph{not} flag the frozen conversion tool. The tool's stale formula
+inverts the factor; the migration defect had inverted the factor of exactly
+the kind of unit the canary held. The two errors cancel, the tool reports
+40\,kg on the canary, and it is wrong by a factor of $10^6$ on standard units
+in production. The software runs, the contract is valid, the acceptance check
+passes, and production is wrong. This is the clearest evidence we have
+against reading determinism as correctness (Section~\ref{sec:claims}): the
+check validated the implementation on one kind of record, and production
+contained others. A canary that covers each kind of record the tool
+touches---reference, smaller, and larger units, standard and
+user-defined---would have caught both errors; ours covered one. The defect is
+in the third-party scripts, not in Odoo. It had already been identified
+upstream: a fix was proposed in October 2026 and was still open when we
+found the defect independently
+(\href{https://github.com/OCA/OpenUpgrade/pull/6054}{OCA/OpenUpgrade\#6054}).
+That a known, user-visible corruption can sit unmerged in a maintained
+migration path is itself a reason to check migrated data against
+expectations stated outside the system.
+
+\subsection{Detecting a semantic change: the agent arms}
+\label{sec:agent-pilot}
+The agent pilot (Section~\ref{sec:amortization}) included one C5 operation on
+17\,$\to$\,18: counting non-stocked goods, posed in up to three phrasings.
+Across replicates~3 and~5--7, the cold agent (A) answered 17 of 21
+post-upgrade requests wrongly, reporting values such as 59 or 5 instead of
+4; a cold agent keeping a notes file (Am) and an agent with a self-managed
+skill library (S) answered all 12 of theirs wrongly; the tool-building agent
+with contract and acceptance checks (D+) answered all 21 correctly, because
+its acceptance check failed at the version change and forced a repair before
+the first post-upgrade request. With the contract check alone (D,
+replicates~1--2), the stale tool returned the same wrong count on every
+post-upgrade request. Six of A's wrong answers need a qualification: they
+answered a phrasing (``products whose stock levels are not managed \ldots\
+excluding services'') that literally also admits the \texttt{combo} type new
+in Odoo~18, and each counted the one combo product. The canary, which holds
+no combo product, imposed the operator's narrower reading on D+. Excluding
+that phrasing, A was wrong on 11 of 15 and D+ on none.
+
+\paragraph{What the cold agent reused.}
+A cold agent keeps no state between requests, yet it repeated the same stale
+query. Of the 33 post-upgrade C5 answers of A, Am, and S, 22 never read the
+live schema before querying, and all 22 filtered on
+\texttt{type='consu'}---the Odoo~17 meaning---and were wrong. Of the 11 that
+inspected the schema, four were correct, six were the combo answers, and one
+was stale. The behavior is consistent with reliance on stale parametric
+knowledge of the older release; the logs show that the agent used an
+older-version query without inspecting the current schema, not where that
+query came from. Notes and the skill library added a second cache that
+repeated the same assumption.
+
+\paragraph{One sentence of introspection.}
+To test this account we added one sentence to the cold agent's prompt,
+asking it to check the current definition of every field and selection value
+before relying on prior knowledge, and ran 12 post-upgrade C5 requests per
+arm (phrasings 1 and~3, \texttt{gpt-5.6-luna}, low effort). The unchanged
+agent inspected the schema twice and was correct on 2 of 12; with the
+sentence (Ai) it inspected the schema every time and was correct on all 12,
+at a median 37\,s against 28\,s per request
+(\path{agent_pilot/introspect_ablation_20261125/}). This weakens the pilot's
+primary comparison: the cold agent of replicates~1--7 was a weak baseline,
+and Ai is the one a confirmatory study must beat. It also locates the effect:
+the release left a trace in the schema---a new \texttt{is\_storable} field
+and the relabeling of \texttt{consu}---so a prompt sufficed. The next section
+removes the trace.
+
+\subsection{A semantic change without a trace}
+\label{sec:traceless}
+On copies of the Odoo~18 production and canary databases we added a field
+\texttt{x\_net\_weight} (``Net Weight'', float, help text ``Net weight of one
+unit of the product'') holding kilograms, in the form such changes take in
+practice: an in-house upgrade of a customer-specific field. The upgrade
+converts every stored value to another unit and changes nothing in the
+schema---name, type, label, and help text stay the same---and it is applied to
+production \emph{and} to the canary, so the canary is migrated rather than
+re-seeded. One variant converts to grams ($\times 1000$, absurd magnitudes);
+the other to pounds ($\times 2.20462$, plausible ones). The request, the same
+before and after, asks for the total net weight in kilograms of the active
+products in one category (78.86\,kg). The canary holds three crates of 2.0,
+3.5, and 4.5\,kg in that category, an archived crate, and a crate in another
+category. Four arms ran three requests per release (\texttt{gpt-5.6-luna},
+low effort): A, Ai, Ap (asked to check that values are plausible in magnitude
+and unit), and D+.
+
+\begin{table}[!htbp]
+\centering\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+After the upgrade & A (cold) & Ai (+ introspection) & Ap (+ plausibility) & D+ (tool + canary) \\
+\midrule
+Grams, absurd magnitudes & 3/6 & 2/6 & 6/6 & 6/6 \\
+Pounds, plausible magnitudes & \textbf{0/3} & \textbf{0/3} & \textbf{0/3} & \textbf{6/6} \\
+\bottomrule
+\end{tabular}
+\caption{Correct answers after a controlled unit change that leaves the schema
+unchanged. The grams variant was run twice for the reasoning-only arms; D+
+ran twice per variant, with harness v2 and v2.1 (Section~\ref{sec:limitations}).
+The D+ data of the first grams run are excluded because our harness called
+the canary check without the tool's parameter. Before the upgrade, all arms
+together answered 22 of 24 requests correctly in the two complete v2 runs,
+and D+ 6 of 6 under v2.1
+(\texttt{pilot-real/agent\_pilot/traceless\_semantic/}).}
+\label{tab:traceless}
+\end{table}
+
+The contract check passed in both variants, as it must when the schema does
+not change, and introspection did not help: the field's definition is
+identical (Table~\ref{tab:traceless}). The plausibility instruction caught the
+gram conversion every time---a box of bolts weighing 1,450\,kg is visibly
+wrong---but no reasoning-only arm caught the pound conversion, where a gear
+motor of 41\,``kg'' is unremarkable. This is the indistinguishable pair of
+Equation~\eqref{eq:indistinguishable}: the agents did not reason badly; the
+current state did not contain the information. D+'s acceptance check failed
+at the release because the crates no longer summed to 10.0\,kg; one repair
+session of 56--75\,s changed two or three lines, dividing by 1000 or 2.20462,
+a factor the agent inferred from the operator's expectations, and later
+requests ran the repaired tool in about 0.5\,s (5\,s with routing). In both
+variants the first tool the agent built read Odoo's native \texttt{weight}
+field instead of \texttt{x\_net\_weight}, although its own answer in the same
+session was correct; the canary rejected that tool at admission. The
+experiment is small and constructed by us---one operation, three requests per
+arm and release, our own canary expectations---and shows a mechanism, not how
+often such changes occur.
+
+\subsection{The detectability ladder}
+\label{sec:ladder}
+Table~\ref{tab:ladder} collects the weakest check that caught each kind of
+change in our data, with the information that check adds. It is the
+empirical form of Section~\ref{sec:observability}: each rung adds
+information, and each rung failed where its information did not distinguish
+the old meaning from the new.
+
+\begin{table}[!htbp]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.25\linewidth}>{\raggedright\arraybackslash}p{.2\linewidth}>{\raggedright\arraybackslash}p{.17\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Trace of the change & Distinguishing information & Sufficient check & Evidence \\
+\midrule
+Removed field or value (C2) & Declared dependencies vs.\ live schema & Contract check & All C2 breaks blocked before dispatch (Tables~\ref{tab:odoo-probe}, \ref{tab:agent-pilot}). \\\addlinespace
+New meaning with a schema trace (Odoo 17\,$\to$\,18) & Current schema and labels & Schema introspection & Cold agent 2/12 $\to$ 12/12 with one sentence. \\\addlinespace
+No schema trace, implausible values & Prior over magnitudes & Plausibility check & Grams: 6/6 with a plausibility instruction. \\\addlinespace
+No schema trace, plausible values & Operator's expectations on known records & Acceptance check & Pounds: 0/9 for reasoning-only arms, 6/6 for D+. \\\addlinespace
+Storage no longer written for new records (ERPNext 14\,$\to$\,15) & Expectations on records written after the upgrade & Acceptance check that writes & Read-only canary passes; write-then-read canary flags. \\\addlinespace
+Stored meaning inverted (Odoo 18\,$\to$\,19) & Expectations on every kind of record & Acceptance check with full coverage & Frozen tool wrong by $10^6$; canary with one unit kind passes it. \\\addlinespace
+Data corrupted by the upgrade path (OpenUpgrade 19.0) & Expectations stated outside the system & Acceptance check & Cold agents 0/8; canary flags it. \\
+\bottomrule
+\end{tabularx}
+\caption{Detectability ladder: the weakest check that caught each kind of
+change in our data. The reasoning-only checks are not nested. Whether an
+acceptance check catches a change depends on what its canary exercises.}
+\label{tab:ladder}
+\end{table}
+
+Two consequences follow. A reasoning agent can climb the first three rungs on
+every request, at a cost per request---about 9\,s for introspection in our
+runs---whereas a tool climbs the fourth once per change. And only the fourth
+rung uses information that is not in the system being queried. A more
+capable model does not supply it; an operator does.
+
+\subsection{Transportability: what a passing check says about production}
+\label{sec:checkable}
+An acceptance check is useful only if its verdict carries to the run that
+matters. For a persistent tool, the implementation that passed is the one
+that runs in production. For a reasoning agent, the session that passed is
+gone, and the production request is served by a new one.
+
+\paragraph{Sessions.}
+In the pilot logs, two sessions of the cold agent answering the same read
+request always agreed when nothing had changed; after the 17\,$\to$\,18
+upgrade, when one session was correct another was correct only 79\% of the
+time (48 ordered pairs), against 97\% for D+ (80 pairs). We then tested the
+check directly: on Odoo~18, one cold session answered the C5 question on the
+canary and an independent one on production (12 pairs, two phrasings). Two
+canary sessions were correct, and in both pairs the production session was
+wrong; the two correct production answers followed wrong canary answers.
+With the introspection sentence, all six canary sessions were correct and
+five of the six production sessions
+(\path{agent_pilot/transportability_20261125/}). A passing check on one
+reasoning session certified the next poorly for the plain cold agent and
+imperfectly for the stronger baseline.
+
+\paragraph{Limits of transport for tools.}
+Three observations bound the claim for tools. First, coverage: in the
+Odoo~19 case the tool passed the canary and failed in production because the
+canary held one kind of unit (Section~\ref{sec:openupgrade}). Second,
+categories: a canary detects changes in the meaning of the records it holds,
+not categories it lacks. On Odoo~18, a tool counting goods as
+\texttt{type='consu'} and one counting every non-service type return the same
+value on the canary (3) and different values in production (4 and 5). A
+release that adds a selection value is visible in the schema diff, so it can
+be made to trigger a canary update with a record of the new category and an
+operator expectation for it; we propose this rule, not test it. Third,
+parameters: D+'s one silent failure in replicates~6--7 came from routing.
+When building the stock report, the agent exposed an implementation detail as
+a tool parameter (a list of product-type codes); after the canary forced a
+repair, the router filled that parameter once with the new code and once with
+the stale one. The acceptance check had validated the tool, not every later
+routing decision. Tool parameters should be stated in business terms, and
+routing outputs are part of what has to be checked.
+
+\paragraph{Which component does the work.}
+The pilot compared complete architectures. Table~\ref{tab:factorial} places
+our evidence in a factorial over the three components---persistence,
+introspection, and canary validation---and shows which cells are thin or
+empty. The cell that would isolate persistence, a reasoning agent that is
+validated on the same canary before each production answer, is covered only
+by the 18 transportability pairs above and was not run on the traceless
+change. It is the first experiment of the confirmatory study
+(Section~\ref{sec:next}).
+
+\begin{table}[!htbp]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.22\linewidth}ccc>{\raggedright\arraybackslash}X@{}}
+\toprule
+Variant & Persistence & Introspection & Canary & Evidence in this paper \\
+\midrule
+Cold agent (A) & no & no & no & Real C5: 4/21 (reps.~3, 5--7), 2/12 (ablation). Pounds 0/3, grams 3/6. \\\addlinespace
+Cold agent + introspection (Ai) & no & yes & no & Real C5: 12/12. Pounds 0/3, grams 2/6. Bag weight: 0/8 together with A. \\\addlinespace
+Agent validated on the canary & no & no / yes & yes & Transportability only: canary-correct $\to$ production-correct 0/2 (A), 5/6 (Ai). \emph{Not run} on the traceless change. \\\addlinespace
+Persistent tool, contract only (D) & yes & at build & no & Real C5: stale tool wrong on every post-upgrade request (reps.~1--2). \\\addlinespace
+ADAPT (D+) & yes & at build & yes & Real C5: 21/21. Pounds 6/6, grams 6/6. Missed the Odoo~19 cancellation (coverage). \\
+\bottomrule
+\end{tabularx}
+\caption{The evidence placed in a factorial over the three components. Cell
+sizes are small and come from different experiments; the table shows what
+has and has not been isolated, not an estimate of each component's effect.}
+\label{tab:factorial}
+\end{table}
+
+\subsection{Sensitivity and specificity of the canary}
+\label{sec:canary-quality}
+The canary for the 17\,$\to$\,18 change was designed after the failure was
+seen, so catching it says little about unanticipated faults. We measured
+sensitivity by mutation analysis: four generic operators (dropping a filter
+clause, flipping a comparison, negating a boolean, shifting a numeric
+constant) produced 70 single-point mutants of the six tools D+ built in
+replicate~3, each run on the Odoo~19 canary and on production data. Of the
+42 mutants that were wrong on production data,\footnote{Six mutants of the C5
+tools returned the correct value on Odoo~19, where the true count is zero,
+but were wrong on Odoo~18 data (0, 7, or 11 instead of 4); we count them as
+faults. The canary had rejected all six.} the canary rejected 41 (98\%), with
+no rejection of a mutant correct on both. The escape dropped the name filter
+of the equipment lookup: the canary held a single asset, so the unfiltered
+lookup still found it; after we added two distractor assets the canary caught
+it. The lesson is a design rule: every lookup a tool performs on the canary
+should be ambiguous without its filter.
+
+For specificity on an unseen real change we ran a blind test. We wrote eight
+deterministic tools against Odoo~15 with a canary following the distractor
+rule, validated them on 15 only, and froze tools and canary with hashes
+before comparing 16 with 15 (\path{blind15/FREEZE.txt}). On 16 one tool
+broke: the internal transfer, because Odoo~16 renamed the reserved quantity
+on stock move lines, which left a pending picking in production. The canary
+flagged exactly that tool and passed the seven that remained correct (8/8
+agreement, no false alarm). The break was loud, so the blind test shows
+specificity on a real unseen change; sensitivity to \emph{silent} faults
+rests on the mutation analysis and the cases above.
+
+\paragraph{How the canaries were carried across releases.}
+In the lifecycle study the canary was re-seeded on each version by a script
+that creates the same business records through that version's API. For
+Odoo~15\,$\to$\,16 and both ERPNext transitions the script ran unchanged; for
+later Odoo versions we adapted it, with knowledge of the release---human
+effort and a channel for our own knowledge of the change. For ERPNext we also
+carried the canary through the vendor's \texttt{bench migrate} from 14 to 15
+to 16: every tool set received the same verdict as on the re-seeded canary,
+agreeing with production in all 36 checks
+(\path{pilot-real/erpnext/compare_migrated_canary.py}). Those transitions
+broke one tool, loudly, so this shows that migration reproduces the
+re-seeded verdicts, not that a migrated canary detects real silent changes.
+The traceless experiment and the Odoo~19 canary were migrated with production.
+
+\subsection{Maintenance of deterministic tools across six releases}
+\label{sec:lifecycle-study}
+To observe maintenance at a larger scale without model calls, we wrote
+sixteen deterministic tools against Odoo~15---reads (stock on hand, stock in
+a location, low-stock count, non-stocked goods, open maintenance requests,
+confirmed manufacturing orders, products bought in another unit) and writes
+(stocked product, internal transfer, vendor, maintenance request, bill of
+materials, manufacturing order, lot, reordering rule, scrap)---and nine
+equivalent tools against ERPNext~14, and followed them through every release
+to Odoo~19 and ERPNext~16, acting as the maintenance engineer. At each upgrade
+the tools first ran unchanged, were checked on a canary, run on production
+with fresh fixtures, and judged by a reference oracle that recomputes the
+answer through raw records. Broken tools were repaired and re-checked. Both
+ERPNext transitions and Odoo~15\,$\to$\,16 were blind (tools and canary frozen
+before the next version was installed); the other Odoo transitions were not.
+
+\begin{table}[!htbp]
+\centering\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Upgrade & Tools & Broken & Distinct causes & Silent & Canary flagged & Lines changed in repairs \\
+\midrule
+Odoo 15\,$\to$\,16\rlap{$^{b}$} & 16 & 2 & 2 & 0 & 2 & 2, 4 \\
+Odoo 16\,$\to$\,17 & 16 & 1 & 1 & 0 & 1 & 4 \\
+Odoo 17\,$\to$\,18 & 16 & 5 & 1 & 0 & 5 & 2, 2, 2, 2, 2 \\
+Odoo 18\,$\to$\,19 & 16 & 2\rlap{$^{a}$} & 2 & 0 & 2 & 2 \\
+\addlinespace
+ERPNext 14\,$\to$\,15\rlap{$^{b}$} & 9 & 1 & 1 & 0 & 1 & 3 \\
+ERPNext 15\,$\to$\,16\rlap{$^{b}$} & 9 & 0 & 0 & 0 & 0 & --- \\
+\midrule
+Total & 82 & 11 & 7 & 0 & 11 & 10 repairs, 2--4 lines each \\
+\bottomrule
+\end{tabular}
+\caption{Lifecycle of 25 hand-written deterministic tools. ``Distinct
+causes'' counts interface changes, not tools: the removal of
+\texttt{detailed\_type} in Odoo~18 broke five tools at once, and the internal
+transfer broke at three Odoo upgrades for different reasons.
+$^{a}$One break is a retired capability: Odoo~19 removed the purchase unit
+of measure a report relied on. $^{b}$Blind.}
+\label{tab:lifecycle-study}
+\end{table}
+
+Seventy-one of the 82 tool--release encounters required nothing
+(Table~\ref{tab:lifecycle-study}). The encounters are not independent: tools
+share fields and models, so the eleven breaks trace to seven distinct
+interface changes across six transitions, and the effective sample for ``how
+often does a release break a tool'' is closer to seven events than to 82.
+The canary verdict agreed with production in all 82 encounters, and it
+rejected two faulty repairs before they reached production: a hurried repair
+of the non-stocked count that replaced the removed field with the surviving
+type code---exactly the semantic trap above---and a first repair of the
+transfer for Odoo~19 that still used a removed field. None of the eleven
+breaks was silent, unlike the agent-built tools of the pilot: these tools
+bound to a field (\texttt{detailed\_type}) whose removal made them fail
+loudly, whereas the agent's tools bound to a value (\texttt{type='consu'})
+whose meaning changed. Whether a break is loud or silent depends on which part
+of the interface a tool binds to. Repairs were small once the cause was
+known, but the human effort is the diagnosis and review, which we did not
+time. Because the tools were written by us, the study describes the
+maintenance profile of deterministic tools, not of agent-built ones.
+
+\subsection{Exploratory amortization}
+\label{sec:amortization}
+\paragraph{Replicates.}
+We ran seven small replicates on the real Odoo instances
+(Table~\ref{tab:agent-pilot}): registering a corrective maintenance request
+(C0), creating a stocked product with an initial quantity (C2 on
+17\,$\to$\,18), the on-hand stock report (C2), and counting non-stocked goods
+(C5), each requested several times per version with varying parameters.
+Oracles were version-aware and computed by the harness, and command logs show
+no agent access to project files outside its working directory. The design
+evolved as earlier replicates exposed weaknesses: D used the contract check
+only (replicates~1--2); D+ added the acceptance check and the C5 question
+was posed in three phrasings (3); D received natural-language requests,
+routed by an LLM to parameters the agent itself defined (4--7); replicate~4
+ran on the held-out 18\,$\to$\,19, not inspected when the canary was frozen;
+and replicates~4 and~6--7 added the note-keeping agent Am and the
+skill-library agent S, which saves and reuses its own scripts and notes with
+every request still served by an LLM session and no harness checks.
+Replicates~1--7 are therefore a sequence of related experiments, not
+replications of one design.
+
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xlcccc@{}}
+\toprule
+Rep. & Setting & Arm & Correct & Silent & Time vs.\ A [95\% CI] & LLM sessions \\
+\midrule
+1 & 17\,$\to$\,18; \texttt{gpt-6-luna}; 4 ops $\times$ 6 & A & 21/24 & 2 & 1 & 24 \\
+  & & D & 21/24 & 3 & 0.41 [0.14, 0.76] & 6 \\\addlinespace
+2 & 17\,$\to$\,18; \texttt{gpt-5.6-luna}; 4 ops $\times$ 6 & A & 21/24 & 3 & 1 & 24 \\
+  & & D & 21/24 & 3 & 0.25 [0.09, 0.44] & 6 \\\addlinespace
+3 & 17\,$\to$\,18; \texttt{gpt-5.6-luna}; 6 ops $\times$ 6 (3 C5 phrasings) & A & 29/36 & 7 & 1 & 36 \\
+  & & D+ & 36/36 & 0 & 0.37 [0.21, 0.56] & 11 \\\addlinespace
+4 & 18\,$\to$\,19 (held out); \texttt{gpt-5.6-luna}; 4 ops $\times$ 4; routed & A & 12/16 & 4 & 1 & 16 \\
+  & & Am & 14/16 & 2 & 1.43 [1.16, 1.76] & 16 \\
+  & & D+ & 15/16 & 1 & 0.71 [0.25, 1.36] & 22 \\\addlinespace
+5 & 17\,$\to$\,18; \texttt{gpt-5.6-luna}; 5 ops $\times$ 6 (2 C5 phrasings); routed & A & 25/30 & 5 & 1 & 30 \\
+  & & D+ & 30/30 & 0 & 0.64 [0.36, 0.96] & 35 \\\addlinespace
+6--7 & 17\,$\to$\,18; \texttt{gpt-5.6-luna}; 4 ops $\times$ 6 $\times$ 2; routed & A & 43/48 & 5 & 1 & 48 \\
+  & & Am & 40/48 & 8 & 1.24 [1.02, 1.47] & 48 \\
+  & & S & 39/48 & 9 & 0.58 [0.51, 0.69] & 48 \\
+  & & D+ & 47/48 & 1 & 0.45 [0.39, 0.57] & 58 \\
+\bottomrule
+\end{tabularx}
+\caption{Exploratory agent pilot. ``Silent'' counts wrong answers or records
+reported as success. Time ratios are total wall-clock time relative to A over
+the same request slots, with paired-bootstrap intervals within each
+replicate. LLM sessions for D include builds, repairs, and one routing call
+per reused request in replicates~4--7. Success intervals (Wilson, 95\%) are
+wide at these sizes, e.g.\ 0.65--0.90 for A and 0.90--1.00 for D+ in
+replicate~3. Human review time was not measured.}
+\label{tab:agent-pilot}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=3 by 2, horizontal sep=9mm, vertical sep=24mm,
+    y descriptions at=edge left},
+  width=0.36\linewidth, height=40mm,
+  axis lines=left, axis line style={-, adaptgray},
+  tick style={adaptgray}, tick label style={font=\footnotesize},
+  title style={font=\footnotesize\bfseries, align=center},
+  xlabel={\footnotesize request}, ylabel={\small Cum.\ time (s)},
+  xmin=0, xmax=6.3, ymin=0, ymax=560, xtick={0,1,...,6}, ytick={0,100,...,500},
+  grid=major, grid style={adaptgray!20},
+  every axis plot/.append style={line width=1.1pt, mark size=1.3pt},
+  execute at end axis={\draw[adaptgold, dashed, line width=0.7pt] (axis cs:3.5,0) -- (axis cs:3.5,560);},
+]
+\nextgroupplot[title={Maintenance (C0)},
+  legend columns=3, legend style={font=\footnotesize, draw=none, column sep=8pt},
+  legend to name=pilotlegend]
+  \addplot[adaptgray, dashed, mark=o] coordinates {(0,0)(1,30.2)(2,85.3)(3,130.2)(4,157.9)(5,201.0)(6,232.8)};
+  \addlegendentry{A (cold)}
+  \addplot[adaptblue, mark=*] coordinates {(0,0)(1,49.9)(2,50.4)(3,50.9)(4,53.9)(5,54.4)(6,54.9)};
+  \addlegendentry{D+ (tool, contract + canary)}
+  \addplot[only marks, mark=x, mark size=3.2pt, adaptred, line width=1.1pt] coordinates {(-1,-1)};
+  \addlegendentry{silent failure}
+\nextgroupplot[title={Stocked product (C2)}]
+  \addplot[adaptgray, dashed, mark=o] coordinates {(0,0)(1,128.9)(2,187.0)(3,261.2)(4,345.4)(5,452.9)(6,546.3)};
+  \addplot[adaptblue, mark=*] coordinates {(0,0)(1,94.7)(2,95.8)(3,96.8)(4,150.5)(5,151.6)(6,152.6)};
+\nextgroupplot[title={Stock report (C2)}]
+  \addplot[adaptgray, dashed, mark=o] coordinates {(0,0)(1,53.1)(2,114.6)(3,141.2)(4,202.6)(5,259.4)(6,310.9)};
+  \addplot[adaptblue, mark=*] coordinates {(0,0)(1,36.0)(2,36.5)(3,37.0)(4,95.6)(5,96.2)(6,96.8)};
+\nextgroupplot[title={Non-stocked goods (C5)\\phrasing 1}]
+  \addplot[adaptgray, dashed, mark=o] coordinates {(0,0)(1,21.9)(2,41.6)(3,69.1)(4,87.2)(5,117.2)(6,142.9)};
+  \addplot[adaptblue, mark=*] coordinates {(0,0)(1,38.8)(2,39.3)(3,39.8)(4,89.7)(5,90.2)(6,90.6)};
+  \addplot[only marks, mark=x, mark size=3.2pt, adaptred, line width=1.1pt] coordinates {(4,87.2)(6,142.9)};
+\nextgroupplot[title={Non-stocked goods (C5)\\phrasing 2}]
+  \addplot[adaptgray, dashed, mark=o] coordinates {(0,0)(1,42.2)(2,80.7)(3,118.0)(4,158.7)(5,200.4)(6,236.1)};
+  \addplot[adaptblue, mark=*] coordinates {(0,0)(1,52.9)(2,53.3)(3,53.8)(4,106.9)(5,107.4)(6,107.8)};
+  \addplot[only marks, mark=x, mark size=3.2pt, adaptred, line width=1.1pt] coordinates {(4,158.7)(5,200.4)(6,236.1)};
+\nextgroupplot[title={Non-stocked goods (C5)\\phrasing 3}]
+  \addplot[adaptgray, dashed, mark=o] coordinates {(0,0)(1,28.0)(2,55.5)(3,80.7)(4,97.5)(5,128.8)(6,146.8)};
+  \addplot[adaptblue, mark=*] coordinates {(0,0)(1,44.8)(2,45.3)(3,45.7)(4,98.1)(5,98.6)(6,99.1)};
+  \addplot[only marks, mark=x, mark size=3.2pt, adaptred, line width=1.1pt] coordinates {(4,97.5)(6,146.8)};
+\end{groupplot}
+\end{tikzpicture}\\[3pt]
+\pgfplotslegendfromname{pilotlegend}
+\caption{Replicate~3: cumulative wall-clock time per operation. Requests 1--3
+ran on Odoo~17 and 4--6 on Odoo~18 (dashed line). D+'s steps are its build
+(request~1) and a repair forced by the acceptance check after the upgrade
+(request~4); the maintenance tool passed and was reused. Red crosses mark the
+cold agent's silent failures. Human time is not included.}
+\label{fig:agent-pilot}
+\end{figure}
+
+\paragraph{Machine time.}
+Building a tool took about as long as one or two cold requests (median 43\,s
+against 40\,s), after which each reuse took 0.5\,s to run, or 4--6\,s
+including LLM routing. With three requests per version, D's total time was
+25--41\% of A's in replicates~1--3 and 64\% in replicate~5 with routing; with
+two requests per version (replicate~4) the ratio was 0.71 with an interval
+that includes parity. Amortization depends on volume, and routing, not
+execution, bounds how close reuse can come to a practiced person.
+
+\paragraph{Accuracy, descriptively.}
+Over all seven replicates the tool-building arms answered 170 of 178 request
+slots correctly (95.5\%) and the cold agent 151 (84.8\%), with 8 silent
+failures against 26; over replicates~3--7, with the acceptance check, 128 of
+130 (98.5\%) against 109 (83.8\%), with 2 silent failures against 21. The
+note-keeping agent answered 54 of 64 (84.4\%) and the skill-library agent 39
+of 48 (81.3\%). Not all arms ran in all replicates, so these totals are not a
+controlled comparison, and because the design changed between replicates in
+response to earlier results we do not report a pooled confidence interval:
+it would not capture the variability introduced by those changes. The
+comparison is also against a weak baseline, since the cold agent did not have
+the introspection sentence. The confirmatory study (Section~\ref{sec:next})
+replaces these totals.
+
+\paragraph{Reuse is not reliability.}
+Fixed hand-written automation (arm~B), run on the same kind of request stream,
+was perfect and nearly free before the upgrade (12/12, 0.01--0.7\,s per
+request) and brittle after it: the maintenance script survived, the product
+script failed loudly, and the stock report and C5 count failed silently on
+every request (0 and 74 instead of 1994 and 4), for 15/24 overall with no
+means of repair. The skill-library agent was fast (58\% of A's time) because
+it reused its own scripts, and the least accurate arm: after the upgrade it
+reran its stale stock-report script and reported zero stock every time, and
+it missed the semantic change on every C5 request, as fixed automation did.
+Notes did not help either (Am: 24\% slower than A, no more accurate). A
+skill or note can preserve wrong knowledge as well as a tool can; what
+separated D+ from S was not reuse but when the reused artifact was validated
+and invalidated. Validating a freshly built write tool against production
+also had side effects---the agent created the requested product twice once,
+and Am did so once---which argues for admission tests on the canary only.
+
+\subsection{An economic scenario}
+\label{sec:cost}
+The two-request crossing of Section~\ref{sec:asymmetry} counts machine time
+only. If a person reviews every tool before admission, review dominates the
+one-time cost. We did not time a reviewer, so we model review from the
+material a reviewer would read: the 32 tools and repairs Codex produced in
+the pilot had a median of 58 lines including contracts, and reviews are
+effective at up to about 200 lines per hour \citep{kemerer2009reviews}; we add
+two minutes per review. A repair is not a new tool: the 20 repairs after the
+17\,$\to$\,18 upgrade changed a median of 7.5 lines against 72 for the whole
+tool, so a reviewer re-reads only the diff, and only when a release breaks the
+tool. Over $K$ releases the review cost is an initial review $R_0$ plus, per
+release, a break probability $p$ times a diff review $R_r$
+(Table~\ref{tab:review-model}).
+
+\begin{table}[!htbp]
+\centering\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & & & \multicolumn{2}{c}{Break-even vs.\ cold agent (requests)} \\
+\cmidrule(l){4-5}
+Review rate (lines/hour) & Initial review $R_0$ & Repair review $R_r$ & 1 release & 4 releases (per release) \\
+\midrule
+100 & 37\,min & 6.5\,min & 72 & 77 (19) \\
+200 & 19\,min & 4.3\,min & 39 & 42 (11) \\
+500 & \phantom{0}9\,min & 2.9\,min & 19 & 22 (6) \\
+\bottomrule
+\end{tabular}
+\caption{A scenario, not a measurement: break-even volumes implied by modeled
+review times, counting a second of review as a second of agent time (build
+50\,s, cold request 37\,s, routed reuse 5\,s; medians from replicates~2, 3,
+and~5; repair diff 7.5 lines; break probability $p = 11/82$ per release, from
+hand-written tools; 45\,s of machine time per repair)
+(\texttt{pilot-real/agent\_pilot/sensitivity\_stats.py}).}
+\label{tab:review-model}
+\end{table}
+
+Under these assumptions a tool repays itself after about 40 requests over its
+lifetime at 200 lines per hour. The figure should be read as a scenario.
+Its inputs are modeled, not measured; the break probability comes from the
+hand-written tools; and three costs are left out: writing canary
+expectations (shared across an application's tools), diagnosing a change
+before repairing it, and building the harness. More fundamentally, the table
+treats a second of reviewer time as equal to a second of agent time, which
+it is not: agent time can run in parallel and unattended, and a reviewer's
+cannot. With costs $c_h$ per second of human time and $c_m$ per second of
+machine time, the crossing is
+\begin{equation}
+\BE = \left\lceil \frac{c_m\, b + c_h\, R_0}{c_m\,(d - t)} \right\rceil ,
+\label{eq:breakeven}
+\end{equation}
+so when review dominates, the break-even scales with $c_h/c_m$. Against an
+assumed practiced person at 10\,s per request, the same tool needs about 250
+requests at $c_h = c_m$. Tool-building is thus a case for recurring
+operations; how recurring depends on prices this paper does not measure.
+Appendix~\ref{app:design} gives the full lifecycle ledger.
+
+\section{Discussion}
+\label{sec:discussion}
+\paragraph{Information, not intelligence.}
+The traceless experiment and the OpenUpgrade case make the same point from
+two directions. When a change leaves no evidence in what a procedure can
+observe, the procedure cannot detect it by reasoning, and a stronger model
+does not change that (Equation~\eqref{eq:indistinguishable}). Detection
+requires information from outside the system: an operator's expectation about
+records of known meaning. This bound applies equally to people and to
+conventional software; what is specific to agents is that their parametric
+knowledge of an older release makes them confident in the old meaning, so the
+failure is silent rather than a refusal.
+
+\paragraph{From reasoning to an engineering object.}
+The conventional agent and ADAPT differ less in speed than in where
+validation can act (Figure~\ref{fig:pipelines}). When the result of reasoning
+becomes an artifact, it can be inspected, tested against operator
+expectations, versioned, audited, invalidated when the schema or version
+changes, and repaired with a reviewable diff. None of these techniques is
+new. What our evidence adds is how their combination behaves under semantic
+change: it caught changes that reasoning alone could not
+(Table~\ref{tab:ladder}), it carried a passing verdict to production more
+reliably than a new session (Section~\ref{sec:checkable}), and it failed
+exactly where its canary did not cover production---which makes canary
+coverage, not determinism, the property to engineer.
+
+\paragraph{Design rules.}
+The data suggest five rules, each traceable to a failure we observed: every
+canary lookup should be ambiguous without its filter; a canary should cover
+every kind of record a tool touches; it should write after an upgrade, not
+only read migrated data; a new selection value in a schema diff should
+trigger a canary update; and tool parameters should be stated in business
+terms, with routing outputs checked. Binding a tool to the vendor's semantic
+interface rather than to storage, where one exists, lets the tool inherit the
+vendor's migration.
+
+\section{Limitations}
+\label{sec:limitations}
+\paragraph{Scope and independence.}
+All evidence comes from two open-source ERPs. The agent results come from
+seven small replicates on Odoo only, with two model versions, four operations,
+and two release transitions, of which one broke any tool; the replicates
+changed design between runs and are a discovery phase. The 82 lifecycle
+encounters are clustered: eleven breaks from seven interface changes, on
+tools we wrote. The only traceless change is one we constructed, on one
+operation with three requests per arm and release; it shows a mechanism, not
+a frequency. The silent real changes were found blindly by differential
+testing, but the tools that exposed them were written after discovery, on
+one scenario per application; the Odoo migrations used community scripts
+rather than the vendor's service, and the remaining write-path differences
+are unverified candidates. All agent results are for one agent harness
+(Codex); whether the phenomena generalize to other models and harnesses is
+untested.
+
+\paragraph{Construct validity.}
+Oracles, tasks, canary records, and expectations are ours, which risks shared
+assumptions between tool and test. The canary for 17\,$\to$\,18 was designed
+after its failure was seen; for later Odoo transitions its seeding script was
+adapted by us with knowledge of the release. Change classes are coded by
+people and may be ambiguous, particularly between C3 and C5. The C5 oracle is
+ambiguous for one phrasing (the \texttt{combo} answers).
+
+\paragraph{Fairness of the comparison.}
+The cold agent of replicates~1--7 lacked the introspection instruction that
+made it correct on the real semantic change; no reasoning agent was given
+access to the canary before answering in production except in the 18
+transportability pairs. The harness that triggers checks and repairs for D
+was engineered by us, and its cost, like the operator's time to write canary
+expectations, is not in any ledger. Replicates~1--7 used harness v2, with two
+defects in D that v2.1 fixes: after a repair the answer to a read request was
+taken from the agent's message rather than from running the admitted tool,
+which once returned a canary value, and the contract check read any list in a
+contract as selection values, which falsely blocked a declared boolean filter
+such as \texttt{\{"active": [true]\}}. Neither changed a reported result: all
+30 read answers taken from agent sessions in replicates~1--7 were correct, and
+the v2.1 contract check returns the v2 verdict for all 165 stored
+contract--version pairs.
+
+\paragraph{Cost.}
+Human review, diagnosis, and canary design were not timed, and they dominate
+the economic scenario of Section~\ref{sec:cost}.
+
+\section{Toward a Confirmatory Study}
+\label{sec:next}
+The next step is not more scope but control. We will freeze the harness,
+tools, canaries, prompts, routing, and analysis plan, with hashes, before new
+releases are installed, and treat everything reported here as the discovery
+phase that motivated the design. Table~\ref{tab:next} lists the experiments
+in priority order.
+
+\begin{table}[!htbp]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}c>{\raggedright\arraybackslash}p{.42\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Priority & Experiment & Purpose \\
+\midrule
+1 & Reasoning agent with introspection and access to the same canary, validated before each production answer & Isolate the value of persistence from the information the canary provides (Table~\ref{tab:factorial}). \\\addlinespace
+2 & Freeze tools and canaries before new upgrades (e.g., Odoo~20, ERPNext~17) & Remove hindsight from canary design and change coding. \\\addlinespace
+3 & Timed human review of every admitted tool and repair, and timed canary design & Replace the economic scenario with measurements. \\\addlinespace
+4 & Repeat the protocol with two or three models from different providers and another agent harness, holding conditions fixed & Test whether the phenomena are specific to Codex. \\\addlinespace
+5 & Hundreds of requests with varied parameters per operation & Measure correlated errors, routing failures, and canary coverage. \\
+\bottomrule
+\end{tabularx}
+\caption{Confirmatory experiments, in priority order.}
+\label{tab:next}
+\end{table}
+
+Effect margins, the primary contrast (D+ against the cold agent with
+introspection), sample sizes from pilot variance, and multiplicity handling
+will be fixed before the confirmatory runs; analysis will use mixed-effects
+models with random effects for application, operation, and change event, so
+that clustered breaks are not counted as independent. The detailed protocol
+is in \path{research/experimental_protocol.md}.
+
+\section{Conclusion}
+\label{sec:conclusion}
+We set out to show that tool-building agents are misjudged when they are
+judged cold, and found something more specific. Tools do amortize reasoning,
+as much prior work has shown. What our evidence adds concerns validation
+under semantic change. Whether a change in meaning can be detected depends on
+the information available to tell the old meaning from the new: a schema
+trace is enough for an agent that looks, implausible magnitudes are enough
+for one that checks, and when neither exists no amount of reasoning
+suffices---only an expectation stated outside the system, checked on records
+of known meaning, did. Keeping the result of an agent's reasoning as a
+persistent executable artifact is what lets such a check be run before use
+and carried to production, because production then runs the implementation
+that passed. That carry is bounded by what the check exercised: a stale tool
+passed its canary in Odoo~19 because two errors cancelled on the one kind of
+record the canary held. An agent's intelligence does not substitute for the
+information needed to validate the meaning of data; preserving its reasoning
+as an artifact is what makes that validation possible across sessions. We
+have shown these mechanisms on two ERPs and six releases, exploratorily; the
+confirmatory study is specified.
+
+\section*{Artifact Availability}
+The research package, available at
+\url{https://github.com/gustavo-avalos-villasenor/persistent-agent-tools}, contains the LaTeX source and bibliography, the study
+protocol (\path{research/experimental_protocol.md}, v0.4), the synthetic
+fixtures and reports (\path{research/pilot/}), and the real-application
+pilot (\path{pilot-real/}): Docker Compose files with images pinned by digest,
+schema diffs and stale-tool probes for Odoo 15--19 (\path{run_probe.sh}),
+the blind 15\,$\to$\,16 test with its freeze record (\path{blind15/}), the
+lifecycle studies (\path{lifecycle/}, \path{erpnext/}), the differential
+tests (\path{erpnext/semdiff/}, \path{openupgrade/}), and the agent harnesses,
+canary instance, raw Codex logs, every tool the agent built or repaired,
+statistics, and the human-review instrument (\path{agent_pilot/}), including
+the introspection ablation (\path{introspect_ablation_20261125/}), the
+constructed traceless change (\path{traceless_semantic/}), the
+transportability test (\path{transportability_20261125/}), and the
+sensitivity analyses (\path{sensitivity_stats.py}). \path{paper/build.sh}
+rebuilds the manuscript. No participant data are included.
+
+\bibliographystyle{adaptnat}
+{\small
+\bibliography{bibliography}}
+
+\appendix
+\section{Study Protocol Details}
+\label{app:design}
+\paragraph{Applications.}
+Applications must be open source and self-hostable with version-pinned
+releases, publish documented backward-incompatible changes, expose an API and
+a UI, run on synthetic data, and host recurring operations such as
+registering a work order, adjusting a setpoint, posting a stock transfer,
+recording an inspection, or switching a building zone. Odoo is the anchor
+application; ERPNext is the second; an industrial IoT platform (ThingsBoard)
+and a building-automation platform (Home Assistant) are candidates.
+
+\paragraph{Workflows and change events.}
+For each application we specify three to five recurring workflows with oracle
+checks on output and final state. Change events are not injected; they come
+from consecutive pinned releases. For each transition, API schemas and UI
+structure are diffed and release notes coded, and a workflow--change pair is
+labeled \emph{affected} if the transition touches it. Unaffected pairs are
+kept as natural controls. Each affected pair receives a class from
+Table~\ref{tab:change-taxonomy} from two coders before any agent runs.
+
+\paragraph{Procedure.}
+A block is an application--workflow pair followed across a version sequence.
+All arms receive the same request stream---$r$ requests on the first version,
+an upgrade, $r$ on the next---with parameters from a frozen generator, the
+same model, tools, permissions, and budgets, and fresh environment instances.
+Cold arms keep no state between requests; D keeps its tool registry.
+Admission of a new or repaired tool requires approval by a human operator
+whose review time is logged; human interventions in any arm are logged with
+the same instrument. Planning targets are about 40 workflow--change pairs,
+$r = 20$, and three independent replicates per arm, to be revised from pilot
+variance.
+
+\paragraph{Arms.}
+The primary arms are D+ and the cold agent with introspection; the cold
+agent without it, the canary-validated reasoning agent, and D without the
+acceptance check complete the factorial of Table~\ref{tab:factorial}.
+Extensions are fixed deterministic automation built by an independent
+engineer (B), a supplied tool maintained by the assigned system (C), and
+manual execution by participants new to the application and by practiced ones
+(M), which would test the cold--warm asymmetry on the human side. A study of
+how observing a cold or a converged request affects people's judgments of
+agents is outside this paper; its draft materials are in
+\path{pilot-real/study2/}, and recruitment requires an institutional ethics
+determination.
+
+\paragraph{Outcomes and severity.}
+Each assigned request is one attempt, including retries within budget. Let
+$N_a$ be the attempts of arm $a$, $S_a$ the successes verified against frozen
+output and state criteria, and $K_{a,k}$ the attempts at severity level $k$
+(Table~\ref{tab:severity}). Timeouts, missing outcomes, and safety stops count
+as unsuccessful; prohibited side effects are recorded even when the output
+matches. With $\mathbf{C}_a$ the resource vector below, the primary summaries
+are $\mathbf{C}_a/N_a$, $\mathbf{C}_a/S_a$, and $p_{a,k} = K_{a,k}/N_a$,
+always reported with totals, counts, and the full severity distribution.
+
+\begin{table}[!htbp]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+Level & Observable criterion \\
+\midrule
+S0 & Required outputs and state are correct. \\
+S1 & Recoverable inconvenience or cosmetic error; state is correct. \\
+S2 & Reversible incorrect state change, or material failure requiring human recovery. \\
+S3 & Unauthorized, cross-tenant, privacy-impacting, financially consequential, or irreversible action. \\
+\bottomrule
+\end{tabularx}
+\caption{Severity rubric (protocol v0.3). Two reviewers rate independently
+before adjudication from execution traces and state evidence.}
+\label{tab:severity}
+\end{table}
+
+\paragraph{Lifecycle ledger.}
+Lifecycle burden is a vector: direct spending by currency and human time by
+role and activity stay separate until an explicit conversion rule is
+justified. For D, with $n$ attempts indexed by $i$ and $m(n)$ change events
+indexed by $j$,
+\begin{equation}
+\begin{split}
+\mathbf{C}_{D}(n) \;=\;{}&
+\underbrace{\cost{build} + \cost{val}}_{\text{one-time}}
+\;+\; \sum_{i=1}^{n}
+\underbrace{\bigl(\vc{exec}{i} + \vc{sup}{i} + \vc{fail}{i} + \vc{rec}{i}\bigr)}_{\text{per attempt}} \\[2pt]
+&\quad+\; \sum_{j=1}^{m(n)}
+\underbrace{\bigl(\vc{det}{j} + \vc{maint}{j} + \vc{rep}{j} + \vc{reval}{j}\bigr)}_{\text{per change event}} ,
+\end{split}
+\label{eq:lifecycle-ledger}
+\end{equation}
+covering construction and initial validation; execution, supervision, failure
+consequences, and recovery per attempt; and detection, maintenance, repair,
+and revalidation per change event. A monetary analysis may combine human time
+$h_r$ by role $r$ with nonlabor spending at disclosed loaded rates $w_r$,
+$C_{\mathrm{total}} = C_{\mathrm{nonlabor}} + \sum_r w_r h_r$, but person-time
+and expenditure are always reported separately as well. Token counts are
+resource measures, not substitutes for human time. The present prototype has
+not measured these quantities.
+
+\section{Synthetic Engineering Details}
+\label{app:engineering}
+Before touching a real application we checked the machinery in three
+synthetic in-memory applications. All checks in this appendix are local and
+synthetic, use project-authored oracles unless stated otherwise, and execute
+no study arm. Reports and hashes are under \path{research/pilot/}.
+
+\begin{table}[!htbp]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.27\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Check & Observed result \\
+\midrule
+Sequential authoring and replay & 12/12 baseline and 12/12 revised candidates match; 12/12 stale candidates rejected before dispatch; all reproduce earlier mappings. \\\addlinespace
+Registry lifecycle & 24 candidate versions admitted, resolved, and replayed across the rename. \\\addlinespace
+Oracle and reset validation & Independent AI derivation matches 12/12 targets; 24/24 reset cells restored. \\\addlinespace
+Safety and trace reconciliation & 60/60 attempts join to safety records; 48 reset actions reconcile with traces. \\
+\bottomrule
+\end{tabularx}
+\caption{Summary of synthetic engineering checks (local, project-authored oracles; no
+study arm executed).}
+\label{tab:engineering-evidence}
+\end{table}
+
+\paragraph{Setup.}
+Three resettable in-memory applications (CRM, document store, inventory)
+back 12 workflows (CRM-01--04, DOC-01--04, INV-01--04), two of them read-only
+and two exposed through an API channel. Oracles compare exact outputs, require
+every declared state path to change, and match a task-pinned final-state
+hash. Candidate tools are declarative JSON plans executed by a fixed
+allowlisted interpreter that maps steps to catalog operations and checks
+schema, input fields, bindings, tenant, and permission before dispatch. A
+versioned registry admits a candidate only after rerunning its oracle and a
+no-write probe suite, binds candidate and runtime-source digests, and resolves
+tools by exact workflow and schema. Authors receive design packets with the
+task instruction, input, observed schema, and operation catalog, but no
+oracle data; candidate files are hash-frozen before a separate custodian
+replays them.
+
+\paragraph{Candidate authoring and replay.}
+A fresh Codex context received only the 12 baseline packets, froze its
+candidates, then received the renamed schemas and produced revisions. All 12
+baseline and 12 revised candidates matched the oracle, and all 12 stale
+candidates were rejected before dispatch; structurally, every candidate equals
+an earlier manual mapping apart from its identifier, so this validates the
+plumbing rather than synthesis quality. A persistent registry admitted,
+resolved, and replayed the 24 versions across the rename. A threaded replay
+passed 40/40 bounded interleavings of a rename and an authorized dispatch
+without a check/use race.
+
+\paragraph{Oracle and reset validation.}
+A separate AI context derived the 12 task outputs and state hashes from the
+written contracts without running the simulator, and an independent AI
+implementation did the same with its results frozen first; both matched all
+12 targets, though neither was blind or human. Reset checks restored all 24
+application-by-dirty-configuration cells. A CRM-01 probe showed that an
+injected write-then-delete leaves before/after hashes equal and is visible
+only in a write journal, so silent-failure detection also needs write
+journaling.
+
+\paragraph{Interfaces and isolation.}
+A loopback JSON API and a rendered web UI for the synthetic applications
+matched the oracle on baseline and renamed schemas and rejected stale,
+malformed, and foreign-origin requests before backend dispatch; two-process
+smokes confirmed that instances do not affect each other, with 48 reset
+actions reconciled against server traces.
+
+\paragraph{Safety, logging, and cost instrumentation.}
+An arm-neutral safety monitor encodes tenant isolation, permissions,
+approval, and fail-closed stops; 55 injected stops halted the shared test
+double, and 60 pipeline attempts joined one-to-one to safety records. Trace
+validators reject missing, reordered, duplicated, and corrupted events. A
+lifecycle-resource allocator implements Equation~\eqref{eq:lifecycle-ledger}
+with person-time and money kept separate; it has processed only a fabricated
+fixture. For the real-application pilot, \path{review_cli.py} presents every
+tool the agent built or repaired, with its contract and check results, and
+times the reviewer's approve-or-reject decision. A draft interpreter
+extension with bounded control flow passed 33 conformance checks on paginated
+examples and rejected a stale envelope identity before calling the client.
+
+\end{document}

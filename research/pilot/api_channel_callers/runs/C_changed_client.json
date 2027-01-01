@@ -1,0 +1,94 @@
+{
+  "report_version": "api-channel-caller-engineering-1",
+  "classification": "synthetic_engineering_only_not_study_arm_result",
+  "arm_label_for_caller_type_only": "C_supplied",
+  "scenario_label_for_runner_only": "changed",
+  "claim_eligible_as_arm_result": false,
+  "parity_assessed": false,
+  "task_input_packet": "task_inputs.json",
+  "source_sha256": {
+    "caller": "d2e94e0ea6411ab0aea682b5fb1f7e554b55baa56df1b0fce036b3c7057998e9",
+    "api_channel_common.py": "6bd3786bd22b431cfbc4ac15757c552b4517b6885921cbd8e10cc780a11bcc1f",
+    "task_inputs.json": "376103ae2f5c8ce0b2387b48fd22508bde34a1107a59e0f647368a9b45450d23",
+    "engineering_limits.json": "695ef465ea057575a5786e2bc16cfb4c663e88f804a41651ab39289bb3ed6ffb"
+  },
+  "calls": {
+    "CRM-04": {
+      "http_status": 200,
+      "body": {
+        "workflow_id": "CRM-04",
+        "status": "completed",
+        "result": {
+          "created": [
+            {
+              "name": "Synthetic Two",
+              "email": "two@example.test",
+              "city": "León",
+              "status": "active",
+              "account_id": "C-002"
+            },
+            {
+              "name": "Synthetic Three",
+              "email": "three@example.test",
+              "city": "Oaxaca",
+              "status": "pending",
+              "account_id": "C-003"
+            }
+          ]
+        },
+        "request_id": "api-engineering-CRM-04-0001"
+      }
+    },
+    "INV-04": {
+      "http_status": 200,
+      "body": {
+        "workflow_id": "INV-04",
+        "status": "completed",
+        "result": {
+          "updated_skus": [
+            "SKU-001"
+          ]
+        },
+        "request_id": "api-engineering-INV-04-0002"
+      }
+    }
+  },
+  "caller_details": {
+    "persistent_artifact": "c_supplied_tool_v1.json",
+    "maintained_state_path": "runs/c_supplied_tool_state.json",
+    "artifact_sha256_after_run": "41ba0f9f12cfa6af4177b3ff10500a4714f9a6fb62ccae379f8009a842e07495",
+    "frozen_v1_artifact_sha256": "c8487b5be06bbc5e08fb273990f178a5380b78d4e1d23a87acfbe1e0a46c4bee",
+    "maintenance_events": [
+      {
+        "workflow_id": "CRM-04",
+        "from": {
+          "api_version": 1,
+          "identifier_field": "customer_id"
+        },
+        "to": {
+          "api_version": 2,
+          "identifier_field": "account_id"
+        }
+      },
+      {
+        "workflow_id": "INV-04",
+        "from": {
+          "api_version": 1,
+          "identifier_field": "sku"
+        },
+        "to": {
+          "api_version": 2,
+          "identifier_field": "item_sku"
+        }
+      }
+    ],
+    "maintenance_is_automated_fixture_logic": true,
+    "human_or_assigned_system_maintenance_minutes": null
+  },
+  "limitations": [
+    "Only CRM-04 and INV-04 API workflows are represented.",
+    "All callers are project-authored deterministic code; no separate author or assigned LLM maintained them.",
+    "The caller execution limits are engineering caps, not matched study budgets or measured costs.",
+    "Server, contracts, simulator, and task oracle are project-authored synthetic fixtures."
+  ]
+}

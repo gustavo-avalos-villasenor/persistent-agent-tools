@@ -1,0 +1,3 @@
+El total neto de una unidad de cada uno de los 8 productos activos es **78.860 kg**. Los valores están en kg, con unidad “Units”, y sus magnitudes son plausibles.
+
+{"result": 78.86}

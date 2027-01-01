@@ -1,0 +1,27 @@
+{
+  "candidate_id": "DOC-02-baseline-v2-schema",
+  "task_id": "MULTIAPP-DETERMINISTIC-TOOL-DSL-v3",
+  "artifact_version": 1,
+  "application_id": "docs_synth",
+  "app_schema": {
+    "version": 2,
+    "fields": [
+      "file_id",
+      "owner_customer_id",
+      "classification",
+      "status",
+      "audit_seq"
+    ]
+  },
+  "input_fields": [
+    "file_id",
+    "classification"
+  ],
+  "operation": {
+    "name": "update_document",
+    "bindings": {
+      "identifier": "file_id",
+      "classification": "classification"
+    }
+  }
+}

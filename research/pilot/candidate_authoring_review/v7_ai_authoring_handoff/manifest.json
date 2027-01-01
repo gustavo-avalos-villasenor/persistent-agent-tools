@@ -1,0 +1,43 @@
+{
+  "packet_set_sha256": "8de0253bfed8536dec9772e139064f92d2a68dd9ddb59b5cb3c6f96a254074bd",
+  "author_brief_sha256": "684cad88e871d5e4d9d5aae5cb740255dc9cb0b369afd73ccf36c84b08ed3345",
+  "handoff_readme_sha256": "632bfad3835928434bab5024b635612c46c21846f00bf863694a20df6142c368",
+  "candidate_freezer_sha256": "7cf9f104c0a612f4eddcb21c2447936734660aa9a9222459f8e26fd45256a78d",
+  "packet_count": 24,
+  "packet_ids": [
+    "crm-01-observed-contract-v1",
+    "crm-01-observed-contract-v2",
+    "crm-02-observed-contract-v1",
+    "crm-02-observed-contract-v2",
+    "crm-03-observed-contract-v1",
+    "crm-03-observed-contract-v2",
+    "crm-04-observed-contract-v1",
+    "crm-04-observed-contract-v2",
+    "doc-01-observed-contract-v1",
+    "doc-01-observed-contract-v2",
+    "doc-02-observed-contract-v1",
+    "doc-02-observed-contract-v2",
+    "doc-03-observed-contract-v1",
+    "doc-03-observed-contract-v2",
+    "doc-04-observed-contract-v1",
+    "doc-04-observed-contract-v2",
+    "inv-01-observed-contract-v1",
+    "inv-01-observed-contract-v2",
+    "inv-02-observed-contract-v1",
+    "inv-02-observed-contract-v2",
+    "inv-03-observed-contract-v1",
+    "inv-03-observed-contract-v2",
+    "inv-04-observed-contract-v1",
+    "inv-04-observed-contract-v2"
+  ],
+  "source_sha256": {
+    "stage_a_review_inputs": "93cee54896cac87cc45212a4f320fd920b91efe78eeeee2d3a96b550514df201",
+    "public_task_contracts": "8f10111320dc554ac480b7b3adc2db8bfa938736833ee43553a9354f2a6432b5",
+    "multiflow_runtime": "4e53f24437e5e345529d7c78713d30cb6a22d6318e17d2f38fa6dfc255cca800",
+    "pilot_environment": "8dbcd31d9260c432876d398080d1298d0d9defb3d74dc6a31e04327e4121d0ed",
+    "stage_a_manifest": "df0171a5324a1fe8851ce3dbe79d515f94a15ba3e47c0519b1c6d1e9ee9ee88d",
+    "packet_builder": "699356abed87b90012abf27678270f69a092c02ad38ac1c0a434afff91c91952"
+  },
+  "boundary": "builder reads public task inputs/contracts, operation catalog, and observed schemas; it does not read task_specs.json, expected results, changed paths, final-state hashes, or sealed Stage B",
+  "no_candidate_execution_or_oracle_comparison": true
+}

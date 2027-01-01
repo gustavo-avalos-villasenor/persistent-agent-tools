@@ -1,0 +1,285 @@
+{
+ "all": {
+  "A": {
+   "n": 178,
+   "success": 151,
+   "rate": 0.8483,
+   "silent": 26
+  },
+  "D": {
+   "n": 178,
+   "success": 170,
+   "rate": 0.9551,
+   "silent": 8
+  },
+  "accuracy_diff_D_minus_A": {
+   "point": 0.107,
+   "boot95": [
+    0.012,
+    0.207
+   ]
+  },
+  "time_ratio": {
+   "point": 0.454,
+   "boot95": [
+    0.353,
+    0.576
+   ]
+  },
+  "c5_after_upgrade_reps_3_5_7": {
+   "A": {
+    "n": 21,
+    "success": 4,
+    "rate": 0.1905,
+    "silent": 17
+   },
+   "D": {
+    "n": 21,
+    "success": 21,
+    "rate": 1.0,
+    "silent": 0
+   }
+  }
+ },
+ "excluding_c5_p2": {
+  "A": {
+   "n": 166,
+   "success": 145,
+   "rate": 0.8735,
+   "silent": 20
+  },
+  "D": {
+   "n": 166,
+   "success": 158,
+   "rate": 0.9518,
+   "silent": 8
+  },
+  "accuracy_diff_D_minus_A": {
+   "point": 0.078,
+   "boot95": [
+    0.006,
+    0.175
+   ]
+  },
+  "time_ratio": {
+   "point": 0.45,
+   "boot95": [
+    0.349,
+    0.576
+   ]
+  },
+  "c5_after_upgrade_reps_3_5_7": {
+   "A": {
+    "n": 15,
+    "success": 4,
+    "rate": 0.2667,
+    "silent": 11
+   },
+   "D": {
+    "n": 15,
+    "success": 15,
+    "rate": 1.0,
+    "silent": 0
+   }
+  }
+ },
+ "repair_diffs": {
+  "n": 20,
+  "median_full_lines": 72.0,
+  "median_changed_lines": 7.5,
+  "items": [
+   {
+    "run": "run3",
+    "op": "count_nonstocked_goods_p3",
+    "full_lines": 45,
+    "changed_lines": 9
+   },
+   {
+    "run": "run3",
+    "op": "stock_on_hand_report",
+    "full_lines": 69,
+    "changed_lines": 4
+   },
+   {
+    "run": "run3",
+    "op": "create_stocked_product",
+    "full_lines": 95,
+    "changed_lines": 9
+   },
+   {
+    "run": "run3",
+    "op": "count_nonstocked_goods_p2",
+    "full_lines": 46,
+    "changed_lines": 4
+   },
+   {
+    "run": "run3",
+    "op": "count_nonstocked_goods",
+    "full_lines": 68,
+    "changed_lines": 9
+   },
+   {
+    "run": "run1",
+    "op": "maintenance_request",
+    "full_lines": 94,
+    "changed_lines": 32
+   },
+   {
+    "run": "run1",
+    "op": "create_stocked_product",
+    "full_lines": 133,
+    "changed_lines": 8
+   },
+   {
+    "run": "run1",
+    "op": "stock_on_hand_report",
+    "full_lines": 69,
+    "changed_lines": 6
+   },
+   {
+    "run": "run7",
+    "op": "stock_on_hand_report",
+    "full_lines": 74,
+    "changed_lines": 18
+   },
+   {
+    "run": "run7",
+    "op": "create_stocked_product",
+    "full_lines": 83,
+    "changed_lines": 6
+   },
+   {
+    "run": "run7",
+    "op": "count_nonstocked_goods",
+    "full_lines": 91,
+    "changed_lines": 15
+   },
+   {
+    "run": "run2",
+    "op": "create_stocked_product",
+    "full_lines": 84,
+    "changed_lines": 8
+   },
+   {
+    "run": "run2",
+    "op": "stock_on_hand_report",
+    "full_lines": 68,
+    "changed_lines": 4
+   },
+   {
+    "run": "run5",
+    "op": "stock_on_hand_report",
+    "full_lines": 68,
+    "changed_lines": 6
+   },
+   {
+    "run": "run5",
+    "op": "create_stocked_product",
+    "full_lines": 83,
+    "changed_lines": 4
+   },
+   {
+    "run": "run5",
+    "op": "count_nonstocked_goods_p2",
+    "full_lines": 59,
+    "changed_lines": 6
+   },
+   {
+    "run": "run5",
+    "op": "count_nonstocked_goods",
+    "full_lines": 73,
+    "changed_lines": 12
+   },
+   {
+    "run": "run6",
+    "op": "stock_on_hand_report",
+    "full_lines": 71,
+    "changed_lines": 7
+   },
+   {
+    "run": "run6",
+    "op": "create_stocked_product",
+    "full_lines": 111,
+    "changed_lines": 7
+   },
+   {
+    "run": "run6",
+    "op": "count_nonstocked_goods",
+    "full_lines": 69,
+    "changed_lines": 8
+   }
+  ]
+ },
+ "lifetime_review_model": {
+  "p_break_per_release": 0.134,
+  "repair_machine_s": 45,
+  "rates": {
+   "100": {
+    "initial_review_s": 2208,
+    "repair_review_s": 390,
+    "releases": {
+     "1": {
+      "breakeven_total": 72,
+      "per_release": 72.0
+     },
+     "2": {
+      "breakeven_total": 73,
+      "per_release": 36.5
+     },
+     "4": {
+      "breakeven_total": 77,
+      "per_release": 19.2
+     },
+     "8": {
+      "breakeven_total": 84,
+      "per_release": 10.5
+     }
+    }
+   },
+   "200": {
+    "initial_review_s": 1164,
+    "repair_review_s": 255,
+    "releases": {
+     "1": {
+      "breakeven_total": 39,
+      "per_release": 39.0
+     },
+     "2": {
+      "breakeven_total": 40,
+      "per_release": 20.0
+     },
+     "4": {
+      "breakeven_total": 42,
+      "per_release": 10.5
+     },
+     "8": {
+      "breakeven_total": 48,
+      "per_release": 6.0
+     }
+    }
+   },
+   "500": {
+    "initial_review_s": 538,
+    "repair_review_s": 174,
+    "releases": {
+     "1": {
+      "breakeven_total": 19,
+      "per_release": 19.0
+     },
+     "2": {
+      "breakeven_total": 20,
+      "per_release": 10.0
+     },
+     "4": {
+      "breakeven_total": 22,
+      "per_release": 5.5
+     },
+     "8": {
+      "breakeven_total": 25,
+      "per_release": 3.1
+     }
+    }
+   }
+  }
+ }
+}
